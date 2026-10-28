@@ -1,0 +1,14 @@
+{
+ "tabla": "/tmp/claude-501/zeros1.txt",
+ "lineas": 100000,
+ "crecientes": true,
+ "tol": 3e-09,
+ "python_flint": "0.6.0",
+ "prec_bits": 64,
+ "fallos": 0,
+ "primeros_fallos": [],
+ "peor_dif": 2.9976945370435715e-09,
+ "conteo_t": 74921.0,
+ "conteo": "100000.000000000000",
+ "segundos": 605.6
+}

@@ -1,0 +1,22 @@
+{
+ "tabla": "/tmp/claude-501/c1.txt",
+ "lineas": 100000,
+ "crecientes": true,
+ "tol": 3e-09,
+ "python_flint": "0.6.0",
+ "prec_bits": 64,
+ "fallos": 1,
+ "primeros_fallos": [
+  {
+   "n": 81009,
+   "tabla": 62083.80736315,
+   "flint": 62083.80736215029,
+   "radio": 3.5939320026972346e-15,
+   "dif": 9.997093002311885e-07
+  }
+ ],
+ "peor_dif": 9.997093002311885e-07,
+ "conteo_t": 74921.0,
+ "conteo": "100000.000000000000",
+ "segundos": 606.8
+}
