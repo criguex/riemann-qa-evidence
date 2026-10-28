@@ -1,0 +1,17 @@
+{
+ "mutante": "ninguno",
+ "T": 1000.0,
+ "k": 8,
+ "prec": 64,
+ "intervalos": 649,
+ "cambios_de_signo": 649,
+ "riguroso": "649.000000000000000",
+ "ceros_tabla": 649,
+ "indeterminados": 0,
+ "sin_ubicar": [],
+ "K1_conteo_riguroso": true,
+ "K2_tabla": true,
+ "K3_precision": true,
+ "K4_ubicacion": true,
+ "guardias_que_fallan": []
+}

@@ -1,0 +1,1 @@
+{"mutante": "M3", "cambios_de_signo": 1, "riguroso": "649.000000000000000", "ceros_tabla": 649, "indeterminados": 5896, "guardias_que_fallan": ["K1_conteo_riguroso", "K2_tabla", "K3_precision", "K4_ubicacion"]}

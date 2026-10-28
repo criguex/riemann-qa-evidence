@@ -1,0 +1,44 @@
+{
+ "id": "M3",
+ "prereg": {
+  "ruta": "prereg/C-mutar-el-contador.md",
+  "commit": "342b44d21f856198e48f33acb60d5f50b7f1e735"
+ },
+ "repo": {
+  "commit": "9f9ade725474e1c6fee2278c0f791a3b643f5c3b",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  ".venv/bin/python",
+  "experiments/C/contador.py",
+  "--T",
+  "1000",
+  "--mutante",
+  "M3",
+  "--tabla",
+  "/tmp/claude-501/zeros1.txt",
+  "--salida",
+  "evidence/C/M3.json"
+ ],
+ "entradas": {
+  "experiments/C/contador.py": "4d4a61b80baf45ce702cab554884d5c7636af959f7064f815514c1b06c95553e",
+  "/tmp/claude-501/zeros1.txt": "3436c916a7878261ac183fd7b9448c9a4736b8bbccf1356874a6ce1788541632"
+ },
+ "entorno": {
+  "python": "3.9.6",
+  "plataforma": "macOS-26.2-arm64-arm-64bit",
+  "maquina": "Mac-mini-de-CRIS.local"
+ },
+ "inicio_utc": "2026-10-28T23:57:07+00:00",
+ "duracion_s": 0.2,
+ "fin_utc": "2026-10-28T23:57:08+00:00",
+ "codigo_salida": 1,
+ "salidas": {
+  "M3.out": "ad4f9a20354da298da37331f1546d7776c7ca2a56ee7242cf5f963ec28a8850d",
+  "M3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/C/M3.json": "e567d2ae178b9367b4476786abf3a8ad9831be6b4631ebbb61c99bcdac9d3ca5"
+ },
+ "resultados_faltantes": []
+}

@@ -1,0 +1,32 @@
+{
+ "mutante": "M5",
+ "T": 1000.0,
+ "k": 1,
+ "prec": 64,
+ "intervalos": 649,
+ "cambios_de_signo": 605,
+ "riguroso": "649.000000000000000",
+ "ceros_tabla": 649,
+ "indeterminados": 0,
+ "sin_ubicar": [
+  282.465114765,
+  283.211185733,
+  294.965369619,
+  295.573254879,
+  391.456083564,
+  392.24508334,
+  415.018809755,
+  415.455214996,
+  446.860622696,
+  447.441704194
+ ],
+ "K1_conteo_riguroso": false,
+ "K2_tabla": false,
+ "K3_precision": true,
+ "K4_ubicacion": false,
+ "guardias_que_fallan": [
+  "K1_conteo_riguroso",
+  "K2_tabla",
+  "K4_ubicacion"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "mutante": "M4",
+ "T": 1000.0,
+ "k": 8,
+ "prec": 64,
+ "intervalos": 649,
+ "cambios_de_signo": 738,
+ "riguroso": "649.000000000000000",
+ "ceros_tabla": 649,
+ "indeterminados": 0,
+ "sin_ubicar": [
+  40.918719012,
+  339.858216725,
+  376.324092231,
+  493.957997805,
+  557.564659172,
+  611.774209621,
+  766.0875401,
+  775.047847097,
+  829.437010968,
+  865.594664327
+ ],
+ "K1_conteo_riguroso": false,
+ "K2_tabla": false,
+ "K3_precision": true,
+ "K4_ubicacion": false,
+ "guardias_que_fallan": [
+  "K1_conteo_riguroso",
+  "K2_tabla",
+  "K4_ubicacion"
+ ]
+}

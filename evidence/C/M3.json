@@ -1,0 +1,33 @@
+{
+ "mutante": "M3",
+ "T": 1000.0,
+ "k": 8,
+ "prec": 6,
+ "intervalos": 656,
+ "cambios_de_signo": 1,
+ "riguroso": "649.000000000000000",
+ "ceros_tabla": 649,
+ "indeterminados": 5896,
+ "sin_ubicar": [
+  21.022039639,
+  25.01085758,
+  30.424876126,
+  32.935061588,
+  37.586178159,
+  40.918719012,
+  43.327073281,
+  48.005150881,
+  49.773832478,
+  52.970321478
+ ],
+ "K1_conteo_riguroso": false,
+ "K2_tabla": false,
+ "K3_precision": false,
+ "K4_ubicacion": false,
+ "guardias_que_fallan": [
+  "K1_conteo_riguroso",
+  "K2_tabla",
+  "K3_precision",
+  "K4_ubicacion"
+ ]
+}
