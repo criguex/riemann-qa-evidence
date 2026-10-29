@@ -1,0 +1,40 @@
+{
+ "id": "C1-perfecta",
+ "prereg": {
+  "ruta": "prereg/B2-error-de-la-tabla-decimal.md",
+  "commit": "90ad8ca2a36b7efb9269ced37a249d94efa18dc2"
+ },
+ "repo": {
+  "commit": "3b9acbfe4605ba3bdda5891f419e434f10766777",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  ".venv/bin/python",
+  "experiments/B2/medir.py",
+  "evidence/B2/flint_ceros.txt",
+  "--perfecta",
+  "--salida",
+  "evidence/B2/C1.json"
+ ],
+ "entradas": {
+  "evidence/B2/flint_ceros.txt": "5562bb2aa73505afd4fac8613ff4c9b50d9827bac04734ae3a44c6b16a5a7a21",
+  "experiments/B2/medir.py": "5da93f8d0628891734cbe1dd250b4e7f4f2235a59b9f44a0db57889ae1abf515"
+ },
+ "entorno": {
+  "python": "3.9.6",
+  "plataforma": "macOS-26.2-arm64-arm-64bit",
+  "maquina": "Mac-mini-de-CRIS.local"
+ },
+ "inicio_utc": "2026-10-29T00:17:49+00:00",
+ "duracion_s": 0.29,
+ "fin_utc": "2026-10-29T00:17:50+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "C1-perfecta.out": "79228d7402add8429aed6fe3a35eabcf9ab6fb4b40ad4232e331a476c8a6c178",
+  "C1-perfecta.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/B2/C1.json": "933c44915e72dea1438a9d0c76f62a19e3c04c12f25d0937f73956001b756f03"
+ },
+ "resultados_faltantes": []
+}

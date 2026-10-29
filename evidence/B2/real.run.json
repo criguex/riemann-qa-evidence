@@ -1,0 +1,42 @@
+{
+ "id": "real",
+ "prereg": {
+  "ruta": "prereg/B2-error-de-la-tabla-decimal.md",
+  "commit": "90ad8ca2a36b7efb9269ced37a249d94efa18dc2"
+ },
+ "repo": {
+  "commit": "3b9acbfe4605ba3bdda5891f419e434f10766777",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  ".venv/bin/python",
+  "experiments/B2/medir.py",
+  "evidence/B2/flint_ceros.txt",
+  "--tabla",
+  "/tmp/claude-501/zeros1.txt",
+  "--salida",
+  "evidence/B2/real.json"
+ ],
+ "entradas": {
+  "/tmp/claude-501/zeros1.txt": "3436c916a7878261ac183fd7b9448c9a4736b8bbccf1356874a6ce1788541632",
+  "evidence/B2/flint_ceros.txt": "5562bb2aa73505afd4fac8613ff4c9b50d9827bac04734ae3a44c6b16a5a7a21",
+  "experiments/B2/medir.py": "5da93f8d0628891734cbe1dd250b4e7f4f2235a59b9f44a0db57889ae1abf515"
+ },
+ "entorno": {
+  "python": "3.9.6",
+  "plataforma": "macOS-26.2-arm64-arm-64bit",
+  "maquina": "Mac-mini-de-CRIS.local"
+ },
+ "inicio_utc": "2026-10-29T00:17:49+00:00",
+ "duracion_s": 0.32,
+ "fin_utc": "2026-10-29T00:17:49+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "real.out": "734990619a399f9b5c8a955e6c6a0ecc40bc2ac781824e99602df48432c58950",
+  "real.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/B2/real.json": "516d68c54e4da27aea034c6efecaf5007c07fac3831df7d3d491309fea90ad20"
+ },
+ "resultados_faltantes": []
+}

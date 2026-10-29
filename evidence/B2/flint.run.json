@@ -1,0 +1,36 @@
+{
+ "id": "flint",
+ "prereg": {
+  "ruta": "prereg/B2-error-de-la-tabla-decimal.md",
+  "commit": "90ad8ca2a36b7efb9269ced37a249d94efa18dc2"
+ },
+ "repo": {
+  "commit": "3b9acbfe4605ba3bdda5891f419e434f10766777",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  ".venv/bin/python",
+  "experiments/B2/flint_ceros.py",
+  "evidence/B2/flint_ceros.txt"
+ ],
+ "entradas": {
+  "experiments/B2/flint_ceros.py": "84dba7efb6fbc6239456beb777bc8f75f2f995b179f294d8629fb64001761986"
+ },
+ "entorno": {
+  "python": "3.9.6",
+  "plataforma": "macOS-26.2-arm64-arm-64bit",
+  "maquina": "Mac-mini-de-CRIS.local"
+ },
+ "inicio_utc": "2026-10-29T00:07:44+00:00",
+ "duracion_s": 604.92,
+ "fin_utc": "2026-10-29T00:17:49+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "flint.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "flint.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/B2/flint_ceros.txt": "5562bb2aa73505afd4fac8613ff4c9b50d9827bac04734ae3a44c6b16a5a7a21"
+ },
+ "resultados_faltantes": []
+}
