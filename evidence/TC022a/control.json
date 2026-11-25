@@ -1,0 +1,30 @@
+{
+ "K0": {
+  "ok": true,
+  "n_distintos": 0,
+  "n_solo_a": 0,
+  "n_solo_b": 0
+ },
+ "K1": {
+  "ok": true,
+  "olean_cambiado": "mathlib/lib/lean/Mathlib/NumberTheory/LSeries/RiemannZeta.olean",
+  "posicion": 29224,
+  "ilean_borrado": "mathlib/lib/lean/Mathlib/NumberTheory/LSeries/HurwitzZeta.ilean",
+  "distintos": [
+   "mathlib/lib/lean/Mathlib/NumberTheory/LSeries/RiemannZeta.olean"
+  ],
+  "solo_a": [
+   "mathlib/lib/lean/Mathlib/NumberTheory/LSeries/HurwitzZeta.ilean"
+  ],
+  "solo_b": [],
+  "detalle": {
+   "tamano_a": 58448,
+   "tamano_b": 58448,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 29224,
+   "bytes_distintos": 1
+  }
+ },
+ "A_intacta_despues": true,
+ "sha256_olean_A": "1e1a814b98f9b0514b802abd619c9462b5efa3deef63b690d3688512b558f4b4"
+}

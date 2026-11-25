@@ -1,0 +1,292 @@
+{
+ "copia_a": "/Users/cris/Projects/tc022a-lean/A",
+ "copia_b": "/Users/cris/Projects/tc022a-lean/B",
+ "archivos_a": 130472,
+ "archivos_b": 139048,
+ "excluidos": {
+  "setup.json (entrada de lean) · B": 8689,
+  "trace/log · AB": 8691,
+  "setup.json (entrada de lean) · AB": 2,
+  "ejecutable cache (.o/.rsp) · A": 22,
+  "trace/log · A": 21,
+  "modulos Cache.* (ejecutable cache) · A": 60,
+  "setup.json (entrada de lean) · A": 10
+ },
+ "por_extension": {
+  "c": {
+   "iguales": 8691
+  },
+  "c.hash": {
+   "iguales": 8691
+  },
+  "ilean": {
+   "iguales": 8680,
+   "distintos": 11
+  },
+  "ilean.hash": {
+   "iguales": 8680,
+   "distintos": 11
+  },
+  "ir": {
+   "iguales": 8690
+  },
+  "ir.hash": {
+   "iguales": 8690
+  },
+  "ir.sig": {
+   "iguales": 8690
+  },
+  "ir.sig.hash": {
+   "iguales": 8690
+  },
+  "olean": {
+   "iguales": 8691
+  },
+  "olean.hash": {
+   "iguales": 8691
+  },
+  "olean.private": {
+   "iguales": 8680,
+   "distintos": 10
+  },
+  "olean.private.hash": {
+   "iguales": 8680,
+   "distintos": 10
+  },
+  "olean.server": {
+   "iguales": 8690
+  },
+  "olean.server.hash": {
+   "iguales": 8690
+  }
+ },
+ "por_paquete": {
+  "LeanSearchClient": {
+   "iguales": 56
+  },
+  "Qq": {
+   "iguales": 196
+  },
+  "_proyecto": {
+   "iguales": 6
+  },
+  "aesop": {
+   "iguales": 1848
+  },
+  "batteries": {
+   "iguales": 2688
+  },
+  "importGraph": {
+   "iguales": 140
+  },
+  "mathlib": {
+   "iguales": 116326,
+   "distintos": 42
+  },
+  "plausible": {
+   "iguales": 182
+  },
+  "proofwidgets": {
+   "iguales": 182
+  }
+ },
+ "oleans": {
+  "olean": {
+   "iguales": 8691
+  },
+  "olean.private": {
+   "iguales": 8680,
+   "distintos": 10
+  },
+  "olean.server": {
+   "iguales": 8690
+  }
+ },
+ "distintos": [
+  "mathlib/lib/lean/Mathlib/Algebra/Homology/BifunctorHomotopy.ilean",
+  "mathlib/lib/lean/Mathlib/Algebra/Homology/BifunctorHomotopy.ilean.hash",
+  "mathlib/lib/lean/Mathlib/Algebra/Homology/BifunctorHomotopy.olean.private",
+  "mathlib/lib/lean/Mathlib/Algebra/Homology/BifunctorHomotopy.olean.private.hash",
+  "mathlib/lib/lean/Mathlib/Algebra/MvPolynomial/Rename.ilean",
+  "mathlib/lib/lean/Mathlib/Algebra/MvPolynomial/Rename.ilean.hash",
+  "mathlib/lib/lean/Mathlib/Algebra/MvPolynomial/Rename.olean.private",
+  "mathlib/lib/lean/Mathlib/Algebra/MvPolynomial/Rename.olean.private.hash",
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.ilean",
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.ilean.hash",
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.olean.private",
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.olean.private.hash",
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.ilean",
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.ilean.hash",
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.olean.private",
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.olean.private.hash",
+  "mathlib/lib/lean/Mathlib/Analysis/Normed/Module/Alternating/Basic.ilean",
+  "mathlib/lib/lean/Mathlib/Analysis/Normed/Module/Alternating/Basic.ilean.hash",
+  "mathlib/lib/lean/Mathlib/Analysis/Normed/Module/Alternating/Basic.olean.private",
+  "mathlib/lib/lean/Mathlib/Analysis/Normed/Module/Alternating/Basic.olean.private.hash",
+  "mathlib/lib/lean/Mathlib/CategoryTheory/GuitartExact/VerticalComposition.ilean",
+  "mathlib/lib/lean/Mathlib/CategoryTheory/GuitartExact/VerticalComposition.ilean.hash",
+  "mathlib/lib/lean/Mathlib/CategoryTheory/GuitartExact/VerticalComposition.olean.private",
+  "mathlib/lib/lean/Mathlib/CategoryTheory/GuitartExact/VerticalComposition.olean.private.hash",
+  "mathlib/lib/lean/Mathlib/Computability/PartrecCode.ilean",
+  "mathlib/lib/lean/Mathlib/Computability/PartrecCode.ilean.hash",
+  "mathlib/lib/lean/Mathlib/Computability/PartrecCode.olean.private",
+  "mathlib/lib/lean/Mathlib/Computability/PartrecCode.olean.private.hash",
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Basic.ilean",
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Basic.ilean.hash",
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Basic.olean.private",
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Basic.olean.private.hash",
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Relation.ilean",
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Relation.ilean.hash",
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Relation.olean.private",
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Relation.olean.private.hash",
+  "mathlib/lib/lean/Mathlib/RingTheory/MvPolynomial/MonomialOrder.ilean",
+  "mathlib/lib/lean/Mathlib/RingTheory/MvPolynomial/MonomialOrder.ilean.hash",
+  "mathlib/lib/lean/Mathlib/RingTheory/MvPolynomial/MonomialOrder.olean.private",
+  "mathlib/lib/lean/Mathlib/RingTheory/MvPolynomial/MonomialOrder.olean.private.hash",
+  "mathlib/lib/lean/Mathlib/Tactic/NormNum/Ineq.ilean",
+  "mathlib/lib/lean/Mathlib/Tactic/NormNum/Ineq.ilean.hash"
+ ],
+ "n_distintos": 42,
+ "solo_a": [],
+ "n_solo_a": 0,
+ "solo_b": [],
+ "n_solo_b": 0,
+ "detalle_oleans_distintos": {
+  "mathlib/lib/lean/Mathlib/Algebra/Homology/BifunctorHomotopy.olean.private": {
+   "tamano_a": 761976,
+   "tamano_b": 764160,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 88
+  },
+  "mathlib/lib/lean/Mathlib/Algebra/Homology/BifunctorHomotopy.olean.private.hash": {
+   "tamano_a": 16,
+   "tamano_b": 16,
+   "cabecera_distinta": true,
+   "primer_byte_distinto": 0,
+   "bytes_distintos": 16
+  },
+  "mathlib/lib/lean/Mathlib/Algebra/MvPolynomial/Rename.olean.private": {
+   "tamano_a": 777864,
+   "tamano_b": 779536,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 88
+  },
+  "mathlib/lib/lean/Mathlib/Algebra/MvPolynomial/Rename.olean.private.hash": {
+   "tamano_a": 16,
+   "tamano_b": 16,
+   "cabecera_distinta": true,
+   "primer_byte_distinto": 0,
+   "bytes_distintos": 15
+  },
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.olean.private": {
+   "tamano_a": 3185280,
+   "tamano_b": 3185280,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 1550872,
+   "bytes_distintos": 27
+  },
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.olean.private.hash": {
+   "tamano_a": 16,
+   "tamano_b": 16,
+   "cabecera_distinta": true,
+   "primer_byte_distinto": 0,
+   "bytes_distintos": 13
+  },
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.olean.private": {
+   "tamano_a": 727352,
+   "tamano_b": 727352,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 527344,
+   "bytes_distintos": 1575
+  },
+  "mathlib/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.olean.private.hash": {
+   "tamano_a": 16,
+   "tamano_b": 16,
+   "cabecera_distinta": true,
+   "primer_byte_distinto": 1,
+   "bytes_distintos": 15
+  },
+  "mathlib/lib/lean/Mathlib/Analysis/Normed/Module/Alternating/Basic.olean.private": {
+   "tamano_a": 796136,
+   "tamano_b": 796136,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 623568,
+   "bytes_distintos": 27
+  },
+  "mathlib/lib/lean/Mathlib/Analysis/Normed/Module/Alternating/Basic.olean.private.hash": {
+   "tamano_a": 16,
+   "tamano_b": 16,
+   "cabecera_distinta": true,
+   "primer_byte_distinto": 0,
+   "bytes_distintos": 15
+  },
+  "mathlib/lib/lean/Mathlib/CategoryTheory/GuitartExact/VerticalComposition.olean.private": {
+   "tamano_a": 378176,
+   "tamano_b": 378176,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 354160,
+   "bytes_distintos": 9
+  },
+  "mathlib/lib/lean/Mathlib/CategoryTheory/GuitartExact/VerticalComposition.olean.private.hash": {
+   "tamano_a": 16,
+   "tamano_b": 16,
+   "cabecera_distinta": true,
+   "primer_byte_distinto": 0,
+   "bytes_distintos": 15
+  },
+  "mathlib/lib/lean/Mathlib/Computability/PartrecCode.olean.private": {
+   "tamano_a": 1671720,
+   "tamano_b": 1675688,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 88
+  },
+  "mathlib/lib/lean/Mathlib/Computability/PartrecCode.olean.private.hash": {
+   "tamano_a": 16,
+   "tamano_b": 16,
+   "cabecera_distinta": true,
+   "primer_byte_distinto": 0,
+   "bytes_distintos": 13
+  },
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Basic.olean.private": {
+   "tamano_a": 985016,
+   "tamano_b": 985016,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 608896,
+   "bytes_distintos": 72
+  },
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Basic.olean.private.hash": {
+   "tamano_a": 16,
+   "tamano_b": 16,
+   "cabecera_distinta": true,
+   "primer_byte_distinto": 0,
+   "bytes_distintos": 15
+  },
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Relation.olean.private": {
+   "tamano_a": 1354504,
+   "tamano_b": 1354504,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 104784,
+   "bytes_distintos": 431
+  },
+  "mathlib/lib/lean/Mathlib/Data/WSeq/Relation.olean.private.hash": {
+   "tamano_a": 16,
+   "tamano_b": 16,
+   "cabecera_distinta": true,
+   "primer_byte_distinto": 0,
+   "bytes_distintos": 16
+  },
+  "mathlib/lib/lean/Mathlib/RingTheory/MvPolynomial/MonomialOrder.olean.private": {
+   "tamano_a": 1678112,
+   "tamano_b": 1681632,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 88
+  },
+  "mathlib/lib/lean/Mathlib/RingTheory/MvPolynomial/MonomialOrder.olean.private.hash": {
+   "tamano_a": 16,
+   "tamano_b": 16,
+   "cabecera_distinta": true,
+   "primer_byte_distinto": 0,
+   "bytes_distintos": 16
+  }
+ }
+}

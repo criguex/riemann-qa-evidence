@@ -1,0 +1,103 @@
+{
+ "copia_a": "/Users/cris/Projects/tc022a-lean/A",
+ "copia_b": "/Users/cris/Projects/tc022a-lean/A",
+ "archivos_a": 130472,
+ "archivos_b": 130472,
+ "excluidos": {
+  "trace/log · AB": 8712,
+  "setup.json (entrada de lean) · AB": 12,
+  "ejecutable cache (.o/.rsp) · AB": 22,
+  "modulos Cache.* (ejecutable cache) · AB": 60
+ },
+ "por_extension": {
+  "c": {
+   "iguales": 8691
+  },
+  "c.hash": {
+   "iguales": 8691
+  },
+  "ilean": {
+   "iguales": 8691
+  },
+  "ilean.hash": {
+   "iguales": 8691
+  },
+  "ir": {
+   "iguales": 8690
+  },
+  "ir.hash": {
+   "iguales": 8690
+  },
+  "ir.sig": {
+   "iguales": 8690
+  },
+  "ir.sig.hash": {
+   "iguales": 8690
+  },
+  "olean": {
+   "iguales": 8691
+  },
+  "olean.hash": {
+   "iguales": 8691
+  },
+  "olean.private": {
+   "iguales": 8690
+  },
+  "olean.private.hash": {
+   "iguales": 8690
+  },
+  "olean.server": {
+   "iguales": 8690
+  },
+  "olean.server.hash": {
+   "iguales": 8690
+  }
+ },
+ "por_paquete": {
+  "LeanSearchClient": {
+   "iguales": 56
+  },
+  "Qq": {
+   "iguales": 196
+  },
+  "_proyecto": {
+   "iguales": 6
+  },
+  "aesop": {
+   "iguales": 1848
+  },
+  "batteries": {
+   "iguales": 2688
+  },
+  "importGraph": {
+   "iguales": 140
+  },
+  "mathlib": {
+   "iguales": 116368
+  },
+  "plausible": {
+   "iguales": 182
+  },
+  "proofwidgets": {
+   "iguales": 182
+  }
+ },
+ "oleans": {
+  "olean": {
+   "iguales": 8691
+  },
+  "olean.private": {
+   "iguales": 8690
+  },
+  "olean.server": {
+   "iguales": 8690
+  }
+ },
+ "distintos": [],
+ "n_distintos": 0,
+ "solo_a": [],
+ "n_solo_a": 0,
+ "solo_b": [],
+ "n_solo_b": 0,
+ "detalle_oleans_distintos": {}
+}

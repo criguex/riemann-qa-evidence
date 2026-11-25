@@ -1,0 +1,15 @@
+# inicio_epoch	1795644430.232
+# comando	python3 -I /Users/cris/Projects/riemann-qa-evidence-tc022a/experiments/TC022a/fuentes.py /Users/cris/Projects/tc022a-lean/A --antes --json /Users/cris/Projects/riemann-qa-evidence-tc022a/evidence/TC022a/fuentes_A_antes.json
+1.70	mathlib            0df444a360eaa60ab8c11dca51a86af692955474 en_commit=True status=[]
+1.70	plausible          b7eb3304aeae834b12dda98993a37f6a41f6f0bb en_commit=True status=[]
+1.70	LeanSearchClient   5f4d51b81cbd3f6b32b156bfad9056621a040404 en_commit=True status=[]
+1.70	importGraph        16f02aa7642864af59f1ff0e384a015994db9118 en_commit=True status=[]
+1.70	proofwidgets       4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 en_commit=True status=[]
+1.70	aesop              3448c0bcc5ce01b2d1546e483ec3620e32df3d0e en_commit=True status=[]
+1.70	Qq                 92c15be17b7caf78c2ad767ec40f89052d908d81 en_commit=True status=[]
+1.70	batteries          4488d40d070b9700d4d5a6aa342f0d40c31b2a2d en_commit=True status=[]
+1.70	Cli                6130a47896ce867c6a4a55373441e59e565bad0f en_commit=True status=[]
+1.70	artefactos de build en la copia: 0
+1.70	OK
+# fin_s	1.70
+# codigo_salida	0
