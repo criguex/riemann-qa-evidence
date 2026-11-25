@@ -139,7 +139,7 @@
    "suelto-390": {
     "titulo": "Criba de primos",
     "palabras_titulo": 3,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -154,7 +154,7 @@
    "suelto-1280": {
     "titulo": "Criba de primos",
     "palabras_titulo": 3,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -230,7 +230,7 @@
    "suelto-390": {
     "titulo": "Música de los primos",
     "palabras_titulo": 4,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -248,7 +248,7 @@
    "suelto-1280": {
     "titulo": "Música de los primos",
     "palabras_titulo": 4,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -284,7 +284,7 @@
     "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [
-     "[.WebGL-0x323c003c7400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+     "[.WebGL-0xea4003bec00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     ],
     "peticiones_fallidas": [],
     "hosts_externos_no_permitidos": [],
@@ -329,7 +329,7 @@
    "suelto-390": {
     "titulo": "Paisaje zeta 3D",
     "palabras_titulo": 3,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -347,7 +347,7 @@
    "suelto-1280": {
     "titulo": "Paisaje zeta 3D",
     "palabras_titulo": 3,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -397,7 +397,7 @@
     "captura": "site/capturas/guardianes-390.png",
     "interaccion": {
      "ok": true,
-     "detalle": "M1 sin gritos (0); M3 gritan 4; paso 1: «Con pasos de 1, la malla vio 1 cambios de signo. La tabla di…»; paso 0,01: «Con pasos de 0,01, la malla vio 4 cambios de signo…»; 12 casos pendientes"
+     "detalle": "M1 sin gritos (0); M3 gritan 4; paso 1: «Con pasos de 1, la malla vio 1 cambios de signo. La tabla di…»; paso 0,01: «Con pasos de 0,01, la malla vio 4 cambios de signo…»; casos visto {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11} esperado {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11}"
     }
    },
    "artefacto-1280": {
@@ -420,13 +420,13 @@
     "captura": "site/capturas/guardianes-1280.png",
     "interaccion": {
      "ok": true,
-     "detalle": "M1 sin gritos (0); M3 gritan 4; paso 1: «Con pasos de 1, la malla vio 1 cambios de signo. La tabla di…»; paso 0,01: «Con pasos de 0,01, la malla vio 4 cambios de signo…»; 12 casos pendientes"
+     "detalle": "M1 sin gritos (0); M3 gritan 4; paso 1: «Con pasos de 1, la malla vio 1 cambios de signo. La tabla di…»; paso 0,01: «Con pasos de 0,01, la malla vio 4 cambios de signo…»; casos visto {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11} esperado {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11}"
     }
    },
    "suelto-390": {
     "titulo": "Guardianes que gritan",
     "palabras_titulo": 3,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -444,7 +444,7 @@
    "suelto-1280": {
     "titulo": "Guardianes que gritan",
     "palabras_titulo": 3,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -493,7 +493,7 @@
     "captura": "site/capturas/huella-390.png",
     "interaccion": {
      "ok": true,
-     "detalle": "sha256(\"abc\") correcto: true; tras voltear «abb»: true; revisar: «✓ Las 5 huellas coinciden. Los datos son…»; romper: «¡El guardián grita! 1 huella no coincide…»"
+     "detalle": "sha256(\"abc\") correcto: true; tras voltear «abb»: true; revisar: «✓ Las 6 huellas coinciden. Los datos son…»; romper: «¡El guardián grita! 1 huella no coincide…»"
     }
    },
    "artefacto-1280": {
@@ -515,13 +515,13 @@
     "captura": "site/capturas/huella-1280.png",
     "interaccion": {
      "ok": true,
-     "detalle": "sha256(\"abc\") correcto: true; tras voltear «abb»: true; revisar: «✓ Las 5 huellas coinciden. Los datos son…»; romper: «¡El guardián grita! 1 huella no coincide…»"
+     "detalle": "sha256(\"abc\") correcto: true; tras voltear «abb»: true; revisar: «✓ Las 6 huellas coinciden. Los datos son…»; romper: «¡El guardián grita! 1 huella no coincide…»"
     }
    },
    "suelto-390": {
     "titulo": "Huella digital SHA-256",
     "palabras_titulo": 3,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -538,7 +538,7 @@
    "suelto-1280": {
     "titulo": "Huella digital SHA-256",
     "palabras_titulo": 3,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -610,7 +610,7 @@
    "suelto-390": {
     "titulo": "Candados de primos",
     "palabras_titulo": 3,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -627,7 +627,7 @@
    "suelto-1280": {
     "titulo": "Candados de primos",
     "palabras_titulo": 3,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -703,7 +703,7 @@
    "suelto-390": {
     "titulo": "¿Está demostrado?",
     "palabras_titulo": 2,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],
@@ -720,7 +720,7 @@
    "suelto-1280": {
     "titulo": "¿Está demostrado?",
     "palabras_titulo": 2,
-    "modo_documento": "BackCompat",
+    "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [],
     "peticiones_fallidas": [],

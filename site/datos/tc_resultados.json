@@ -1,0 +1,96 @@
+[
+ {
+  "id": "TC-001",
+  "estado": "hecha",
+  "total": 4,
+  "atrapadas": 3,
+  "fuente": "experiments/TC001/RESULTADOS.md",
+  "resumen": "En Lean, la fórmula del plan y la frase de Clay equivalen a la hipótesis de Riemann de Mathlib; quitar «no trivial» da un enunciado falso; la recta movida se refuta con un cambio de signo de Z que certifica FLINT."
+ },
+ {
+  "id": "TC-002",
+  "estado": "hecha",
+  "total": 3,
+  "atrapadas": 3,
+  "fuente": "experiments/TC002/RESULTADOS.md",
+  "resumen": "Fronteras demostradas en Lean: ceros triviales en −2, −4, −6; ζ(0) = −1/2; polo con residuo 1; sin ceros en Re s ≥ 1 ni en Re s = 0; σ(5040) = 19 344."
+ },
+ {
+  "id": "TC-003",
+  "estado": "hecha",
+  "total": 2,
+  "atrapadas": 2,
+  "fuente": "experiments/TC003D/RESULTADOS.md",
+  "resumen": "Dos motores independientes revisaron el millón de ceros contra la tabla de Odlyzko: FLINT, los ceros 1 a 10⁶ sin un solo fallo (TC003 y TC003C); el motor propio, sin FLINT, los 999 351 ceros desde t = 1000 hasta el cero 10⁶, cada uno a ≤ 5·10⁻⁹."
+ },
+ {
+  "id": "TC-004",
+  "estado": "hecha",
+  "total": 6,
+  "atrapadas": 4,
+  "fuente": "experiments/TC004/RESULTADOS.md",
+  "resumen": "Una malla gruesa se salta el par de Lehmer según el desfase (con el paso 0,05 del plan, en 5 de 20); el guardián de conteo lo detectó las 51 veces."
+ },
+ {
+  "id": "TC-005",
+  "estado": "hecha",
+  "total": 9,
+  "atrapadas": 9,
+  "fuente": "experiments/TC005/RESULTADOS.md",
+  "resumen": "El cero falso del plan (σ = 0,500001, t = 14,134725) es rechazado por tres chequeos, y los otros errores sembrados en el certificado también se detectan."
+ },
+ {
+  "id": "TC-006",
+  "estado": "hecha",
+  "total": 4,
+  "atrapadas": 4,
+  "fuente": "experiments/TC006/RESULTADOS.md",
+  "resumen": "|π(x) − li(x)| < √x·ln x/(8π) en los 96 puntos hasta 10¹² y en todos los enteros de 2657 a 10⁶; dos algoritmos dan el mismo π(x) hasta 10¹¹."
+ },
+ {
+  "id": "TC-007",
+  "estado": "hecha",
+  "total": 4,
+  "atrapadas": 4,
+  "fuente": "experiments/TC007/RESULTADOS.md",
+  "resumen": "Ninguna violación de la desigualdad de Robin entre 5041 y 10⁹; el máximo del cociente es 1,7558 en n = 10080."
+ },
+ {
+  "id": "TC-008",
+  "estado": "bloqueada",
+  "fuente": "experiments/TC008/RESULTADOS.md",
+  "resumen": "Solo datos: |π(x) − li(x)|/x^0,49 en 92 puntos. Refutar O(x^0,49) exige el teorema de Littlewood, que no está formalizado."
+ },
+ {
+  "id": "TC-009",
+  "estado": "hecha",
+  "total": 5,
+  "atrapadas": 4,
+  "fuente": "experiments/TC009/RESULTADOS.md",
+  "resumen": "La densidad real de primos de 1024 y 2048 bits coincide con la teoría dentro de 3σ; el monitor atrapa generadores sesgados y la regla |p − q| atrapa primos cercanos, pero un p − 1 liso se le escapa (punto ciego)."
+ },
+ {
+  "id": "TC-010",
+  "estado": "hecha",
+  "total": 9,
+  "atrapadas": 6,
+  "fuente": "experiments/TC010/RESULTADOS.md",
+  "resumen": "En los impares compuestos menores que 2³² el menor testigo fuerte de Miller–Rabin nunca supera 11, muy por debajo de la cota de Bach 2 ln² n."
+ },
+ {
+  "id": "TC-011",
+  "estado": "hecha",
+  "total": 7,
+  "atrapadas": 6,
+  "fuente": "experiments/TC011-lean/RESULTADOS.md",
+  "resumen": "En Lean, el guardián de axiomas y leanchecker atrapan 6 de 7 trampas; se escapa un enunciado debilitado con el mismo nombre. El manifiesto de Merkle atrapa 10 de 10 cambios de datos (TC011-datos)."
+ },
+ {
+  "id": "TC-012",
+  "estado": "hecha",
+  "total": 5,
+  "atrapadas": 4,
+  "fuente": "experiments/TC012/RESULTADOS.md",
+  "resumen": "verificar.py da la misma huella con Python 3.13, 3.12 y 3.9 y en 9 entornos; la variación por sistema operativo no se puede ver si todo corre en Linux (punto ciego)."
+ }
+]

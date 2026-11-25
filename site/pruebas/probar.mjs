@@ -83,9 +83,23 @@ const INTERACCIONES = {
     const grueso = await p.textContent("#lectura-malla");
     await p.click('#pasos button[aria-label="Paso de 0,01"]');
     const fino = await p.textContent("#lectura-malla");
-    const pendientes = await p.locator("#casos .chip.pendiente").count();
-    const ok = m1.includes("SURVIVED") && gritosM1 === 0 && gritosM3 === 4 && grueso.includes("faltan") && fino.includes("vio 4 cambios") && pendientes === 12;
-    return { ok, detalle: `M1 sin gritos (${gritosM1}); M3 gritan ${gritosM3}; paso 1: «${grueso.trim().slice(0, 60)}…»; paso 0,01: «${fino.trim().slice(0, 50)}…»; ${pendientes} casos pendientes` };
+    // Lo esperado sale de los datos, no de una constante: el marcador cambia cuando llegan resultados.
+    const casos = JSON.parse(readFileSync(new URL("../datos/marcador.json", import.meta.url), "utf8")).casos_del_plan;
+    const espera = {
+      pendientes: casos.filter(c => c.pendiente).length,
+      bloqueadas: casos.filter(c => !c.pendiente && c.estado === "bloqueada").length,
+      invalidas: casos.filter(c => !c.pendiente && c.estado === "invalida").length,
+      hechas: casos.filter(c => !c.pendiente && c.estado === "hecha").length,
+    };
+    const visto = {
+      pendientes: await p.locator("#casos .chip.pendiente").count(),
+      bloqueadas: await p.locator("#casos .chip.bloqueada").count(),
+      invalidas: await p.locator("#casos .chip.invalida").count(),
+      hechas: await p.locator("#casos .chip.atrapada").count(),
+    };
+    const chipsOk = Object.keys(espera).every(k => espera[k] === visto[k]) && casos.length === 12;
+    const ok = m1.includes("SURVIVED") && gritosM1 === 0 && gritosM3 === 4 && grueso.includes("faltan") && fino.includes("vio 4 cambios") && chipsOk;
+    return { ok, detalle: `M1 sin gritos (${gritosM1}); M3 gritan ${gritosM3}; paso 1: «${grueso.trim().slice(0, 60)}…»; paso 0,01: «${fino.trim().slice(0, 50)}…»; casos visto ${JSON.stringify(visto)} esperado ${JSON.stringify(espera)}` };
   },
   async huella(p) {
     await p.fill("#texto", "abc");

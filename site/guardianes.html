@@ -1,8 +1,9 @@
+<!doctype html>
 <meta charset="utf-8">
 <title>Guardianes que gritan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Estación 4: rompemos cosas a propósito para ver si el guardián grita. El marcador real de las pruebas A, B, B2, C y R0, los 12 casos del plan pendientes y el juego del par de Lehmer.">
+<meta name="description" content="Estación 4: rompemos cosas a propósito para ver si el guardián grita. El marcador real de las pruebas A, B, B2, C y R0, los 12 casos del plan con su resultado y el juego del par de Lehmer.">
 <meta name="titulo-en" content="Guards that shout">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,7 +107,7 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-w
 .chip { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.1em 0.7em; border-radius: 999px; border: 2px solid currentColor; font-size: 0.92rem; font-weight: 700; white-space: nowrap; }
 .chip.atrapada { color: var(--verde); }
 .chip.escapo { color: var(--naranja); }
-.chip.pendiente { color: var(--gris); }
+.chip.pendiente, .chip.bloqueada { color: var(--gris); }
 .chip.invalida { color: var(--naranja); }
 .nota { color: var(--tinta-suave); font-size: 0.95rem; }
 .num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
@@ -226,7 +227,7 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--tinta);
 
   <section aria-labelledby="t-trampas">
     <h2 id="t-trampas" data-en="Four traps from the external plan">Cuatro trampas del plan externo</h2>
-    <p class="lectura" data-en="Someone gave us a test plan (the external plan). These are four of its traps. The tests that run them have no result yet: that is why they say <span class='chip pendiente'>⏳ pending</span>.">Alguien nos entregó un plan de pruebas (el plan externo). Estas son cuatro de sus trampas. Las pruebas que las corren todavía no tienen resultado: por eso dicen <span class="chip pendiente">⏳ pendiente</span>.</p>
+    <p class="lectura" data-en="Someone gave us a test plan (the external plan). These are four of its traps, and what happened when we ran them. Each result comes from the repository's evidence.">Alguien nos entregó un plan de pruebas (el plan externo). Estas son cuatro de sus trampas, y lo que pasó cuando las corrimos. Cada resultado sale de la evidencia del repositorio.</p>
     <div class="trampas" id="trampas"></div>
   </section>
 
@@ -357,7 +358,7 @@ function el(tag, attrs = {}, padre) {
   function chipCaso(c) {
     if (c.pendiente) return nodo("span", "chip pendiente", T("⏳ pendiente", "⏳ pending"));
     if (c.estado === "invalida") return nodo("span", "chip invalida", T("! inválida", "! invalid"));
-    if (c.estado === "bloqueada") return nodo("span", "chip pendiente", T("⛔ bloqueada", "⛔ blocked"));
+    if (c.estado === "bloqueada") return nodo("span", "chip bloqueada", T("⛔ bloqueada", "⛔ blocked"));
     return nodo("span", "chip atrapada", c.total != null ? "✓ " + c.atrapadas + T(" de ", " of ") + c.total : T("✓ hecha", "✓ done"));
   }
   // ---- Marcador ----

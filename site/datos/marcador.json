@@ -277,12 +277,12 @@
    "revision": "Con corrección (DEF-01)",
    "que_se_haria": "Equivalencia con RiemannHypothesis de Mathlib + auditoría de axiomas + mutantes del guardián (axioma falso, sorry, native_decide, ½ → ⅓, cambio solo de comentario)",
    "ya_cubierto": "No (la fase 1 del plan propio la tenía pendiente)",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 4,
+   "atrapadas": 3,
+   "resumen": "En Lean, la fórmula del plan y la frase de Clay equivalen a la hipótesis de Riemann de Mathlib; quitar «no trivial» da un enunciado falso; la recta movida se refuta con un cambio de signo de Z que certifica FLINT.",
+   "fuente": "experiments/TC001/RESULTADOS.md"
   },
   {
    "id": "TC-002",
@@ -290,12 +290,12 @@
    "revision": "Tal cual",
    "que_se_haria": "Ceros triviales, ζ(0) = −½, residuo 1 en s = 1, sin ceros en Re s ≥ 1 (Mathlib); el borde σ = 0 hay que demostrarlo con la ecuación funcional",
    "ya_cubierto": "No",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 3,
+   "atrapadas": 3,
+   "resumen": "Fronteras demostradas en Lean: ceros triviales en −2, −4, −6; ζ(0) = −1/2; polo con residuo 1; sin ceros en Re s ≥ 1 ni en Re s = 0; σ(5040) = 19 344.",
+   "fuente": "experiments/TC002/RESULTADOS.md"
   },
   {
    "id": "TC-003",
@@ -303,12 +303,12 @@
    "revision": "Con corrección (DEF-03, DEF-08, DEF-09)",
    "que_se_haria": "Un millón de ceros contra zeros6 de Odlyzko (2 001 052 ceros), más un motor independiente",
    "ya_cubierto": "En parte: la prueba A cubrió 100 000 ceros",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 2,
+   "atrapadas": 2,
+   "resumen": "Dos motores independientes revisaron el millón de ceros contra la tabla de Odlyzko: FLINT, los ceros 1 a 10⁶ sin un solo fallo (TC003 y TC003C); el motor propio, sin FLINT, los 999 351 ceros desde t = 1000 hasta el cero 10⁶, cada uno a ≤ 5·10⁻⁹.",
+   "fuente": "experiments/TC003D/RESULTADOS.md"
   },
   {
    "id": "TC-004",
@@ -316,12 +316,12 @@
    "revision": "Con corrección (DEF-05)",
    "que_se_haria": "Aislar el par 6709–6710 y mutar el paso de la malla para ver cuándo se lo salta y si el conteo N(T) lo detecta",
    "ya_cubierto": "No",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 6,
+   "atrapadas": 4,
+   "resumen": "Una malla gruesa se salta el par de Lehmer según el desfase (con el paso 0,05 del plan, en 5 de 20); el guardián de conteo lo detectó las 51 veces.",
+   "fuente": "experiments/TC004/RESULTADOS.md"
   },
   {
    "id": "TC-005",
@@ -329,12 +329,12 @@
    "revision": "Tal cual",
    "que_se_haria": "Validador de certificados; mutante con el cero falso 0,500001 + 14,134725i (formato, conteo, simetría)",
    "ya_cubierto": "Parecido: control C1 de la prueba A",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 9,
+   "atrapadas": 9,
+   "resumen": "El cero falso del plan (σ = 0,500001, t = 14,134725) es rechazado por tres chequeos, y los otros errores sembrados en el certificado también se detectan.",
+   "fuente": "experiments/TC005/RESULTADOS.md"
   },
   {
    "id": "TC-006",
@@ -342,12 +342,12 @@
    "revision": "Parte numérica tal cual; parte formal bloqueada (DEF-02)",
    "que_se_haria": "π(x) exacto hasta 10¹² con dos algoritmos, contra li(x) y la cota de Schoenfeld",
    "ya_cubierto": "No",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 4,
+   "atrapadas": 4,
+   "resumen": "|π(x) − li(x)| < √x·ln x/(8π) en los 96 puntos hasta 10¹² y en todos los enteros de 2657 a 10⁶; dos algoritmos dan el mismo π(x) hasta 10¹¹.",
+   "fuente": "experiments/TC006/RESULTADOS.md"
   },
   {
    "id": "TC-007",
@@ -355,12 +355,12 @@
    "revision": "Con corrección (DEF-02, DEF-11)",
    "que_se_haria": "Robin hasta 10⁸ (o más) con bolas; σ(5040) = 19 344 demostrado en Lean",
    "ya_cubierto": "En parte: R0/H3 hasta 100 000 (sin registrar como hipótesis)",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 4,
+   "atrapadas": 4,
+   "resumen": "Ninguna violación de la desigualdad de Robin entre 5041 y 10⁹; el máximo del cociente es 1,7558 en n = 10080.",
+   "fuente": "experiments/TC007/RESULTADOS.md"
   },
   {
    "id": "TC-008",
@@ -368,12 +368,12 @@
    "revision": "Bloqueado (DEF-12)",
    "que_se_haria": "Solo la tabla de cocientes, como dato",
    "ya_cubierto": "No",
-   "pendiente": true,
-   "estado": "pendiente",
+   "pendiente": false,
+   "estado": "bloqueada",
    "total": null,
    "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "resumen": "Solo datos: |π(x) − li(x)|/x^0,49 en 92 puntos. Refutar O(x^0,49) exige el teorema de Littlewood, que no está formalizado.",
+   "fuente": "experiments/TC008/RESULTADOS.md"
   },
   {
    "id": "TC-009",
@@ -381,12 +381,12 @@
    "revision": "Reformulado (DEF-06, DEF-07, DEF-10)",
    "que_se_haria": "Densidad real 1024/2048 bits + monitor mutado + simulación contrafactual rotulada",
    "ya_cubierto": "No",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 5,
+   "atrapadas": 4,
+   "resumen": "La densidad real de primos de 1024 y 2048 bits coincide con la teoría dentro de 3σ; el monitor atrapa generadores sesgados y la regla |p − q| atrapa primos cercanos, pero un p − 1 liso se le escapa (punto ciego).",
+   "fuente": "experiments/TC009/RESULTADOS.md"
   },
   {
    "id": "TC-010",
@@ -394,12 +394,12 @@
    "revision": "Con corrección (DEF-14)",
    "que_se_haria": "Menor testigo de Miller–Rabin ≤ 2 ln² n en un rango; pseudoprimos fuertes conocidos; mutante «solo base 2»",
    "ya_cubierto": "No",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 9,
+   "atrapadas": 6,
+   "resumen": "En los impares compuestos menores que 2³² el menor testigo fuerte de Miller–Rabin nunca supera 11, muy por debajo de la cota de Bach 2 ln² n.",
+   "fuente": "experiments/TC010/RESULTADOS.md"
   },
   {
    "id": "TC-011",
@@ -407,12 +407,12 @@
    "revision": "Con corrección (DEF-15)",
    "que_se_haria": "Manifiesto + raíz de Merkle con un bit volteado; mutantes de Lean",
    "ya_cubierto": "En parte: el guardián de recibos de tools/evidencia.py",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 7,
+   "atrapadas": 6,
+   "resumen": "En Lean, el guardián de axiomas y leanchecker atrapan 6 de 7 trampas; se escapa un enunciado debilitado con el mismo nombre. El manifiesto de Merkle atrapa 10 de 10 cambios de datos (TC011-datos).",
+   "fuente": "experiments/TC011-lean/RESULTADOS.md"
   },
   {
    "id": "TC-012",
@@ -420,12 +420,12 @@
    "revision": "Con corrección (DEF-13)",
    "que_se_haria": "Misma huella en Linux x86_64 (aquí), GitHub Actions (Ubuntu y macOS) y la Mac mini si se conecta",
    "ya_cubierto": "No",
-   "pendiente": true,
-   "estado": "pendiente",
-   "total": null,
-   "atrapadas": null,
-   "resumen": null,
-   "fuente": null
+   "pendiente": false,
+   "estado": "hecha",
+   "total": 5,
+   "atrapadas": 4,
+   "resumen": "verificar.py da la misma huella con Python 3.13, 3.12 y 3.9 y en 9 entornos; la variación por sistema operativo no se puede ver si todo corre en Linux (punto ciego).",
+   "fuente": "experiments/TC012/RESULTADOS.md"
   }
  ],
  "como_completar": "Cada caso TC tiene pendiente=true. Para completarlo, corre generar_marcador.py --tc <json> con {id, estado (hecha|invalida|bloqueada), total, atrapadas, resumen, fuente}; el script valida que la fuente exista y que atrapadas ≤ total.",
@@ -530,6 +530,18 @@
   "experiments/B/RESULTADOS.md": "79fdfe218beb268cceabaf898bfc94c04eaf7b43fec5768b7c7a9e92a7e3ad01",
   "experiments/C/RESULTADOS.md": "95c20c2b0010cc660523e9697e554961cdc907958d93df5dfbeefb28ad7ba3dd",
   "experiments/R0/RESULTADOS.md": "3c18bab890b1721885828017688150f3d48de45baeedbed8fd9f08d1ca9c5da0",
+  "experiments/TC001/RESULTADOS.md": "b646bc58a03f541e398db97cef8de62434f03630ffa0c1d0c2b84e9885a8b258",
+  "experiments/TC002/RESULTADOS.md": "934fe3303f80f2ceb81cef6116d3386e94909de21525b50ce1887a2572160402",
+  "experiments/TC003D/RESULTADOS.md": "5fa62ef7d7748a38409f011cfa5c38ddcd1aa89b83a843390866ad1241fbe1ce",
+  "experiments/TC004/RESULTADOS.md": "fa2a624bd73725fdb16a4a75708f5bc8d2adbf43b532ca953257a37b25dc563d",
+  "experiments/TC005/RESULTADOS.md": "897409b42f567c74f24783ed17074abb9fb71cd5dba63108025c960b8fc2fdc1",
+  "experiments/TC006/RESULTADOS.md": "f569297c37f4e5ea137b0274b58c509832a3a2ac847d4de42babb54ee0743754",
+  "experiments/TC007/RESULTADOS.md": "4b20bb2b259df630d722dd10906820fd31a90ebc6ad75b048e741c0b0ce1ffbe",
+  "experiments/TC008/RESULTADOS.md": "dc3ba301b463dadb59328fc6876ba52240dea69e575684aa21c331b34205e789",
+  "experiments/TC009/RESULTADOS.md": "eff92d328a6425dc95818da0f2661dc2b637f81120cd911bbae47d85938b978b",
+  "experiments/TC010/RESULTADOS.md": "5a4200bb1179835a0321e90eca6784048b75efa3395fcbddf1d0d7a1f3a38fae",
+  "experiments/TC011-lean/RESULTADOS.md": "8f0f32101d4b5a71fff851a08321434dcbfae95a744a44ef014d670e80d86c03",
+  "experiments/TC012/RESULTADOS.md": "4375b82e0525c8da01e3388b842ff86b0b178e9824489eb92dbf65f7026b4a01",
   "plan-externo/v1.0/REVISION.md": "665e6f2a708be8f14d10d09f91f6e538051e9c6454830579859746a81213d3eb",
   "plan-externo/v1.0/SHA256SUMS.txt": "b6c9f7a6f5f8dcdc344839d2ab7d3bc6434d337084e7e3a6dfd5eeed01288a58",
   "plan-externo/v1.0/riemann_hypothesis_test_suite.md": "77622e2c1ce9badedcc7b67b183ab86e01942443eff4e68e8efef61e822c395c",
