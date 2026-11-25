@@ -26,6 +26,7 @@ Lo que salió mal, o distinto de lo previsto, al ejecutar el plan externo el 25-
 - **TC009-d:** la primera alerta del mutante β = 0,75 salió fuera del rango predicho; esa corrida quedó inválida (F6).
 - **TC006, C1:** la envolvente apretada falló primero en x = 10, no cerca de 10⁴ como se supuso. Bastaba con que fallara.
 - **TC007, M1:** H2 no falló, porque la constante no entra en el cociente.
+- **TC014, H4 (prueba de Alpöge):** se predijo que habría módulos que `Main` no importa, y no hay ninguno: los 175 187 están en su cierre de imports.
 
 ## Decisiones de Cristian sobre los guardianes (25-nov)
 
@@ -37,6 +38,14 @@ Respondió «A en las dos, dale» a las opciones que le propuso el orquestador.
   - El guardián se cambió después de ver su falla, así que el cambio se hizo con registro previo y trampas: [G1](experiments/G1/RESULTADOS.md), 9 de 9 casos como se predijo.
   - El costo queda a la vista: un script cambiado cuya versión está en git ya no hace fallar el chequeo 2. Sí lo atrapa el chequeo 3 (Merkle).
 - **CI, opción A:** Python 3.9 corre en `ubuntu-24.04`, porque `ubuntu-latest` (Ubuntu 26.04) ya no lo trae; 3.12 y 3.13 siguen en `ubuntu-latest`. El checkout trae todo el historial (`fetch-depth: 0`) para la búsqueda en git de G1.
+
+## Puntos ciegos de guardianes ajenos (prueba de Alpöge, 25-nov)
+
+Estos no son errores de la prueba de Alpöge, sino de los guardianes de un espejo. Se publican porque el método es probar al que prueba.
+
+- **`verify-source.sh` de `tamnd/riemann-lean` (`54f24d40`):** compara el original de alpo.ge contra su manifiesto, pero de su `lean/` local solo compara la lista de nombres. Con `Statements.lean` cambiado a `s.re = 1 / 3` (TC013, M1) terminó con exit 0 e imprimió «ok: lean/ is the same as the release». También dejó pasar CRLF en `Main.lean` (M6).
+- **El CI de tamnd (`sha256sum -c manifests/files.sha256`):** no ve un archivo agregado (M3), ni un archivo cambiado junto con su línea del manifiesto (M2), porque el manifiesto vive en el mismo repo.
+- Juntos, los dos guardianes de tamnd cubren los 6 mutantes de TC013. Nuestro guardián, que compara contra el original de alpo.ge en las dos direcciones, los mató todos. Detalle en [TC013](experiments/TC013/RESULTADOS.md).
 
 ## Sin confirmar
 

@@ -5,7 +5,113 @@
   "sha256": "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc"
  },
  "TC013": {
-  "estado": "pendiente"
+  "estado": "hecha",
+  "archivos": 175190,
+  "linea_base": "PASS",
+  "mutantes": [
+   {
+    "id": "M1",
+    "veredicto": {
+     "tamnd_verify": "SURVIVED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "SURVIVED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M2",
+    "veredicto": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M3",
+    "veredicto": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M4",
+    "veredicto": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M5",
+    "veredicto": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M6",
+    "veredicto": {
+     "tamnd_verify": "SURVIVED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "SURVIVED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M7",
+    "veredicto": {
+     "tamnd_verify": "PASS",
+     "tamnd_ci": "PASS",
+     "nuestro": "PASS"
+    },
+    "prediccion": {
+     "tamnd_verify": "PASS",
+     "tamnd_ci": "PASS",
+     "nuestro": "PASS"
+    },
+    "coincide": true
+   }
+  ],
+  "predicciones": {
+   "coinciden": 21,
+   "no_coinciden": 0
+  }
  },
  "TC014": {
   "estado": "hecha",
@@ -36,6 +142,10 @@
   {
    "ruta": "experiments/TC013/tamnd/release.sha256",
    "sha256": "1051dc1b0bd2e26b34edf7664873921f9a9b2959ada7651258de7ac7d7793b9d"
+  },
+  {
+   "ruta": "evidence/TC013/TC013.json",
+   "sha256": "a94ab31d4fc68b54a8ee903be787cc67f82e5af721ef478daa5b4977dc450bd7"
   },
   {
    "ruta": "evidence/TC014/TC014.json",
