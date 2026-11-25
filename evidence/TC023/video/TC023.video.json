@@ -1,0 +1,20 @@
+{
+ "cast": {
+  "ruta": "evidence/TC023/video/TC023.cast",
+  "sha256": "12feb1c9e278318a94ff6dae95df9b5484076e2ea114975fe9210ecb84b59ace",
+  "version": 2,
+  "ancho": 150,
+  "alto": 42,
+  "titulo": "TC023 en la Mac mini (corrida registrada)"
+ },
+ "duracion_real_s": 210.4,
+ "eventos": 128,
+ "velocidad": 1.0,
+ "pausa_max_s": 1.5,
+ "ultimo_cuadro_s": 8.0,
+ "aviso": "Velocidad 1×, pausas recortadas a 1.5 s (las esperas del build se ven cortas) y último cuadro fijo 8 s: no muestra el tiempo real.",
+ "agg": "agg 1.9.0",
+ "gif": "14a9e0581d6eba0bd2d1a78a7f032c9fd298292f527a815f6d81dbc3f60be010",
+ "mp4": "53629e6bca4c4391e833cd2a63968a88d0719d8aa459016425332ae1fe2cbb65",
+ "duracion_video_s": 14.7
+}

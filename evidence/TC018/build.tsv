@@ -1,0 +1,51 @@
+# inicio_epoch	1795640368.177
+# comando	bash -c cd lean-alpoge && lake build Statements QAGuard Senuelo TC018
+5.99	✔ [8706/8721] Built Senuelo.Ajeno (468ms)
+8.52	✔ [8708/8721] Built QAGuard.Guard (2.0s)
+10.29	✔ [8709/8721] Built QAGuard.Alpoge (1.8s)
+24.37	✔ [8711/8721] Built TC018.HardyZ (18s)
+98.47	✔ [8712/8721] Built Statements (92s)
+98.47	✔ [8714/8721] Built TC018.Mutantes.M4 (92s)
+98.47	✔ [8715/8721] Built TC018.Mutantes.M5 (92s)
+98.47	✔ [8716/8721] Built TC018.Mutantes.KEQ (92s)
+98.47	✔ [8717/8721] Built TC018.Mutantes.M2 (92s)
+98.47	✔ [8718/8721] Built TC018.Mutantes.M3 (92s)
+98.47	✔ [8719/8721] Built TC018.Mutantes.M1 (92s)
+281.75	ℹ [8720/8721] Built TC018.Puentes (183s)
+281.75	info: TC018/Puentes.lean:156:0: guard_alpoge: TC018.c1_rfl OK (52536 constants checked, 52535 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:157:0: guard_alpoge: TC018.keq_equivalente OK (52536 constants checked, 52535 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:158:0: guard_alpoge: TC018.m2_refutado OK (53155 constants checked, 53154 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:159:0: guard_alpoge: TC018.m1_y_original_sin_ceros OK (52547 constants checked, 52546 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:160:0: guard_alpoge: TC018.m1_refutado_14_15 OK (56476 constants checked, 56472 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:161:0: guard_alpoge: TC018.m5_refutado_14_15 OK (56784 constants checked, 56781 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:162:0: guard_alpoge: TC018.m4_refutado OK (56257 constants checked, 56254 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:163:0: guard_alpoge: TC018.m3_iff OK (52903 constants checked, 52899 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:164:0: guard_alpoge: TC018.m3c_modulo_uno OK (56447 constants checked, 56446 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:165:0: guard_alpoge: TC018.hardyZ_eq_re_zeta_mul_Gammaℝ OK (53164 constants checked, 53164 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:166:0: guard_alpoge: TC018.m1_refutado_si_cambia_signo OK (56475 constants checked, 56472 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:167:0: guard_alpoge: TC018.m5_refutado_si_cambia_signo OK (56783 constants checked, 56781 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:168:0: guard_alpoge: TC018.LFunction_trivial_dos_cero OK (56244 constants checked, 56242 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:169:0: guard_alpoge: TC018.m3a_implica_original OK (52898 constants checked, 52897 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:170:0: guard_alpoge: TC018.m3_da_valor_basura OK (52896 constants checked, 52895 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:171:0: guard_alpoge: TC018.m3b_original_y_basura OK (52900 constants checked, 52899 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:172:0: guard_alpoge: TC018.cero_en_la_recta_de_cambio_de_signo OK (56468 constants checked, 56468 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+281.75	info: TC018/Puentes.lean:176:0: 'TC018.c1_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:177:0: 'TC018.keq_equivalente' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:178:0: 'TC018.m2_refutado' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:179:0: 'TC018.m1_y_original_sin_ceros' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:180:0: 'TC018.m1_refutado_si_cambia_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:181:0: 'TC018.m1_refutado_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:182:0: 'TC018.m5_refutado_si_cambia_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:183:0: 'TC018.m5_refutado_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:184:0: 'TC018.LFunction_trivial_dos_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:185:0: 'TC018.m4_refutado' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:186:0: 'TC018.m3a_implica_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:187:0: 'TC018.m3_da_valor_basura' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:188:0: 'TC018.m3b_original_y_basura' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:189:0: 'TC018.m3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:190:0: 'TC018.m3c_modulo_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:191:0: 'TC018.hardyZ_eq_re_zeta_mul_Gammaℝ' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	info: TC018/Puentes.lean:192:0: 'TC018.cero_en_la_recta_de_cambio_de_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+281.75	Build completed successfully (8721 jobs).
+# fin_s	281.79
+# codigo_salida	0

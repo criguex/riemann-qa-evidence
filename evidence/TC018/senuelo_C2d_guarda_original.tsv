@@ -1,0 +1,5 @@
+# inicio_epoch	1795640842.891
+# comando	bash -c cd lean-alpoge && lake env lean senuelos/C2d_guarda_original.lean
+3.71	senuelos/C2d_guarda_original.lean:9:0: error: guard: usa_critAll depends on critAll
+# fin_s	3.77
+# codigo_salida	1

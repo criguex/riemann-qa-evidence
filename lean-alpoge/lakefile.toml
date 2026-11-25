@@ -1,0 +1,39 @@
+# Proyecto Lean de TC018 y TC023 (solo Mathlib). Toolchain y Mathlib fijados a los de la prueba de Alpöge:
+# lean-toolchain es copia byte a byte del original (v4.33.1) y Mathlib va en 0df444a360eaa60ab8c11dca51a86af692955474.
+# Las leanOptions copian las del lakefile.toml de Alpöge. Statements.lean es copia byte a byte de su src/Statements.lean.
+name = "alpogeqa"
+defaultTargets = ["Statements", "QAGuard", "Senuelo", "TC018", "TC023"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 4000000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Statements"
+roots = ["Statements"]
+
+[[lean_lib]]
+name = "QAGuard"
+globs = ["QAGuard.+"]
+
+[[lean_lib]]
+name = "TC018"
+globs = ["TC018.+"]
+
+[[lean_lib]]
+name = "TC023"
+globs = ["TC023.+"]
+
+# Módulo ajeno para el señuelo de la guarda (control C2c de TC018): su raíz no está en la lista permitida.
+[[lean_lib]]
+name = "Senuelo"
+globs = ["Senuelo.+"]

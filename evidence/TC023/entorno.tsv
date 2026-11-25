@@ -1,0 +1,19 @@
+# inicio_epoch	1795640850.943
+# comando	bash -c date -u; uname -a; sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; df -h .; git rev-parse HEAD; git status --porcelain | head; cd lean-alpoge && lean --version && lake --version
+0.00	Wed Nov 25 21:07:30 UTC 2026
+0.01	Darwin Mac-mini-de-CRIS.local 25.2.0 Darwin Kernel Version 25.2.0: Tue Nov 18 21:07:05 PST 2025; root:xnu-12377.61.12~1/RELEASE_ARM64_T6020 arm64
+0.01	ProductName:		macOS
+0.01	ProductVersion:		26.2
+0.01	BuildVersion:		25C56
+0.02	Apple M2 Pro
+0.02	10
+0.02	17179869184
+0.02	Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+0.02	/dev/disk3s5   460Gi   405Gi    31Gi    93%    3.4M  329M    1%   /System/Volumes/Data
+0.03	4cfe4a8bef82f773657883688cabdce0823e145f
+0.04	?? evidence/TC018/
+0.04	?? evidence/TC023/
+0.08	Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.11	Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+# fin_s	0.11
+# codigo_salida	0

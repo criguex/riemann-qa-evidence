@@ -1,0 +1,36 @@
+# inicio_epoch	1795640368.145
+# comando	rm -rfv lean-alpoge/.lake/build
+0.01	lean-alpoge/.lake/build/ir/QAGuard/Alpoge.setup.json
+0.01	lean-alpoge/.lake/build/ir/QAGuard/Alpoge.c.hash
+0.01	lean-alpoge/.lake/build/ir/QAGuard/Guard.c.hash
+0.01	lean-alpoge/.lake/build/ir/QAGuard/Alpoge.c
+0.01	lean-alpoge/.lake/build/ir/QAGuard/Guard.c
+0.01	lean-alpoge/.lake/build/ir/QAGuard/Guard.setup.json
+0.01	lean-alpoge/.lake/build/ir/QAGuard
+0.01	lean-alpoge/.lake/build/ir/TC023/Zeta.c.hash
+0.01	lean-alpoge/.lake/build/ir/TC023/Zeta.setup.json
+0.01	lean-alpoge/.lake/build/ir/TC023/Zeta.c
+0.01	lean-alpoge/.lake/build/ir/TC023
+0.01	lean-alpoge/.lake/build/ir
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard/Alpoge.ilean
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard/Alpoge.olean.hash
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard/Alpoge.olean
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard/Alpoge.ilean.hash
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard/Alpoge.trace
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard/Guard.ilean.hash
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard/Guard.trace
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard/Guard.ilean
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard/Guard.olean.hash
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard/Guard.olean
+0.01	lean-alpoge/.lake/build/lib/lean/QAGuard
+0.01	lean-alpoge/.lake/build/lib/lean/TC023/Zeta.olean
+0.01	lean-alpoge/.lake/build/lib/lean/TC023/Zeta.ilean
+0.01	lean-alpoge/.lake/build/lib/lean/TC023/Zeta.trace
+0.01	lean-alpoge/.lake/build/lib/lean/TC023/Zeta.olean.hash
+0.01	lean-alpoge/.lake/build/lib/lean/TC023/Zeta.ilean.hash
+0.01	lean-alpoge/.lake/build/lib/lean/TC023
+0.01	lean-alpoge/.lake/build/lib/lean
+0.01	lean-alpoge/.lake/build/lib
+0.01	lean-alpoge/.lake/build
+# fin_s	0.01
+# codigo_salida	0

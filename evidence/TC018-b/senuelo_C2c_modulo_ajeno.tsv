@@ -1,0 +1,5 @@
+# inicio_epoch	1795641652.228
+# comando	bash -c cd lean-alpoge && lake env lean senuelos/C2c_modulo_ajeno.lean
+3.73	senuelos/C2c_modulo_ajeno.lean:8:0: error: guard: usa_ajeno depends on senueloAjeno from module Senuelo.Ajeno
+# fin_s	3.79
+# codigo_salida	1
