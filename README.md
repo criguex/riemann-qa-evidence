@@ -10,6 +10,34 @@ Por **Cristian Guerra**, QA Automation, Medellín, Colombia. Mismo método que [
 
 Hay una regla sobre unos números especiales que nadie ha podido demostrar en 160 años. Las computadoras ya revisaron billones de casos y en todos se cumple, pero revisar muchos casos no es demostrarla. Nosotros no intentamos demostrarla: revisamos a los revisores. ¿La regla que la computadora revisó es la misma que escribió el Instituto Clay? ¿Si rompemos a propósito el programa que cuenta los ceros, se da cuenta?
 
+## Escenas para niños
+
+Seis dibujos animados de 12 segundos, en bucle, para niños de primaria. Cada uno responde una pregunta de niño y dice el concepto en una frase al final. Las páginas están en [`site/escenas/`](site/escenas/index.html), funcionan sin internet y respetan el modo oscuro y «menos movimiento». Las cifras salen de archivos del repo, con la ruta en un comentario de cada página. No dicen si la prueba de Alpöge está bien o mal: todavía se está revisando. Dibujos hechos por una IA (Claude) a pedido de Cristian Guerra; no reemplazan a matemáticos de verdad.
+
+**1. «¿Qué es un número primo?»** Las galletas que no se dejan repartir. [Página](site/escenas/galletas.html) · [MP4](docs/assets/escenas/galletas.mp4)
+
+![Las galletas que no se dejan repartir](docs/assets/escenas/galletas.gif)
+
+**2. «¿Qué dice la regla de Riemann?»** La moneda bien balanceada (simulación, no son datos de primos). [Página](site/escenas/monedas.html) · [MP4](docs/assets/escenas/monedas.mp4)
+
+![La moneda bien balanceada (simulación, no son datos de primos)](docs/assets/escenas/monedas.gif)
+
+**3. «¿Qué son los ceros, y por qué en ½?»** Los equilibristas de la cuerda ½. [Página](site/escenas/equilibristas.html) · [MP4](docs/assets/escenas/equilibristas.mp4)
+
+![Los equilibristas de la cuerda ½](docs/assets/escenas/equilibristas.gif)
+
+**4. «¿Cómo revisa la computadora una demostración?»** La fila de dominós de Lean. [Página](site/escenas/dominos.html) · [MP4](docs/assets/escenas/dominos.mp4)
+
+![La fila de dominós de Lean](docs/assets/escenas/dominos.gif)
+
+**5. «¿Cómo sabemos que los revisores no se duermen?»** El cocinero que pone sal a propósito (TC015: 3 de 10 trampas se escaparon). [Página](site/escenas/cocinero.html) · [MP4](docs/assets/escenas/cocinero.mp4)
+
+![El cocinero que pone sal a propósito (TC015: 3 de 10 trampas se escaparon)](docs/assets/escenas/cocinero.gif)
+
+**6. «¿Entonces ya está demostrado?»** El semáforo de la prueba gigante (2 014 de 175 187 piezas en el piloto B0). [Página](site/escenas/demostrado.html) · [MP4](docs/assets/escenas/demostrado.mp4)
+
+![El semáforo de la prueba gigante (2 014 de 175 187 piezas en el piloto B0)](docs/assets/escenas/demostrado.gif)
+
 ## Qué se audita
 
 1. **El enunciado.** Que la definición formal en Lean (Mathlib) diga lo mismo que el texto oficial del Instituto Clay, con una prueba en Lean de que ambos enunciados son equivalentes. No se prueba la hipótesis; se prueba que los dos enunciados son el mismo problema.
