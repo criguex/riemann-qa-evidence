@@ -48,3 +48,5 @@ El texto extraído es un OCR malo (sale «87T» en vez de «8π» y «*» en vez
 
 - Nada sobre GRH ni sobre RH. Solo confirma que los enunciados que ponen a prueba TC006, TC009 y TC010 son los que publicaron Schoenfeld y Bach.
 - No revisa las demostraciones.
+
+> **Nota del 2026-11-25 (G2):** los PDF se movieron de `experiments/F2/fuentes/` a `fuentes-externas/F2/`, que también está en `.gitignore` y queda fuera de los datos que cubre la raíz de Merkle. Ningún recibo de F2 cita esos archivos: sus hashes están en `F2.json` y `F2-b.json`.

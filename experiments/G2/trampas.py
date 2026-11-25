@@ -64,6 +64,12 @@ def voltear_bit(d, ruta):
     p.write_bytes(bytes(b))
 
 
+def agregar_byte(d, ruta):
+    # TC018.out está vacío (0 bytes): no hay bit que voltear. Cambio declarado en RESULTADOS (T5).
+    p = d / ruta
+    p.write_bytes(p.read_bytes() + b"x")
+
+
 def quitar_linea(d, ruta, empieza):
     p = d / ruta
     lineas = p.read_text(encoding="utf-8").splitlines(keepends=True)
@@ -79,7 +85,7 @@ CASOS = [
     ("T2", lambda d: quitar_linea(d, "experiments/G2/listas-ajenas.tsv", "experiments/TC013/tamnd/parts.sha256"), "quitar parts.sha256 del registro de listas ajenas"),
     ("T3", lambda d: quitar_linea(d, "experiments/G2/corridas-repetidas.tsv", "evidence/TC018/TC018.run.json"), "quitar TC018 del registro de corridas repetidas"),
     ("T4", lambda d: (d / "evidence/TC018-b/TC018-b.run.json").unlink(), "borrar el recibo de TC018-b"),
-    ("T5", lambda d: voltear_bit(d, "evidence/TC018/TC018.out"), "un bit en la salida de la corrida fallida de TC018"),
+    ("T5", lambda d: agregar_byte(d, "evidence/TC018/TC018.out"), "un byte agregado a la salida (vacía) de la corrida fallida de TC018"),
     ("T6", lambda d: (d / "experiments/G2/trampa.sha256").write_text("0" * 64 + "  no-existe.bin\n", encoding="utf-8"), "lista nueva sin registrar con un archivo ausente"),
 ]
 
