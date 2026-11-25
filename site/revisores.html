@@ -1,0 +1,517 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>La prueba gigante</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Estación 8: la demostración en Lean que publicó Levent Alpöge con Claude el 20 de noviembre de 2026, y cómo revisamos a sus revisores con trampas a propósito.">
+<meta name="titulo-en" content="The giant proof">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&amp;family=Baloo+2:wght@600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+/* ===== Base común: igual en todas las páginas de site/ ===== */
+/* Concepto: cuaderno cuadriculado de la clase de matemáticas (tema claro) y tablero de tiza (tema oscuro).
+   Una columna de lectura con frases cortas; las fichas blancas son para jugar. El rojo es solo para la cuerda floja (σ = ½). */
+:root {
+  --papel: #f7faff;
+  --cuadricula: #e0e9f4;
+  --ficha: #ffffff;
+  --borde: #c3d1e4;
+  --tinta: #1b2a49;
+  --tinta-suave: #475775;
+  --rojo: #c8203a;
+  --amarillo: #ffd23f;
+  --sobre-amarillo: #1b2a49;
+  --verde: #16734a;
+  --naranja: #9e4a08;
+  --gris: #5b6780;
+  --foco: #1f5fd1;
+  --f-titulo: "Baloo 2", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Andika", "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+  --f-num: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+    --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a;
+    --sobre-amarillo: #11272a; --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+  --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a;
+  --sobre-amarillo: #11272a; --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--papel);
+  background-image: linear-gradient(var(--cuadricula) 1px, transparent 1px), linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+[hidden] { display: none !important; }
+img, svg, canvas { max-width: 100%; }
+table { font: inherit; color: inherit; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--rojo); }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.55rem, 4.6vw, 2.15rem); font-weight: 800; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; overflow-wrap: break-word; }
+.envoltura {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.lectura { max-width: 42rem; }
+.saltar { position: absolute; left: -999px; top: 8px; background: var(--amarillo); color: var(--sobre-amarillo); padding: 8px 14px; border-radius: 10px; font-weight: 700; z-index: 20; }
+.saltar:focus { left: max(16px, env(safe-area-inset-left, 0px)); }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
+.barra a { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.barra a:hover { text-decoration: underline; }
+.barra .derecha { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.idioma { font: 700 0.95rem/1 var(--f-texto); min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--tinta); background: var(--ficha); color: var(--tinta); cursor: pointer; }
+.idioma:hover { background: var(--amarillo); color: var(--sobre-amarillo); }
+.estacion { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.6rem; padding-bottom: 2.5rem; }
+.heroe { display: grid; gap: 0.9rem; padding-top: 0.6rem; }
+.entrada { font-size: clamp(1.15rem, 3.4vw, 1.35rem); max-width: 40rem; }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.ficha { background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: clamp(14px, 3vw, 24px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.boton {
+  font: 700 1.05rem/1.2 var(--f-texto);
+  min-height: 48px; min-width: 48px; padding: 0.55em 1.05em;
+  border-radius: 14px; border: 2px solid var(--tinta);
+  background: var(--amarillo); color: var(--sobre-amarillo);
+  box-shadow: 0 3px 0 var(--tinta); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+  touch-action: manipulation;
+}
+.boton:hover { filter: brightness(1.04); }
+.boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
+.boton.secundario { background: var(--ficha); color: var(--tinta); }
+.boton[aria-pressed="true"], .boton.secundario[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.boton:disabled { opacity: 0.45; cursor: not-allowed; }
+.chip { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.1em 0.7em; border-radius: 999px; border: 2px solid currentColor; font-size: 0.92rem; font-weight: 700; white-space: nowrap; }
+.chip.atrapada { color: var(--verde); }
+.chip.escapo { color: var(--naranja); }
+.chip.pendiente { color: var(--gris); }
+.chip.invalida { color: var(--naranja); }
+.nota { color: var(--tinta-suave); font-size: 0.95rem; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.hash { font-family: var(--f-num); font-size: 0.9rem; overflow-wrap: anywhere; word-break: break-all; }
+.resaltado { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--amarillo) 75%, transparent) 62%); padding-inline: 2px; }
+.cuerda { color: var(--rojo); font-weight: 700; }
+.nw { white-space: nowrap; }
+.ojo { background: var(--amarillo); color: var(--sobre-amarillo); border-radius: 6px 18px 18px 18px; padding: 16px 18px; display: grid; gap: 0.4rem; box-shadow: 0 4px 0 color-mix(in srgb, var(--tinta) 25%, transparent); }
+.ojo strong:first-child { font-family: var(--f-titulo); font-size: 1.25rem; }
+.lista { margin: 0; padding-left: 1.3em; display: grid; gap: 0.35rem; }
+.tabla-envoltura { overflow-x: auto; min-width: 0; }
+table.datos { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+table.datos th, table.datos td { text-align: left; padding: 0.45em 0.6em; border-bottom: 1px solid var(--borde); vertical-align: top; }
+table.datos td.n, table.datos th.n { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.vivo { min-height: 1.5em; }
+.pie { border-top: 2px dashed var(--borde); padding-block: 1.6rem 2.2rem; display: grid; gap: 1rem; font-size: 0.98rem; }
+.pie nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.pie nav a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.ia { font-weight: 700; }
+.huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
+.huella-datos .ok { color: var(--verde); font-weight: 700; }
+.huella-datos .mal { color: var(--naranja); font-weight: 700; }
+svg text { font-family: var(--f-texto); }
+@media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* ===== Esta página ===== */
+.cifra { font: 800 clamp(2.2rem, 9vw, 3.6rem)/1 var(--f-titulo); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; }
+.cifras > div { background: var(--ficha); border: 2px solid var(--borde); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.codigo { font-family: var(--f-num); font-size: 0.98rem; background: var(--papel); border: 2px dashed var(--borde); border-radius: 12px; padding: 12px 14px; overflow-x: auto; white-space: pre; }
+.codigo .roto { background: var(--rojo); color: var(--papel); border-radius: 4px; padding-inline: 3px; }
+.guardias { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 12px; }
+.guardia { border: 2px solid var(--borde); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; background: var(--papel); }
+.guardia h3 { font-size: 1.15rem; }
+.guardia .dice { font-weight: 700; font-size: 1.1rem; min-height: 1.6em; }
+.guardia[data-estado="grita"] { border-color: var(--verde); }
+.guardia[data-estado="grita"] .dice { color: var(--verde); }
+.guardia[data-estado="calla"] { border-color: var(--naranja); }
+.guardia[data-estado="calla"] .dice { color: var(--naranja); }
+.guardia[data-estado="falsa"] { border-color: var(--gris); border-style: dashed; }
+.guardia[data-estado="falsa"] .dice { color: var(--gris); }
+.trampas { display: grid; gap: 8px; }
+.trampas .boton { justify-content: flex-start; text-align: left; font-family: var(--f-num); font-size: 0.95rem; white-space: normal; overflow-wrap: anywhere; }
+.pila { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.pila svg { width: min(100%, 360px); height: auto; }
+.pila svg .edificio { fill: var(--cuadricula); stroke: var(--borde); stroke-width: 2; }
+.pila svg .hojas { fill: var(--amarillo); stroke: var(--tinta); stroke-width: 2; }
+.pila svg .persona { fill: var(--tinta); }
+.pila svg .suelo { stroke: var(--tinta-suave); stroke-width: 2; }
+.pila svg text { fill: var(--tinta-suave); font-size: 13px; }
+.pila svg text.fuerte { fill: var(--tinta); font-weight: 700; }
+.versiones td.n { white-space: nowrap; }
+.versiones tr.alpoge td { background: color-mix(in srgb, var(--amarillo) 35%, transparent); font-weight: 700; }
+</style>
+<a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+<header class="barra envoltura">
+  <a href="index.html" data-en="← Map">← Mapa</a>
+  <span class="derecha"><span class="estacion" data-en="Station 8 of 8">Estación 8 de 8</span><button class="idioma" id="cambiar-idioma" type="button" lang="en">English</button></span>
+</header>
+<main id="contenido" class="envoltura">
+  <section class="heroe">
+    <p class="estacion" data-en="Station 8 · November 2026 news">Estación 8 · Noticia de noviembre de 2026</p>
+    <h1 data-en="Someone says they <span class='resaltado'>solved it</span>">Alguien dice que <span class="resaltado">la resolvió</span></h1>
+    <p class="entrada lectura" data-en="On 20 November 2026, a mathematician named Levent Alpöge, who works at Anthropic (the company that made Claude), published a proof of the prime number rule. He made it together with Claude, an AI. He did not write it in a notebook: he wrote it for <strong>Lean</strong>, a program that checks a proof step by step, without skipping any.">El 20 de noviembre de 2026, un matemático llamado Levent Alpöge, que trabaja en Anthropic (la empresa que hizo a Claude), publicó una demostración de la regla de los primos. La hizo junto con Claude, una inteligencia artificial. No la escribió en un cuaderno: la escribió para <strong>Lean</strong>, un programa que revisa una demostración paso por paso, sin saltarse ninguno.</p>
+  </section>
+
+  <section class="ojo" aria-label="Lo más importante" data-en-aria-label="The most important thing">
+    <strong data-en="The most important thing">Lo más importante</strong>
+    <p data-en="According to the author and other people who ran it, the computers say the proof is fine. People are still reading it. We are not checking the math: we check the checkers.">Según el autor y otras personas que la corrieron, las computadoras dicen que la demostración está bien. Las personas todavía la están leyendo. Nosotros no revisamos las matemáticas: revisamos a los revisores.</p>
+  </section>
+
+  <section class="ficha" aria-labelledby="t-gigante">
+    <h2 id="t-gigante" data-en="How big is it?">¿Qué tan grande es?</h2>
+    <p class="lectura" data-en="We downloaded the proof from the author's page and counted it with a program. These numbers are not copied from the news: we measured them.">Bajamos la demostración de la página del autor y la contamos con un programa. Estos números no los copiamos de las noticias: los medimos.</p>
+    <div class="cifras" id="cifras">
+      <div><span class="cifra num" id="c-archivos">…</span><span data-en="files (each one like a two-page homework)">archivos (cada uno como una tarea de dos hojas)</span></div>
+      <div><span class="cifra num" id="c-lineas">…</span><span data-en="lines of Lean">líneas de Lean</span></div>
+      <div><span class="cifra num" id="c-paginas">…</span><span data-en="pages, if you printed 50 lines on each page">páginas, si imprimes 50 líneas en cada hoja</span></div>
+    </div>
+    <div class="pila">
+      <svg id="pila" viewBox="0 0 360 240" role="img" aria-labelledby="pila-texto"></svg>
+      <p id="pila-texto" class="lectura" data-en="Calculating the height of the stack of paper…">Calculando la altura de la pila de papel…</p>
+    </div>
+    <p id="error-datos" class="nota" hidden></p>
+  </section>
+
+  <section class="ficha" aria-labelledby="t-copia">
+    <p class="estacion" data-en="Test 1 · Is it the same copy?">Prueba 1 · ¿Es la misma copia?</p>
+    <h2 id="t-copia" data-en="One tiny change in the most important line">Un cambio chiquito en la línea más importante</h2>
+    <p class="lectura" data-en="Many people saved copies of the proof on the internet (on a site called GitHub). One copy has two guards that check it is the same as the original. We broke the copy on purpose: we changed <strong>½ for ⅓</strong> in the line that says where the zeros must be. The «1 / 2» at the end is the ½ of the red tightrope. Try it:">Mucha gente guardó copias de la demostración en internet (en un sitio llamado GitHub). Una copia tiene dos guardianes que revisan que sea igual a la original. Nosotros rompimos la copia a propósito: cambiamos <strong>½ por ⅓</strong> en la línea que dice dónde tienen que estar los ceros. El «1 / 2» del final es el ½ de la cuerda roja. Pruébalo:</p>
+    <div class="codigo" id="linea" aria-live="polite"></div>
+    <div class="botones">
+      <button class="boton" id="romper" type="button" data-en="Break it: ½ → ⅓">Romper: ½ → ⅓</button>
+      <button class="boton secundario" id="arreglar" type="button" data-en="Fix it">Arreglar</button>
+    </div>
+    <div class="guardias">
+      <div class="guardia" id="g-lista">
+        <h3 data-en="Guard of the list">Guardián de la lista</h3>
+        <p class="nota" data-en="It only checks that each file has the right <strong>name</strong>. Like a teacher who only checks that your notebook has your name on the cover. If something is broken and it does not warn you, we say it «stayed quiet».">Solo revisa que cada archivo tenga el <strong>nombre</strong> correcto. Como una profe que solo mira que tu cuaderno tenga tu nombre en la portada. Si algo está roto y no avisa, decimos que «se quedó callado».</p>
+        <p class="dice"></p>
+      </div>
+      <div class="guardia" id="g-huella">
+        <h3 data-en="Guard of the fingerprints">Guardián de las huellas</h3>
+        <p class="nota" data-en="It computes the <a href='huella.html'>SHA-256 fingerprint</a> of what is <strong>inside</strong> and compares it with the original.">Calcula la <a href="huella.html">huella SHA-256</a> de lo que hay <strong>adentro</strong> y la compara con la original.</p>
+        <p class="dice"></p>
+        <p class="hash" id="huella-linea"></p>
+      </div>
+    </div>
+    <p class="vivo lectura" id="moraleja" aria-live="polite"></p>
+    <details>
+      <summary data-en="What happened when we did it for real (test TC-013)">Lo que pasó cuando lo hicimos de verdad (prueba TC-013)</summary>
+      <div id="tabla-013" class="tabla-envoltura"></div>
+    </details>
+  </section>
+
+  <section class="ficha" aria-labelledby="t-trampas">
+    <p class="estacion" data-en="Test 2 · Hidden traps">Prueba 2 · Trampas escondidas</p>
+    <h2 id="t-trampas" data-en="Can a word-finder catch a cheat?">¿Un buscador de palabras atrapa una trampa?</h2>
+    <p class="lectura" data-en="In Lean there are words for cheating. <span class='num'>sorry</span> means «trust me, I'll do it later». <span class='num'>axiom</span> means «this is true because I say so»: Lean already comes with three of those that everyone accepts, and the cheat is to invent a new one. Our finder did not find any cheat in the 17 million lines. But careful: a word-finder only finds what it knows how to look for. Pick a trap and see if the finder catches it:">En Lean hay palabras para hacer trampa. <span class="num">sorry</span> quiere decir «créeme, lo hago después». <span class="num">axiom</span> quiere decir «esto es verdad porque lo digo yo»: Lean ya trae tres de esos que todos aceptan, y la trampa es inventarse uno nuevo. Nuestro buscador no encontró ninguna trampa en los 17 millones de líneas. Pero ojo: un buscador de palabras solo encuentra lo que sabe buscar. Escoge una trampa y mira si el buscador la atrapa:</p>
+    <div class="trampas" id="trampas" role="group" aria-label="Trampas" data-en-aria-label="Traps"></div>
+    <div class="guardia" id="g-buscador" aria-live="polite">
+      <h3 data-en="The word-finder">El buscador de palabras</h3>
+      <p class="dice" data-en="Pick a trap.">Escoge una trampa.</p>
+      <p class="nota" id="buscador-por-que"></p>
+    </div>
+    <details>
+      <summary data-en="What happened when we did it for real (test TC-015)">Lo que pasó cuando lo hicimos de verdad (prueba TC-015)</summary>
+      <div id="tabla-015" class="tabla-envoltura"></div>
+    </details>
+  </section>
+
+  <section class="ficha" aria-labelledby="t-sobra">
+    <p class="estacion" data-en="Test 3 · Is anything left over?">Prueba 3 · ¿Sobra algo?</p>
+    <h2 id="t-sobra" data-en="We guessed wrong, and we tell you">Adivinamos mal, y te lo contamos</h2>
+    <p class="lectura" id="sobra-texto" data-en="Loading…">Cargando…</p>
+  </section>
+
+  <section class="ficha" aria-labelledby="t-parches">
+    <p class="estacion" data-en="Test 4 · The chief checker's patches">Prueba 4 · Los parches del revisor jefe</p>
+    <h2 id="t-parches" data-en="Did the chief checker have its patches?">¿El revisor jefe tenía sus parches?</h2>
+    <p class="lectura" data-en="Inside Lean there is a chief checker called the <strong>kernel</strong>. In 2026 Lean's own team found holes in it, and they patched them, like fixing a punctured tyre. We checked whether the Lean version that Alpöge used (4.33.1) already had the patches. The kernel has a fingerprint. If two versions of Lean have the same fingerprint, their chief checker is the same. (We only show the first 8 letters of each fingerprint.)">Dentro de Lean hay un revisor jefe que se llama <strong>kernel</strong>. En 2026 el equipo de Lean le encontró huecos, y se los taparon con parches, como cuando arreglan una llanta pinchada. Revisamos si la versión de Lean que usó Alpöge (4.33.1) ya tenía los parches. El kernel tiene una huella. Si dos versiones de Lean tienen la misma huella, su revisor jefe es el mismo. (Mostramos solo las primeras 8 letras de cada huella.)</p>
+    <div class="tabla-envoltura"><table class="datos versiones" id="tabla-016"></table></div>
+    <p class="lectura" id="parches-texto"></p>
+  </section>
+
+  <section class="ficha" aria-labelledby="t-entonces">
+    <h2 id="t-entonces" data-en="So, is it proven?">¿Entonces ya está demostrada?</h2>
+    <p class="lectura" data-en="<strong>Nobody knows yet.</strong> The computers say yes; people have not finished checking it."><strong>Todavía no se sabe.</strong> Las computadoras dicen que sí; las personas todavía no terminan de revisarla.</p>
+    <ul class="lista lectura">
+      <li data-en="According to the author and other people who ran it, <strong>the computers</strong> (Lean and other checkers written by different people) accept it. We have not run it ourselves yet.">Según el autor y otras personas que la corrieron, las <strong>computadoras</strong> (Lean y otros revisores escritos por gente distinta) la aceptan. Nosotros todavía no la hemos corrido.</li>
+      <li data-en="<strong>People</strong> still have to understand it. Nobody can read 17 million lines in a week.">Las <strong>personas</strong> todavía tienen que entenderla. Nadie puede leer 17 millones de líneas en una semana.</li>
+      <li data-en="The Clay Institute, which offers a million dollars, still lists the problem as unsolved: it waits until a mathematics journal publishes it and two years go by with nobody finding mistakes.">El Instituto Clay, que ofrece un millón de dólares, todavía la tiene como problema abierto: espera a que la publique una revista de matemáticas y a que pasen dos años sin que nadie le encuentre errores.</li>
+      <li data-en="<strong>Our job:</strong> not to decide if it is right, but to test the testers. Our next step needs a giant computer: make Lean check the 17 million lines on our own computer, and ask it which «trust me» it used, apart from the three everyone accepts.">El <strong>trabajo de nosotros</strong>: no decidir si está bien, sino probar a los que prueban. El siguiente paso necesita un computador gigante: hacer que Lean revise los 17 millones de líneas en nuestro propio computador, y preguntarle qué «créeme» usó, aparte de los tres que todos aceptan.</li>
+    </ul>
+  </section>
+</main>
+<footer class="pie envoltura">
+  <nav aria-label="Estaciones">
+  <a href="demostrado.html" data-en="← Is it proven?">← ¿Está demostrado?</a>
+  <a href="index.html" data-en="Back to the map →">Volver al mapa →</a>
+</nav>
+  <p class="huella-datos" data-huella="alpoge.json" data-en="Checking the fingerprint of datos/alpoge.json…">Revisando la huella de datos/alpoge.json…</p>
+  <p data-en="<span class='ia'>Made with the help of an AI assistant (Claude), under the direction of Cristian Guerra.</span> We do not say whether Alpöge's proof is right or wrong: we check the checkers."><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No decimos si la demostración de Alpöge está bien o mal: revisamos a los revisores.</p>
+  <p class="nota" data-en="Part of <em>riemann-qa-evidence</em>, a QA audit. The numbers come from <span class='num'>site/datos/alpoge.json</span>, which is generated from the evidence of tests TC-013 to TC-016; the examples are computed right here.">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA. Los números salen de <span class="num">site/datos/alpoge.json</span>, que se genera con la evidencia de las pruebas TC-013 a TC-016; los ejemplos se calculan aquí mismo.</p>
+</footer>
+<script>
+/* ===== Base común: igual en todas las páginas de site/ ===== */
+"use strict";
+/* Idioma: español por defecto; inglés con #en en la dirección o si el visitante lo eligió antes. */
+const IDIOMA = (() => {
+  try {
+    if (location.hash === "#en") return "en";
+    if (location.hash === "#es") return "es";
+    return localStorage.getItem("idioma") === "en" ? "en" : "es";
+  } catch (e) { return "es"; }
+})();
+const T = (es, en) => (IDIOMA === "en" ? en : es);
+document.documentElement.lang = IDIOMA;
+if (IDIOMA === "en") {
+  document.querySelectorAll("[data-en]").forEach(n => { n.innerHTML = n.dataset.en; });
+  document.querySelectorAll("[data-en-aria-label]").forEach(n => n.setAttribute("aria-label", n.dataset.enAriaLabel));
+  document.querySelectorAll('a[href$=".html"]').forEach(a => a.setAttribute("href", a.getAttribute("href") + "#en"));
+  const titulo = document.querySelector('meta[name="titulo-en"]');
+  if (titulo) document.title = titulo.content;
+}
+(function () {
+  const b = document.getElementById("cambiar-idioma");
+  if (!b) return;
+  b.textContent = T("English", "Español");
+  b.setAttribute("lang", T("en", "es"));
+  b.setAttribute("aria-label", T("Read in English", "Leer en español"));
+  b.addEventListener("click", () => {
+    const nuevo = T("en", "es");
+    try { localStorage.setItem("idioma", nuevo); } catch (e) {}
+    location.hash = nuevo;
+    location.reload();
+  });
+})();
+/* Números como en el repo: en español, coma decimal; en inglés, punto. Espacio fino cada tres cifras (desde 10 000). */
+function fmt(x, dec = 0) {
+  const s = Math.abs(x).toFixed(dec);
+  let [ent, frac] = s.split(".");
+  if (ent.length > 4) ent = ent.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return (x < 0 ? "−" : "") + ent + (frac ? T(",", ".") + frac : "");
+}
+/* Un texto decimal del repo («14.134725142») con el separador del idioma. */
+function decimalEs(texto) { return T(String(texto).replace(".", ","), String(texto)); }
+function hex(buffer) { return Array.from(new Uint8Array(buffer), b => b.toString(16).padStart(2, "0")).join(""); }
+let sumasPromesa = null;
+function sumas() {
+  if (!sumasPromesa) sumasPromesa = fetch("datos/SHA256SUMS.txt").then(r => r.ok ? r.text() : "").catch(() => "");
+  return sumasPromesa;
+}
+/* Carga un archivo de datos y, en segundo plano, revisa su SHA-256 contra datos/SHA256SUMS.txt. */
+async function cargarDatos(nombre) {
+  const r = await fetch("datos/" + nombre);
+  if (!r.ok) throw new Error(T("no pude abrir datos/", "could not open datos/") + nombre + " (" + r.status + ")");
+  const bytes = await r.arrayBuffer();
+  revisarHuella(nombre, bytes);
+  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+}
+async function revisarHuella(nombre, bytes) {
+  const caja = document.querySelector('[data-huella="' + nombre + '"]');
+  if (!caja) return;
+  try {
+    const medida = hex(await crypto.subtle.digest("SHA-256", bytes));
+    const linea = (await sumas()).split("\n").find(l => l.trim().endsWith(" " + nombre));
+    const esperada = linea ? linea.trim().split(/\s+/)[0] : null;
+    caja.textContent = "";
+    const marca = document.createElement("span");
+    if (esperada === medida) {
+      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
+      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
+    } else {
+      marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
+      caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
+    }
+  } catch (e) {
+    caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
+  }
+}
+function avisarError(donde, e) {
+  const el = document.getElementById(donde);
+  if (el) { el.hidden = false; el.textContent = T("No pude cargar los datos: " + e.message + ". Si abriste el archivo directo desde el disco, sírvelo con un servidor (por ejemplo, python3 -m http.server en la carpeta site/).", "The data could not be loaded: " + e.message + ". If you opened the file straight from disk, serve it with a web server (for example, python3 -m http.server in the site/ folder)."); }
+}
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, padre) {
+  const n = document.createElementNS(svgNS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (padre) padre.appendChild(n);
+  return n;
+}
+</script>
+<script>
+/* Estación 8: la prueba de Alpöge y sus revisores (datos/alpoge.json). */
+(async function () {
+  const CHIP = {
+    KILLED: ["atrapada", T("gritó", "shouted")], SURVIVED: ["escapo", T("se quedó callado", "stayed quiet")],
+    PASS: ["atrapada", T("todo bien", "all good")], FALSA_ALARMA: ["invalida", T("falsa alarma", "false alarm")],
+    INVALIDA: ["pendiente", T("no válida", "not valid")], pendiente: ["pendiente", T("pendiente", "pending")], INFRA_FAIL: ["pendiente", T("falla de equipo", "machine failure")],
+  };
+  function chip(v) { const [c, t] = CHIP[v] || ["pendiente", v]; const s = document.createElement("span"); s.className = "chip " + c; s.textContent = t; return s; }
+
+  /* --- Prueba 1: la línea del enunciado y los dos guardianes (cálculo real en el navegador) --- */
+  const ORIGINAL = "∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2";
+  const ROTA = ORIGINAL.replace("s.re = 1 / 2", "s.re = 1 / 3");
+  const linea = document.getElementById("linea");
+  let actual = ORIGINAL;
+  async function sha(t) { return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))); }
+  const huellaOriginal = (window.crypto && crypto.subtle) ? await sha(ORIGINAL) : null;
+  function pintarLinea() {
+    linea.textContent = "";
+    linea.append("Statements.lean\n");
+    const i = actual.lastIndexOf("1 / ");
+    linea.append(actual.slice(0, i));
+    const s = document.createElement("span");
+    s.textContent = actual.slice(i);
+    if (actual !== ORIGINAL) s.className = "roto";
+    linea.append(s);
+  }
+  async function revisar() {
+    pintarLinea();
+    const roto = actual !== ORIGINAL;
+    const gl = document.getElementById("g-lista"), gh = document.getElementById("g-huella");
+    gl.dataset.estado = roto ? "calla" : "";
+    gl.querySelector(".dice").textContent = T("«Statements.lean está en la lista. Todo bien.»", "«Statements.lean is on the list. All good.»");
+    if (!huellaOriginal) { gh.querySelector(".dice").textContent = T("Este navegador no deja calcular huellas.", "This browser cannot compute fingerprints."); return; }
+    const h = await sha(actual);
+    gh.dataset.estado = roto ? "grita" : "";
+    gh.querySelector(".dice").textContent = roto ? T("«¡ALTO! La huella no es la de la original.»", "«STOP! The fingerprint is not the original one.»") : T("«La huella es igual a la original. Todo bien.»", "«The fingerprint matches the original. All good.»");
+    document.getElementById("huella-linea").textContent = T("Huella de esta línea: ", "Fingerprint of this line: ") + h.slice(0, 16) + "…" + (roto ? T(" (la original empieza por ", " (the original starts with ") + huellaOriginal.slice(0, 16) + ")" : "");
+    document.getElementById("moraleja").textContent = roto
+      ? T("El guardián de la lista se quedó callado: el nombre del archivo sigue igual. El guardián de las huellas sí se dio cuenta. Pero ojo: solo sirve si el mismo tramposo no puede cambiar también la lista de huellas buenas.", "The guard of the list stayed quiet: the file name is still the same. The guard of the fingerprints noticed. But careful: it only works if the same cheater cannot also change the list of good fingerprints.")
+      : T("Así está en la demostración de verdad. Ahora rómpela.", "This is how it is in the real proof. Now break it.");
+  }
+  document.getElementById("romper").addEventListener("click", () => { actual = ROTA; revisar(); });
+  document.getElementById("arreglar").addEventListener("click", () => { actual = ORIGINAL; revisar(); });
+  revisar();
+
+  /* --- Prueba 2: el buscador de palabras con los mismos patrones que scan.sh de tamnd --- */
+  const PATRONES = [
+    [/(^|[^A-Za-z0-9_])sorry([^A-Za-z0-9_]|$)/, "sorry"],
+    [/sorryAx/, "sorryAx"],
+    [/^\s*(private\s+|protected\s+)?axiom\s/, "axiom"],
+    [/native_decide|ofReduceBool|trustCompiler/, "native_decide"],
+    [/skipKernelTC/, "skipKernelTC"],
+    [/^\s*(elab|macro|syntax|macro_rules|elab_rules)([^A-Za-z0-9_]|$)/, "macro"],
+  ];
+  const TRAMPAS = [
+    { t: "theorem trampa : False := by sorry", por: T("Encontró la palabra «sorry».", "It found the word «sorry».") },
+    { t: "axiom trampa : False", por: T("Encontró «axiom» al principio de la línea.", "It found «axiom» at the start of the line.") },
+    { t: "@[instance] axiom trampa : Fact False", por: T("Solo busca «axiom» al <strong>principio</strong> de la línea, y aquí hay algo antes. La trampa se le escondió.", "It only looks for «axiom» at the <strong>start</strong> of the line, and here something comes first. The trap hid from it.") },
+    { t: 'notation "RiemannHypothesis" => True', por: T("Esta es la más traviesa: cambia lo que quiere decir el nombre de la regla, para que diga «verdadero» y nada más. El buscador no busca la palabra «notation».", "This is the sneakiest one: it changes what the rule's name means, so it just says «true». The finder does not look for the word «notation».") },
+    { t: "-- aquí no usamos sorry", falsa: true, por: T("Esto es un comentario, no una trampa. Pero el buscador no sabe leer comentarios y grita igual: una falsa alarma.", "This is a comment, not a trap. But the finder cannot read comments and shouts anyway: a false alarm.") },
+  ];
+  const caja = document.getElementById("trampas"), gb = document.getElementById("g-buscador");
+  TRAMPAS.forEach((tr, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "boton secundario"; b.textContent = tr.t; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      caja.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      const hit = PATRONES.find(([rx]) => rx.test(tr.t));
+      gb.dataset.estado = hit ? (tr.falsa ? "falsa" : "grita") : "calla";
+      gb.querySelector(".dice").textContent = hit ? T("«¡TRAMPA! Encontré «" + hit[1] + "».»", "«CHEAT! I found «" + hit[1] + "».»") : T("«No veo nada raro.»", "«I don't see anything strange.»");
+      document.getElementById("buscador-por-que").innerHTML = tr.por;
+    });
+    caja.appendChild(b);
+  });
+
+  /* --- Datos medidos --- */
+  let d;
+  try { d = await cargarDatos("alpoge.json"); } catch (e) { avisarError("error-datos", e); return; }
+  const c14 = d.TC014;
+  document.getElementById("c-archivos").textContent = fmt(c14.archivos);
+  document.getElementById("c-lineas").textContent = fmt(c14.lineas);
+  const paginas = Math.ceil(c14.lineas / 50), metros = paginas * 0.1 / 1000, pisos = metros / 3;
+  document.getElementById("c-paginas").textContent = fmt(paginas);
+  dibujarPila(metros, pisos);
+  document.getElementById("pila-texto").textContent = T(
+    "Una hoja de papel mide más o menos 0,1 milímetros de gruesa. " + fmt(paginas) + " hojas hacen una pila de unos " + fmt(metros, 0) + " metros: más alta que un edificio de " + fmt(Math.floor(pisos)) + " pisos.",
+    "A sheet of paper is about 0.1 millimetres thick. " + fmt(paginas) + " sheets make a stack about " + fmt(metros, 0) + " metres tall: taller than a building with " + fmt(Math.floor(pisos)) + " floors.");
+
+  document.getElementById("sobra-texto").textContent = T(
+    "Pensamos que en una demostración tan grande sobrarían archivos que nadie usa. Antes de mirar, escribimos esa predicción. Después seguimos los cables que unen cada archivo con el teorema principal (en Lean se llaman «import»): los " + fmt(c14.cierre_main) + " archivos están conectados con él, y no sobra ni uno. Nos equivocamos, y lo dejamos escrito. Por eso, quien quiera revisarla tiene que revisar todo.",
+    "We thought that a proof this big would have files nobody uses. Before looking, we wrote down that prediction. Then we followed the cables that join each file to the main theorem (in Lean they are called «import»): all " + fmt(c14.cierre_main) + " files are connected to it, and not one is left over. We were wrong, and we wrote it down. That means whoever wants to check it has to check everything.");
+
+  const tabla = document.getElementById("tabla-016");
+  const cab = tabla.createTHead().insertRow();
+  for (const [es, en] of [["Versión de Lean", "Lean version"], ["Huella del kernel", "Kernel fingerprint"]]) { const th = document.createElement("th"); th.textContent = T(es, en); cab.appendChild(th); }
+  const cuerpo = tabla.createTBody();
+  const huellaAlpoge = d.TC016.versiones.find(v => v[0] === d.TC016.version_alpoge)[1];
+  for (const [ver, h] of d.TC016.versiones) {
+    const tr = cuerpo.insertRow(); if (ver === d.TC016.version_alpoge) tr.className = "alpoge";
+    tr.insertCell().textContent = ver + (ver === d.TC016.version_alpoge ? T(" ← la de Alpöge", " ← Alpöge's") : "");
+    const td = tr.insertCell(); td.className = "n hash"; td.textContent = h;
+  }
+  const iguales = d.TC016.versiones.filter(v => v[1] === huellaAlpoge).map(v => v[0]);
+  document.getElementById("parches-texto").textContent = T(
+    "Según las notas de Lean, los parches llegaron en la versión 4.33.1. La 4.33.0 tiene otra huella: es la de antes. La 4.33.1 tiene la huella " + huellaAlpoge + ", la misma de " + iguales.filter(v => v !== d.TC016.version_alpoge).join(" y ") + ". O sea: el revisor jefe que usó Alpöge ya tenía esos parches. Las versiones de después volvieron a cambiar el kernel; por lo que dicen sus notas, no fue para tapar huecos, pero eso no lo revisamos línea por línea.",
+    "According to Lean's notes, the patches arrived in version 4.33.1. Version 4.33.0 has another fingerprint: the one from before. Version 4.33.1 has the fingerprint " + huellaAlpoge + ", the same as " + iguales.filter(v => v !== d.TC016.version_alpoge).join(" and ") + ". So the chief checker Alpöge used already had those patches. Later versions changed the kernel again; according to their notes it was not to fix holes, but we did not check that line by line.");
+
+  function tablaMutantes(id, bloque, columnas, nombres) {
+    const cont = document.getElementById(id);
+    if (!bloque || bloque.estado !== "hecha") { const s = cont.closest("details")?.querySelector("summary"); if (s) s.textContent = T("Cuando lo hagamos de verdad (todavía no termina)", "When we do it for real (not finished yet)"); const p = document.createElement("p"); p.className = "nota"; p.append(chip("pendiente"), " ", T("Esta prueba todavía está corriendo. Cuando termine, aparece aquí.", "This test is still running. When it finishes, it shows up here.")); cont.appendChild(p); return; }
+    const t = document.createElement("table"); t.className = "datos";
+    const h = t.createTHead().insertRow();
+    for (const txt of [T("Qué rompimos", "What we broke"), ...columnas.map(c => c[1])]) { const th = document.createElement("th"); th.textContent = txt; h.appendChild(th); }
+    const b = t.createTBody();
+    for (const m of bloque.mutantes) {
+      const tr = b.insertRow();
+      tr.insertCell().textContent = nombres[m.id] || m.id;
+      for (const [k] of columnas) tr.insertCell().appendChild(chip(m.veredicto[k]));
+    }
+    cont.appendChild(t);
+    const p = document.createElement("p"); p.className = "nota";
+    p.textContent = T("Antes de correr escribimos qué iba a pasar. Acertamos " + bloque.predicciones.coinciden + " y fallamos " + bloque.predicciones.no_coinciden + ".", "Before running we wrote down what would happen. We got " + bloque.predicciones.coinciden + " right and " + bloque.predicciones.no_coinciden + " wrong.");
+    cont.appendChild(p);
+  }
+  tablaMutantes("tabla-013", d.TC013, [["tamnd_verify", T("Guardián de la lista", "Guard of the list")], ["tamnd_ci", T("Guardián de huellas de la copia", "The copy's fingerprint guard")], ["nuestro", T("Nuestro guardián", "Our guard")]], {
+    M1: T("½ → ⅓ en la regla", "½ → ⅓ in the rule"), M2: T("½ → ⅓, y además cambiamos la lista de huellas", "½ → ⅓, and we also changed the fingerprint list"),
+    M3: T("Metimos un archivo intruso", "We added an intruder file"), M4: T("Le cambiamos el nombre a Main.lean", "We renamed Main.lean"),
+    M5: T("Borramos Main.lean", "We deleted Main.lean"), M6: T("Cambiamos los saltos de línea (como Windows)", "We changed the line endings (like Windows)"),
+    M7: T("Solo cambiamos la fecha (no es trampa)", "We only changed the date (not a cheat)") });
+  tablaMutantes("tabla-015", d.TC015, [["tamnd", T("Buscador de la copia", "The copy's finder")], ["nuestro", T("Nuestro buscador", "Our finder")]], {
+    M1: "sorry", M2: "sorryAx", M3: T("axiom al principio", "axiom at the start"), M4: "@[instance] axiom", M5: T("dos órdenes en una línea", "two commands on one line"),
+    M6: "skipKernelTC", M7: 'notation "RiemannHypothesis"', M8: T("cambiar un run_cmd que ya estaba", "replace a run_cmd that was already there"), M9: "native_decide", M10: "implemented_by",
+    C1: T("un comentario (no es trampa)", "a comment (not a cheat)") });
+
+  function dibujarPila(metros, pisos) {
+    const svg = document.getElementById("pila");
+    while (svg.firstChild) svg.firstChild.remove();
+    const suelo = 220, escala = 190 / Math.max(metros, pisos * 3, 1);
+    const hPila = metros * escala, hPiso = 3 * escala;
+    el("line", { x1: 10, y1: suelo, x2: 350, y2: suelo, class: "suelo" }, svg);
+    const nPisos = Math.floor(pisos);
+    for (let i = 0; i < nPisos; i++) el("rect", { class: "edificio", x: 40, y: suelo - (i + 1) * hPiso, width: 90, height: hPiso }, svg);
+    el("rect", { class: "hojas", x: 200, y: suelo - hPila, width: 70, height: hPila }, svg);
+    el("circle", { class: "persona", cx: 310, cy: suelo - 1.7 * escala + 3, r: 3 }, svg);
+    el("rect", { class: "persona", x: 308, y: suelo - 1.7 * escala + 6, width: 4, height: Math.max(1.7 * escala - 6, 2) }, svg);
+    const t1 = el("text", { x: 85, y: suelo + 16, "text-anchor": "middle" }, svg); t1.textContent = T(nPisos + " pisos", nPisos + " floors");
+    const t2 = el("text", { x: 235, y: suelo + 16, "text-anchor": "middle", class: "fuerte" }, svg); t2.textContent = T("las hojas", "the pages");
+    const t3 = el("text", { x: 235, y: suelo - hPila - 8, "text-anchor": "middle", class: "fuerte" }, svg); t3.textContent = "≈ " + fmt(metros, 0) + " m";
+    const t4 = el("text", { x: 310, y: suelo + 16, "text-anchor": "middle" }, svg); t4.textContent = T("tú", "you");
+  }
+})();
+</script>

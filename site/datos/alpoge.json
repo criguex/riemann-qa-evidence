@@ -1,0 +1,53 @@
+{
+ "que_es": "Resultados de TC013 a TC016 sobre la prueba en Lean de Alpöge (20-nov-2026)",
+ "archivo_original": {
+  "url": "https://alpo.ge/lean.tar.gz.part01 … part14",
+  "sha256": "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc"
+ },
+ "TC013": {
+  "estado": "pendiente"
+ },
+ "TC014": {
+  "estado": "hecha",
+  "archivos": 175187,
+  "lineas": 17374215,
+  "declaraciones": 1061425,
+  "cierre_main": 175187,
+  "fuera_del_cierre": 0,
+  "prediccion_modulos_muertos": "FAIL",
+  "cutcptcopy_en_cierre": true
+ },
+ "TC015": {
+  "estado": "pendiente"
+ },
+ "TC016": {
+  "estado": "hecha",
+  "version_alpoge": "v4.33.1",
+  "versiones": [
+   ["v4.33.0","2de8c537"],
+   ["v4.33.1","636837af"],
+   ["v4.34.0","636837af"],
+   ["v4.34.1","636837af"],
+   ["v4.35.0","68ab7b95"],
+   ["v4.36.0","0f94940e"]
+  ]
+ },
+ "fuentes": [
+  {
+   "ruta": "experiments/TC013/tamnd/release.sha256",
+   "sha256": "1051dc1b0bd2e26b34edf7664873921f9a9b2959ada7651258de7ac7d7793b9d"
+  },
+  {
+   "ruta": "evidence/TC014/TC014.json",
+   "sha256": "b4afed234223c4f47fef5f8872f6d862f899bd29a0b444cfdbc8ba695b106e95"
+  },
+  {
+   "ruta": "evidence/TC016/TC016.out",
+   "sha256": "806cc6cec84c3de6dacd2da2ebc159ab34916cae21bb08154898e871c7b2149d"
+  }
+ ],
+ "generador": {
+  "script": "site/datos/generar_alpoge.py",
+  "sha256": "467e7df0b16ffb7d31abf51affcb5d5120a8e745c1e5221b70db57c65789a2e4"
+ }
+}

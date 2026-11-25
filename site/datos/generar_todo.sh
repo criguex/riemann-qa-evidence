@@ -15,10 +15,12 @@ if [ -f site/datos/tc_resultados.json ]; then
 else
   "$PY" -I site/datos/generar_marcador.py
 fi
+# Estación 8: resultados de TC013 a TC016 sobre la prueba de Alpöge
+"$PY" -I site/datos/generar_alpoge.py
 cd "$DATOS"
 EXTRA=""
 [ -f tc_resultados.json ] && EXTRA="tc_resultados.json"
-sha256sum ceros.json musica.json paisaje.json lehmer.json marcador.json ../descargas/paisaje_zeta.stl $EXTRA \
-  _comun.py generar_ceros.py generar_musica.py generar_paisaje.py generar_lehmer.py generar_marcador.py generar_todo.sh \
+sha256sum ceros.json musica.json paisaje.json lehmer.json marcador.json alpoge.json ../descargas/paisaje_zeta.stl $EXTRA \
+  _comun.py generar_ceros.py generar_musica.py generar_paisaje.py generar_lehmer.py generar_marcador.py generar_alpoge.py generar_todo.sh \
   > SHA256SUMS.txt
 cat SHA256SUMS.txt
