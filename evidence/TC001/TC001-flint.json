@@ -1,0 +1,97 @@
+{
+ "prueba": "TC001-H6",
+ "prereg": "prereg/TC001-enunciado-lean.md",
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "precision_bits": 128
+ },
+ "script_sha256": "e9aafae59ba7b78b69a8e014bc5c5ffa6c088cb39ff35caa332afbddf21c82f2",
+ "entradas": {
+  "evidence/A/zeros1.gz": "0d17d50f8b2a8bd128219ea03c8bce55d7d947ec8f27d7f56f30973c2e91bad0"
+ },
+ "expresion": "Re(zeta(s)*GammaR(s))/|GammaR(s)|, s = 1/2 + i t, GammaR(s) = exp(log(pi)*(-s/2))*Gamma(s/2)",
+ "H6": {
+  "a": 14,
+  "b": 15,
+  "intentos": [
+   {
+    "precision_bits": 128,
+    "veredicto": "certificado",
+    "Z_a": "[-0.1056262677798826101389107557619479169 +/- 6.47e-38]",
+    "Z_b": "[0.719942391342137133516610165947030051 +/- 5.23e-37]",
+    "producto": "[-0.0760448278139936165249951666744880565 +/- 6.80e-38]",
+    "signo_Z_a_negativo": true,
+    "signo_Z_b_positivo": true,
+    "radio_Z_a": "[2.6315e-38 +/- 4.93e-43]",
+    "radio_Z_b": "[3.4404e-37 +/- 4.06e-42]",
+    "radios_menores_que_1e-20": true,
+    "cota_superior_producto": "[-0.076044827813993616525 +/- 5.1e-24]"
+   }
+  ],
+  "veredicto": "certificado",
+  "prediccion_se_cumple": true,
+  "segundos": 0.001
+ },
+ "controles": {
+  "K2": {
+   "gamma_1_flint": "[14.1347251417346937904572519835624702707 +/- 9.53e-38]",
+   "Z_en_gamma_1": "[+/- 7.12e-37]",
+   "producto": "[+/- 5.12e-37]",
+   "veredicto": "INDETERMINADO",
+   "responde": true
+  },
+  "K3": {
+   "Z_15": "[0.719942391342137133516610165947030051 +/- 5.23e-37]",
+   "Z_16": "[1.536539422811462155206746618696569728 +/- 5.94e-37]",
+   "producto": "[1.10621986645035119988153860751879426 +/- 9.90e-37]",
+   "veredicto": "sin cambio de signo",
+   "responde": true
+  },
+  "K4": {
+   "14": {
+    "Z_mathlib": "[-0.1056262677798826101389107557619479169 +/- 6.47e-38]",
+    "Z_riemann_siegel": "[-0.10562626777988261013891075576194791686 +/- 8.91e-39]",
+    "se_solapan": true
+   },
+   "15": {
+    "Z_mathlib": "[0.719942391342137133516610165947030051 +/- 5.23e-37]",
+    "Z_riemann_siegel": "[0.7199423913421371335166101659470300512 +/- 7.37e-38]",
+    "se_solapan": true
+   },
+   "responde": true
+  },
+  "K5": {
+   "14": {
+    "abs_Z": "[0.1056262677798826101389107557619479169 +/- 6.47e-38]",
+    "abs_zeta": "[0.10562626777988261013891075576194791686 +/- 2.43e-39]",
+    "se_solapan": true
+   },
+   "15": {
+    "abs_Z": "[0.719942391342137133516610165947030051 +/- 5.23e-37]",
+    "abs_zeta": "[0.71994239134213713351661016594703005118 +/- 8.27e-39]",
+    "se_solapan": true
+   },
+   "responde": true
+  },
+  "K6": {
+   "gamma_1_flint_en_(14,15)": true,
+   "ceros_zeros1_en_[14,16]": [
+    "14.134725142"
+   ],
+   "ceros_zeros1_en_(14,15)": [
+    "14.134725142"
+   ],
+   "responde": true
+  }
+ },
+ "controles_responden": {
+  "K2": true,
+  "K3": true,
+  "K4": true,
+  "K5": true,
+  "K6": true
+ }
+}

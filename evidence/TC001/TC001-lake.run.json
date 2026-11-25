@@ -1,0 +1,42 @@
+{
+ "id": "TC001-lake",
+ "prereg": {
+  "ruta": "prereg/TC001-enunciado-lean.md",
+  "commit": "936cac32319e983a02d23cd1794c499294e27bf1"
+ },
+ "repo": {
+  "commit": "3fe256df7d3890b3ba4770f86db706727f7256d8",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "nice",
+  "-n",
+  "10",
+  "lake",
+  "-d",
+  "lean",
+  "build",
+  "RH.Defs.ZetaCriticalLine"
+ ],
+ "entradas": {
+  "lean/RH/Defs/ZetaCriticalLine.lean": "06648243df210731f50ad8dcdcc74f923e4564106438204d9230fdf008519221",
+  "lean/lake-manifest.json": "81882b8abed4ab180f6e39ad26beaf6c308776de496dbbb4a0bd2aa1b1ac3d11",
+  "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+  "lean/lakefile.toml": "f204e89dae4a0c735f3cf6f59c5b602f74180f1a0ff3e5d5c30787c2e0218c42"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:31:20+00:00",
+ "duracion_s": 0.01,
+ "fin_utc": "2026-11-25T07:31:20+00:00",
+ "codigo_salida": 1,
+ "salidas": {
+  "TC001-lake.out": "841dd6ed4b2f390bf3ee0da2164259ce2362103e5de7b8e2d7c9a43bd4c6e1ea",
+  "TC001-lake.err": "ece8b7d421ba2fedadad8fc29f808600724dd3dacd391c1f45bae71e205886d5"
+ },
+ "resultados": {},
+ "resultados_faltantes": []
+}

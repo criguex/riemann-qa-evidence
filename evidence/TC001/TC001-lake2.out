@@ -1,0 +1,18 @@
+⚠ [6620/6621] Built RH.Defs.ZetaCriticalLine (2.7s)
+warning: RH/Defs/ZetaCriticalLine.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Defs/ZetaCriticalLine.lean: imports `Mathlib.NumberTheory.Harmonic.ZetaAsymp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Defs/ZetaCriticalLine.lean: imports `Mathlib.NumberTheory.LSeries.HardyZ` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: RH/Defs/ZetaCriticalLine.lean:149:0: 'RH.rhPlan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/ZetaCriticalLine.lean:150:0: 'RH.rhClay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/ZetaCriticalLine.lean:151:0: 'RH.sin_excluir_triviales_es_falso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/ZetaCriticalLine.lean:152:0: 'RH.rhRecta_medio_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/ZetaCriticalLine.lean:153:0: 'RH.rhRecta_sin_ceros_en_la_recta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/ZetaCriticalLine.lean:154:0: 'RH.rhRecta_sin_ceros_de_hardyZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/ZetaCriticalLine.lean:155:0: 'RH.no_rhRecta_de_cambio_de_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/ZetaCriticalLine.lean:156:0: 'RH.no_rhRecta_si_cambia_signo_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/ZetaCriticalLine.lean:157:0: 'RH.hardyZ_eq_re_zeta_mul_Gammaℝ' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6621/6621] Ran RH.Defs.ZetaCriticalLine:irArts
+warning: RH/Defs/ZetaCriticalLine.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Defs/ZetaCriticalLine.lean: imports `Mathlib.NumberTheory.Harmonic.ZetaAsymp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Defs/ZetaCriticalLine.lean: imports `Mathlib.NumberTheory.LSeries.HardyZ` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (6621 jobs).

@@ -1,0 +1,47 @@
+{
+ "id": "TC011-lean-L2",
+ "prereg": {
+  "ruta": "prereg/TC011-lean-guardian-axiomas.md",
+  "commit": "909827aab0361ffabf02ec06ac2f6a81f81fde81"
+ },
+ "repo": {
+  "commit": "410209a8f7dced0f5365f02b4e32aee54b0f74df",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "timeout",
+  "7200",
+  "nice",
+  "-n",
+  "10",
+  "lake",
+  "-d",
+  "lean",
+  "env",
+  "leanchecker",
+  "-v",
+  "--fresh",
+  "RH"
+ ],
+ "entradas": {
+  "lean/RH.lean": "7cbe57138cdf2f8de5ec6fd33cd54792c6470590b27a46f8b2c345bc62405aac",
+  "lean/RH/Defs/ZetaCriticalLine.lean": "06648243df210731f50ad8dcdcc74f923e4564106438204d9230fdf008519221",
+  "lean/RH/Defs/Fronteras.lean": "f5bb3e6d4c849da75cf1f94a5a1a3eed46a0aeb0820ac0eec1705129e27c799b",
+  "lean/RH/Equiv/VonKoch_Robin.lean": "bd7b422ebba27272ed0cef0fd2dd15f2508d1b9961cd4f52c6b41acc8b298f60"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:35:45+00:00",
+ "duracion_s": 652.2,
+ "fin_utc": "2026-11-25T07:46:37+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC011-lean-L2.out": "2894498e8786ae2977099c07bcf13311b3d59a34f9869b0d458b9673f4e00068",
+  "TC011-lean-L2.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {},
+ "resultados_faltantes": []
+}

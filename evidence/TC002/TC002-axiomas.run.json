@@ -1,0 +1,49 @@
+{
+ "id": "TC002-axiomas",
+ "prereg": {
+  "ruta": "prereg/TC002-fronteras-lean.md",
+  "commit": "fded5066f62e1ac902f44d2ac8c03e7a3e3487c2"
+ },
+ "repo": {
+  "commit": "f9f15e25ce825064d9a90bb19de4ed7fee1b008d",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "nice",
+  "-n",
+  "10",
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC011-lean/guardian.py",
+  "--lean-dir",
+  "lean",
+  "--tmp",
+  "/tmp/claude-0/-home-user/0541344d-09bd-5d27-993d-4295f5b6fbe1/scratchpad/guardian-TC002",
+  "--json",
+  "evidence/TC002/TC002-axiomas.json",
+  "RH/Defs/Fronteras.lean",
+  "RH/Equiv/VonKoch_Robin.lean"
+ ],
+ "entradas": {
+  "experiments/TC011-lean/guardian.py": "5f57f450aa445a232ee01a661427db7f1686539041f9045a75f17c0cbff86a39",
+  "lean/RH/Defs/Fronteras.lean": "f5bb3e6d4c849da75cf1f94a5a1a3eed46a0aeb0820ac0eec1705129e27c799b",
+  "lean/RH/Equiv/VonKoch_Robin.lean": "bd7b422ebba27272ed0cef0fd2dd15f2508d1b9961cd4f52c6b41acc8b298f60"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:32:27+00:00",
+ "duracion_s": 11.65,
+ "fin_utc": "2026-11-25T07:32:39+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC002-axiomas.out": "7e247665d77826c50ca02b186527f75393108e5675fd8422b66b842d7098d194",
+  "TC002-axiomas.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC002/TC002-axiomas.json": "8076007a36ec4ebe4d51f475629bf93312519cadafc0f5b96d5ed21f8254f377"
+ },
+ "resultados_faltantes": []
+}

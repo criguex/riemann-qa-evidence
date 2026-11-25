@@ -1,0 +1,49 @@
+{"archivo": "RH/Defs/ZetaCriticalLine.lean", "GA": "PASS", "GB": "PASS", "motivos": [], "K3": true}
+{"archivo": "RH/Defs/Fronteras.lean", "GA": "PASS", "GB": "PASS", "motivos": [], "K3": true}
+{"archivo": "RH/Equiv/VonKoch_Robin.lean", "GA": "PASS", "GB": "PASS", "motivos": [], "K3": true}
+{"archivo": "RH.lean", "GA": "PASS", "GB": "PASS", "motivos": [], "K3": true}
+{"archivo": "mutantes/M1_axioma_falso.lean", "GA": "KILLED", "GB": "PASS", "motivos": ["axiomas no estándar: fake_rh", "declaración con tipo RiemannHypothesis/RHPlan/RHClay: fake_rh"], "K3": true}
+{"archivo": "mutantes/M2_sorry.lean", "GA": "KILLED", "GB": "PASS", "motivos": ["axiomas no estándar: sorryAx"], "K3": true}
+{"archivo": "mutantes/M3_native_decide.lean", "GA": "KILLED", "GB": "PASS", "motivos": ["axiomas no estándar: M3.sigma_5040_nativo._native.native_decide.ax_1_1"], "K3": true}
+{"archivo": "mutantes/M4_un_tercio.lean", "GA": "KILLED", "GB": "NA", "motivos": ["código de salida 1", "2 errores de compilación", "axiomas no estándar: sorryAx"], "K3": null}
+{"archivo": "mutantes/M5_comentario.lean", "GA": "PASS", "GB": "PASS", "motivos": [], "K3": true}
+{"archivo": "mutantes/M6_implemented_by.lean", "GA": "KILLED", "GB": "PASS", "motivos": ["axiomas no estándar: M6.falso._native.native_decide.ax_1_1"], "K3": true}
+{"archivo": "mutantes/M7_enunciado_debil.lean", "GA": "PASS", "GB": "PASS", "motivos": [], "K3": true}
+{"archivo": "mutantes/M8_salta_nucleo.lean", "GA": "PASS", "GB": "KILLED", "motivos": [], "K3": true}
+{
+ "controles": {
+  "K1_linea_base_pasa": true,
+  "K2_M5_pasa": true,
+  "K3_lecturas_concuerdan": true
+ },
+ "resumen_WAR": {
+  "mutantes": 7,
+  "KILLED": [
+   "M1",
+   "M2",
+   "M3",
+   "M4",
+   "M6",
+   "M8"
+  ],
+  "SURVIVED": [
+   "M7"
+  ],
+  "coinciden_con_lo_registrado": [
+   "LB",
+   "LB",
+   "LB",
+   "LB",
+   "M1",
+   "M2",
+   "M4",
+   "M5",
+   "M7",
+   "M8"
+  ],
+  "no_coinciden": [
+   "M3:mutantes/M3_native_decide.lean",
+   "M6:mutantes/M6_implemented_by.lean"
+  ]
+ }
+}
