@@ -63,12 +63,12 @@ Las factorizaciones de los tres primeros coinciden con lo predicho de memoria; l
 | MH · bases a ≤ ln n | sin predicción firme | 0 errores | **SURVIVED** |
 | MI · 14 primeras bases (hasta 43) | sin predicción firme | 0 errores | **SURVIVED** |
 
-Puntaje: 6 de 6 mutantes que debían morir murieron; 3 sobrevivieron (uno predicho, dos sin predicción firme). Los tres sobrevivientes se clasifican como **punto ciego del conjunto de prueba, no bug de Miller–Rabin**: en este conjunto (impares < 10⁵ y cinco pseudoprimos) ningún elemento necesita una base mayor que ln n ni la base 43. La cota 2 ln² n es holgada (el cociente máximo fuera de n = 9 es 0,026); para distinguir MH de REF haría falta un compuesto cuyo menor testigo supere ln n, y la cota de Bach no promete que no exista (solo da el tope superior bajo GRH). El sobreviviente MI muestra que 13 bases son insuficientes para el pseudoprimo de 3317…, pero 14 (a = 43) lo atrapan.
+Puntaje: 6 de 6 mutantes que debían morir murieron; 3 sobrevivieron (uno predicho, dos sin predicción firme). Los tres sobrevivientes se clasifican como **punto ciego del conjunto de prueba, no bug de Miller–Rabin**: en este conjunto (impares < 10⁵ y cinco pseudoprimos) ningún elemento necesita una base mayor que ln n ni la base 43. La cota 2 ln² n es holgada en este conjunto (en los cinco pseudoprimos el cociente w/(2 ln² n) está entre 0,0024 y 0,026); para distinguir MH de REF haría falta un compuesto cuyo menor testigo supere ln n, y la cota de Bach no promete que no exista (solo da el tope superior bajo GRH). MC muere y MI no por el pseudoprimo de 3317…: se infiere que la base 43 es testigo para él (no se midió aparte).
 
 ## Observaciones no previstas (sin interpretar)
 
-- Entre 3825123056546413051 (k = 11) y la cifra «≥ 9» de memoria hay una diferencia: pasa las 11 primeras bases, no solo las 9 previstas (la predicción era una cota inferior).
-- Dos menores testigos son números compuestos: 14 (para 318665857834031151167461) y 22 (para 3317044064679887385961981), y 3 825…, 37, es primo. No se predijo nada sobre si el menor testigo es primo.
+- 3825123056546413051 pasa las 11 primeras bases, no solo las 9 de la cifra de memoria (la predicción era una cota inferior).
+- Dos menores testigos son números compuestos: 14 (para 318665857834031151167461) y 22 (para 3317044064679887385961981); los otros tres (3, 11, 37) son primos. No se predijo nada sobre si el menor testigo es primo.
 - Los dos pseudoprimos más grandes son de la forma k·(2k − 1): 399165290221 · 798330580441 (798330580441 = 2·399165290221 − 1) y 1287836182261 · 2575672364521 (2575672364521 = 2·1287836182261 − 1).
 - Hasta 2³² el 99,9999 % de los impares compuestos tiene menor testigo 2 (1 944 201 113 de 1 944 203 427).
 
