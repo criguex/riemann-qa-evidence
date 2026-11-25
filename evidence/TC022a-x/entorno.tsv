@@ -1,0 +1,11 @@
+# inicio_epoch	1795648639.534
+# comando	bash -c date -u; uname -a; sysctl -n hw.ncpu; df -k /Users/cris; git rev-parse HEAD; lean --version
+0.00	Wed Nov 25 23:17:19 UTC 2026
+0.01	Darwin Mac-mini-de-CRIS.local 25.2.0 Darwin Kernel Version 25.2.0: Tue Nov 18 21:07:05 PST 2025; root:xnu-12377.61.12~1/RELEASE_ARM64_T6020 arm64
+0.01	10
+0.01	Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on
+0.01	/dev/disk3s5   482797652 425484680  32159348    93% 3757765 321593480    1%   /System/Volumes/Data
+0.02	27ea55793b9c2c8673a2cf51f104e34a8bb45565
+0.03	error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+# fin_s	0.03
+# codigo_salida	1
