@@ -255,13 +255,13 @@
   },
   "TC009": {
    "titulo": "Densidad de primos y monitor",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida, con una parte repetida. (a) Densidad real: 1024 bits, 317 primos contra 281,9 esperados (z = +2,09); 2048 bits, 74 contra 70,5 (z = +0,42): dentro de 3σ. (b) M1 y M3 KILLED; con candidatos cribados, el monitor ingenuo da falsa alarma (z = +38,5) y el ajustado no. (c) M4 (p y q cercanos) KILLED; Fermat los recupera en 1 iteración. M5 (p−1 liso) SURVIVED: punto ciego del guardián, por diseño. (d) MODELO: el control C-d2 falló en TC009-d y M6 quedó inválido; se repitió como TC009-d2 con la rejilla desde 10⁴, declarada: el control responde y M6b (β = 0,75) KILLED. Fuentes (FIPS 186-5, Schoenfeld) sin confirmar."
   },
   "TC010": {
    "titulo": "Testigos de Miller-Rabin",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Cota de Bach comprobada en los 1 944 203 427 impares compuestos menores que 2³²: 0 violaciones; menor testigo máximo 11, en 3 215 031 751. Python y Rust coinciden hasta 10⁷. 5 pseudoprimos fuertes verificados por cálculo (OEIS sin confirmar). 6 de 6 mutantes fatales KILLED; 3 SURVIVED, clasificados como punto ciego del conjunto de prueba."
   },
   "TC011-lean": {
    "titulo": "Mutantes de Lean (axioma falso, sorry, .olean)",
