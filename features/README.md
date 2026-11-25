@@ -1,0 +1,52 @@
+# Escenarios en Gherkin
+
+Cada archivo `.feature` es una historia de usuario de la auditoría, escrita en Gherkin en español (`# language: es`): **Dado** el contexto, **Cuando** la acción y **Entonces** el resultado que se puede medir. La línea **Pero** de cada escenario dice lo que ese escenario no afirma.
+
+Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisito (REQ-RH) → historia (US) → criterio → caso de prueba (TC). Lo que no viene del plan externo (las pruebas previas, R0, las fuentes F1 y F2, y la prueba de Alpöge) tiene su propia historia.
+
+## Índice
+
+| Archivo | Historia | Casos | Escenarios | Estado |
+| --- | --- | --- | --- | --- |
+| [00-pruebas-previas.feature](00-pruebas-previas.feature) | HU-00 · La tabla de Odlyzko y nuestro contador de ceros merecen confianza | A, B, B2, C | 9 | 6 cumple · 2 falla (1 inválida: B) · 1 sobrevive |
+| [01-revision-del-plan.feature](01-revision-del-plan.feature) | HU-R0 · Las cifras del plan externo se revisan antes de usarlo | R0 | 3 | 2 cumple · 1 medición |
+| [02-enunciado-en-lean.feature](02-enunciado-en-lean.feature) | HU-01 (REQ-RH-001) · El enunciado en Lean es el de Mathlib y las versiones cambiadas no pasan | TC001, TC002 | 11 | 9 cumple · 1 sobrevive · 1 falla |
+| [03-ceros-del-millon.feature](03-ceros-del-millon.feature) | HU-02 (REQ-RH-002) · El primer millón de ceros coincide con la tabla y con un motor propio | TC003, TC003C, TC003B, TC003D | 15 | 12 cumple · 1 sobrevive · 1 falla · 1 pendiente |
+| [04-malla-y-certificados.feature](04-malla-y-certificados.feature) | HU-02 (REQ-RH-002) · Una malla gruesa no se salta ceros sin que nadie lo note, y un certificado falso no pasa | TC004, TC005 | 10 | 8 cumple · 1 sobrevive · 1 pendiente |
+| [05-consecuencias-conocidas.feature](05-consecuencias-conocidas.feature) | HU-03 (REQ-RH-003) · Las consecuencias conocidas de la hipótesis se cumplen en rangos finitos | TC006, TC007, TC008 | 13 | 7 cumple · 2 falla · 3 bloqueado · 1 medición |
+| [06-primos-y-criptografia.feature](06-primos-y-criptografia.feature) | HU-04 (REQ-RH-004) · Los primos de tamaño RSA se comportan como dice la teoría y los monitores ven las trampas | TC009 (a, b, c, d y d2), TC010 | 14 | 10 cumple · 2 sobrevive · 2 falla (1 inválida: C-d2 de TC009-d) |
+| [07-integridad.feature](07-integridad.feature) | HU-05 (REQ-RH-005) · Los guardianes de datos y de Lean atrapan las trampas sembradas | TC011-datos, TC011-lean, G1 | 15 | 10 cumple · 2 sobrevive · 3 falla |
+| [08-reproducibilidad.feature](08-reproducibilidad.feature) | HU-05 (REQ-RH-005) · verificar.py da la misma huella en otros intérpretes, entornos y en GitHub | TC012 | 6 | 4 cumple · 1 sobrevive · 1 falla |
+| [09-fuentes.feature](09-fuentes.feature) | HU-F · Lo que salió de memoria se confirma en la fuente original | F1, F2 | 5 | 3 cumple · 1 falla · 1 pendiente |
+| [alpoge/01-piloto-build.feature](alpoge/01-piloto-build.feature) | HU-B0 · Medir cuánto cuesta compilar la prueba de Alpöge antes de compilarla entera | B0 | 4 | 3 pendiente · 1 medición (sin correr todavía) |
+| [alpoge/02-integridad-del-espejo.feature](alpoge/02-integridad-del-espejo.feature) | HU-ALP-1 · Los guardianes del espejo tamnd ven los cambios a la prueba de Alpöge | TC013 | 6 | 4 cumple · 2 sobrevive |
+| [alpoge/03-cifras-y-cierre.feature](alpoge/03-cifras-y-cierre.feature) | HU-ALP-2 · Las cifras publicadas cuadran y todo el archivo está en el camino de Main | TC014 | 4 | 2 cumple · 1 falla · 1 pendiente |
+| [alpoge/04-escaneres-de-atajos.feature](alpoge/04-escaneres-de-atajos.feature) | HU-ALP-3 · Los escáneres de texto ven algunos atajos, no todos | TC015 | 6 | 3 cumple · 2 sobrevive · 1 pendiente |
+| [alpoge/05-vigencia-del-kernel.feature](alpoge/05-vigencia-del-kernel.feature) | HU-ALP-4 · El kernel que aceptó la prueba trae los parches de solidez conocidos | TC016 | 3 | 2 cumple · 1 medición |
+
+En total, 124 escenarios: 82 cumple, 13 sobrevive, 14 falla (2 de ellos inválidos), 3 bloqueado, 8 pendiente y 4 medición. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
+
+## Cómo leer las etiquetas
+
+- `@HU-…` es la historia y `@REQ-RH-…` el requisito del plan. `@CA-x.y` es el criterio de aceptación, y `@TC0xx`, `@A`, `@F1`, etc. el caso de prueba que lo respalda.
+- `@cumple`: lo observado coincide con lo registrado antes de correr. Incluye los mutantes que murieron (KILLED) como se predijo y los controles que respondieron.
+- `@falla`: una predicción registrada que no se cumplió, un control que no respondió o una corrida que falló. Se publican igual que los aciertos.
+- `@inválida`: el control falló y la parte que controlaba no vale (B; M6 de TC009-d).
+- `@sobrevive`: un mutante que pasó a un guardián (SURVIVED). Cada escenario dice si estaba predicho y por qué pasa.
+- `@bloqueado`: no se puede hacer hoy, con la razón (DEF-02, DEF-12).
+- `@pendiente`: falta algo para decidir; el escenario dice qué.
+- `@medición`: un dato que se publica sin hipótesis.
+
+Cada escenario apunta a su evidencia (`evidence/…`) y cada archivo nombra, en el comentario de cabecera, su registro previo con el commit que lo agregó.
+
+## Qué son y qué no son
+
+Estos escenarios describen comprobaciones que ya se ejecutaron y apuntan a su evidencia. No son pruebas automatizadas: no hay pasos programados detrás. Lo que sí se ejecuta en cada push está en [`verificar.py`](../verificar.py).
+
+Ninguno dice que la hipótesis de Riemann sea verdadera. Ninguno es una reproducción independiente: las pruebas las corrieron asistentes de IA a pedido de Cristian Guerra.
+
+## Diferencias con TRAZABILIDAD.md
+
+- Los commits de registro previo de A, B, B2 y C salen de cada `RESULTADOS.md` y de `git log` (A `8e9e56a`; B y C `342b44d`; B2 `90ad8ca`). `TRAZABILIDAD.md` pone `8a3a1ff` en los cuatro, que es el commit de los resultados de B2.
+- Para TC009, `TRAZABILIDAD.md` solo nombra el registro de d2 (`0e96c55`); el registro principal es `4a82802`.
+- TC013 a TC016, F1 y F2 todavía no están en `TRAZABILIDAD.md`.
