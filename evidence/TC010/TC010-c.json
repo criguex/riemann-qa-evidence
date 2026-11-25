@@ -1,0 +1,190 @@
+{
+ "H5": [
+  {
+   "n": 2047,
+   "es_primo_flint": false,
+   "factores": [
+    [
+     23,
+     1
+    ],
+    [
+     89,
+     1
+    ]
+   ],
+   "producto_ok": true,
+   "k_primeras_bases_primas_fuertes": 1,
+   "menor_testigo": 3,
+   "cota_2ln2": 116.2547343744319,
+   "cumple_bach": true
+  },
+  {
+   "n": 3215031751,
+   "es_primo_flint": false,
+   "factores": [
+    [
+     151,
+     1
+    ],
+    [
+     751,
+     1
+    ],
+    [
+     28351,
+     1
+    ]
+   ],
+   "producto_ok": true,
+   "k_primeras_bases_primas_fuertes": 4,
+   "menor_testigo": 11,
+   "cota_2ln2": 958.4407872848868,
+   "cumple_bach": true
+  },
+  {
+   "n": 3825123056546413051,
+   "es_primo_flint": false,
+   "factores": [
+    [
+     149491,
+     1
+    ],
+    [
+     747451,
+     1
+    ],
+    [
+     34233211,
+     1
+    ]
+   ],
+   "producto_ok": true,
+   "k_primeras_bases_primas_fuertes": 11,
+   "menor_testigo": 37,
+   "cota_2ln2": 3661.646822024681,
+   "cumple_bach": true
+  },
+  {
+   "n": 318665857834031151167461,
+   "es_primo_flint": false,
+   "factores": [
+    [
+     399165290221,
+     1
+    ],
+    [
+     798330580441,
+     1
+    ]
+   ],
+   "producto_ok": true,
+   "k_primeras_bases_primas_fuertes": 12,
+   "menor_testigo": 14,
+   "cota_2ln2": 5857.608939789009,
+   "cumple_bach": true
+  },
+  {
+   "n": 3317044064679887385961981,
+   "es_primo_flint": false,
+   "factores": [
+    [
+     1287836182261,
+     1
+    ],
+    [
+     2575672364521,
+     1
+    ]
+   ],
+   "producto_ok": true,
+   "k_primeras_bases_primas_fuertes": 13,
+   "menor_testigo": 22,
+   "cota_2ln2": 6375.71530231633,
+   "cumple_bach": true
+  }
+ ],
+ "mutantes": {
+  "REF": {
+   "errores_n_menor_1e5": 0,
+   "primer_error_chico": null,
+   "errores_pseudoprimos_grandes": [],
+   "veredicto": "PASS"
+  },
+  "MA_solo_base2": {
+   "errores_n_menor_1e5": 16,
+   "primer_error_chico": 2047,
+   "errores_pseudoprimos_grandes": [
+    3215031751,
+    3825123056546413051,
+    318665857834031151167461,
+    3317044064679887385961981
+   ],
+   "veredicto": "KILLED"
+  },
+  "MB_12_primeras": {
+   "errores_n_menor_1e5": 0,
+   "primer_error_chico": null,
+   "errores_pseudoprimos_grandes": [
+    318665857834031151167461,
+    3317044064679887385961981
+   ],
+   "veredicto": "KILLED"
+  },
+  "MC_13_primeras": {
+   "errores_n_menor_1e5": 0,
+   "primer_error_chico": null,
+   "errores_pseudoprimos_grandes": [
+    3317044064679887385961981
+   ],
+   "veredicto": "KILLED"
+  },
+  "MD_4_primeras": {
+   "errores_n_menor_1e5": 0,
+   "primer_error_chico": null,
+   "errores_pseudoprimos_grandes": [
+    3215031751,
+    3825123056546413051,
+    318665857834031151167461,
+    3317044064679887385961981
+   ],
+   "veredicto": "KILLED"
+  },
+  "ME_fermat_base2": {
+   "errores_n_menor_1e5": 78,
+   "primer_error_chico": 341,
+   "errores_pseudoprimos_grandes": [
+    3215031751,
+    3825123056546413051,
+    318665857834031151167461,
+    3317044064679887385961981
+   ],
+   "veredicto": "KILLED"
+  },
+  "MF_sin_bucle": {
+   "errores_n_menor_1e5": 4783,
+   "primer_error_chico": 5,
+   "errores_pseudoprimos_grandes": [],
+   "veredicto": "KILLED"
+  },
+  "MG_ln2": {
+   "errores_n_menor_1e5": 0,
+   "primer_error_chico": null,
+   "errores_pseudoprimos_grandes": [],
+   "veredicto": "PASS"
+  },
+  "MH_ln": {
+   "errores_n_menor_1e5": 0,
+   "primer_error_chico": null,
+   "errores_pseudoprimos_grandes": [],
+   "veredicto": "PASS"
+  },
+  "MI_14_primeras": {
+   "errores_n_menor_1e5": 0,
+   "primer_error_chico": null,
+   "errores_pseudoprimos_grandes": [],
+   "veredicto": "PASS"
+  }
+ },
+ "duracion_s": 3.5
+}
