@@ -1,0 +1,44 @@
+{
+ "id": "TC001-flint",
+ "prereg": {
+  "ruta": "prereg/TC001-enunciado-lean.md",
+  "commit": "936cac32319e983a02d23cd1794c499294e27bf1"
+ },
+ "repo": {
+  "commit": "c735276838051cc801055806599b80892d1e9d16",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "nice",
+  "-n",
+  "10",
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC001/certificado_hardyz.py",
+  "--tabla",
+  "evidence/A/zeros1.gz",
+  "--json",
+  "evidence/TC001/TC001-flint.json"
+ ],
+ "entradas": {
+  "experiments/TC001/certificado_hardyz.py": "e9aafae59ba7b78b69a8e014bc5c5ffa6c088cb39ff35caa332afbddf21c82f2",
+  "evidence/A/zeros1.gz": "0d17d50f8b2a8bd128219ea03c8bce55d7d947ec8f27d7f56f30973c2e91bad0"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:31:44+00:00",
+ "duracion_s": 0.06,
+ "fin_utc": "2026-11-25T07:31:44+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC001-flint.out": "c7b1288e45412210a2352d910e3805abba526ef0f4f9086f87969d3f7278b64e",
+  "TC001-flint.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC001/TC001-flint.json": "4e3ba8e9f1d48189aa5f4e1118f24d39aeb91953b101a2e37754095aced5480b"
+ },
+ "resultados_faltantes": []
+}
