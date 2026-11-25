@@ -1,0 +1,170 @@
+{
+ "prueba": "R0",
+ "prereg": "prereg/R0-revision-plan-externo.md",
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "precision_bits": 128
+ },
+ "script_sha256": "1e1c4caf98a4403a4f47596ce09b2663a123d30d0d2fe8c090681b5d4f301b9b",
+ "entradas": {
+  "evidence/A/zeros1.gz": "0d17d50f8b2a8bd128219ea03c8bce55d7d947ec8f27d7f56f30973c2e91bad0",
+  "plan-externo/v1.0/riemann_hypothesis_test_suite.md": "77622e2c1ce9badedcc7b67b183ab86e01942443eff4e68e8efef61e822c395c",
+  "plan-externo/v1.0/generar_plan.salida.txt": "7a7497dc35abeff5aebebc91aae9fb72e181a5fab50a950ad9ed4b9087625ee5"
+ },
+ "H1": {
+  "gamma_6709": "[7005.062866174920581380344 +/- 2.17e-22]",
+  "gamma_6710": "[7005.100564672646721568720 +/- 4.32e-22]",
+  "separacion": "[0.03769849772614018837664839 +/- 6.76e-28]",
+  "separacion_cotas": [
+   0.03769849772614019,
+   0.03769849772614019
+  ],
+  "prediccion_separacion_0.03_a_0.05": true,
+  "distancia_a_7005.0628_max": 6.617492058138034e-05,
+  "prediccion_altura_a_menos_de_0.0005": true,
+  "veredicto_dato_del_plan": "defecto del plan",
+  "factor_plan_vs_medido": 209.43609847855657,
+  "C4_odlyzko": {
+   "6709": {
+    "odlyzko": "7005.062866175",
+    "flint": "[7005.062866174920581380344 +/- 2.17e-22]",
+    "diferencia_max": 7.941861965621641e-11,
+    "limite": 3e-09,
+    "dentro": true
+   },
+   "6710": {
+    "odlyzko": "7005.100564674",
+    "flint": "[7005.100564672646721568720 +/- 4.32e-22]",
+    "diferencia_max": 1.3532784312795681e-09,
+    "limite": 3e-09,
+    "dentro": true
+   }
+  },
+  "segundos": 0.02
+ },
+ "C1": {
+  "sintetico_0.00018": "plan correcto",
+  "sintetico_0.0379": "defecto del plan",
+  "responde": true
+ },
+ "H2": {
+  "gamma_1000000": "[600269.6770124449555212339 +/- 1.43e-20]",
+  "prediccion_rango_600269.676_a_600269.678": true,
+  "N_en_600269.677": "999999.0000",
+  "N_exacto": true,
+  "N_valor": 999999,
+  "prediccion_N_999999": true,
+  "gamma_menos_limite_del_plan": "[1.244495552e-5 +/- 1.24e-15]",
+  "cero_un_millon_dentro_del_intervalo_del_plan": false,
+  "segundos": 0.02
+ },
+ "H3": {
+  "e_gamma": "[1.78107241799019798523650410311 +/- 2.83e-30]",
+  "puntos": {
+   "5039": {
+    "sigma": 5040,
+    "veredicto": "cumple",
+    "sigma_menos_lado_derecho": "[-14193.0357532 +/- 2.44e-8]"
+   },
+   "5040": {
+    "sigma": 19344,
+    "veredicto": "falla",
+    "sigma_menos_lado_derecho": "[106.938468336 +/- 3.03e-10]"
+   },
+   "5041": {
+    "sigma": 5113,
+    "veredicto": "cumple",
+    "sigma_menos_lado_derecho": "[-14128.0873467 +/- 4.18e-8]"
+   },
+   "100000000": {
+    "sigma": 249511591,
+    "veredicto": "cumple",
+    "sigma_menos_lado_derecho": "[-269399224.865 +/- 9.76e-5]"
+   }
+  },
+  "prediccion_5040_falla_por_mas_de_50": true,
+  "margen_5040_cota_inferior": 106.93846833630214,
+  "prediccion_5039_5041_1e8_cumplen": true,
+  "fallos_2_a_5040": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   12,
+   16,
+   18,
+   20,
+   24,
+   30,
+   36,
+   48,
+   60,
+   72,
+   84,
+   120,
+   180,
+   240,
+   360,
+   720,
+   840,
+   2520,
+   5040
+  ],
+  "cantidad_fallos": 27,
+  "indeterminados": [],
+  "igual_a_mathworld": true,
+  "solo_en_mathworld": [],
+  "solo_medidos": [],
+  "observacion_no_registrada_5041_a_100000_no_cumple": [],
+  "C3": {
+   "constante_1.70_fallos_5041_a_100000": 12,
+   "primeros": [
+    7560,
+    10080,
+    12600,
+    15120,
+    20160,
+    25200,
+    27720,
+    30240,
+    32760,
+    55440
+   ],
+   "constante_2.0_en_5040": "cumple",
+   "responde": true
+  },
+  "segundos": 0.37
+ },
+ "H4": {
+  "ceros": 1000,
+  "parte_real_exacta_1_2": 1000,
+  "prediccion_todas_exactas": true,
+  "radio_maximo_parte_imaginaria": 6.018533957279755e-36,
+  "primero": "0.50000000000000000000 + [14.134725141734693790 +/- 4.58e-19]j",
+  "ultimo": "0.50000000000000000000 + [1419.4224809459956865 +/- 3.41e-17]j",
+  "segundos": 2.58
+ },
+ "C2": {
+  "sintetica_0.5_mas_menos_2^-128": "no exacta",
+  "sintetica_0.5_exacta": "exacta",
+  "responde": true
+ },
+ "observacion_script_del_plan": {
+  "impreso": 16249,
+  "bytes_reales": 16273,
+  "coinciden": false
+ },
+ "controles": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true
+ }
+}
