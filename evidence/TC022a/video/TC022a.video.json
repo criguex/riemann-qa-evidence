@@ -1,0 +1,25 @@
+{
+ "cast": {
+  "ruta": "evidence/TC022a/video/TC022a.cast",
+  "sha256": "81ce82b8a1012a71393931bdc7545fb5b20873b71533ae7487f75430a4df34e8",
+  "version": 2,
+  "ancho": 150,
+  "alto": 42,
+  "titulo": "TC022a en la Mac mini (corrida registrada)"
+ },
+ "duracion_real_s": 4146.0,
+ "eventos": 11706,
+ "velocidad": 1.0,
+ "pausa_max_s": 0.005,
+ "fps_cap": 10,
+ "ultimo_cuadro_s": 8.0,
+ "aviso": "Velocidad 1×, pausas recortadas a 0,005 s y 10 cuadros por segundo: la hora de build de B (≈8 700 líneas) se ve en unos 40 s. No muestra el tiempo real. Sin GIF: con estas opciones pesaba 28 MB (y 320 MB con las de tools/video_cast.py).",
+ "comando": [
+  "agg --speed 1 --idle-time-limit 0.005 --fps-cap 10 --last-frame-duration 8 --font-size 12 --theme monokai TC022a.cast a.gif",
+  "ffmpeg -i a.gif -movflags +faststart -pix_fmt yuv420p -c:v libx264 -crf 30 -vf fps=10,scale=trunc(iw/2)*2:trunc(ih/2)*2 TC022a.mp4"
+ ],
+ "agg": "agg 1.9.0",
+ "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "mp4": "78f027c05c3d7520bc5f2ee1c371501f86b15b9692f20549baa95f1be6846b5b",
+ "duracion_video_s": 49.4
+}

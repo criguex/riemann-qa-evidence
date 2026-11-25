@@ -1,0 +1,6 @@
+=== TC022a 2026-11-25T22:06:04Z hilos=auto
+/dev/disk3s5   482797652 423762884  33881144    93% 3450043 338811440    1%   /System/Volumes/Data
+{"id": "TC022a", "codigo_salida": 0, "duracion_s": 4146.04}
+=== TC022a exit 0 2026-11-25T23:15:10Z
+/dev/disk3s5   482797652 425424220  32219808    93% 3757665 322198080    1%   /System/Volumes/Data
+FIN

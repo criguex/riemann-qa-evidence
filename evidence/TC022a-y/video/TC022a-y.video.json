@@ -1,0 +1,20 @@
+{
+ "cast": {
+  "ruta": "evidence/TC022a-y/video/TC022a-y.cast",
+  "sha256": "41fb68859b10e620787114c6ad7d5bc2feeb55a5195823e64e502d7dcf56c8ea",
+  "version": 2,
+  "ancho": 150,
+  "alto": 42,
+  "titulo": "TC022a-y en la Mac mini (exploratoria de hilos)"
+ },
+ "duracion_real_s": 301.8,
+ "eventos": 133,
+ "velocidad": 1.0,
+ "pausa_max_s": 1.5,
+ "ultimo_cuadro_s": 8.0,
+ "aviso": "Velocidad 1×, pausas recortadas a 1.5 s (las esperas del build se ven cortas) y último cuadro fijo 8 s: no muestra el tiempo real.",
+ "agg": "agg 1.9.0",
+ "gif": "cf55e70ae7c2446547cf699be86542b8ff8f1434eb4200cb7a22e71cdb22a1d1",
+ "mp4": "fef4522935f47a53836e1e278c9ed13ae0061bbce38951036052f6ce007e3678",
+ "duracion_video_s": 90.7
+}

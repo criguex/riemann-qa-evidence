@@ -1,0 +1,20 @@
+{
+ "cast": {
+  "ruta": "evidence/TC022a-x-b/video/TC022a-x-b.cast",
+  "sha256": "ae97d93081b4ba78c3fe6b4af0f63a8275c01a9d9fe2d172e57805d7c58f211d",
+  "version": 2,
+  "ancho": 150,
+  "alto": 42,
+  "titulo": "TC022a-x-b en la Mac mini (exploratoria, repetición)"
+ },
+ "duracion_real_s": 231.7,
+ "eventos": 76,
+ "velocidad": 1.0,
+ "pausa_max_s": 1.5,
+ "ultimo_cuadro_s": 8.0,
+ "aviso": "Velocidad 1×, pausas recortadas a 1.5 s (las esperas del build se ven cortas) y último cuadro fijo 8 s: no muestra el tiempo real.",
+ "agg": "agg 1.9.0",
+ "gif": "0fd809dc117760f0b71b3eab1e2fe0d200d11dac3fce62b265003b0660843a5f",
+ "mp4": "f7019cd851ed78f5f138a7ef30763b97bf3fca6c0031a54198ffb21b7fc782b2",
+ "duracion_video_s": 75.6
+}
