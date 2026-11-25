@@ -29,7 +29,7 @@ El 25-nov se ejecutó el [plan externo v1.0](plan-externo/v1.0/riemann_hypothesi
 | [B](experiments/B/RESULTADOS.md) | ¿Cuánto error tiene la tabla? (coma flotante) | **Inválida**: falló su control, por un error de diseño nuestro |
 | [B2](experiments/B2/RESULTADOS.md) | Lo mismo, con decimales exactos | Válida: sin sesgo; en el 23 % de los ceros el error supera al redondeo |
 | [C](experiments/C/RESULTADOS.md) | ¿Los guardianes detectan errores sembrados en un contador de ceros? | 4 de 5 mutantes muertos; el sobreviviente es equivalente, como se predijo |
-| [R0](experiments/R0/RESULTADOS.md) | ¿Son correctas las cifras del plan externo v1.0? | 3 de 4 están mal o mal planteadas; el plan tiene 17 defectos ([revisión](plan-externo/v1.0/REVISION.md)) |
+| [R0](experiments/R0/RESULTADOS.md) | ¿Son correctas las cifras del plan externo v1.0? | 3 de 4 están mal o mal planteadas; el plan tiene 17 defectos según la revisión, más DEF-18, hallado en TC002 ([revisión](plan-externo/v1.0/REVISION.md)) |
 | [TC001](experiments/TC001/RESULTADOS.md) | ¿El enunciado del plan y la frase de Clay son la RH de Mathlib? | Sí, probado en Lean con solo los axiomas estándar; quitar «no trivial» da un enunciado falso; la recta movida se refuta con un cambio de signo que certifica FLINT |
 | [TC002](experiments/TC002/RESULTADOS.md) | ¿Se cumplen las fronteras (ceros triviales, polo, Re s = 0 y Re s = 1)? | Sí, demostradas en Lean; σ(5040) = 19 344 sin `native_decide`; 3 de 3 mutantes muertos |
 | [TC003](experiments/TC003/RESULTADOS.md) y [TC003C](experiments/TC003C/RESULTADOS.md) | ¿El millón de ceros de FLINT coincide con la tabla `zeros6` de Odlyzko? | Sí: los ceros 1 a 10⁶, 0 fallos (máximo 3,03·10⁻⁹); N(600 269,677) = 999 999 confirma DEF-09 |

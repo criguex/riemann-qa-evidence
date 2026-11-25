@@ -193,7 +193,8 @@
    "pruebas": [
     "TC011-datos",
     "TC011-lean",
-    "G1"
+    "G1",
+    "G2"
    ]
   },
   {
@@ -298,6 +299,11 @@
    "titulo": "Guardián de recibos: lo no versionado por diseño da aviso; scripts con su versión en git",
    "estado_manual": "con resultados",
    "veredicto": "Válida. Cambio del chequeo 2 de verificar.py decidido por Cristian (opción A). 9 de 9 casos coinciden con lo registrado: C0 (con git) 6 de 6 OK; C1 (sin git) FALLA solo en los 4 recibos de TC009; M1, M2, M3, M5, M6 y M7 KILLED; M4 (script cambiado con su versión en git) SURVIVED en el chequeo 2 por diseño y KILLED en el total por Merkle. C2 árbol real intacto; C3 el lector de .gitignore coincide con git check-ignore en 324 rutas."
+  },
+  "G2": {
+   "titulo": "Guardián: listas de hashes ajenas (chequeo 1) y corridas fallidas con repetición declarada (chequeo 2)",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida en G2-c (G2 se cayó en T5 y G2-b dio C2 falso; las dos quedan registradas como repetidas). Cambio aprobado por Cristian. 7 de 7 casos coinciden: C0 6 de 6 OK con 16 avisos de listas ajenas y 1 de corrida repetida; T1 a T6 hacen fallar los chequeos predichos; C2 árbol real intacto. Con esto verificar.py da 6 de 6."
   }
  },
  "previas": {
