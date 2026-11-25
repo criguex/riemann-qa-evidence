@@ -86,6 +86,13 @@
     "scroll_horizontal_px": 0,
     "captura": "site/capturas/index-390-oscuro.png",
     "ok": true
+   },
+   "artefacto-390-ingles": {
+    "errores_de_consola": [],
+    "lang": "en",
+    "titulo": "Riemann for kids",
+    "scroll_horizontal_px": 0,
+    "ok": true
    }
   },
   "primos": {
@@ -163,6 +170,13 @@
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
     "captura": "site/capturas/primos-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-390-ingles": {
+    "errores_de_consola": [],
+    "lang": "en",
+    "titulo": "Prime number sieve",
+    "scroll_horizontal_px": 0,
     "ok": true
    }
   },
@@ -254,6 +268,13 @@
     "scroll_horizontal_px": 0,
     "captura": "site/capturas/musica-390-oscuro.png",
     "ok": true
+   },
+   "artefacto-390-ingles": {
+    "errores_de_consola": [],
+    "lang": "en",
+    "titulo": "Music of the primes",
+    "scroll_horizontal_px": 0,
+    "ok": true
    }
   },
   "paisaje": {
@@ -263,7 +284,7 @@
     "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [
-     "[.WebGL-0x6b4003c4400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+     "[.WebGL-0x24bc00391c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     ],
     "peticiones_fallidas": [],
     "hosts_externos_no_permitidos": [],
@@ -279,7 +300,7 @@
     "captura": "site/capturas/paisaje-390.png",
     "interaccion": {
      "ok": true,
-     "detalle": "lienzo 142885 bytes; giro 0.22→-0.86; teclado -0.74; visita zoom 0.3; 6 etiquetas de pozos visibles"
+     "detalle": "lienzo 142936 bytes; giro 0.22→-0.86; teclado -0.74; visita zoom 0.3; 6 etiquetas de pozos visibles"
     }
    },
    "artefacto-1280": {
@@ -345,6 +366,13 @@
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
     "captura": "site/capturas/paisaje-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-390-ingles": {
+    "errores_de_consola": [],
+    "lang": "en",
+    "titulo": "Zeta landscape 3D",
+    "scroll_horizontal_px": 0,
     "ok": true
    }
   },
@@ -436,6 +464,13 @@
     "scroll_horizontal_px": 0,
     "captura": "site/capturas/guardianes-390-oscuro.png",
     "ok": true
+   },
+   "artefacto-390-ingles": {
+    "errores_de_consola": [],
+    "lang": "en",
+    "titulo": "Guards that shout",
+    "scroll_horizontal_px": 0,
+    "ok": true
    }
   },
   "huella": {
@@ -522,6 +557,13 @@
     "scroll_horizontal_px": 0,
     "captura": "site/capturas/huella-390-oscuro.png",
     "ok": true
+   },
+   "artefacto-390-ingles": {
+    "errores_de_consola": [],
+    "lang": "en",
+    "titulo": "SHA-256 fingerprint",
+    "scroll_horizontal_px": 0,
+    "ok": true
    }
   },
   "candados": {
@@ -603,6 +645,13 @@
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
     "captura": "site/capturas/candados-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-390-ingles": {
+    "errores_de_consola": [],
+    "lang": "en",
+    "titulo": "Prime number locks",
+    "scroll_horizontal_px": 0,
     "ok": true
    }
   },
@@ -690,8 +739,20 @@
     "scroll_horizontal_px": 0,
     "captura": "site/capturas/demostrado-390-oscuro.png",
     "ok": true
+   },
+   "artefacto-390-ingles": {
+    "errores_de_consola": [],
+    "lang": "en",
+    "titulo": "Is it proven?",
+    "scroll_horizontal_px": 0,
+    "ok": true
    }
   }
+ },
+ "boton_de_idioma": {
+  "ida": "en",
+  "vuelta": "es",
+  "ok": true
  },
  "fallos": 0
 }

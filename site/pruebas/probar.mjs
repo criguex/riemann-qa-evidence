@@ -130,7 +130,7 @@ const resultado = { navegador: "chromium " + navegador.version(), playwright: re
 mkdirSync(SITE + "capturas", { recursive: true });
 let fallos = 0;
 
-async function abrir(pagina, ancho, modo, tema) {
+async function abrir(pagina, ancho, modo, tema, hash = "") {
   const ctx = await navegador.newContext({ viewport: { width: ancho, height: 900 }, deviceScaleFactor: 1, colorScheme: tema });
   const p = await ctx.newPage();
   const consola = [], errores = [], fallidas = [], externos = new Set();
@@ -139,10 +139,10 @@ async function abrir(pagina, ancho, modo, tema) {
   p.on("requestfailed", r => fallidas.push(r.url() + " " + (r.failure()?.errorText || "")));
   p.on("request", r => externos.add(new URL(r.url()).hostname));
   await p.route(CDN_THREE, r => r.fulfill({ body: THREE_LOCAL, contentType: "text/javascript" }));
-  await p.goto(`${BASE}/${modo}/${pagina}.html`, { waitUntil: "networkidle" });
+  await p.goto(`${BASE}/${modo}/${pagina}.html${hash}`, { waitUntil: "networkidle" });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForFunction(() => window.__listo === true || !document.querySelector("script:not([src])")?.textContent.includes("__listo"), null, { timeout: 20000 }).catch(() => {});
-  await p.waitForFunction(() => [...document.querySelectorAll(".huella-datos")].every(e => !e.textContent.startsWith("Revisando")), null, { timeout: 15000 }).catch(() => {});
+  await p.waitForFunction(() => [...document.querySelectorAll(".huella-datos")].every(e => !/^(Revisando|Checking)/.test(e.textContent)), null, { timeout: 15000 }).catch(() => {});
   await p.waitForTimeout(400);
   return { ctx, p, consola, errores, fallidas, externos };
 }
@@ -190,6 +190,32 @@ for (const pagina of PAGINAS) {
   r["artefacto-390-oscuro"] = { errores_de_consola: errores, scroll_horizontal_px: Math.max(0, desborde), captura: `site/capturas/${pagina}-390-oscuro.png`, ok: !errores.length && desborde <= 0 };
   if (!r["artefacto-390-oscuro"].ok) fallos++;
   console.log(`${r["artefacto-390-oscuro"].ok ? "OK  " : "FALLA"} ${pagina} artefacto 390px oscuro · errores ${errores.length}`);
+  await ctx.close();
+  // Inglés (#en), en teléfono: sin errores, sin scroll horizontal y con el idioma puesto
+  {
+    const { ctx, p, errores } = await abrir(pagina, 390, "artefacto", "light", "#en");
+    const en = await p.evaluate(() => ({ lang: document.documentElement.lang, boton: document.getElementById("cambiar-idioma")?.textContent, desborde: document.documentElement.scrollWidth - window.innerWidth, titulo: document.title, huellas: [...document.querySelectorAll(".huella-datos")].map(e => e.textContent.trim().slice(0, 16)) }));
+    if (pagina === "index") await p.screenshot({ path: `${SITE}capturas/${pagina}-390-ingles.png`, fullPage: true });
+    const ok = !errores.length && en.lang === "en" && en.boton === "Español" && en.desborde <= 0 && en.huellas.every(h => h.startsWith("✓ Data checked"));
+    r["artefacto-390-ingles"] = { errores_de_consola: errores, lang: en.lang, titulo: en.titulo, scroll_horizontal_px: Math.max(0, en.desborde), ok };
+    if (!ok) fallos++;
+    console.log(`${ok ? "OK  " : "FALLA"} ${pagina} artefacto 390px inglés · errores ${errores.length} · título «${en.titulo}»`);
+    await ctx.close();
+  }
+}
+// El botón de idioma cambia de verdad (y vuelve)
+{
+  const { ctx, p } = await abrir("index", 1280, "artefacto", "light");
+  await Promise.all([p.waitForNavigation({ waitUntil: "networkidle" }).catch(() => {}), p.click("#cambiar-idioma")]);
+  await p.waitForTimeout(300);
+  const ida = await p.evaluate(() => document.documentElement.lang);
+  await Promise.all([p.waitForNavigation({ waitUntil: "networkidle" }).catch(() => {}), p.click("#cambiar-idioma")]);
+  await p.waitForTimeout(300);
+  const vuelta = await p.evaluate(() => document.documentElement.lang);
+  const ok = ida === "en" && vuelta === "es";
+  resultado.boton_de_idioma = { ida, vuelta, ok };
+  if (!ok) fallos++;
+  console.log(`${ok ? "OK  " : "FALLA"} botón de idioma: es → ${ida} → ${vuelta}`);
   await ctx.close();
 }
 resultado.fallos = fallos;

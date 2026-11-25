@@ -3,6 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Estación 1: una criba de Eratóstenes que se toca, del 1 al 100, y la escalera de los primos π(x).">
+<meta name="titulo-en" content="Prime number sieve">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&amp;family=Baloo+2:wght@600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
@@ -78,6 +79,9 @@ p { margin: 0; overflow-wrap: break-word; }
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
 .barra a { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 .barra a:hover { text-decoration: underline; }
+.barra .derecha { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.idioma { font: 700 0.95rem/1 var(--f-texto); min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--tinta); background: var(--ficha); color: var(--tinta); cursor: pointer; }
+.idioma:hover { background: var(--amarillo); color: var(--sobre-amarillo); }
 .estacion { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
 main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.6rem; padding-bottom: 2.5rem; }
 .heroe { display: grid; gap: 0.9rem; padding-top: 0.6rem; }
@@ -96,8 +100,8 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-w
 }
 .boton:hover { filter: brightness(1.04); }
 .boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
-.boton[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
 .boton.secundario { background: var(--ficha); color: var(--tinta); }
+.boton[aria-pressed="true"], .boton.secundario[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
 .boton:disabled { opacity: 0.45; cursor: not-allowed; }
 .chip { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.1em 0.7em; border-radius: 999px; border: 2px solid currentColor; font-size: 0.92rem; font-weight: 700; white-space: nowrap; }
 .chip.atrapada { color: var(--verde); }
@@ -168,94 +172,123 @@ svg text { font-family: var(--f-texto); }
 .control-x label { font-weight: 700; }
 input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--tinta); }
 </style>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
+<a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
 <header class="barra envoltura">
-  <a href="index.html">← Mapa</a>
-  <span class="estacion">Estación 1 de 7</span>
+  <a href="index.html" data-en="← Map">← Mapa</a>
+  <span class="derecha"><span class="estacion" data-en="Station 1 of 7">Estación 1 de 7</span><button class="idioma" id="cambiar-idioma" type="button" lang="en">English</button></span>
 </header>
 <main id="contenido" class="envoltura">
   <section class="heroe">
-    <h1>Los números primos</h1>
-    <p class="entrada">Un número es <strong>primo</strong> si solo se puede repartir en grupos iguales de dos maneras: todo junto, o de uno en uno.</p>
+    <h1 data-en="Prime numbers">Los números primos</h1>
+    <p class="entrada" data-en="A number is <strong>prime</strong> if it can be shared into equal groups in only two ways: all together, or one by one.">Un número es <strong>primo</strong> si solo se puede repartir en grupos iguales de dos maneras: todo junto, o de uno en uno.</p>
   </section>
 
-  <section class="ejemplos" aria-label="Dos ejemplos">
+  <section class="ejemplos" aria-label="Dos ejemplos" data-en-aria-label="Two examples">
     <div class="ejemplo">
-      <h3><span class="chip atrapada">✓ primo</span> El 7</h3>
-      <svg viewBox="0 0 330 50" role="img" aria-label="Siete caramelos en una sola fila"><g id="siete"></g></svg>
-      <p>Con 7 caramelos solo puedes hacer una fila de 7. No hay otra forma de repartirlos en filas iguales.</p>
+      <h3 data-en="<span class='chip atrapada'>✓ prime</span> The 7"><span class="chip atrapada">✓ primo</span> El 7</h3>
+      <svg viewBox="0 0 330 50" role="img" aria-label="Siete caramelos en una sola fila" data-en-aria-label="Seven candies in a single row"><g id="siete"></g></svg>
+      <p data-en="With 7 candies you can only make one row of 7. There is no other way to share them into equal rows.">Con 7 caramelos solo puedes hacer una fila de 7. No hay otra forma de repartirlos en filas iguales.</p>
     </div>
     <div class="ejemplo">
-      <h3><span class="chip pendiente">✗ no es primo</span> El 6</h3>
-      <svg viewBox="0 0 330 92" role="img" aria-label="Seis caramelos en dos filas de tres"><g id="seis"></g></svg>
-      <p>Con 6 caramelos puedes hacer 2 filas de 3. Por eso 6&nbsp;=&nbsp;2&nbsp;×&nbsp;3 no es primo.</p>
+      <h3 data-en="<span class='chip pendiente'>✗ not prime</span> The 6"><span class="chip pendiente">✗ no es primo</span> El 6</h3>
+      <svg viewBox="0 0 330 92" role="img" aria-label="Seis caramelos en dos filas de tres" data-en-aria-label="Six candies in two rows of three"><g id="seis"></g></svg>
+      <p data-en="With 6 candies you can make 2 rows of 3. That is why 6&nbsp;=&nbsp;2&nbsp;×&nbsp;3 is not prime.">Con 6 caramelos puedes hacer 2 filas de 3. Por eso 6&nbsp;=&nbsp;2&nbsp;×&nbsp;3 no es primo.</p>
     </div>
   </section>
 
   <section class="ficha" aria-labelledby="t-criba">
-    <h2 id="t-criba">La criba: encuentra los primos tachando</h2>
-    <p class="lectura">Un sabio griego, Eratóstenes, inventó este truco. Una criba es como un colador: los números que no son primos se quedan atrapados.</p>
+    <h2 id="t-criba" data-en="The sieve: find the primes by crossing out">La criba: encuentra los primos tachando</h2>
+    <p class="lectura" data-en="A Greek sage, Eratosthenes, invented this trick. A sieve is like a strainer: the numbers that are not prime get caught.">Un sabio griego, Eratóstenes, inventó este truco. Una criba es como un colador: los números que no son primos se quedan atrapados.</p>
     <ol class="pasos">
-      <li>El 1 no cuenta: no es primo.</li>
-      <li>Busca el primer número sin tachar. ¡Es primo!</li>
-      <li>Tacha todos sus múltiplos: el doble, el triple…</li>
-      <li>Repite hasta que no quede nada por tachar.</li>
+      <li data-en="1 does not count: it is not prime.">El 1 no cuenta: no es primo.</li>
+      <li data-en="Find the first number that is not crossed out. It is prime!">Busca el primer número sin tachar. ¡Es primo!</li>
+      <li data-en="Cross out all its multiples: double, triple…">Tacha todos sus múltiplos: el doble, el triple…</li>
+      <li data-en="Repeat until there is nothing left to cross out.">Repite hasta que no quede nada por tachar.</li>
     </ol>
     <div class="botones">
-      <button class="boton" id="paso" type="button">Siguiente paso</button>
-      <button class="boton secundario" id="todo" type="button">Hacer todo</button>
-      <button class="boton secundario" id="reiniciar" type="button">Empezar de nuevo</button>
+      <button class="boton" id="paso" type="button" data-en="Next step">Siguiente paso</button>
+      <button class="boton secundario" id="todo" type="button" data-en="Do it all">Hacer todo</button>
+      <button class="boton secundario" id="reiniciar" type="button" data-en="Start over">Empezar de nuevo</button>
     </div>
     <p class="vivo" id="estado-criba" aria-live="polite"><strong>Toca «Siguiente paso» para empezar.</strong></p>
-    <div class="criba" id="criba" role="group" aria-label="Los números del 1 al 100. Usa las flechas para moverte."></div>
-    <div class="leyenda" aria-hidden="true"><span><i class="muestra p"></i> primo</span><span><i class="muestra t"></i> tachado</span></div>
-    <p class="vivo" id="info-numero" aria-live="polite">Toca un número para saber de qué está hecho.</p>
+    <div class="criba" id="criba" role="group" aria-label="Los números del 1 al 100. Usa las flechas para moverte." data-en-aria-label="The numbers from 1 to 100. Use the arrow keys to move."></div>
+    <div class="leyenda" aria-hidden="true"><span data-en="<i class='muestra p'></i> prime"><i class="muestra p"></i> primo</span><span data-en="<i class='muestra t'></i> crossed out"><i class="muestra t"></i> tachado</span></div>
+    <p class="vivo" id="info-numero" aria-live="polite" data-en="Tap a number to find out what it is made of.">Toca un número para saber de qué está hecho.</p>
   </section>
 
   <section class="ficha" aria-labelledby="t-escalera">
-    <h2 id="t-escalera">La escalera de los primos</h2>
-    <p class="lectura">Camina por los números de izquierda a derecha. Cada vez que pasas por un primo, subes un escalón. Los matemáticos llaman a esta escalera <strong>π(x)</strong>, «pi de x»: cuántos primos hay hasta x.</p>
+    <h2 id="t-escalera" data-en="The prime staircase">La escalera de los primos</h2>
+    <p class="lectura" data-en="Walk along the numbers from left to right. Each time you pass a prime, you climb one step. Mathematicians call this staircase <strong>π(x)</strong>, «pi of x»: how many primes there are up to x.">Camina por los números de izquierda a derecha. Cada vez que pasas por un primo, subes un escalón. Los matemáticos llaman a esta escalera <strong>π(x)</strong>, «pi de x»: cuántos primos hay hasta x.</p>
     <svg id="escalera" class="grafica" role="img" aria-labelledby="t-escalera lectura-escalera"></svg>
     <div class="control-x">
-      <label for="x-escalera">Mueve x: <output id="x-valor" for="x-escalera" class="num">30</output></label>
+      <label for="x-escalera"><span data-en="Move x:">Mueve x:</span> <output id="x-valor" for="x-escalera" class="num">30</output></label>
       <input type="range" id="x-escalera" min="1" max="100" value="30">
     </div>
     <p class="vivo" id="lectura-escalera" aria-live="polite"></p>
-    <p class="lectura">Mira bien: al principio los escalones están juntos y después se separan. Los primos se van volviendo más escasos, pero nunca se acaban.</p>
+    <p class="lectura" data-en="Look closely: at first the steps are close together, and later they spread out. Primes become rarer, but they never run out.">Mira bien: al principio los escalones están juntos y después se separan. Los primos se van volviendo más escasos, pero nunca se acaban.</p>
     <details>
-      <summary>Ver la escalera como tabla</summary>
-      <div class="tabla-envoltura"><table class="datos" id="tabla-escalera"><thead><tr><th scope="col">Hasta x</th><th scope="col" class="n">Primos π(x)</th></tr></thead><tbody></tbody></table></div>
+      <summary data-en="See the staircase as a table">Ver la escalera como tabla</summary>
+      <div class="tabla-envoltura"><table class="datos" id="tabla-escalera"><thead><tr><th scope="col" data-en="Up to x">Hasta x</th><th scope="col" class="n" data-en="Primes π(x)">Primos π(x)</th></tr></thead><tbody></tbody></table></div>
     </details>
   </section>
 
-  <section class="ojo" aria-label="Lo que sigue">
-    <strong>¿Y Riemann?</strong>
-    <p>Riemann descubrió que esta escalera se puede dibujar sumando ondas. Cada onda sale de un número misterioso: un <strong>cero</strong>. Lo ves en la estación 2.</p>
+  <section class="ojo" aria-label="Lo que sigue" data-en-aria-label="What comes next">
+    <strong data-en="And Riemann?">¿Y Riemann?</strong>
+    <p data-en="Riemann discovered that this staircase can be drawn by adding up waves. Each wave comes from a mysterious number: a <strong>zero</strong>. You will see it in station 2.">Riemann descubrió que esta escalera se puede dibujar sumando ondas. Cada onda sale de un número misterioso: un <strong>cero</strong>. Lo ves en la estación 2.</p>
   </section>
 </main>
 <footer class="pie envoltura">
   <nav aria-label="Estaciones">
-  <a href="index.html">← Portada</a>
-  <a href="musica.html">La música de los primos →</a>
+  <a href="index.html" data-en="← Home">← Portada</a>
+  <a href="musica.html" data-en="The music of the primes →">La música de los primos →</a>
 </nav>
 
-  <p><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No demuestra la hipótesis de Riemann ni dice si es verdadera: sigue abierta.</p>
-  <p class="nota">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA. Cada número de esta página sale de <span class="num">site/datos/</span> o de la evidencia del repositorio, y dice de dónde viene.</p>
+  <p data-en="<span class='ia'>Made with the help of an AI assistant (Claude), under the direction of Cristian Guerra.</span> It does not prove the Riemann hypothesis or say whether it is true: it is still open."><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No demuestra la hipótesis de Riemann ni dice si es verdadera: sigue abierta.</p>
+  <p class="nota" data-en="Part of <em>riemann-qa-evidence</em>, a QA audit. Every data point on this page comes from <span class='num'>site/datos/</span> or from the repository's evidence, and says where it comes from; the examples are computed right here.">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA. Cada dato de esta página sale de <span class="num">site/datos/</span> o de la evidencia del repositorio, y dice de dónde viene; los ejemplos se calculan aquí mismo.</p>
 </footer>
 
 <script>
 /* ===== Base común: igual en todas las páginas de site/ ===== */
 "use strict";
-document.documentElement.lang = "es";
-/* Números a la colombiana del repo: coma decimal y espacio fino cada tres cifras (desde 10 000). */
+/* Idioma: español por defecto; inglés con #en en la dirección o si el visitante lo eligió antes. */
+const IDIOMA = (() => {
+  try {
+    if (location.hash === "#en") return "en";
+    if (location.hash === "#es") return "es";
+    return localStorage.getItem("idioma") === "en" ? "en" : "es";
+  } catch (e) { return "es"; }
+})();
+const T = (es, en) => (IDIOMA === "en" ? en : es);
+document.documentElement.lang = IDIOMA;
+if (IDIOMA === "en") {
+  document.querySelectorAll("[data-en]").forEach(n => { n.innerHTML = n.dataset.en; });
+  document.querySelectorAll("[data-en-aria-label]").forEach(n => n.setAttribute("aria-label", n.dataset.enAriaLabel));
+  document.querySelectorAll('a[href$=".html"]').forEach(a => a.setAttribute("href", a.getAttribute("href") + "#en"));
+  const titulo = document.querySelector('meta[name="titulo-en"]');
+  if (titulo) document.title = titulo.content;
+}
+(function () {
+  const b = document.getElementById("cambiar-idioma");
+  if (!b) return;
+  b.textContent = T("English", "Español");
+  b.setAttribute("lang", T("en", "es"));
+  b.setAttribute("aria-label", T("Read in English", "Leer en español"));
+  b.addEventListener("click", () => {
+    const nuevo = T("en", "es");
+    try { localStorage.setItem("idioma", nuevo); } catch (e) {}
+    location.hash = nuevo;
+    location.reload();
+  });
+})();
+/* Números como en el repo: en español, coma decimal; en inglés, punto. Espacio fino cada tres cifras (desde 10 000). */
 function fmt(x, dec = 0) {
   const s = Math.abs(x).toFixed(dec);
   let [ent, frac] = s.split(".");
   if (ent.length > 4) ent = ent.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  return (x < 0 ? "−" : "") + ent + (frac ? "," + frac : "");
+  return (x < 0 ? "−" : "") + ent + (frac ? T(",", ".") + frac : "");
 }
-/* Un texto decimal del repo («14.134725142») escrito a la española. */
-function decimalEs(texto) { return String(texto).replace(".", ","); }
+/* Un texto decimal del repo («14.134725142») con el separador del idioma. */
+function decimalEs(texto) { return T(String(texto).replace(".", ","), String(texto)); }
 function hex(buffer) { return Array.from(new Uint8Array(buffer), b => b.toString(16).padStart(2, "0")).join(""); }
 let sumasPromesa = null;
 function sumas() {
@@ -265,7 +298,7 @@ function sumas() {
 /* Carga un archivo de datos y, en segundo plano, revisa su SHA-256 contra datos/SHA256SUMS.txt. */
 async function cargarDatos(nombre) {
   const r = await fetch("datos/" + nombre);
-  if (!r.ok) throw new Error("no pude abrir datos/" + nombre + " (" + r.status + ")");
+  if (!r.ok) throw new Error(T("no pude abrir datos/", "could not open datos/") + nombre + " (" + r.status + ")");
   const bytes = await r.arrayBuffer();
   revisarHuella(nombre, bytes);
   return JSON.parse(new TextDecoder("utf-8").decode(bytes));
@@ -280,19 +313,19 @@ async function revisarHuella(nombre, bytes) {
     caja.textContent = "";
     const marca = document.createElement("span");
     if (esperada === medida) {
-      marca.className = "ok"; marca.textContent = "✓ Datos revisados: ";
-      caja.append(marca, "la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.");
+      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
+      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
     } else {
-      marca.className = "mal"; marca.textContent = "⚠ Ojo: ";
-      caja.append(marca, esperada ? "la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt." : "no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".");
+      marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
+      caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
     }
   } catch (e) {
-    caja.textContent = "No pude calcular la huella de datos/" + nombre + " en este navegador.";
+    caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
   }
 }
 function avisarError(donde, e) {
   const el = document.getElementById(donde);
-  if (el) { el.hidden = false; el.textContent = "No pude cargar los datos: " + e.message + ". Si abriste el archivo directo desde el disco, sírvelo con un servidor (por ejemplo, python3 -m http.server en la carpeta site/)."; }
+  if (el) { el.hidden = false; el.textContent = T("No pude cargar los datos: " + e.message + ". Si abriste el archivo directo desde el disco, sírvelo con un servidor (por ejemplo, python3 -m http.server en la carpeta site/).", "The data could not be loaded: " + e.message + ". If you opened the file straight from disk, serve it with a web server (for example, python3 -m http.server in the site/ folder)."); }
 }
 const svgNS = "http://www.w3.org/2000/svg";
 function el(tag, attrs = {}, padre) {
@@ -332,9 +365,9 @@ function el(tag, attrs = {}, padre) {
   function etiqueta(n) {
     const b = celdas[n];
     let txt = String(n);
-    if (n === 1) txt += ": no es primo";
-    else if (marca[n] === "primo") txt += ": primo";
-    else if (marca[n] === "tachado") txt += ": tachado, es múltiplo de " + tachadoPor[n];
+    if (n === 1) txt += T(": no es primo", ": not prime");
+    else if (marca[n] === "primo") txt += T(": primo", ": prime");
+    else if (marca[n] === "tachado") txt += T(": tachado, es múltiplo de ", ": crossed out, it is a multiple of ") + tachadoPor[n];
     b.setAttribute("aria-label", txt);
   }
   function pintar(n, nuevo) {
@@ -349,7 +382,7 @@ function el(tag, attrs = {}, padre) {
     marca = new Array(N + 1).fill(""); tachadoPor = new Array(N + 1).fill(0); terminado = false;
     for (let n = 1; n <= N; n++) pintar(n, false);
     document.getElementById("paso").disabled = false; document.getElementById("todo").disabled = false;
-    estado.innerHTML = "<strong>Toca «Siguiente paso» para empezar.</strong>";
+    estado.innerHTML = T("<strong>Toca «Siguiente paso» para empezar.</strong>", "<strong>Tap «Next step» to start.</strong>");
   }
   function siguiente() {
     if (terminado) return false;
@@ -358,7 +391,7 @@ function el(tag, attrs = {}, padre) {
     if (p * p > N) {
       const quedan = [];
       for (let n = p; n <= N; n++) if (!marca[n]) { marca[n] = "primo"; pintar(n, true); quedan.push(n); }
-      estado.textContent = "Llegamos al " + p + ". Su primer múltiplo sin tachar sería " + p + " × " + p + " = " + p * p + ", y eso ya es más que " + N + ". Así que todos los que quedan son primos: " + quedan.length + " más.";
+      estado.textContent = T("Llegamos al " + p + ". Su primer múltiplo sin tachar sería " + p + " × " + p + " = " + p * p + ", y eso ya es más que " + N + ". Así que todos los que quedan son primos: " + quedan.length + " más.", "We reached " + p + ". Its first multiple not yet crossed out would be " + p + " × " + p + " = " + p * p + ", and that is already more than " + N + ". So all the numbers left are prime: " + quedan.length + " more.");
       terminar(true);
       return false;
     }
@@ -367,7 +400,7 @@ function el(tag, attrs = {}, padre) {
     for (let m = 2 * p; m <= N; m += p) if (!marca[m]) { marca[m] = "tachado"; tachadoPor[m] = p; nuevos.push(m); }
     const pausa = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 18;
     nuevos.forEach((m, i) => setTimeout(() => pintar(m, true), i * pausa));
-    estado.textContent = "El " + p + " es primo. Tachamos sus múltiplos que quedaban: " + (nuevos.length ? nuevos.slice(0, 6).join(", ") + (nuevos.length > 6 ? "… (" + nuevos.length + " en total)" : "") : "ninguno") + ".";
+    estado.textContent = T("El " + p + " es primo. Tachamos sus múltiplos que quedaban: ", p + " is prime. We cross out its remaining multiples: ") + (nuevos.length ? nuevos.slice(0, 6).join(", ") + (nuevos.length > 6 ? "… (" + nuevos.length + T(" en total)", " in total)") : "") : T("ninguno", "none")) + ".";
     return true;
   }
   function terminar(conMensaje) {
@@ -375,7 +408,7 @@ function el(tag, attrs = {}, padre) {
     document.getElementById("paso").disabled = true; document.getElementById("todo").disabled = true;
     const cuantos = marca.filter(m => m === "primo").length;
     if (!conMensaje) estado.textContent = "";
-    estado.append(" ¡Listo! Del 1 al " + N + " hay " + cuantos + " primos.");
+    estado.append(T(" ¡Listo! Del 1 al " + N + " hay " + cuantos + " primos.", " Done! From 1 to " + N + " there are " + cuantos + " primes."));
   }
   document.getElementById("paso").addEventListener("click", siguiente);
   document.getElementById("todo").addEventListener("click", () => { while (siguiente()) {} });
@@ -384,9 +417,9 @@ function el(tag, attrs = {}, padre) {
     const b = e.target.closest(".celda"); if (!b) return;
     const n = +b.dataset.n;
     celdas.forEach(c => c && c.classList.remove("elegido")); b.classList.add("elegido");
-    if (n === 1) info.textContent = "El 1 no es primo: solo se puede repartir de una manera.";
-    else if (esPrimo[n]) info.textContent = n + " es primo: solo se reparte todo junto o de uno en uno." + (marca[n] === "primo" ? "" : " (La criba todavía no llega hasta él.)");
-    else info.textContent = n + " = " + factores(n).join(" × ") + ". No es primo." + (marca[n] === "tachado" ? " Lo tachó el " + tachadoPor[n] + "." : "");
+    if (n === 1) info.textContent = T("El 1 no es primo: solo se puede repartir de una manera.", "1 is not prime: it can only be shared in one way.");
+    else if (esPrimo[n]) info.textContent = n + T(" es primo: solo se reparte todo junto o de uno en uno.", " is prime: it can only be shared all together or one by one.") + (marca[n] === "primo" ? "" : T(" (La criba todavía no llega hasta él.)", " (The sieve has not reached it yet.)"));
+    else info.textContent = n + " = " + factores(n).join(" × ") + T(". No es primo.", ". It is not prime.") + (marca[n] === "tachado" ? T(" Lo tachó el ", " It was crossed out by ") + tachadoPor[n] + "." : "");
   });
   criba.addEventListener("keydown", e => {
     const b = e.target.closest(".celda"); if (!b) return;
@@ -443,7 +476,7 @@ function el(tag, attrs = {}, padre) {
     svg.getElementById("punto").setAttribute("cx", geo.X(x)); svg.getElementById("punto").setAttribute("cy", geo.Y(c));
     salida.textContent = x;
     const lista = primos.filter(p => p <= x);
-    lectura.textContent = c === 0 ? "Hasta " + x + " no hay ningún primo todavía." : "Hasta " + x + " hay " + c + (c === 1 ? " primo: " : " primos: ") + (lista.length > 12 ? lista.slice(0, 6).join(", ") + " … " + lista.slice(-3).join(", ") : lista.join(", ")) + ".";
+    lectura.textContent = c === 0 ? T("Hasta " + x + " no hay ningún primo todavía.", "Up to " + x + " there are no primes yet.") : T("Hasta " + x + " hay " + c + (c === 1 ? " primo: " : " primos: "), "Up to " + x + " there " + (c === 1 ? "is 1 prime: " : "are " + c + " primes: ")) + (lista.length > 12 ? lista.slice(0, 6).join(", ") + " … " + lista.slice(-3).join(", ") : lista.join(", ")) + ".";
   }
   rango.addEventListener("input", () => mostrar(+rango.value));
   function desdePuntero(e) {
