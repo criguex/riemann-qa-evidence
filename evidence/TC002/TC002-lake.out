@@ -1,0 +1,32 @@
+⚠ [7490/7493] Built RH.Equiv.VonKoch_Robin (1.5s)
+warning: RH/Equiv/VonKoch_Robin.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Misc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Equiv/VonKoch_Robin.lean: imports `Mathlib.Tactic.NormNum.Prime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: RH/Equiv/VonKoch_Robin.lean:33:0: 'RH.sigma_5040' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7491/7493] Ran RH.Equiv.VonKoch_Robin:irArts
+warning: RH/Equiv/VonKoch_Robin.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Misc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Equiv/VonKoch_Robin.lean: imports `Mathlib.Tactic.NormNum.Prime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7492/7493] Built RH.Defs.Fronteras (2.7s)
+warning: RH/Defs/Fronteras.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Defs/Fronteras.lean: imports `Mathlib.NumberTheory.Harmonic.ZetaAsymp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Defs/Fronteras.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Defs/Fronteras.lean: imports `Mathlib.NumberTheory.LSeries.HurwitzZetaValues` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: RH/Defs/Fronteras.lean:132:0: 'RH.zeta_neg_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:133:0: 'RH.zeta_neg_cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:134:0: 'RH.zeta_neg_seis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:135:0: 'RH.zeta_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:136:0: 'RH.zeta_residuo_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:137:0: 'RH.zeta_uno_valor_basura' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:138:0: 'RH.zeta_uno_ne_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:139:0: 'RH.zeta_ne_cero_re_ge_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:140:0: 'RH.zeta_borde_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:141:0: 'RH.zeta_recta_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:142:0: 'RH.mutante_MT1_refutado' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:143:0: 'RH.zeta_neg_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:144:0: 'RH.mutante_MT2_refutado' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RH/Defs/Fronteras.lean:145:0: 'RH.mutante_MT3_refutado' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7493/7493] Ran RH.Defs.Fronteras:irArts
+warning: RH/Defs/Fronteras.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Defs/Fronteras.lean: imports `Mathlib.NumberTheory.Harmonic.ZetaAsymp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Defs/Fronteras.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RH/Defs/Fronteras.lean: imports `Mathlib.NumberTheory.LSeries.HurwitzZetaValues` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (7493 jobs).
