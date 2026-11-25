@@ -1,0 +1,72 @@
+{
+ "pasos": {
+  "cache": {
+   "codigo_salida": 0,
+   "duracion_s": 290.54,
+   "lineas": 334,
+   "lineas_error": 0,
+   "primeros_errores": []
+  },
+  "statements": {
+   "codigo_salida": 0,
+   "duracion_s": 9.09,
+   "lineas": 2,
+   "lineas_error": 0,
+   "primeros_errores": []
+  },
+  "build": {
+   "codigo_salida": 124,
+   "duracion_s": 1662.35,
+   "lineas": 35263,
+   "lineas_error": 0,
+   "primeros_errores": [],
+   "total_modulos_N": 10798,
+   "hechos": 10724,
+   "ritmo_modulos_por_min_ult20": 68.3541136733247,
+   "estimacion_restante_h": 0.0180432934764926,
+   "hechos_por_minuto_acumulado": [
+    8799,
+    8891,
+    8988,
+    9069,
+    9151,
+    9232,
+    9316,
+    9377,
+    9443,
+    9506,
+    9579,
+    9655,
+    9714,
+    9773,
+    9837,
+    9898,
+    9942,
+    10011,
+    10099,
+    10179,
+    10244,
+    10310,
+    10387,
+    10460,
+    10527,
+    10602,
+    10671,
+    10724
+   ]
+  }
+ },
+ "recursos": {
+  "muestras": 141,
+  "ram_usada_max_gb": 10.23919677734375,
+  "swap_max_gb": 1.9073486328125e-05,
+  "disco_crecio_gb": 20.842113494873047,
+  "rss_lean_max_gb": 83.34196853637695
+ },
+ "oom_kill_delta": 0,
+ "veredictos": {
+  "H1": "PASS",
+  "H2": "PASS",
+  "H3": "PASS"
+ }
+}

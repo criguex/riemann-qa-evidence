@@ -1,0 +1,22 @@
+{
+ "typescript": {
+  "ruta": "evidence/B0/build.typescript.gz",
+  "sha256": "98e5a3786534e7d5c9043ee990361b8842955f256d4bcecb8a78917f0a90b851"
+ },
+ "timing": {
+  "ruta": "evidence/B0/build.timing.gz",
+  "sha256": "8660e61ec4094ab741fbe45da635000fced1d0498326a2bb16c0f568054da5fe"
+ },
+ "duracion_real_s": 1661.4,
+ "eventos": 21437,
+ "bytes_usados": 2438837,
+ "bytes_texto": 2438905,
+ "velocidad": 60.0,
+ "pausa_max_s": 1.0,
+ "fps": 6,
+ "crf": 32,
+ "aviso": "Video acelerado 60× y con pausas recortadas a 1 s: no muestra el tiempo real.",
+ "cast": "8fa89542d06808138d0ce0b559b4b45bb2b753545f02061cac3dc557b44b5e15",
+ "gif": "fb5107db0b2bb135e6dabc3f76f7a9dc0718ffd6121d50a88dc1ae24ca6afcb0",
+ "mp4": "0d17eb63646e744360487189d410ba3232c34dab16cf54dea5c8615f65c75609"
+}

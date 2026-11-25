@@ -1,0 +1,54 @@
+{
+ "id": "B0",
+ "prereg": {
+  "ruta": "prereg/B0-piloto-build-alpoge-war.md",
+  "commit": "27749c28bb36eb218783af371626ce96e1f29e4c"
+ },
+ "repo": {
+  "commit": "b1332828ff31314c15fd3c852ea95eb9c68820db",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "bash",
+  "experiments/B0/piloto.sh",
+  "/home/nse/alpoge_piloto/arbol",
+  "/home/nse/alpoge_build",
+  "evidence/B0",
+  "1800"
+ ],
+ "entradas": {
+  "experiments/B0/piloto.sh": "dec1fd7555c9dae2352ad07584805ffca25afbfcd76105ce22a222fe6f5ae052",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f",
+  "experiments/B0/resumen.py": "bc9d06676d07b938407f5022a7520c2a1a683abff31271457782ef4c7c82d5d2"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-11-25T19:43:10+00:00",
+ "duracion_s": 2000.85,
+ "fin_utc": "2026-11-25T20:16:31+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "B0.out": "7f16ea85ecace583c1ffd718680f9a0a8d824646e72cc736eb7cd68a1f58d691",
+  "B0.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/B0/resumen.json": "0a2583ce58c7b9ee979eb4e89596d8f6717dcce066f5ed542781fcd1e75c9f0f",
+  "evidence/B0/recursos.csv": "809ebfb09ead681db98e76b15a2f92cd8c1ff3ce75aba6068dc81c45af60cfcf",
+  "evidence/B0/entorno.txt": "84cf9c751317cb575a26ebd2ab210573c698f62514a562a88c3b300caec9ff05",
+  "evidence/B0/oom.txt": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262",
+  "evidence/B0/lake_du.txt": "417a79ae0024ea68121497bb70da4be586aefee3b1f4d9f62b41f61a11255083",
+  "evidence/B0/cache.tsv.gz": "ffcc4504478b21dd1a7f2dbbf094a3e88c24e6acbf295d091915eb838023c409",
+  "evidence/B0/statements.tsv.gz": "0b09c9be7016a8e052cb5f1038b2dff29ddda521b955882036682f5d48315b3f",
+  "evidence/B0/build.tsv.gz": "27b7f3e06c60adc528f22d16ee81014b8664db1123b5e08a04aab99495e5443e",
+  "evidence/B0/cache.typescript.gz": "5b488fe7945a241c82bc43d9d62bf29d8a5082ac4dd261c3adb43317daaac2ff",
+  "evidence/B0/statements.typescript.gz": "3d21031b5079a6eed519f2b08853a906f94d17d888a6d631543b8b4909828c31",
+  "evidence/B0/build.typescript.gz": "98e5a3786534e7d5c9043ee990361b8842955f256d4bcecb8a78917f0a90b851",
+  "evidence/B0/cache.timing.gz": "4a041aef68f40a8d92c5b1a3586d7485ca7852865ce95f30d9b52216b97dda3f",
+  "evidence/B0/statements.timing.gz": "d9f6e527e1d6e85202eb4fe03dd6df533b07ae928404686f62cb2b6cf26731e6",
+  "evidence/B0/build.timing.gz": "8660e61ec4094ab741fbe45da635000fced1d0498326a2bb16c0f568054da5fe"
+ },
+ "resultados_faltantes": []
+}
