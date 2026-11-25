@@ -1,0 +1,110 @@
+{
+ "motor_sha256": "9e4714bf858e3e3de081d7d61aff3726746a68a19bbe212491041357198d5916",
+ "autoprueba": {
+  "pi_hi_igual_a_f64_PI": true,
+  "pi_lo_menos_sin_PI": 4.930380657631324e-32,
+  "ln6_menos_ln2_ln3": 0.0,
+  "psi_serie_vs_directa_max": 1.887379141862766e-15,
+  "max_abs_psi_en_circulo": 10.164374181346345,
+  "coef_theta": [
+   "1/48",
+   "7/5760",
+   "31/80640",
+   "127/430080",
+   "511/1216512"
+  ],
+  "pasa": true
+ },
+ "P1_cada_termino": {
+  "100_a_200": {
+   "puntos": 10,
+   "medianas": {
+    "e1/e0": "0.1142093837757596625561685897772979849350",
+    "e2/e1": "0.00957418148844238783460467233189531496091",
+    "e3/e2": "0.2050443288253310791989122712098685459521",
+    "e4/e3": "0.06255848790452320264334536891123363681705"
+   },
+   "error_mediano_por_K": {
+    "e0": "0.000867761815471903872385743222",
+    "e1": "0.0000759310966202245794590612175",
+    "e2": "7.6942370690298862815006E-7",
+    "e3": "2.019832457491566425074925E-7",
+    "e4": "8.9645965547552637642885E-9"
+   },
+   "cumple": true
+  },
+  "200_a_1000": {
+   "puntos": 80,
+   "medianas": {
+    "e1/e0": "0.05873575727664459396754531296487473630405",
+    "e2/e1": "0.00512897311101061081191468285729141529511",
+    "e3/e2": "0.1371311740453341957419539738272387169756",
+    "e4/e3": "0.02522712746842606011145615125799785659408"
+   },
+   "error_mediano_por_K": {
+    "e0": "0.000244955220305676288126405645",
+    "e1": "0.000013854481480720575069205775",
+    "e2": "6.3935366096783951153043E-8",
+    "e3": "7.455872050809706625225E-9",
+    "e4": "1.59310922140314247182E-10"
+   },
+   "cumple": true
+  }
+ },
+ "P1_cumple": true,
+ "P2_gabcke": {
+  "puntos": 80,
+  "fallan": [],
+  "max_e4_sobre_cota": "0.7026891921023258931342518025583708641441",
+  "cumple": true
+ },
+ "P3_ceros_bajos": {
+  "motor": 570,
+  "esperado": 570,
+  "conteo_cumple": true,
+  "vs_b2": {
+   "comparados": 570,
+   "fallan": 0,
+   "sin_pareja": 0,
+   "peor_dif": "2.8919966346184E-9",
+   "j_peor": 11,
+   "primeros_que_fallan": [],
+   "cumple": true
+  },
+  "detalle": [],
+  "resumen_motor": {
+   "mutante": "ninguno",
+   "t0": 200,
+   "t1": 1000,
+   "ceros": 570,
+   "bloques": 548,
+   "intervalos_gram": 570,
+   "bloques_refinados": 0,
+   "max_subpasos": 4,
+   "bloques_incompletos": 0,
+   "incompletos_primeros": [],
+   "cambios_de_mas": 0,
+   "evaluaciones_z": 25083,
+   "segundos": 0.04,
+   "autoprueba": {
+    "pi_hi_igual_a_f64_PI": true,
+    "pi_lo_menos_sin_PI": 4.930380657631324e-32,
+    "ln6_menos_ln2_ln3": 0.0,
+    "psi_serie_vs_directa_max": 1.887379141862766e-15,
+    "max_abs_psi_en_circulo": 10.164374181346345,
+    "coef_theta": [
+     "1/48",
+     "7/5760",
+     "31/80640",
+     "127/430080",
+     "511/1216512"
+    ],
+    "pasa": true
+   }
+  }
+ },
+ "P3_cumple": true,
+ "piloto_cumple": true,
+ "segundos_total": 0.18,
+ "codigo_salida": 0
+}

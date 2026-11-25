@@ -1,0 +1,38 @@
+{
+ "id": "TC003B-oraculo",
+ "prereg": {
+  "ruta": "prereg/TC003B-motor-riemann-siegel.md",
+  "commit": "22853f8981015dc3073b7f7aaebf4e4076f8324e"
+ },
+ "repo": {
+  "commit": "0723b6227983e06ad5d06853ea63ed9a5a5e0af3",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC003B/oraculo.py",
+  "--json",
+  "evidence/TC003B/oraculo.json"
+ ],
+ "entradas": {
+  "experiments/TC003B/oraculo.py": "5121b9801ab5a7d76312d5269a4f6dcd51aedeea6bd2b6026851fb00af37aadc"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:31:18+00:00",
+ "duracion_s": 5.36,
+ "fin_utc": "2026-11-25T07:31:23+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003B-oraculo.out": "5acdd295dd8d9dde5dbe85560ca33f24000701a06be3c57be2289dc3e2541bb8",
+  "TC003B-oraculo.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC003B/oraculo.json": "77fd3d430e6ab73aa9f8047ee1a9ad29a467b3c4b4b258ece95cbbcf2a5d519d"
+ },
+ "resultados_faltantes": []
+}
