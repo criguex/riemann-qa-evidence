@@ -1,0 +1,44 @@
+{
+ "id": "TC008",
+ "prereg": {
+  "ruta": "prereg/TC008-tabla-x049.md",
+  "commit": "b1c04abf2d2ecfbbd2fa8e51bbde8dcb8e2f4890"
+ },
+ "repo": {
+  "commit": "622026863b951566b5b4765811990a17bd5a7e66",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC008/tabla.py",
+  "--tc006",
+  "evidence/TC006/tc006.json",
+  "--json",
+  "evidence/TC008/tc008.json",
+  "--md",
+  "evidence/TC008/tc008.md"
+ ],
+ "entradas": {
+  "evidence/TC006/tc006.json": "4b78516ffcc4a791bb930f3420e35e2188996823521ddd2df96ea7055dff4568",
+  "experiments/TC008/tabla.py": "28324bfd2bed33b8633fcccb5670786c7b8d49b92b5ebbc71b1d7d818f3c6a22"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:20:22+00:00",
+ "duracion_s": 0.07,
+ "fin_utc": "2026-11-25T07:20:23+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC008.out": "3855fb81609ceec4bd5d778d467280ae6e0b9b61afa8ec42a3048104693b2b0d",
+  "TC008.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC008/tc008.json": "df1a46775efccdd960078783d33f8bceca9dd2143d8492932402f5744c396fc2",
+  "evidence/TC008/tc008.md": "c2e4b6f2aad548f11326f656cb074d4c5ce616daefa159ea1b3bc12fd774273b"
+ },
+ "resultados_faltantes": []
+}
