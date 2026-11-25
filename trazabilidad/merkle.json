@@ -3,7 +3,7 @@
  "algoritmo": "SHA-256; árbol de Merkle estilo RFC 6962",
  "hoja": "SHA-256(0x00 || ruta utf-8 || 0x00 || sha256(archivo))",
  "nodo": "SHA-256(0x01 || izquierda || derecha)",
- "raiz": "ab7060d50f594637a4735494dce827d72e7de94ca1c0ccb77f2ebe054a7b6af3",
+ "raiz": "c99d87e9b5ecc474e48fb6dbaac1fd01fd7e72b0fc1eaf925d7c5c115b06e7a7",
  "archivos": 734,
  "directorios": [
   "evidence",

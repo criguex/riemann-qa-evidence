@@ -24,7 +24,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[2]
 DATOS = ("evidence", "experiments", "prereg", "plan-externo")
-PROPIO = "evidence/G2/"
+PROPIO = "evidence/G2/"  # se reemplaza en main() por la carpeta de --json (G2-b dejó ver que fijo fallaba con otro id)
 
 # Predicciones del registro previo (tabla «Casos»). «contiene»: textos que deben aparecer en los problemas.
 PRED = {
@@ -53,7 +53,7 @@ def cargar(ruta, nombre):
 
 
 def raiz_real():
-    m = cargar(REPO / "tools" / "merkle.py", "merkle_real")
+    m = cargar(REPO / "tools" / "merkle.py", "merkle_real")  # excluye lo que escribe esta corrida (PROPIO)
     return m.raiz_de_entradas([(h, r) for h, r in m.calcular(REPO, DATOS) if not r.startswith(PROPIO)])
 
 
@@ -138,6 +138,8 @@ def main():
     a = ap.parse_args()
     if git("status", "--porcelain", "--untracked-files=no").strip():
         sys.exit("el árbol tiene cambios sin commitear: commitéalos antes de correr las trampas")
+    global PROPIO
+    PROPIO = Path(a.json).resolve().parent.relative_to(REPO).as_posix() + "/"
     commit = git("rev-parse", "HEAD").strip()
     antes = raiz_real()
     salida = {"commit": commit, "python": sys.version.split()[0], "casos": {}}
