@@ -4,6 +4,11 @@
 Lee trazabilidad/registro.json (las relaciones) y el repo (git log, recibos, RESULTADOS.md).
 Lo que aún no existe sale como «pendiente». No inventa nada: cada celda sale de un archivo o de git.
 
+Necesita el historial completo de git: en un clon superficial (--depth), `git log --diff-filter=A`
+atribuye todos los archivos viejos al commit del borde, y el «registro previo» sale mal. Así pasó
+en 06a234c, que se generó en un clon de profundidad 17 y atribuyó A, B, B2 y C a 8a3a1ff. Por eso
+el script se niega a correr en un clon superficial.
+
   python tools/trazabilidad.py            escribe TRAZABILIDAD.md
   python tools/trazabilidad.py --comprobar  sale con 1 si TRAZABILIDAD.md no está al día
 
@@ -26,36 +31,74 @@ def git(*args):
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
+def exigir_historial_completo():
+    if git("rev-parse", "--is-shallow-repository") == "true":
+        sys.exit("El repo es un clon superficial: el commit de cada registro previo saldría mal.\n"
+                 "Trae el historial con  git fetch --unshallow  y vuelve a correr.")
+
+
 def sha12(ruta):
     return hashlib.sha256(Path(ruta).read_bytes()).hexdigest()[:12]
 
 
-def info_prueba(pid):
-    prereg = sorted(p for p in (RAIZ / "prereg").glob("*.md") if p.name.startswith(pid + "-")) if (RAIZ / "prereg").is_dir() else []
+def alta(ruta):
+    """Commit (abreviado) y fecha del commit que agregó la ruta; el más viejo si hubo varios."""
+    altas = git("log", "--diff-filter=A", "--format=%h %ct", "--", ruta).splitlines()
+    if not altas:
+        return "sin commit", float("inf")
+    h, t = altas[-1].split()
+    return h, int(t)
+
+
+def gherkin():
+    """prereg/… -> [(feature, etiquetas @HU…)], leído de las cabeceras «# Registro previo:» de features/."""
+    mapa = {}
+    base = RAIZ / "features"
+    if not base.is_dir():
+        return mapa
+    for f in sorted(base.rglob("*.feature")):
+        lineas = f.read_text(encoding="utf-8").splitlines()
+        cab = " ".join(l for l in lineas[:10] if l.startswith("# Registro previo:"))
+        hus = [t for l in lineas[:15] if l.startswith("@") for t in l.split() if t.startswith("@HU")]
+        for tok in cab.replace(";", " ").replace(",", " ").split():
+            if tok.startswith("prereg/") and tok.endswith(".md"):
+                mapa.setdefault(tok, []).append((f.relative_to(RAIZ).as_posix(), hus))
+    return mapa
+
+
+def info_prueba(pid, extra=()):
+    prereg = [p for p in (RAIZ / "prereg").glob("*.md") if p.name.startswith(pid + "-")] if (RAIZ / "prereg").is_dir() else []
     exp = RAIZ / "experiments" / pid
     evi = RAIZ / "evidence" / pid
+    dirs_evi = [evi] + [RAIZ / "evidence" / e for e in extra]
     scripts = []
     if exp.is_dir():
         scripts = sorted(p.relative_to(RAIZ).as_posix() for p in exp.rglob("*")
                          if p.is_file() and p.name != "RESULTADOS.md" and "__pycache__" not in p.parts)
     recibos = []
-    if evi.is_dir():
-        for rc in sorted(evi.glob("*.run.json")):
+    for d_evi in dirs_evi:
+        if not d_evi.is_dir():
+            continue
+        for rc in sorted(d_evi.glob("*.run.json")):
+            # Los recibos de la carpeta propia se nombran solos; los de carpetas extra, desde evidence/.
+            nombre = rc.name if d_evi == evi else rc.relative_to(RAIZ / "evidence").as_posix()
             try:
                 d = json.loads(rc.read_text(encoding="utf-8"))
             except ValueError:
-                recibos.append({"ruta": rc.relative_to(RAIZ).as_posix(), "sha": "ilegible", "sin_commit": None, "codigo": None, "python": None})
+                recibos.append({"ruta": rc.relative_to(RAIZ).as_posix(), "nombre": nombre, "sha": "ilegible", "sin_commit": None, "codigo": None, "python": None})
                 continue
-            recibos.append({"ruta": rc.relative_to(RAIZ).as_posix(), "sha": sha12(rc),
+            recibos.append({"ruta": rc.relative_to(RAIZ).as_posix(), "nombre": nombre, "sha": sha12(rc),
                             "sin_commit": d.get("repo", {}).get("cambios_sin_commit"),
                             "codigo": d.get("codigo_salida"), "python": d.get("entorno", {}).get("python")})
-    pr = None
-    if prereg:
-        ruta = prereg[0].relative_to(RAIZ).as_posix()
-        altas = git("log", "--diff-filter=A", "--format=%h", "--", ruta).splitlines()
-        pr = {"ruta": ruta, "commit": altas[-1] if altas else "sin commit"}
-    return {"prereg": pr, "scripts": scripts, "recibos": recibos,
-            "evidencia": evi.is_dir() and any(evi.iterdir()),
+    # Todos los registros previos de la prueba (TC009 tiene el principal y el de d2), en orden de commit.
+    prs = []
+    for p in prereg:
+        ruta = p.relative_to(RAIZ).as_posix()
+        h, t = alta(ruta)
+        prs.append({"ruta": ruta, "commit": h, "t": t})
+    prs.sort(key=lambda x: (x["t"], x["ruta"]))
+    return {"prereg": prs, "scripts": scripts, "recibos": recibos,
+            "evidencia": any(d.is_dir() and any(d.iterdir()) for d in dirs_evi),
             "resultados": (exp / "RESULTADOS.md").is_file()}
 
 
@@ -85,14 +128,34 @@ def celda_recibos(i):
             marca += " (con cambios sin commit)"
         if r["codigo"] not in (0, None):
             marca += f" (exit {r['codigo']})"
-        cel.append(f"`{Path(r['ruta']).name}` `{r['sha']}`{marca}")
+        cel.append(f"`{r['nombre']}` `{r['sha']}`{marca}")
     return "<br>".join(cel)
 
 
+def celda_prereg(i):
+    return "<br>".join(f"`{p['ruta']}` `{p['commit']}`" for p in i["prereg"]) or PEND
+
+
+def celda_gherkin(i, mapa):
+    vistos = []
+    for p in i["prereg"]:
+        for f, hus in mapa.get(p["ruta"], []):
+            t = f"`{f}`" + (f" ({' '.join(hus)})" if hus else "")
+            if t not in vistos:
+                vistos.append(t)
+    return "<br>".join(vistos) or PEND
+
+
 def generar():
+    exigir_historial_completo()
     reg = json.loads((RAIZ / "trazabilidad" / "registro.json").read_text(encoding="utf-8"))
-    ids = list(reg["pruebas"]) + list(reg.get("previas", {}))
-    info = {pid: info_prueba(pid) for pid in ids}
+    aparte = reg.get("aparte", [])
+    todas = dict(reg["pruebas"])
+    todas.update(reg.get("previas", {}))
+    for sec in aparte:
+        todas.update(sec["pruebas"])
+    info = {pid: info_prueba(pid, p.get("evidencia_extra", ())) for pid, p in todas.items()}
+    mapa_gherkin = gherkin()
     casos = {c["tc"]: c for c in reg["casos"]}
     L = []
     L.append("# Trazabilidad")
@@ -103,7 +166,7 @@ def generar():
     L.append("")
     L.append(reg["nota"])
     L.append("")
-    L.append("Cada celda sale de un archivo o de `git log`. «pendiente» = todavía no existe. Los hashes de 12 caracteres son el comienzo del SHA-256 de cada recibo `*.run.json`. «Registro previo» es el commit que agregó el archivo.")
+    L.append("Cada celda sale de un archivo o de `git log`. «pendiente» = todavía no existe. Los hashes de 12 caracteres son el comienzo del SHA-256 de cada recibo `*.run.json`. «Registro previo» es el commit que agregó el archivo; si una prueba tiene varios, van en el orden en que se commitearon. El script no corre en un clon superficial de git, porque ahí ese commit sale mal.")
     L.append("")
     L.append("## Requisitos, historias, criterios y casos")
     L.append("")
@@ -130,7 +193,7 @@ def generar():
     L.append("|---|---|---|---|---|---|---|")
     for pid, p in reg["pruebas"].items():
         i = info[pid]
-        pr = f"`{i['prereg']['ruta']}` `{i['prereg']['commit']}`" if i["prereg"] else PEND
+        pr = celda_prereg(i)
         sc = "<br>".join(f"`{s}`" for s in i["scripts"]) or PEND
         rs = f"`experiments/{pid}/RESULTADOS.md`" if i["resultados"] else PEND
         est = p.get("estado_manual") or estado_derivado(i)
@@ -143,15 +206,30 @@ def generar():
     L.append("|---|---|---|---|---|---|---|")
     for pid, p in reg.get("previas", {}).items():
         i = info[pid]
-        pr = f"`{i['prereg']['ruta']}` `{i['prereg']['commit']}`" if i["prereg"] else PEND
+        pr = celda_prereg(i)
         sc = "<br>".join(f"`{s}`" for s in i["scripts"]) or PEND
         rs = f"`experiments/{pid}/RESULTADOS.md`" if i["resultados"] else PEND
         L.append(f"| **{pid}** {esc(p['titulo'])} | {esc(p['relacion'])} | {pr} | {sc} | {celda_recibos(i)} | {rs} | {esc(p['veredicto'])} |")
     L.append("")
+    for sec in aparte:
+        L.append(f"## {sec['titulo']}")
+        L.append("")
+        L.append(sec["nota"])
+        L.append("")
+        L.append("| Prueba | Registro previo (commit) | Versión en Gherkin | Script | Evidencia (recibos) | RESULTADOS.md | Estado | Veredicto |")
+        L.append("|---|---|---|---|---|---|---|---|")
+        for pid, p in sec["pruebas"].items():
+            i = info[pid]
+            sc = "<br>".join(f"`{s}`" for s in i["scripts"]) or PEND
+            rs = f"`experiments/{pid}/RESULTADOS.md`" if i["resultados"] else PEND
+            est = p.get("estado_manual") or estado_derivado(i)
+            ver = p.get("veredicto") or PEND
+            L.append(f"| **{pid}** {esc(p['titulo'])} | {celda_prereg(i)} | {celda_gherkin(i, mapa_gherkin)} | {sc} | {celda_recibos(i)} | {rs} | {esc(est)} | {esc(ver)} |")
+        L.append("")
     L.append("## Huecos")
     L.append("")
     huecos = []
-    for pid in reg["pruebas"]:
+    for pid in list(reg["pruebas"]) + [pid for sec in aparte for pid in sec["pruebas"]]:
         i = info[pid]
         if not i["prereg"]:
             huecos.append(f"- {pid}: sin registro previo.")
