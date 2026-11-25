@@ -5,7 +5,7 @@ Z(t) = Re(e^{iθ(t)} ζ(½ + it)), θ(t) = Im log Γ(¼ + it/2) − (t/2) ln π,
 definición de experiments/C/contador.py, con bolas de FLINT de 96 bits.
 Z es real y cambia de signo en cada cero de la recta crítica.
 
-Es una ilustración: NO es la prueba TC-004 del plan (pendiente). Muestra por
+Es una ilustración: NO es la prueba TC-004 del plan (ver experiments/TC004). Muestra por
 qué una malla gruesa puede saltarse dos ceros muy juntos.
 
 Uso: nice -n 10 /home/user/venv-rh/bin/python -I site/datos/generar_lehmer.py
@@ -48,7 +48,7 @@ def main():
     entre = [v for t, v in zip(ts, valores) if Fraction(en_ventana[1][1]) < t < Fraction(en_ventana[2][1])]
     salida = {
         "que_es": "Valores de la función Z de Hardy cerca del par de Lehmer (ceros 6709 y 6710). Z cambia de signo en cada cero.",
-        "advertencia": "Ilustración calculada para la página de los guardianes; no es el resultado de la prueba TC-004 del plan, que está pendiente.",
+        "advertencia": "Ilustración calculada para la página de los guardianes; el resultado de la prueba TC-004 del plan está en experiments/TC004/RESULTADOS.md.",
         "generador": generador(__file__),
         "entorno": entorno(),
         "fuente_de_los_ceros": fuente,

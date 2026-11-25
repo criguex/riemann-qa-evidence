@@ -1,9 +1,9 @@
 {
  "que_es": "Valores de la función Z de Hardy cerca del par de Lehmer (ceros 6709 y 6710). Z cambia de signo en cada cero.",
- "advertencia": "Ilustración calculada para la página de los guardianes; no es el resultado de la prueba TC-004 del plan, que está pendiente.",
+ "advertencia": "Ilustración calculada para la página de los guardianes; el resultado de la prueba TC-004 del plan está en experiments/TC004/RESULTADOS.md.",
  "generador": {
   "script": "site/datos/generar_lehmer.py",
-  "sha256": "9c76edc625fb486c3b651fe062fdd7b4d9da3e38d380d0b80c39538bf3ad2d1b"
+  "sha256": "c47ddbe879cc35895f4ae85b6eb72b112f8c30686a7a0af92355298cd7badcca"
  },
  "entorno": {
   "python": "3.13.18",

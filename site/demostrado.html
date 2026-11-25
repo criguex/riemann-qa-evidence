@@ -205,7 +205,7 @@ svg text { font-family: var(--f-texto); }
       <li data-en="We did not prove the Riemann hypothesis. Nobody has.">No demostramos la hipótesis de Riemann. Nadie lo ha hecho.</li>
       <li data-en="We do not say whether it is true or false.">No decimos que sea verdadera ni que sea falsa.</li>
       <li data-en="It is not an independent review: the author did it with the help of an AI. Someone else still has to repeat it.">No es una revisión independiente: la hizo el autor con ayuda de una IA. Falta que otra persona la repita.</li>
-      <li id="pendientes" data-en="The cases of the external plan have no result yet.">Los casos del plan externo todavía no tienen resultado.</li>
+      <li id="pendientes" data-en="The state of the external plan's cases is on the guards page.">El estado de los casos del plan externo está en la página de los guardianes.</li>
     </ul>
   </section>
 </main>
@@ -385,7 +385,16 @@ function el(tag, attrs = {}, padre) {
     li.append(fila, d, f); $("hicimos").append(li);
   }
   const casos = m.casos_del_plan, hechos = casos.filter(c => !c.pendiente).length;
-  $("pendientes").textContent = T("De los " + casos.length + " casos del plan externo, " + (hechos ? hechos + " ya tienen resultado y " : "") + (casos.length - hechos) + (casos.length - hechos === 1 ? " está pendiente." : " están pendientes."), "Of the " + casos.length + " cases in the external plan, " + (hechos ? hechos + " already have a result and " : "") + (casos.length - hechos) + (casos.length - hechos === 1 ? " is pending." : " are pending."));
+  const bloqueados = casos.filter(c => !c.pendiente && c.estado === "bloqueada").map(c => c.id);
+  if (hechos === casos.length) {
+    // Sin pendientes: lo que no se hizo son los casos bloqueados.
+    const RAZON = { "TC-008": T("hacía falta un teorema (el de Littlewood) que no está en Mathlib, la biblioteca de Lean que usamos.", "it needed a theorem (Littlewood's) that is not in Mathlib, the Lean library we use.") };
+    const razon = bloqueados.length === 1 && RAZON[bloqueados[0]] ? RAZON[bloqueados[0]] : T("la razón de cada uno está en la página de los guardianes.", "the reason for each one is on the guards page.");
+    $("pendientes").textContent = bloqueados.length
+      ? T("De los " + casos.length + " casos del plan externo, " + bloqueados.length + (bloqueados.length === 1 ? " quedó bloqueado (" : " quedaron bloqueados (") + bloqueados.join(", ") + "): ",
+          "Of the " + casos.length + " cases in the external plan, " + bloqueados.length + (bloqueados.length === 1 ? " was blocked (" : " were blocked (") + bloqueados.join(", ") + "): ") + razon
+      : T("Todos los casos del plan externo tienen resultado.", "Every case in the external plan has a result.");
+  } else $("pendientes").textContent = T("De los " + casos.length + " casos del plan externo, " + (hechos ? hechos + " ya tienen resultado y " : "") + (casos.length - hechos) + (casos.length - hechos === 1 ? " está pendiente." : " están pendientes."), "Of the " + casos.length + " cases in the external plan, " + (hechos ? hechos + " already have a result and " : "") + (casos.length - hechos) + (casos.length - hechos === 1 ? " is pending." : " are pending."));
   window.__listo = true;
 })();
 </script>

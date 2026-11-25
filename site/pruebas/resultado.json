@@ -284,7 +284,7 @@
     "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [
-     "[.WebGL-0xea4003bec00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+     "[.WebGL-0x229c003c3800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     ],
     "peticiones_fallidas": [],
     "hosts_externos_no_permitidos": [],
@@ -675,7 +675,7 @@
     "captura": "site/capturas/demostrado-390.png",
     "interaccion": {
      "ok": true,
-     "detalle": "falla en n = 40 (1681); la página dice: «¡Falló! Con n = 40 sale 1681 = 41 × 41, que no es primo. Funcionó 40 v…»"
+     "detalle": "falla en n = 40 (1681); la página dice: «¡Falló! Con n = 40 sale 1681 = 41 × 41, que no es primo. Funcionó 40 v…»; casos del plan: «De los 12 casos del plan externo, 1 quedó bloqueado (TC-008): hacía falta un teo…»"
     }
    },
    "artefacto-1280": {
@@ -697,7 +697,7 @@
     "captura": "site/capturas/demostrado-1280.png",
     "interaccion": {
      "ok": true,
-     "detalle": "falla en n = 40 (1681); la página dice: «¡Falló! Con n = 40 sale 1681 = 41 × 41, que no es primo. Funcionó 40 v…»"
+     "detalle": "falla en n = 40 (1681); la página dice: «¡Falló! Con n = 40 sale 1681 = 41 × 41, que no es primo. Funcionó 40 v…»; casos del plan: «De los 12 casos del plan externo, 1 quedó bloqueado (TC-008): hacía falta un teo…»"
     }
    },
    "suelto-390": {

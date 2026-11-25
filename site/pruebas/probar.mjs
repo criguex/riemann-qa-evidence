@@ -133,7 +133,15 @@ const INTERACCIONES = {
     const estado = await p.textContent("#euler-estado");
     let n = 0; while (primosHasta(n * n + n + 41).at(-1) === n * n + n + 41) n++;
     const v = n * n + n + 41;
-    return { ok: estado.includes("n = " + n) && estado.includes(String(v)), detalle: `falla en n = ${n} (${v}); la página dice: «${estado.trim().slice(0, 70)}…»` };
+    // El renglón de casos del plan sale de marcador.json: pendientes si quedan; si no, los bloqueados.
+    const casos = JSON.parse(readFileSync(new URL("../datos/marcador.json", import.meta.url), "utf8")).casos_del_plan;
+    const pend = casos.filter(c => c.pendiente).length;
+    const bloq = casos.filter(c => !c.pendiente && c.estado === "bloqueada").map(c => c.id);
+    const renglon = await p.textContent("#pendientes");
+    const casosOk = pend ? renglon.includes(pend + (pend === 1 ? " está pendiente" : " están pendientes"))
+      : bloq.length ? bloq.every(id => renglon.includes(id)) && !/pendiente/.test(renglon)
+      : /tienen resultado/.test(renglon);
+    return { ok: estado.includes("n = " + n) && estado.includes(String(v)) && casosOk, detalle: `falla en n = ${n} (${v}); la página dice: «${estado.trim().slice(0, 70)}…»; casos del plan: «${renglon.trim().slice(0, 80)}…»` };
   },
 };
 
