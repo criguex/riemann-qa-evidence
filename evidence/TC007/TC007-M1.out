@@ -1,0 +1,1 @@
+{"mutante": "M1", "hipotesis": {"H1": "FAIL", "H2": "PASS", "H3": "PASS", "H4": "PASS"}, "C2": false, "guardianes_que_fallan": ["H1", "C2"]}
