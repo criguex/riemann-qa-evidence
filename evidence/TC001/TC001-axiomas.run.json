@@ -1,0 +1,47 @@
+{
+ "id": "TC001-axiomas",
+ "prereg": {
+  "ruta": "prereg/TC001-enunciado-lean.md",
+  "commit": "936cac32319e983a02d23cd1794c499294e27bf1"
+ },
+ "repo": {
+  "commit": "d37752573580122a86e3276d1bd3d7880a3ac67e",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "nice",
+  "-n",
+  "10",
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC011-lean/guardian.py",
+  "--lean-dir",
+  "lean",
+  "--tmp",
+  "/tmp/claude-0/-home-user/0541344d-09bd-5d27-993d-4295f5b6fbe1/scratchpad/guardian-TC001",
+  "--json",
+  "evidence/TC001/TC001-axiomas.json",
+  "RH/Defs/ZetaCriticalLine.lean"
+ ],
+ "entradas": {
+  "experiments/TC011-lean/guardian.py": "5f57f450aa445a232ee01a661427db7f1686539041f9045a75f17c0cbff86a39",
+  "lean/RH/Defs/ZetaCriticalLine.lean": "06648243df210731f50ad8dcdcc74f923e4564106438204d9230fdf008519221"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:31:56+00:00",
+ "duracion_s": 7.71,
+ "fin_utc": "2026-11-25T07:32:04+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC001-axiomas.out": "36dce3374353df54a605e2a468df047289e67037acd2ef22a4be15f4c818e1ca",
+  "TC001-axiomas.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC001/TC001-axiomas.json": "365db1e2fa397495b772547e8b89236108c8e3ad3b1f33b477ce1e5cdbfde458"
+ },
+ "resultados_faltantes": []
+}
