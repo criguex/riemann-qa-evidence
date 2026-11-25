@@ -1,17 +1,18 @@
 # Prueba F1 · Resultados
 
 Registro previo: [prereg/F1-fuentes-de-los-primos.md](../../prereg/F1-fuentes-de-los-primos.md), commit `48107a3`.
-Ejecutada el 2026-11-25 a las 19:20 UTC en la MacBook de Cristian (Python 3.15.2, `pdftotext` de Poppler).
+Ejecutada el 2026-11-25 a las 19:22 UTC en la MacBook de Cristian (Python 3.15.2, `pdftotext` de Poppler).
 La corrió un asistente de IA (Claude Code, Opus 5.5) a pedido de Cristian Guerra.
-Recibo: `evidence/F1/F1.run.json` (repo en `b255531`, `cambios_sin_commit: false`).
+Recibo: `evidence/F1/F1-b.run.json` (repo en `11356d9`, `cambios_sin_commit: false`).
 
 ## Declarado
 
-- **Primera corrida fallida:** descargaba con `urllib` de Python, y OEIS y NIST le respondieron 403 (`evidence/F1/primera-urllib/`).
-  Desde entonces el script descarga con `curl`, que en la comprobación previa sí abría.
-  Las fuentes, las afirmaciones y las cadenas de búsqueda no cambiaron.
+- **Tres corridas, cuenta la última (F1-b):**
+  1. **F1** (`evidence/F1/F1.*`): descargaba con `urllib` de Python, y OEIS y NIST le respondieron 403. Desde entonces el script descarga con `curl`, que en la comprobación previa sí abría. Las fuentes, las afirmaciones y las cadenas de búsqueda no cambiaron.
+  2. **Corrida intermedia** (19:20 UTC, repo en `b255531`): ya con `curl`, dio lo mismo que F1-b. Se commiteó en `6f712c1` bajo `evidence/F1/F1.*` después de haber movido la primera a otra carpeta, y el guardián (chequeo 2) avisó que el recibo de la primera ya no encontraba su `F1.json`. Error nuestro: un recibo no se mueve.
+  3. **F1-b**: la primera volvió a su lugar y la buena se repitió con otro nombre, como TC009-d y TC009-d2. Descargó los mismos 5 archivos, byte por byte (mismos SHA-256), y dio los mismos veredictos.
 - **AMS (Schoenfeld 1976 y Bach 1990)** responde 403 a una descarga directa. No se intentó saltar ese bloqueo.
-- **De A5 a A7 el veredicto lo da el asistente** leyendo los pasajes guardados en `F1.json`, como se registró antes. Abajo se citan.
+- **De A5 a A7 el veredicto lo da el asistente** leyendo los pasajes guardados en `F1-b.json`, como se registró antes. Abajo se citan.
 
 ## Fuentes descargadas
 
@@ -23,7 +24,7 @@ Recibo: `evidence/F1/F1.run.json` (repo en `b255531`, `cambios_sin_commit: false
 | N1 | FIPS 186-5 (NIST, PDF) | 1 844 414 | `fbb9c7c2…9b619140c5` |
 | X1 | arXiv 2109.02249v2 (Johnston, PDF) | 190 961 | `5bc9cafa…9e50f6367b` |
 
-Los PDF no se commitean (`experiments/F1/descargas/` está en `.gitignore`). Sus hashes completos están en `F1.json`.
+Los PDF no se commitean (`experiments/F1/descargas/` está en `.gitignore`). Sus hashes completos están en `F1-b.json`.
 
 ## Veredictos
 

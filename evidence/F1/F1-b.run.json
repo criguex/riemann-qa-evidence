@@ -1,0 +1,40 @@
+{
+ "id": "F1-b",
+ "prereg": {
+  "ruta": "prereg/F1-fuentes-de-los-primos.md",
+  "commit": "48107a341d6aff752664e6136afd97636b03426a"
+ },
+ "repo": {
+  "commit": "11356d9dace532293b741a9a917529ce5789984a",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "python3",
+  "-I",
+  "experiments/F1/fuentes.py",
+  "--descargas",
+  "experiments/F1/descargas",
+  "--json",
+  "evidence/F1/F1-b.json"
+ ],
+ "entradas": {
+  "experiments/F1/fuentes.py": "2903a0fb5ca836f4c5ec65fc2accbd1ae243b65c43c7d8f9275c1dba83a5aa84"
+ },
+ "entorno": {
+  "python": "3.15.2",
+  "plataforma": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "maquina": "MacBook-Pro-de-CRISTIAN.local"
+ },
+ "inicio_utc": "2026-11-25T19:22:36+00:00",
+ "duracion_s": 2.88,
+ "fin_utc": "2026-11-25T19:22:39+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "F1-b.out": "8b6d54420f9fb855ec7319ccf17de6f1935d1602ca75cc812e3b8712deb64e4d",
+  "F1-b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/F1/F1-b.json": "cb1afe13653f4259539734d6758f693488b1c75f0eead0c4c56bac912b07adc7"
+ },
+ "resultados_faltantes": []
+}
