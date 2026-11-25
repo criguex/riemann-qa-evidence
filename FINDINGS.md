@@ -1,0 +1,40 @@
+# Hallazgos y errores propios
+
+Lo que salió mal, o distinto de lo previsto, al ejecutar el plan externo el 25-nov-2026. Incluye los errores del orquestador (un asistente de IA, Claude) y de los 7 agentes de IA que trabajaron en paralelo. Se publica para que nadie tenga que adivinarlo. Cada punto dice dónde se ve.
+
+## Del plan externo
+
+18 defectos: 17 hallados en la revisión previa y uno, DEF-18, hallado al ejecutar TC002. Están en [plan-externo/v1.0/REVISION.md](plan-externo/v1.0/REVISION.md).
+
+## Errores de proceso (nuestros)
+
+| # | Qué pasó | Dónde se ve | Qué se hizo |
+|---|---|---|---|
+| F1 | El orquestador les dijo a los agentes que mpmath era 1.4.1. Al instalar sympy 1.14.0, pip lo había bajado a 1.3.0 | `experiments/TC006/RESULTADOS.md`, donde el agente lo declaró | Se corrige aquí. Ninguna conclusión dependía de esa versión |
+| F2 | En TC009 se agregó la repetición `d2` al mismo script que ya habían usado las corridas a, b, c y d | Recibos `evidence/TC009/TC009-{a,b,c,d}.run.json`; chequeo 2 de `verificar.py` | El guardián lo detecta y queda en FALLA. La versión original está en el commit `9ae0321`. Lo correcto era un script nuevo |
+| F3 | El recibo de R0 dice `cambios_sin_commit: true` por la carpeta `lean/`, que se instalaba en paralelo | `evidence/R0/R0.run.json` | Declarado en `experiments/R0/RESULTADOS.md` |
+| F4 | La prueba de la página de guardianes exigía «12 pendientes», y su texto decía que las pruebas no tenían resultado. Las dos cosas quedaron viejas cuando llegaron los resultados | `site/pruebas/probar.mjs`, `site/guardianes.html` | Corregido. Lo esperado ahora sale de `marcador.json`, y la prueba cuenta también los casos hechos y bloqueados |
+| F5 | Dos agentes escribieron de memoria y lo corrigieron antes de commitear: un SHA-256 inventado (TC003D) y una constante de C₄ (TC003B) | `RESULTADOS.md` de TC003B y TC003D | Declarado por cada agente |
+| F6 | En TC009-d, el control con un par sobre la recta (β = ½) alertó en x ≈ 100, y M6 quedó inválido | `experiments/TC009/RESULTADOS.md` | Repetido como TC009-d2, con un registro nuevo que declara lo ya visto (como B → B2) |
+| F7 | TC003 cubrió solo 314 000 de los 10⁶ ceros, por tiempo de CPU. El recorte se registró antes de correr | `experiments/TC003/RESULTADOS.md` | Completado después con TC003C, con un registro nuevo |
+
+## Predicciones que fallaron (publicadas como tales)
+
+- **TC003D, M6:** la constante de C₄ mal escrita se predijo SURVIVED y murió (KILLED).
+- **TC011-lean, guardián GB:** se predijo que leanchecker atraparía `native_decide` e `implemented_by`, y los deja pasar. El guardián de axiomas (GA) sí los atrapa.
+- **TC012, M3:** con la semilla de hash fija, el orden de un `set` cambió entre Python 3.9 y 3.12/3.13. La causa no se investigó.
+- **TC009-d:** la primera alerta del mutante β = 0,75 salió fuera del rango predicho; esa corrida quedó inválida (F6).
+- **TC006, C1:** la envolvente apretada falló primero en x = 10, no cerca de 10⁴ como se supuso. Bastaba con que fallara.
+- **TC007, M1:** H2 no falló, porque la constante no entra en el cociente.
+
+## Guardianes que esperan decisión
+
+- **Chequeo 2 de `verificar.py`:** los archivos que por diseño no se versionan (binarios de Rust bajo `target/`, la tabla `zeros6.gz` de 14 MB, salidas grandes de FLINT) dan FALLA en vez de aviso. Hoy son 42 de los 46 problemas; los otros 4 son F2.
+- **CI:** `actions/setup-python` no tiene Python 3.9 para Ubuntu 26.04, que es `ubuntu-latest` desde noviembre de 2026. Propuesta: correr solo esa versión en `ubuntu-24.04`. El modo automático bloqueó al orquestador cuando quiso cambiar el CI, y la decisión quedó para Cristian.
+
+## Sin confirmar
+
+- Las fórmulas de C₁ a C₄ y θ de Riemann–Siegel, y la cota de Gabcke (TC003B y TC003D), son de memoria. El piloto y las comparaciones las ponen a prueba, pero no las confirman en la fuente.
+- La tabla de π(10^k) de TC006 (H2), y las fuentes de OEIS, FIPS 186-5, Bach y Schoenfeld: el proxy no dejó abrirlas.
+- Si Wikipedia da 7005.06266 para el cero 6709 (FLINT y Odlyzko dan 7005.06287).
+- La causa del SIGSEGV de `leanchecker RH` (TC011-lean, L1). `leanchecker --fresh RH` sí pasó.

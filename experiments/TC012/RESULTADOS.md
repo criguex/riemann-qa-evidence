@@ -60,3 +60,17 @@ Los cuatro respondieron: la prueba es **válida**.
   - Nada sobre ARM64, macOS o Windows: solo se corrió Linux x86_64. M5 muestra que eso sería invisible aquí.
   - Nada sobre GitHub Actions hasta que el orquestador vea el CI (H3). Riesgos que veo: versión de `actions/*` (se usó `checkout@v4`, `setup-python@v5`, `upload-artifact@v4`, `download-artifact@v4`; no se pudo comprobar que sigan vigentes), disponibilidad de Python 3.9 en el runner, un recibo que cite un archivo no versionado.
   - La huella cambia cada vez que cambian los datos (por ejemplo cuando se agregan `evidence/TC012/` o resultados de otros agentes): esta huella es la del commit `e83723a`, no la del último.
+
+## Actualización del orquestador (25-nov-2026): H3 en GitHub Actions
+
+Lo agregó el orquestador (un asistente de IA) después de leer los logs del CI; el agente no podía verlos. Lo de arriba no se cambió.
+
+| Commit | Python en GitHub (Ubuntu 26.04) | Huella | Huella local en el mismo commit |
+|---|---|---|---|
+| `22b7758` (corrida 45567936811) | 3.12.16 y 3.13.18 | `7D27-9C54-858D` en las dos | `7D27-9C54-858D` (Python 3.13.18) |
+| `a0a3c33` (corrida 45568677581) | 3.12.16 | `F99C-596A-A54D` | `F99C-596A-A54D` |
+| `a4613b1` (corrida 45569665502) | 3.12.16 | `6A8C-618B-287F` | `6A8C-618B-287F` |
+
+- **Python 3.9 no corrió, por infraestructura:** `actions/setup-python@v5` no tiene 3.9 para Ubuntu 26.04, que es `ubuntu-latest` desde noviembre de 2026. Es un INFRA_ERROR, no un veredicto. El trabajo `misma-huella` se saltó porque depende de los tres.
+- **Los trabajos de 3.12 y 3.13 terminan con código 1:** `verificar.py` marca FALLA en su chequeo 2 (ver FINDINGS.md). La huella se imprime igual, y es la que se compara aquí.
+- **Veredicto de H3: parcial.** En los commits revisados, las versiones que corrieron dieron en GitHub la misma huella que en este contenedor. Falta Python 3.9 en GitHub. Esa corrección del CI está pendiente de decisión.

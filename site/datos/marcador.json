@@ -508,7 +508,7 @@
   }
  },
  "entradas": {
-  "README.md": "eb90be31fc0d8ed38d7c05f32bae8eba2f1a16222da9e9e489b613a72b7ccf80",
+  "README.md": "d7a9ef880ba9dd70ad8e436535711e64635aa6f0f1f556ed902510913589ba60",
   "docs/INVENTARIO.md": "e9b4a45610a15284f015354814ea126022c4f9007bc466c0a58d3afe03f62a87",
   "evidence/A/C1.json": "e1f52241244c698fe91ddaffedd26ca53b79290f93f5f8678e9e0bea87aee980",
   "evidence/A/C2.json": "a26600df848d8df6a461e49c789660d4edba42011d6b2e7274999d2695005983",
@@ -541,8 +541,8 @@
   "experiments/TC009/RESULTADOS.md": "eff92d328a6425dc95818da0f2661dc2b637f81120cd911bbae47d85938b978b",
   "experiments/TC010/RESULTADOS.md": "5a4200bb1179835a0321e90eca6784048b75efa3395fcbddf1d0d7a1f3a38fae",
   "experiments/TC011-lean/RESULTADOS.md": "8f0f32101d4b5a71fff851a08321434dcbfae95a744a44ef014d670e80d86c03",
-  "experiments/TC012/RESULTADOS.md": "4375b82e0525c8da01e3388b842ff86b0b178e9824489eb92dbf65f7026b4a01",
-  "plan-externo/v1.0/REVISION.md": "665e6f2a708be8f14d10d09f91f6e538051e9c6454830579859746a81213d3eb",
+  "experiments/TC012/RESULTADOS.md": "2ed9e9e72eb3f9d203db7c40f18e6d210c2c8163453d28a1ff8eb1d3fbe0caf0",
+  "plan-externo/v1.0/REVISION.md": "33f161eec2e11c094df506e47ca52b076efce6a734b34b6777b654dd032a5c55",
   "plan-externo/v1.0/SHA256SUMS.txt": "b6c9f7a6f5f8dcdc344839d2ab7d3bc6434d337084e7e3a6dfd5eeed01288a58",
   "plan-externo/v1.0/riemann_hypothesis_test_suite.md": "77622e2c1ce9badedcc7b67b183ab86e01942443eff4e68e8efef61e822c395c",
   "prereg/C-mutar-el-contador.md": "518f9456e03570ee0c3f7c40e2c21d7006e1ff532ae0eab2cfca443098aba19b"

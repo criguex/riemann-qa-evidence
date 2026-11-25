@@ -54,3 +54,34 @@ Es el paso 2 del método («analizar antes de probar»): un plan con datos o cri
 ## Lo que este proyecto nunca va a afirmar
 
 Que la hipótesis de Riemann sea verdadera, ni que esté «verificada». Certificar ceros hasta una altura es evidencia, no demostración: el récord riguroso (Platt y Trudgian, 2021) llega a 3·10¹² de altura y la hipótesis sigue abierta.
+
+## Después de ejecutar (25-nov-2026)
+
+Agregado después de correr los casos, con las correcciones de arriba. Lo escrito antes de esta sección no se cambió.
+
+**Un defecto nuevo, hallado al ejecutar:**
+
+| ID | Dónde | Qué dice el plan | Qué es correcto | Evidencia | Severidad |
+|---|---|---|---|---|---|
+| DEF-18 | TC-002 | «ζ(−2n) = 0 proven» | Con n = 0 es falso: ζ(0) = −½. Los ceros triviales son −2(n+1) | TC002, mutante que lo refuta en Lean | Bajo |
+
+**Defectos que la ejecución confirmó con datos:** DEF-03 (parte real ½ exacta en el millón de ceros: TC003 y TC003C), DEF-05 (el par de Lehmer se pierde con mallas gruesas: TC004), DEF-08 (el motor propio sin FLINT coincide con FLINT y con Odlyzko: TC003B y TC003D), DEF-09 (N(600 269,677) = 999 999: TC003 y TC003C), DEF-11 (Robin solo en un rango finito: TC007) y DEF-15 (cada mutante con su guardián: TC011).
+
+**Estado final de cada caso:**
+
+| TC | Ejecución | Resultado |
+|---|---|---|
+| TC-001 | TC001 | Hecho |
+| TC-002 | TC002 | Hecho; halló DEF-18 |
+| TC-003 | TC003, TC003C (FLINT) y TC003B, TC003D (motor propio) | Hecho: el millón de ceros con dos motores independientes |
+| TC-004 | TC004 | Hecho |
+| TC-005 | TC005 | Hecho |
+| TC-006 | TC006 | Parte numérica hecha; parte formal bloqueada (DEF-02) |
+| TC-007 | TC007 (hasta 10⁹) y la parte formal de σ(5040) en TC002 | Hecho, en rango finito |
+| TC-008 | TC008 | Bloqueado; solo tabla de datos (DEF-12) |
+| TC-009 | TC009, con la repetición d2 | Hecho, reformulado (DEF-06, DEF-07, DEF-10) |
+| TC-010 | TC010 | Hecho |
+| TC-011 | TC011-lean y TC011-datos | Hecho |
+| TC-012 | TC012 | Hecho en Linux; faltan macOS, Windows y ARM64 |
+
+Los resultados de cada uno están en `experiments/<ID>/RESULTADOS.md`, y la matriz completa en [TRAZABILIDAD.md](../../TRAZABILIDAD.md).
