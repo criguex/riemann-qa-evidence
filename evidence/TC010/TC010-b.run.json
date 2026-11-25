@@ -1,0 +1,42 @@
+{
+ "id": "TC010-b",
+ "prereg": {
+  "ruta": "prereg/TC010-miller-rabin-y-cota-de-bach.md",
+  "commit": "8509223e4f5233ebbd2e0ea51027db8edc6e688c"
+ },
+ "repo": {
+  "commit": "971d6849d87987f46278db7cce26ecdb195ac887",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC010/tc010.py",
+  "cruzada",
+  "evidence/TC010"
+ ],
+ "entradas": {
+  "evidence/TC010/TC010-a.out": "67536f64c17288675f2e26b27c431028b107e39d9fd48b3fdc10e21bd7eeda06",
+  "evidence/TC010/TC010-a7.out": "7e854c7db55c0b5e4f0074636f6ae977c90a843aeb12521d99467c957d6f2de9",
+  "evidence/TC010/sweep_2e32_ge3.tsv": "2e1ca9fb8cbd74cc7b5f3e3619796cf25e741be92b9a9e202e987d30055cae83",
+  "evidence/TC010/sweep_1e7_ge3.tsv": "1b2a6fe304e36d7acd19aceb318e98946545ccc782b3bd066ccdc624b591b699",
+  "experiments/TC010/tc010.py": "e31df9349f2b80f4c6f0ef84b5709d4b2365f15865b59f20e2fdf67f63e093b8"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:19:45+00:00",
+ "duracion_s": 2.87,
+ "fin_utc": "2026-11-25T07:19:48+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC010-b.out": "15da589bd97dd67b69f35964ce4aa3b4cdec80fee7ad71e0cb20053c752385e1",
+  "TC010-b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC010/TC010-b.json": "28235c43b65a985a61daa62814ec36a84b62ae8d83965d12e18c4f38e2af67ef"
+ },
+ "resultados_faltantes": []
+}
