@@ -1,0 +1,49 @@
+{
+ "id": "TC005-M2",
+ "prereg": {
+  "ruta": "prereg/TC005-certificados-y-cero-falso.md",
+  "commit": "48fec23dad5ecd3ad7da38695036544fe0f243ef"
+ },
+ "repo": {
+  "commit": "8e9882a3614616611f2c0da3cd0d82af9bd9901a",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC005/correr_mutante.py",
+  "--mutante",
+  "M2",
+  "--certificado",
+  "evidence/TC005/certificado.json",
+  "--K",
+  "1000",
+  "--dir-mutados",
+  "evidence/TC005/mut",
+  "--salida",
+  "evidence/TC005/TC005-M2.json"
+ ],
+ "entradas": {
+  "experiments/TC005/correr_mutante.py": "84c0f0e08420e66a7c63918ffe36681772799b9fc0f57974b2e0356f6f05b052",
+  "experiments/TC005/mutar.py": "c1da4e0aa5652070630059a44175ba68e23d4ca7af4c9a2c9ed78afb4ce9b669",
+  "experiments/TC005/validar.py": "318a30b0afc223e00d589f5705cd7d1450b69d638188e1fb4c25c4cadb06e206",
+  "evidence/TC005/certificado.json": "97a7151f07f913ec0e2657eef502615b6f6be08a991bc5a4c277407683ea7b39"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:35:16+00:00",
+ "duracion_s": 0.61,
+ "fin_utc": "2026-11-25T07:35:16+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC005-M2.out": "13bbc8dbe0e92b54101b82976e54ef45f8bcf9a5c7cf8133555384c579d07d2c",
+  "TC005-M2.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC005/TC005-M2.json": "e694bcf0f274c3be8f4fbf7599753b2802f2aacab6bcb330b7ac9d3c51931666"
+ },
+ "resultados_faltantes": []
+}
