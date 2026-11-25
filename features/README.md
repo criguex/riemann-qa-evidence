@@ -15,19 +15,20 @@ Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisi
 | [04-malla-y-certificados.feature](04-malla-y-certificados.feature) | HU-02 (REQ-RH-002) · Una malla gruesa no se salta ceros sin que nadie lo note, y un certificado falso no pasa | TC004, TC005 | 10 | 8 cumple · 1 sobrevive · 1 pendiente |
 | [05-consecuencias-conocidas.feature](05-consecuencias-conocidas.feature) | HU-03 (REQ-RH-003) · Las consecuencias conocidas de la hipótesis se cumplen en rangos finitos | TC006, TC007, TC008 | 13 | 7 cumple · 2 falla · 3 bloqueado · 1 medición |
 | [06-primos-y-criptografia.feature](06-primos-y-criptografia.feature) | HU-04 (REQ-RH-004) · Los primos de tamaño RSA se comportan como dice la teoría y los monitores ven las trampas | TC009 (a, b, c, d y d2), TC010 | 14 | 10 cumple · 2 sobrevive · 2 falla (1 inválida: C-d2 de TC009-d) |
-| [07-integridad.feature](07-integridad.feature) | HU-05 (REQ-RH-005) · Los guardianes de datos y de Lean atrapan las trampas sembradas | TC011-datos, TC011-lean, G1 | 15 | 10 cumple · 2 sobrevive · 3 falla |
+| [07-integridad.feature](07-integridad.feature) | HU-05 (REQ-RH-005) · Los guardianes de datos y de Lean atrapan las trampas sembradas | TC011-datos, TC011-lean, G1, G2 | 18 | 13 cumple · 2 sobrevive · 3 falla |
 | [08-reproducibilidad.feature](08-reproducibilidad.feature) | HU-05 (REQ-RH-005) · verificar.py da la misma huella en otros intérpretes, entornos y en GitHub | TC012 | 6 | 4 cumple · 1 sobrevive · 1 falla |
 | [09-fuentes.feature](09-fuentes.feature) | HU-F · Lo que salió de memoria se confirma en la fuente original | F1, F2 | 5 | 3 cumple · 1 falla · 1 pendiente |
-| [alpoge/01-piloto-build.feature](alpoge/01-piloto-build.feature) | HU-B0 · Medir cuánto cuesta compilar la prueba de Alpöge antes de compilarla entera | B0 | 4 | 3 pendiente · 1 medición (sin correr todavía) |
+| [alpoge/01-piloto-build.feature](alpoge/01-piloto-build.feature) | HU-B0 · Medir cuánto cuesta compilar la prueba de Alpöge antes de compilarla entera | B0 | 4 | 3 cumple · 1 medición |
 | [alpoge/02-integridad-del-espejo.feature](alpoge/02-integridad-del-espejo.feature) | HU-ALP-1 · Los guardianes del espejo tamnd ven los cambios a la prueba de Alpöge | TC013 | 6 | 4 cumple · 2 sobrevive |
 | [alpoge/03-cifras-y-cierre.feature](alpoge/03-cifras-y-cierre.feature) | HU-ALP-2 · Las cifras publicadas cuadran y todo el archivo está en el camino de Main | TC014 | 4 | 2 cumple · 1 falla · 1 pendiente |
 | [alpoge/04-escaneres-de-atajos.feature](alpoge/04-escaneres-de-atajos.feature) | HU-ALP-3 · Los escáneres de texto ven algunos atajos, no todos | TC015 | 6 | 3 cumple · 2 sobrevive · 1 pendiente |
 | [alpoge/05-vigencia-del-kernel.feature](alpoge/05-vigencia-del-kernel.feature) | HU-ALP-4 · El kernel que aceptó la prueba trae los parches de solidez conocidos | TC016 | 3 | 2 cumple · 1 medición |
 | [alpoge/06-mutantes-del-enunciado.feature](alpoge/06-mutantes-del-enunciado.feature) | HU-ALP-6 · Cada símbolo del enunciado de Alpöge hace trabajo, o se sabe cuál sobra | TC018 (y TC018-b) | 6 | 5 cumple · 1 falla (corrida caída en el resumen) |
 | [alpoge/07-es-la-zeta.feature](alpoge/07-es-la-zeta.feature) | HU-ALP-7 · El riemannZeta de Mathlib que usa Alpöge es la zeta clásica | TC023 | 4 | 3 cumple · 1 sobrevive |
+| [alpoge/08-build-completo.feature](alpoge/08-build-completo.feature) | HU-B1 · La prueba de Alpöge compila entera en war | B1 (en curso) | 6 | 5 pendiente · 1 medición |
 | [alpoge/09-lo-que-afirma-alpoge.feature](alpoge/09-lo-que-afirma-alpoge.feature) | HU-ALP-NOTA · Lo que afirma Alpöge en su nota se separa en medido, pendiente y no comprobable | Lectura de la nota contra TC013, TC014, TC015, TC016, TC018, TC023 y B0 (pendiente de B1, TC017 y TC019 a TC022) | 25 | 4 cumple · 4 pendiente · 17 no comprobable |
 
-En total, 159 escenarios: 94 cumple, 14 sobrevive, 15 falla (2 de ellos inválidos), 3 bloqueado, 12 pendiente, 4 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
+En total, 168 escenarios: 100 cumple, 14 sobrevive, 15 falla (2 de ellos inválidos), 3 bloqueado, 14 pendiente, 5 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
 
 ## Cómo leer las etiquetas
 
