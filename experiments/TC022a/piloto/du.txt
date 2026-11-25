@@ -1,0 +1,8 @@
+138432	.lake/packages/aesop/.lake
+142556	.lake/packages/batteries/.lake
+5640	.lake/packages/importGraph/.lake
+5024	.lake/packages/LeanSearchClient/.lake
+2740672	.lake/packages/mathlib/.lake
+13460	.lake/packages/plausible/.lake
+9520	.lake/packages/proofwidgets/.lake
+21232	.lake/packages/Qq/.lake
