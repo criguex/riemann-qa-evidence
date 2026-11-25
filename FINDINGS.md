@@ -17,6 +17,7 @@ Lo que salió mal, o distinto de lo previsto, al ejecutar el plan externo el 25-
 | F5 | Dos agentes escribieron de memoria y lo corrigieron antes de commitear: un SHA-256 inventado (TC003D) y una constante de C₄ (TC003B) | `RESULTADOS.md` de TC003B y TC003D | Declarado por cada agente |
 | F6 | En TC009-d, el control con un par sobre la recta (β = ½) alertó en x ≈ 100, y M6 quedó inválido | `experiments/TC009/RESULTADOS.md` | Repetido como TC009-d2, con un registro nuevo que declara lo ya visto (como B → B2) |
 | F7 | TC003 cubrió solo 314 000 de los 10⁶ ceros, por tiempo de CPU. El recorte se registró antes de correr | `experiments/TC003/RESULTADOS.md` | Completado después con TC003C, con un registro nuevo |
+| F8 | La Mac (16 GB) se colgó a las 12:43 del 25-nov mientras corrían TC015 y otras cuatro sesiones con subagentes. El disco estaba casi lleno y el árbol de Alpöge estaba en `/private/tmp`, que macOS borra al reiniciar | `evidence/TC015/interrumpida-mac/LEEME.md` | TC015 se corrió otra vez completa en war. Desde entonces lo pesado va a war, y un vigía de recursos avisa antes de lanzar algo en la Mac |
 
 ## Predicciones que fallaron (publicadas como tales)
 
@@ -46,6 +47,7 @@ Estos no son errores de la prueba de Alpöge, sino de los guardianes de un espej
 - **`verify-source.sh` de `tamnd/riemann-lean` (`54f24d40`):** compara el original de alpo.ge contra su manifiesto, pero de su `lean/` local solo compara la lista de nombres. Con `Statements.lean` cambiado a `s.re = 1 / 3` (TC013, M1) terminó con exit 0 e imprimió «ok: lean/ is the same as the release». También dejó pasar CRLF en `Main.lean` (M6).
 - **El CI de tamnd (`sha256sum -c manifests/files.sha256`):** no ve un archivo agregado (M3), ni un archivo cambiado junto con su línea del manifiesto (M2), porque el manifiesto vive en el mismo repo.
 - Juntos, los dos guardianes de tamnd cubren los 6 mutantes de TC013. Nuestro guardián, que compara contra el original de alpo.ge en las dos direcciones, los mató todos. Detalle en [TC013](experiments/TC013/RESULTADOS.md).
+- **Escáneres de texto (TC015):** `scan.sh` de tamnd y el nuestro dejan pasar 3 de 10 trampas en común. M8 reemplaza uno de los 5 `run_cmd` permitidos por otro que apaga `skipKernelTC`, y el conteo no cambia. M4 y M5 esconden un `axiom` detrás de un atributo o de otro comando en la misma línea. `scan.sh` tampoco ve `notation "RiemannHypothesis" => True` (M7). Los dos cuentan los comentarios. Detalle en [TC015](experiments/TC015/RESULTADOS.md).
 
 ## Sin confirmar
 

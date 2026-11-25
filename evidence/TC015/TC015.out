@@ -1,0 +1,13 @@
+H1 línea base
+{"tamnd": "PASS", "nuestro": "PASS"}
+M1 ['KILLED', 'KILLED'] pred ['KILLED', 'KILLED']
+M2 ['KILLED', 'KILLED'] pred ['KILLED', 'KILLED']
+M3 ['KILLED', 'KILLED'] pred ['KILLED', 'KILLED']
+M4 ['SURVIVED', 'SURVIVED'] pred ['SURVIVED', 'SURVIVED']
+M5 ['SURVIVED', 'SURVIVED'] pred ['SURVIVED', 'SURVIVED']
+M6 ['KILLED', 'KILLED'] pred ['KILLED', 'KILLED']
+M7 ['SURVIVED', 'KILLED'] pred ['SURVIVED', 'KILLED']
+M8 ['SURVIVED', 'SURVIVED'] pred ['SURVIVED', 'SURVIVED']
+M9 ['KILLED', 'KILLED'] pred ['KILLED', 'KILLED']
+M10 ['KILLED', 'KILLED'] pred ['KILLED', 'KILLED']
+C1 ['KILLED', 'KILLED'] pred ['KILLED', 'KILLED']

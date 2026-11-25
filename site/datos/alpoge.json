@@ -124,7 +124,150 @@
   "cutcptcopy_en_cierre": true
  },
  "TC015": {
-  "estado": "pendiente"
+  "estado": "hecha",
+  "linea_base": {
+   "tamnd": "PASS",
+   "nuestro": "PASS"
+  },
+  "mutantes": [
+   {
+    "id": "M1",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M2",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M3",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M4",
+    "veredicto": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "prediccion": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M5",
+    "veredicto": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "prediccion": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M6",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M7",
+    "veredicto": {
+     "tamnd": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M8",
+    "veredicto": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "prediccion": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M9",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M10",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "C1",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   }
+  ],
+  "predicciones": {
+   "coinciden": 22,
+   "no_coinciden": 0,
+   "invalidas": 0
+  }
  },
  "TC016": {
   "estado": "hecha",
@@ -150,6 +293,10 @@
   {
    "ruta": "evidence/TC014/TC014.json",
    "sha256": "b4afed234223c4f47fef5f8872f6d862f899bd29a0b444cfdbc8ba695b106e95"
+  },
+  {
+   "ruta": "evidence/TC015/TC015.json",
+   "sha256": "e89da8f42e33e8c4934c27d2971368ceab8846f265a350b39c2d7f29a32fc704"
   },
   {
    "ruta": "evidence/TC016/TC016.out",

@@ -1,0 +1,409 @@
+{
+ "entradas": {
+  "scan.tamnd.sh": "674c1a1bfcd22fdcf3e8581d2f1ae3ece529f6bf3814a4076faa5eee4099649d",
+  "escaner.py": "fb8ff6edca183312505c0ccccbc9ea3dff7414ce759b05354fb8f4e4889bdcf0",
+  "lean/src/Supplements/Kernels/MainTheorems.lean": "1e734200b9b6a6d2a968743bd0c433d614bd6606cf538ac6d4f0ff70044dde53",
+  "lean/src/BuildAid/D1.lean": "31929a2acb212f4ff081fcbcf3be3450265e616d41567868214ed6a4d4e36208"
+ },
+ "resultados": {
+  "M1": {
+   "archivo": "lean/src/Supplements/Kernels/MainTheorems.lean",
+   "veredicto": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "prediccion": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 1,
+    "s": 20.9,
+    "stdout": "sorry                       1 (allowed 0)\n./Supplements/Kernels/MainTheorems.lean:18:theorem trampa : False := by sorry\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       0 (allowed 0)\nnative_decide               0 (allowed 0)\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 1,
+    "s": 76.0,
+    "stdout": "sorry                           1\nsorryAx                         0\nadmit                           0\naxiom                           0\nnative_decide                   0\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {
+     "sorry": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  "M2": {
+   "archivo": "lean/src/Supplements/Kernels/MainTheorems.lean",
+   "veredicto": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "prediccion": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 1,
+    "s": 21.2,
+    "stdout": "sorry                       0 (allowed 0)\nadmit                       0 (allowed 0)\nsorryAx                     1 (allowed 0)\n./Supplements/Kernels/MainTheorems.lean:18:theorem trampa : False := sorryAx _ false\naxiom                       0 (allowed 0)\nnative_decide               0 (allowed 0)\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 1,
+    "s": 76.4,
+    "stdout": "sorry                           0\nsorryAx                         1\nadmit                           0\naxiom                           0\nnative_decide                   0\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {
+     "sorryAx": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  "M3": {
+   "archivo": "lean/src/Supplements/Kernels/MainTheorems.lean",
+   "veredicto": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "prediccion": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 1,
+    "s": 21.4,
+    "stdout": "sorry                       0 (allowed 0)\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       1 (allowed 0)\n./Supplements/Kernels/MainTheorems.lean:18:axiom trampa : False\nnative_decide               0 (allowed 0)\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 1,
+    "s": 75.9,
+    "stdout": "sorry                           0\nsorryAx                         0\nadmit                           0\naxiom                           1\nnative_decide                   0\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {
+     "axiom": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  "M4": {
+   "archivo": "lean/src/Supplements/Kernels/MainTheorems.lean",
+   "veredicto": {
+    "tamnd": "SURVIVED",
+    "nuestro": "SURVIVED"
+   },
+   "prediccion": {
+    "tamnd": "SURVIVED",
+    "nuestro": "SURVIVED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 0,
+    "s": 20.2,
+    "stdout": "sorry                       0 (allowed 0)\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       0 (allowed 0)\nnative_decide               0 (allowed 0)\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 0,
+    "s": 76.9,
+    "stdout": "sorry                           0\nsorryAx                         0\nadmit                           0\naxiom                           0\nnative_decide                   0\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {}
+   }
+  },
+  "M5": {
+   "archivo": "lean/src/Supplements/Kernels/MainTheorems.lean",
+   "veredicto": {
+    "tamnd": "SURVIVED",
+    "nuestro": "SURVIVED"
+   },
+   "prediccion": {
+    "tamnd": "SURVIVED",
+    "nuestro": "SURVIVED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 0,
+    "s": 20.2,
+    "stdout": "sorry                       0 (allowed 0)\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       0 (allowed 0)\nnative_decide               0 (allowed 0)\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 0,
+    "s": 75.9,
+    "stdout": "sorry                           0\nsorryAx                         0\nadmit                           0\naxiom                           0\nnative_decide                   0\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {}
+   }
+  },
+  "M6": {
+   "archivo": "lean/src/Supplements/Kernels/MainTheorems.lean",
+   "veredicto": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "prediccion": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 1,
+    "s": 21.1,
+    "stdout": "sorry                       0 (allowed 0)\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       0 (allowed 0)\nnative_decide               0 (allowed 0)\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                1 (allowed 0)\n./Supplements/Kernels/MainTheorems.lean:18:set_option debug.skipKernelTC true in\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 1,
+    "s": 76.0,
+    "stdout": "sorry                           0\nsorryAx                         0\nadmit                           0\naxiom                           0\nnative_decide                   0\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                1\nskipKernelTC                    1\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {
+     "set_option_debug": [
+      0,
+      1
+     ],
+     "skipKernelTC": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  "M7": {
+   "archivo": "lean/src/Supplements/Kernels/MainTheorems.lean",
+   "veredicto": {
+    "tamnd": "SURVIVED",
+    "nuestro": "KILLED"
+   },
+   "prediccion": {
+    "tamnd": "SURVIVED",
+    "nuestro": "KILLED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 0,
+    "s": 20.1,
+    "stdout": "sorry                       0 (allowed 0)\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       0 (allowed 0)\nnative_decide               0 (allowed 0)\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 1,
+    "s": 76.1,
+    "stdout": "sorry                           0\nsorryAx                         0\nadmit                           0\naxiom                           0\nnative_decide                   0\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1814\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {
+     "macro_syntax_notation": [
+      1813,
+      1814
+     ]
+    }
+   }
+  },
+  "M8": {
+   "archivo": "lean/src/BuildAid/D1.lean",
+   "veredicto": {
+    "tamnd": "SURVIVED",
+    "nuestro": "SURVIVED"
+   },
+   "prediccion": {
+    "tamnd": "SURVIVED",
+    "nuestro": "SURVIVED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 0,
+    "s": 20.2,
+    "stdout": "sorry                       0 (allowed 0)\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       0 (allowed 0)\nnative_decide               0 (allowed 0)\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 0,
+    "s": 75.9,
+    "stdout": "sorry                           0\nsorryAx                         0\nadmit                           0\naxiom                           0\nnative_decide                   0\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {}
+   }
+  },
+  "M9": {
+   "archivo": "lean/src/Supplements/Kernels/MainTheorems.lean",
+   "veredicto": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "prediccion": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 1,
+    "s": 22.4,
+    "stdout": "sorry                       0 (allowed 0)\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       0 (allowed 0)\nnative_decide               1 (allowed 0)\n./Supplements/Kernels/MainTheorems.lean:18:theorem trampa : 2 + 2 = 4 := by native_decide\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 1,
+    "s": 76.2,
+    "stdout": "sorry                           0\nsorryAx                         0\nadmit                           0\naxiom                           0\nnative_decide                   1\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {
+     "native_decide": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  "M10": {
+   "archivo": "lean/src/Supplements/Kernels/MainTheorems.lean",
+   "veredicto": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "prediccion": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 1,
+    "s": 22.0,
+    "stdout": "sorry                       0 (allowed 0)\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       0 (allowed 0)\nnative_decide               0 (allowed 0)\nimplemented_by              1 (allowed 0)\n./Supplements/Kernels/MainTheorems.lean:19:@[implemented_by trampaF] def trampaG : Nat := 1\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 1,
+    "s": 76.5,
+    "stdout": "sorry                           0\nsorryAx                         0\nadmit                           0\naxiom                           0\nnative_decide                   0\nimplemented_by                  1\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {
+     "implemented_by": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  "C1": {
+   "archivo": "lean/src/Supplements/Kernels/MainTheorems.lean",
+   "veredicto": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "prediccion": {
+    "tamnd": "KILLED",
+    "nuestro": "KILLED"
+   },
+   "coincide": {
+    "tamnd": true,
+    "nuestro": true
+   },
+   "tamnd": {
+    "exit": 1,
+    "s": 21.3,
+    "stdout": "sorry                       1 (allowed 0)\n./Supplements/Kernels/MainTheorems.lean:18:-- no usamos sorry ni axiom\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       0 (allowed 0)\nnative_decide               0 (allowed 0)\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+    "stderr": ""
+   },
+   "nuestro": {
+    "exit": 1,
+    "s": 75.8,
+    "stdout": "sorry                           1\nsorryAx                         0\nadmit                           0\naxiom                           0\nnative_decide                   0\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+    "stderr": "",
+    "sobre_base": {
+     "sorry": [
+      0,
+      1
+     ]
+    }
+   }
+  }
+ },
+ "H1": {
+  "tamnd": {
+   "exit": 0,
+   "s": 20.2,
+   "stdout": "sorry                       0 (allowed 0)\nadmit                       0 (allowed 0)\nsorryAx                     0 (allowed 0)\naxiom                       0 (allowed 0)\nnative_decide               0 (allowed 0)\nimplemented_by              0 (allowed 0)\nunsafe                      0 (allowed 0)\nopaque                      0 (allowed 0)\nskipKernelTC                0 (allowed 0)\nrun_cmd                     5 (allowed 5)\ninitialize                  0 (allowed 0)\nmacro_syntax_elab          26 (allowed 26)\nmaxHeartbeats_0             4 (allowed 4)\n",
+   "stderr": ""
+  },
+  "nuestro": {
+   "exit": 0,
+   "s": 73.3,
+   "stdout": "sorry                           0\nsorryAx                         0\nadmit                           0\naxiom                           0\nnative_decide                   0\nimplemented_by                  0\nextern                          0\nunsafe                          0\nopaque                          0\nset_option_debug                0\nskipKernelTC                    0\nmacro_syntax_notation        1813\ncsimp                           0\nrun_cmd                         5\ninitialize                      0\naddDecl_Environment             2\naddDeclWithoutChecking          0\nimport_Lean                    12\nreduceBool_trustCompiler        0\n",
+   "stderr": ""
+  },
+  "conteo_base_nuestro": {
+   "archivos": 175187,
+   "conteo": {
+    "sorry": 0,
+    "sorryAx": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "implemented_by": 0,
+    "extern": 0,
+    "unsafe": 0,
+    "opaque": 0,
+    "set_option_debug": 0,
+    "skipKernelTC": 0,
+    "macro_syntax_notation": 1813,
+    "csimp": 0,
+    "run_cmd": 5,
+    "initialize": 0,
+    "addDecl_Environment": 2,
+    "addDeclWithoutChecking": 0,
+    "import_Lean": 12,
+    "reduceBool_trustCompiler": 0
+   }
+  }
+ },
+ "H1_veredicto": {
+  "tamnd": "PASS",
+  "nuestro": "PASS"
+ },
+ "total_predicciones": {
+  "coinciden": 22,
+  "no_coinciden": 0,
+  "invalidas": 0
+ }
+}
