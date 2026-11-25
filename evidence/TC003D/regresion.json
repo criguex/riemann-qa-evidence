@@ -1,0 +1,75 @@
+{
+ "ceros_b_sha256": "f096a1ddd69a13030b592259e82eb51dbc95918efdbcc376060dfcc8eee7a143",
+ "ceros_b_sha256_esperado": "f096a1ddd69a13030b592259e82eb51dbc95918efdbcc376060dfcc8eee7a143",
+ "lineas_tc003b": 99351,
+ "lineas_nuevas": 99351,
+ "lineas_distintas": 0,
+ "primeras_distintas": [],
+ "max_dif_gamma": "0.000000000000",
+ "resumen_motor": {
+  "mutante": "ninguno",
+  "t0": 1000,
+  "t1": 74921,
+  "ceros": 99351,
+  "bloques": 88312,
+  "intervalos_gram": 99352,
+  "bloques_refinados": 296,
+  "max_subpasos": 32,
+  "bloques_incompletos": 0,
+  "incompletos_primeros": [],
+  "cambios_de_mas": 0,
+  "evaluaciones_z": 4083919,
+  "segundos": 15.0,
+  "autoprueba": {
+   "pi_hi_igual_a_f64_PI": true,
+   "pi_lo_menos_sin_PI": 4.930380657631324e-32,
+   "ln6_menos_ln2_ln3": 0.0,
+   "psi_serie_vs_directa_max": 1.887379141862766e-15,
+   "max_abs_psi_en_circulo": 10.164374181346345,
+   "coef_theta": [
+    "1/48",
+    "7/5760",
+    "31/80640",
+    "127/430080",
+    "511/1216512"
+   ],
+   "pasa": true
+  }
+ },
+ "B1": {
+  "detalle": {
+   "100_a_200": {
+    "puntos": 10,
+    "medianas": {
+     "e1/e0": "0.1142093837757596625561685897772979849350",
+     "e2/e1": "0.00957418148844238783460467233189531496091",
+     "e3/e2": "0.2050443288253310791989122712098685459521",
+     "e4/e3": "0.06255848790452320264334536891123363681705"
+    },
+    "cumple": true
+   },
+   "200_a_1000": {
+    "puntos": 80,
+    "medianas": {
+     "e1/e0": "0.05873575727664459396754531296487473630405",
+     "e2/e1": "0.00512897311101061081191468285729141529511",
+     "e3/e2": "0.1371311740453341957419539738272387169756",
+     "e4/e3": "0.02522712746842606011145615125799785659408"
+    },
+    "cumple": true
+   }
+  },
+  "cumple": true
+ },
+ "B2": {
+  "puntos": 80,
+  "fallan": 0,
+  "primeros_que_fallan": [],
+  "max_e4_sobre_cota": "0.7026891921023258931342518025583708641441",
+  "cumple": true
+ },
+ "motor_sha256": "b15581fb0adcce531ea0963c77d055d89ba719fab75de335e38f9e50a3cb6511",
+ "P_identico": true,
+ "segundos_total": 15.54,
+ "codigo_salida": 0
+}

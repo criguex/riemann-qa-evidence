@@ -1,0 +1,38 @@
+{
+ "id": "TC003D-oraculo",
+ "prereg": {
+  "ruta": "prereg/TC003D-motor-hasta-el-cero-un-millon.md",
+  "commit": "257496d7b880faccfc4adc593cb7a6e13e12b0de"
+ },
+ "repo": {
+  "commit": "575a9d973b34bdfb501d27931e0589f76c1c9055",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC003D/oraculo_d.py",
+  "--json",
+  "evidence/TC003D/oraculo.json"
+ ],
+ "entradas": {
+  "experiments/TC003D/oraculo_d.py": "57fe4671720f39962aed2d0604e178531cebdf65a1437e12bc4d3af23c56a02b"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:49:31+00:00",
+ "duracion_s": 5.27,
+ "fin_utc": "2026-11-25T07:49:37+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003D-oraculo.out": "8d7176cfb889472be1bbe224bb961427e534ec4af7f7c22eb5f1bebe2f5f171a",
+  "TC003D-oraculo.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC003D/oraculo.json": "37eb3bf6c120591b239f7559f3dc23c4f8ae33903d49e2e681614d8f386a6b70"
+ },
+ "resultados_faltantes": []
+}

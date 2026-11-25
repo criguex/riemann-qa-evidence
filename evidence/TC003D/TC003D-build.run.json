@@ -1,0 +1,39 @@
+{
+ "id": "TC003D-build",
+ "prereg": {
+  "ruta": "prereg/TC003D-motor-hasta-el-cero-un-millon.md",
+  "commit": "257496d7b880faccfc4adc593cb7a6e13e12b0de"
+ },
+ "repo": {
+  "commit": "ba08098d6bbd4613acd4c08873fab7254e8da07d",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "bash",
+  "-c",
+  "export PATH=/root/.cargo/bin:$PATH; rustc -vV; cargo -V; uname -m; diff -u experiments/TC003B/src/main.rs experiments/TC003D/src/main.rs; cargo build --release --locked -j 2 --manifest-path experiments/TC003D/Cargo.toml"
+ ],
+ "entradas": {
+  "experiments/TC003D/Cargo.toml": "8f837fcc58d0a45ed4438dcbe547a1cef0bbcbf0fa54a53710d58f23626a4bf8",
+  "experiments/TC003D/Cargo.lock": "d30b87c4aaa2fc990b453149b45f56a7b65a1babe20b6c8c3708d856f880b340",
+  "experiments/TC003D/src/main.rs": "a23053c63b10663a1abde0bfc11000898c99715cce8302ee229e314fe3df84d7",
+  "experiments/TC003B/src/main.rs": "13287606d6180f3eadd083d84c79b701b7af169a51d0b94e985b8db0ada902ae"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:49:30+00:00",
+ "duracion_s": 0.86,
+ "fin_utc": "2026-11-25T07:49:31+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003D-build.out": "299ecea82f74621da8700a6abe1f198e45cbaeca3a0332d06608f6a0d4cf8aac",
+  "TC003D-build.err": "9a346bdc70419de4cea7d1baf4126d998f14266d58235c990a4c092eef1ee90f"
+ },
+ "resultados": {
+  "experiments/TC003D/target/release/tc003d-motor": "b15581fb0adcce531ea0963c77d055d89ba719fab75de335e38f9e50a3cb6511"
+ },
+ "resultados_faltantes": []
+}

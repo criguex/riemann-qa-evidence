@@ -1,0 +1,57 @@
+{
+ "id": "TC003D-M7",
+ "prereg": {
+  "ruta": "prereg/TC003D-motor-hasta-el-cero-un-millon.md",
+  "commit": "257496d7b880faccfc4adc593cb7a6e13e12b0de"
+ },
+ "repo": {
+  "commit": "887610983cfe5c69364c515c9f9d2257153d2431",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC003D/correr_d.py",
+  "--modo",
+  "real",
+  "--mutante",
+  "fase-f64",
+  "--motor",
+  "experiments/TC003D/target/release/tc003d-motor",
+  "--oraculo",
+  "evidence/TC003D/oraculo.json",
+  "--oraculo-b",
+  "evidence/TC003B/oraculo.json",
+  "--tabla",
+  "experiments/TC003D/datos/zeros6.gz",
+  "--json",
+  "evidence/TC003D/M7.json",
+  "--salida",
+  "experiments/TC003D/salidas/M7.ceros.gz"
+ ],
+ "entradas": {
+  "experiments/TC003D/correr_d.py": "eb857cf528a8327fb02f736d006dfa1f764190848167ad231765fb1f14ba444b",
+  "experiments/TC003D/target/release/tc003d-motor": "b15581fb0adcce531ea0963c77d055d89ba719fab75de335e38f9e50a3cb6511",
+  "evidence/TC003D/oraculo.json": "37eb3bf6c120591b239f7559f3dc23c4f8ae33903d49e2e681614d8f386a6b70",
+  "evidence/TC003B/oraculo.json": "77fd3d430e6ab73aa9f8047ee1a9ad29a467b3c4b4b258ece95cbbcf2a5d519d",
+  "experiments/TC003D/datos/zeros6.gz": "6acacb4707c429bf368f32823a8eef0e0737b6318d3e144c78975a4986d155da"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:55:45+00:00",
+ "duracion_s": 85.64,
+ "fin_utc": "2026-11-25T07:57:10+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003D-M7.out": "4c89a1d5bd21fae7d3c579058d48b41fb810a9243581c42a7b4e1d15a9e991e9",
+  "TC003D-M7.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC003D/M7.json": "fea9a160a11dc848c3c6528baa4a8732f8ec162aaa536c1e9afb9e5bf9f8b8da",
+  "experiments/TC003D/salidas/M7.ceros.gz": "7be705a7f44d2e579d639cf399e6481acc48d823edc32f7fc8af25646f5d1f61"
+ },
+ "resultados_faltantes": []
+}
