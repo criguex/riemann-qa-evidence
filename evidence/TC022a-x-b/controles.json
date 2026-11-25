@@ -1,0 +1,258 @@
+{
+ "Mathlib/NumberTheory/LSeries/RiemannZeta": {
+  "A": {
+   "olean": "1e1a814b98f9b0514b802abd619c9462b5efa3deef63b690d3688512b558f4b4",
+   "olean.server": "9475a0fc5e6497bf5bc29a8ba3a8a2855fdf1ca7595da5c9d649b51a2b36603e",
+   "olean.private": "017dde8eaa935f9a6f443b7b270b7c02bf054ca7a8e73101ff07488682488553",
+   "ilean": "85b399c06b1ae75a79a3cf27573b29317ad46115a7a1bfd3d6d9b2992aaaf07f",
+   "c": "d772e7a0b7b0b8de2d9a9f147a561cb8341232384298e3125133fcd06a05e439",
+   "ir": "904604c7ae5f13debae2235df1400b1318e968dbceb4a6ff14669eec7e3a809a"
+  },
+  "B": {
+   "olean": "1e1a814b98f9b0514b802abd619c9462b5efa3deef63b690d3688512b558f4b4",
+   "olean.server": "9475a0fc5e6497bf5bc29a8ba3a8a2855fdf1ca7595da5c9d649b51a2b36603e",
+   "olean.private": "017dde8eaa935f9a6f443b7b270b7c02bf054ca7a8e73101ff07488682488553",
+   "ilean": "85b399c06b1ae75a79a3cf27573b29317ad46115a7a1bfd3d6d9b2992aaaf07f",
+   "c": "d772e7a0b7b0b8de2d9a9f147a561cb8341232384298e3125133fcd06a05e439",
+   "ir": "904604c7ae5f13debae2235df1400b1318e968dbceb4a6ff14669eec7e3a809a"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 5.2,
+    "hashes": {
+     "olean": "1e1a814b98f9b0514b802abd619c9462b5efa3deef63b690d3688512b558f4b4",
+     "olean.server": "9475a0fc5e6497bf5bc29a8ba3a8a2855fdf1ca7595da5c9d649b51a2b36603e",
+     "olean.private": "017dde8eaa935f9a6f443b7b270b7c02bf054ca7a8e73101ff07488682488553",
+     "ilean": "85b399c06b1ae75a79a3cf27573b29317ad46115a7a1bfd3d6d9b2992aaaf07f",
+     "c": "d772e7a0b7b0b8de2d9a9f147a561cb8341232384298e3125133fcd06a05e439",
+     "ir": "904604c7ae5f13debae2235df1400b1318e968dbceb4a6ff14669eec7e3a809a"
+    }
+   },
+   {
+    "codigo": 0,
+    "segundos": 4.3,
+    "hashes": {
+     "olean": "1e1a814b98f9b0514b802abd619c9462b5efa3deef63b690d3688512b558f4b4",
+     "olean.server": "9475a0fc5e6497bf5bc29a8ba3a8a2855fdf1ca7595da5c9d649b51a2b36603e",
+     "olean.private": "017dde8eaa935f9a6f443b7b270b7c02bf054ca7a8e73101ff07488682488553",
+     "ilean": "85b399c06b1ae75a79a3cf27573b29317ad46115a7a1bfd3d6d9b2992aaaf07f",
+     "c": "d772e7a0b7b0b8de2d9a9f147a561cb8341232384298e3125133fcd06a05e439",
+     "ir": "904604c7ae5f13debae2235df1400b1318e968dbceb4a6ff14669eec7e3a809a"
+    }
+   },
+   {
+    "codigo": 0,
+    "segundos": 4.3,
+    "hashes": {
+     "olean": "1e1a814b98f9b0514b802abd619c9462b5efa3deef63b690d3688512b558f4b4",
+     "olean.server": "9475a0fc5e6497bf5bc29a8ba3a8a2855fdf1ca7595da5c9d649b51a2b36603e",
+     "olean.private": "017dde8eaa935f9a6f443b7b270b7c02bf054ca7a8e73101ff07488682488553",
+     "ilean": "85b399c06b1ae75a79a3cf27573b29317ad46115a7a1bfd3d6d9b2992aaaf07f",
+     "c": "d772e7a0b7b0b8de2d9a9f147a561cb8341232384298e3125133fcd06a05e439",
+     "ir": "904604c7ae5f13debae2235df1400b1318e968dbceb4a6ff14669eec7e3a809a"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 1,
+   "ilean": 1,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Data/Nat/Prime/Infinite": {
+  "A": {
+   "olean": "17675f0b8d18e74c791f7ee681cb938fd2f5c9f54cf29cccfe5efb523e2d80fb",
+   "olean.server": "05113aa4daf066d764659411db18f73c50dd12d8de4cc3dc4042340ee9225cae",
+   "olean.private": "98b146e74f4bca0f9937b830a00303d16f9af3c33a4b90745a54cdd3374aeb64",
+   "ilean": "6f5ecb3084b4a6fabd0a903cdc97dd27b9e8ed5d6e74516a152a8aa3bfb501ca",
+   "c": "a486d81f0fba9b8fdfc4087194d0c513cc5c695f356454e9b893e48e7472a1c9",
+   "ir": "81eeb117c124936b8e5b74f5c5eea708e886bd4f6aeb997e8e14c6e279626182"
+  },
+  "B": {
+   "olean": "17675f0b8d18e74c791f7ee681cb938fd2f5c9f54cf29cccfe5efb523e2d80fb",
+   "olean.server": "05113aa4daf066d764659411db18f73c50dd12d8de4cc3dc4042340ee9225cae",
+   "olean.private": "98b146e74f4bca0f9937b830a00303d16f9af3c33a4b90745a54cdd3374aeb64",
+   "ilean": "6f5ecb3084b4a6fabd0a903cdc97dd27b9e8ed5d6e74516a152a8aa3bfb501ca",
+   "c": "a486d81f0fba9b8fdfc4087194d0c513cc5c695f356454e9b893e48e7472a1c9",
+   "ir": "81eeb117c124936b8e5b74f5c5eea708e886bd4f6aeb997e8e14c6e279626182"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 3.0,
+    "hashes": {
+     "olean": "17675f0b8d18e74c791f7ee681cb938fd2f5c9f54cf29cccfe5efb523e2d80fb",
+     "olean.server": "05113aa4daf066d764659411db18f73c50dd12d8de4cc3dc4042340ee9225cae",
+     "olean.private": "98b146e74f4bca0f9937b830a00303d16f9af3c33a4b90745a54cdd3374aeb64",
+     "ilean": "6f5ecb3084b4a6fabd0a903cdc97dd27b9e8ed5d6e74516a152a8aa3bfb501ca",
+     "c": "a486d81f0fba9b8fdfc4087194d0c513cc5c695f356454e9b893e48e7472a1c9",
+     "ir": "81eeb117c124936b8e5b74f5c5eea708e886bd4f6aeb997e8e14c6e279626182"
+    }
+   },
+   {
+    "codigo": 0,
+    "segundos": 3.1,
+    "hashes": {
+     "olean": "17675f0b8d18e74c791f7ee681cb938fd2f5c9f54cf29cccfe5efb523e2d80fb",
+     "olean.server": "05113aa4daf066d764659411db18f73c50dd12d8de4cc3dc4042340ee9225cae",
+     "olean.private": "98b146e74f4bca0f9937b830a00303d16f9af3c33a4b90745a54cdd3374aeb64",
+     "ilean": "6f5ecb3084b4a6fabd0a903cdc97dd27b9e8ed5d6e74516a152a8aa3bfb501ca",
+     "c": "a486d81f0fba9b8fdfc4087194d0c513cc5c695f356454e9b893e48e7472a1c9",
+     "ir": "81eeb117c124936b8e5b74f5c5eea708e886bd4f6aeb997e8e14c6e279626182"
+    }
+   },
+   {
+    "codigo": 0,
+    "segundos": 3.1,
+    "hashes": {
+     "olean": "17675f0b8d18e74c791f7ee681cb938fd2f5c9f54cf29cccfe5efb523e2d80fb",
+     "olean.server": "05113aa4daf066d764659411db18f73c50dd12d8de4cc3dc4042340ee9225cae",
+     "olean.private": "98b146e74f4bca0f9937b830a00303d16f9af3c33a4b90745a54cdd3374aeb64",
+     "ilean": "6f5ecb3084b4a6fabd0a903cdc97dd27b9e8ed5d6e74516a152a8aa3bfb501ca",
+     "c": "a486d81f0fba9b8fdfc4087194d0c513cc5c695f356454e9b893e48e7472a1c9",
+     "ir": "81eeb117c124936b8e5b74f5c5eea708e886bd4f6aeb997e8e14c6e279626182"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 1,
+   "ilean": 1,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Analysis/Real/Pi/Bounds": {
+  "A": {
+   "olean": "eaefd2b03defeb8442cebb36461664e932a2726c13c6025edc36d7c95858cc70",
+   "olean.server": "737d2d3f1f86e2b96b95df88b6c1eedf3d8155f6e123b0c25ae4935a94b6d7d4",
+   "olean.private": "e771506294e119a7f5723d58409e9db736886d2921b483f82734e468cfaf2748",
+   "ilean": "cea2a920443552b763fe04e2df6a4f7d64d85fb0399a0a9d3543ab2f0f9866e0",
+   "c": "78605003b22a5f49c075ac7ba803a32b19cb2c4d49c4f72edf2a2ef8be415f6b",
+   "ir": "7ecb6bbd68c1c765eb714d5a5bb42784cb2ea292fa403a75c49b4196bfdb9e0a"
+  },
+  "B": {
+   "olean": "eaefd2b03defeb8442cebb36461664e932a2726c13c6025edc36d7c95858cc70",
+   "olean.server": "737d2d3f1f86e2b96b95df88b6c1eedf3d8155f6e123b0c25ae4935a94b6d7d4",
+   "olean.private": "e771506294e119a7f5723d58409e9db736886d2921b483f82734e468cfaf2748",
+   "ilean": "cea2a920443552b763fe04e2df6a4f7d64d85fb0399a0a9d3543ab2f0f9866e0",
+   "c": "78605003b22a5f49c075ac7ba803a32b19cb2c4d49c4f72edf2a2ef8be415f6b",
+   "ir": "7ecb6bbd68c1c765eb714d5a5bb42784cb2ea292fa403a75c49b4196bfdb9e0a"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 4.4,
+    "hashes": {
+     "olean": "eaefd2b03defeb8442cebb36461664e932a2726c13c6025edc36d7c95858cc70",
+     "olean.server": "737d2d3f1f86e2b96b95df88b6c1eedf3d8155f6e123b0c25ae4935a94b6d7d4",
+     "olean.private": "e771506294e119a7f5723d58409e9db736886d2921b483f82734e468cfaf2748",
+     "ilean": "cea2a920443552b763fe04e2df6a4f7d64d85fb0399a0a9d3543ab2f0f9866e0",
+     "c": "78605003b22a5f49c075ac7ba803a32b19cb2c4d49c4f72edf2a2ef8be415f6b",
+     "ir": "7ecb6bbd68c1c765eb714d5a5bb42784cb2ea292fa403a75c49b4196bfdb9e0a"
+    }
+   },
+   {
+    "codigo": 0,
+    "segundos": 4.4,
+    "hashes": {
+     "olean": "eaefd2b03defeb8442cebb36461664e932a2726c13c6025edc36d7c95858cc70",
+     "olean.server": "737d2d3f1f86e2b96b95df88b6c1eedf3d8155f6e123b0c25ae4935a94b6d7d4",
+     "olean.private": "e771506294e119a7f5723d58409e9db736886d2921b483f82734e468cfaf2748",
+     "ilean": "cea2a920443552b763fe04e2df6a4f7d64d85fb0399a0a9d3543ab2f0f9866e0",
+     "c": "78605003b22a5f49c075ac7ba803a32b19cb2c4d49c4f72edf2a2ef8be415f6b",
+     "ir": "7ecb6bbd68c1c765eb714d5a5bb42784cb2ea292fa403a75c49b4196bfdb9e0a"
+    }
+   },
+   {
+    "codigo": 0,
+    "segundos": 4.4,
+    "hashes": {
+     "olean": "eaefd2b03defeb8442cebb36461664e932a2726c13c6025edc36d7c95858cc70",
+     "olean.server": "737d2d3f1f86e2b96b95df88b6c1eedf3d8155f6e123b0c25ae4935a94b6d7d4",
+     "olean.private": "e771506294e119a7f5723d58409e9db736886d2921b483f82734e468cfaf2748",
+     "ilean": "cea2a920443552b763fe04e2df6a4f7d64d85fb0399a0a9d3543ab2f0f9866e0",
+     "c": "78605003b22a5f49c075ac7ba803a32b19cb2c4d49c4f72edf2a2ef8be415f6b",
+     "ir": "7ecb6bbd68c1c765eb714d5a5bb42784cb2ea292fa403a75c49b4196bfdb9e0a"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 1,
+   "ilean": 1,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Algebra/Homology/Bifunctor": {
+  "A": {
+   "olean": "f2fe681c85e614d71c72c495461689405c548c9b4d67d9ec3bfcefb7a12d74f7",
+   "olean.server": "4583324136321d9c801d64043cd72c4fa952a1aba580b3656ca957809833a07c",
+   "olean.private": "a0390cbcbf6cd98bb3886788b8639109984210cbcdba6bc70685e49e3b552dc5",
+   "ilean": "417144a144f4ef3f038b1830053affea66e62898ccfa75837b9ce8f095151430",
+   "c": "d60b6a2fdd2df9a955a689b9ae46379e77761d2663cb5c6fd794d4b05cad2989",
+   "ir": "e969a3ec23d098b4c5d0d59f8bac846bb7c5bf3078e0ec90aa1121bf47db528c"
+  },
+  "B": {
+   "olean": "f2fe681c85e614d71c72c495461689405c548c9b4d67d9ec3bfcefb7a12d74f7",
+   "olean.server": "4583324136321d9c801d64043cd72c4fa952a1aba580b3656ca957809833a07c",
+   "olean.private": "a0390cbcbf6cd98bb3886788b8639109984210cbcdba6bc70685e49e3b552dc5",
+   "ilean": "417144a144f4ef3f038b1830053affea66e62898ccfa75837b9ce8f095151430",
+   "c": "d60b6a2fdd2df9a955a689b9ae46379e77761d2663cb5c6fd794d4b05cad2989",
+   "ir": "e969a3ec23d098b4c5d0d59f8bac846bb7c5bf3078e0ec90aa1121bf47db528c"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 5.2,
+    "hashes": {
+     "olean": "f2fe681c85e614d71c72c495461689405c548c9b4d67d9ec3bfcefb7a12d74f7",
+     "olean.server": "4583324136321d9c801d64043cd72c4fa952a1aba580b3656ca957809833a07c",
+     "olean.private": "a0390cbcbf6cd98bb3886788b8639109984210cbcdba6bc70685e49e3b552dc5",
+     "ilean": "417144a144f4ef3f038b1830053affea66e62898ccfa75837b9ce8f095151430",
+     "c": "d60b6a2fdd2df9a955a689b9ae46379e77761d2663cb5c6fd794d4b05cad2989",
+     "ir": "e969a3ec23d098b4c5d0d59f8bac846bb7c5bf3078e0ec90aa1121bf47db528c"
+    }
+   },
+   {
+    "codigo": 0,
+    "segundos": 5.0,
+    "hashes": {
+     "olean": "f2fe681c85e614d71c72c495461689405c548c9b4d67d9ec3bfcefb7a12d74f7",
+     "olean.server": "4583324136321d9c801d64043cd72c4fa952a1aba580b3656ca957809833a07c",
+     "olean.private": "a0390cbcbf6cd98bb3886788b8639109984210cbcdba6bc70685e49e3b552dc5",
+     "ilean": "417144a144f4ef3f038b1830053affea66e62898ccfa75837b9ce8f095151430",
+     "c": "d60b6a2fdd2df9a955a689b9ae46379e77761d2663cb5c6fd794d4b05cad2989",
+     "ir": "e969a3ec23d098b4c5d0d59f8bac846bb7c5bf3078e0ec90aa1121bf47db528c"
+    }
+   },
+   {
+    "codigo": 0,
+    "segundos": 5.0,
+    "hashes": {
+     "olean": "f2fe681c85e614d71c72c495461689405c548c9b4d67d9ec3bfcefb7a12d74f7",
+     "olean.server": "4583324136321d9c801d64043cd72c4fa952a1aba580b3656ca957809833a07c",
+     "olean.private": "a0390cbcbf6cd98bb3886788b8639109984210cbcdba6bc70685e49e3b552dc5",
+     "ilean": "417144a144f4ef3f038b1830053affea66e62898ccfa75837b9ce8f095151430",
+     "c": "d60b6a2fdd2df9a955a689b9ae46379e77761d2663cb5c6fd794d4b05cad2989",
+     "ir": "e969a3ec23d098b4c5d0d59f8bac846bb7c5bf3078e0ec90aa1121bf47db528c"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 1,
+   "ilean": 1,
+   "c": 1,
+   "ir": 1
+  }
+ }
+}
