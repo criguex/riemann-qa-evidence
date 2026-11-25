@@ -1,0 +1,28 @@
+{
+ "certificado_sha256": "d4ae3856b3871e77f06c5d982ea4aef50d53fb5a12a1002706d2e6264fd66ae2",
+ "chequeos": {
+  "V1": "PASA",
+  "V2": "PASA",
+  "V3": "PASA",
+  "V4": "PASA",
+  "V5": "PASA",
+  "V6": "FALLA (2)"
+ },
+ "fallan": [
+  "V6"
+ ],
+ "detalle": {
+  "V6": [
+   "999 entradas, K = 1000",
+   "N(t_sup de la \u00faltima) = 999, K = 1000"
+  ]
+ },
+ "mutante": "M3b",
+ "mutado_sha256": "d4ae3856b3871e77f06c5d982ea4aef50d53fb5a12a1002706d2e6264fd66ae2",
+ "codigo_validador": 1,
+ "prediccion_fallan": [
+  "V6"
+ ],
+ "coincide_con_prediccion": true,
+ "veredicto": "KILLED"
+}

@@ -1,0 +1,37 @@
+{
+ "certificado_sha256": "8e76cd7bef93c4abd99339af5f6aec486d3a95887e68d6b3cfc01ce47931ddcd",
+ "chequeos": {
+  "V1": "PASA",
+  "V2": "PASA",
+  "V3": "FALLA (1)",
+  "V4": "FALLA (1)",
+  "V5": "FALLA (1)",
+  "V6": "PASA"
+ },
+ "fallan": [
+  "V3",
+  "V4",
+  "V5"
+ ],
+ "detalle": {
+  "V3": [
+   "n=1 sigma = '0.500001'"
+  ],
+  "V4": [
+   "n=1 signos iguales (-1)"
+  ],
+  "V5": [
+   "n=1 t_inf no menor que t_sup"
+  ]
+ },
+ "mutante": "M1",
+ "mutado_sha256": "8e76cd7bef93c4abd99339af5f6aec486d3a95887e68d6b3cfc01ce47931ddcd",
+ "codigo_validador": 1,
+ "prediccion_fallan": [
+  "V3",
+  "V4",
+  "V5"
+ ],
+ "coincide_con_prediccion": true,
+ "veredicto": "KILLED"
+}

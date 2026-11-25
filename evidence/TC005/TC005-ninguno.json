@@ -1,0 +1,19 @@
+{
+ "certificado_sha256": "97a7151f07f913ec0e2657eef502615b6f6be08a991bc5a4c277407683ea7b39",
+ "chequeos": {
+  "V1": "PASA",
+  "V2": "PASA",
+  "V3": "PASA",
+  "V4": "PASA",
+  "V5": "PASA",
+  "V6": "PASA"
+ },
+ "fallan": [],
+ "detalle": {},
+ "mutante": "ninguno",
+ "mutado_sha256": "97a7151f07f913ec0e2657eef502615b6f6be08a991bc5a4c277407683ea7b39",
+ "codigo_validador": 0,
+ "prediccion_fallan": [],
+ "coincide_con_prediccion": true,
+ "veredicto": "PASS"
+}

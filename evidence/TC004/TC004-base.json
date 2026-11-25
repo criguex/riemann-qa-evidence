@@ -1,0 +1,50 @@
+{
+ "ventana": "principal",
+ "a": 7003,
+ "b": 7008,
+ "N_a": 6707,
+ "N_b": 6711,
+ "mutante": "ninguno",
+ "ceros": [
+  [
+   6708,
+   "7004.043723499328677"
+  ],
+  [
+   6709,
+   "7005.062866174920581"
+  ],
+  [
+   6710,
+   "7005.100564672646721"
+  ],
+  [
+   6711,
+   "7006.739662383949113"
+  ]
+ ],
+ "G2": {
+  "puntos": 22,
+  "fuera": 0,
+  "G2": true,
+  "detalle": []
+ },
+ "configs": [
+  {
+   "h": "0.01",
+   "j": 0,
+   "puntos": 501,
+   "cambios": 4,
+   "N_b_menos_N_a": 4,
+   "diferencia": 0,
+   "indeterminados": 0,
+   "ceros_no_ubicados": [],
+   "G1": true,
+   "G3": true,
+   "G4": true,
+   "PASA": true
+  }
+ ],
+ "veredicto": "PASA",
+ "guardianes_que_fallan": []
+}

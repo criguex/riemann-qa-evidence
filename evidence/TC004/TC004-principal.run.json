@@ -1,0 +1,40 @@
+{
+ "id": "TC004-principal",
+ "prereg": {
+  "ruta": "prereg/TC004-par-de-lehmer-malla-gruesa.md",
+  "commit": "2d93465c8b46615a10ddf25746826cbccd729fd2"
+ },
+ "repo": {
+  "commit": "c39a2f262df903ff549d4a61216d7dc2790caeee",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC004/escaner.py",
+  "--salida",
+  "evidence/TC004/TC004-principal.json",
+  "--ventana",
+  "principal"
+ ],
+ "entradas": {
+  "experiments/TC004/escaner.py": "3d22b7526b842800105f87b40a615954c152d62000be37e128dda952d714a44d"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:34:25+00:00",
+ "duracion_s": 8.27,
+ "fin_utc": "2026-11-25T07:34:33+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC004-principal.out": "23d8a406d8fed17fcb8dcb592ff41f85edffd626e7a87975ce9ce5d5bcdcea7e",
+  "TC004-principal.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC004/TC004-principal.json": "4e8c41c8a79e94bc9e7362909437e42d1e4fa654ffa88a69c9a54cfd4923393c"
+ },
+ "resultados_faltantes": []
+}
