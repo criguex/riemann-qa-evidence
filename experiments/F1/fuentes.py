@@ -11,7 +11,6 @@ import json
 import re
 import subprocess
 import sys
-import urllib.request
 from pathlib import Path
 
 FUENTES = {
@@ -42,8 +41,11 @@ def sha256(datos):
 
 
 def bajar(url):
-    with urllib.request.urlopen(url, timeout=60) as r:
-        return r.read()
+    # curl y no urllib: OEIS y NIST responden 403 al cliente de Python (primera corrida, evidence/F1/primera-urllib/).
+    r = subprocess.run(["curl", "-sSfL", "--max-time", "90", url], capture_output=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"curl {r.returncode}: {r.stderr.decode(errors='replace').strip()}")
+    return r.stdout
 
 
 def bfile(texto):
