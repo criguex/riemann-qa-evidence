@@ -1,0 +1,464 @@
+<meta charset="utf-8">
+<title>Criba de primos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Estación 1: una criba de Eratóstenes que se toca, del 1 al 100, y la escalera de los primos π(x).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&amp;family=Baloo+2:wght@600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+/* ===== Base común: igual en todas las páginas de site/ ===== */
+/* Concepto: cuaderno cuadriculado de la clase de matemáticas (tema claro) y tablero de tiza (tema oscuro).
+   Una columna de lectura con frases cortas; las fichas blancas son para jugar. El rojo es solo para la cuerda floja (σ = ½). */
+:root {
+  --papel: #f7faff;
+  --cuadricula: #e0e9f4;
+  --ficha: #ffffff;
+  --borde: #c3d1e4;
+  --tinta: #1b2a49;
+  --tinta-suave: #475775;
+  --rojo: #c8203a;
+  --amarillo: #ffd23f;
+  --sobre-amarillo: #1b2a49;
+  --verde: #16734a;
+  --naranja: #9e4a08;
+  --gris: #5b6780;
+  --foco: #1f5fd1;
+  --f-titulo: "Baloo 2", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Andika", "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+  --f-num: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+    --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a;
+    --sobre-amarillo: #11272a; --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+  --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a;
+  --sobre-amarillo: #11272a; --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--papel);
+  background-image: linear-gradient(var(--cuadricula) 1px, transparent 1px), linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+[hidden] { display: none !important; }
+img, svg, canvas { max-width: 100%; }
+table { font: inherit; color: inherit; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--rojo); }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.55rem, 4.6vw, 2.15rem); font-weight: 800; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; overflow-wrap: break-word; }
+.envoltura {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.lectura { max-width: 42rem; }
+.saltar { position: absolute; left: -999px; top: 8px; background: var(--amarillo); color: var(--sobre-amarillo); padding: 8px 14px; border-radius: 10px; font-weight: 700; z-index: 20; }
+.saltar:focus { left: max(16px, env(safe-area-inset-left, 0px)); }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
+.barra a { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.barra a:hover { text-decoration: underline; }
+.estacion { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.6rem; padding-bottom: 2.5rem; }
+.heroe { display: grid; gap: 0.9rem; padding-top: 0.6rem; }
+.entrada { font-size: clamp(1.15rem, 3.4vw, 1.35rem); max-width: 40rem; }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.ficha { background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: clamp(14px, 3vw, 24px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.boton {
+  font: 700 1.05rem/1.2 var(--f-texto);
+  min-height: 48px; min-width: 48px; padding: 0.55em 1.05em;
+  border-radius: 14px; border: 2px solid var(--tinta);
+  background: var(--amarillo); color: var(--sobre-amarillo);
+  box-shadow: 0 3px 0 var(--tinta); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+  touch-action: manipulation;
+}
+.boton:hover { filter: brightness(1.04); }
+.boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
+.boton[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.boton.secundario { background: var(--ficha); color: var(--tinta); }
+.boton:disabled { opacity: 0.45; cursor: not-allowed; }
+.chip { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.1em 0.7em; border-radius: 999px; border: 2px solid currentColor; font-size: 0.92rem; font-weight: 700; white-space: nowrap; }
+.chip.atrapada { color: var(--verde); }
+.chip.escapo { color: var(--naranja); }
+.chip.pendiente { color: var(--gris); }
+.chip.invalida { color: var(--naranja); }
+.nota { color: var(--tinta-suave); font-size: 0.95rem; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.hash { font-family: var(--f-num); font-size: 0.9rem; overflow-wrap: anywhere; word-break: break-all; }
+.resaltado { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--amarillo) 75%, transparent) 62%); padding-inline: 2px; }
+.cuerda { color: var(--rojo); font-weight: 700; }
+.nw { white-space: nowrap; }
+.ojo { background: var(--amarillo); color: var(--sobre-amarillo); border-radius: 6px 18px 18px 18px; padding: 16px 18px; display: grid; gap: 0.4rem; box-shadow: 0 4px 0 color-mix(in srgb, var(--tinta) 25%, transparent); }
+.ojo strong:first-child { font-family: var(--f-titulo); font-size: 1.25rem; }
+.lista { margin: 0; padding-left: 1.3em; display: grid; gap: 0.35rem; }
+.tabla-envoltura { overflow-x: auto; min-width: 0; }
+table.datos { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+table.datos th, table.datos td { text-align: left; padding: 0.45em 0.6em; border-bottom: 1px solid var(--borde); vertical-align: top; }
+table.datos td.n, table.datos th.n { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.vivo { min-height: 1.5em; }
+.pie { border-top: 2px dashed var(--borde); padding-block: 1.6rem 2.2rem; display: grid; gap: 1rem; font-size: 0.98rem; }
+.pie nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.pie nav a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.ia { font-weight: 700; }
+.huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
+.huella-datos .ok { color: var(--verde); font-weight: 700; }
+.huella-datos .mal { color: var(--naranja); font-weight: 700; }
+svg text { font-family: var(--f-texto); }
+@media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+/* ===== Esta página ===== */
+.ejemplos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 14px; }
+.ejemplo { background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.ejemplo h3 { display: flex; align-items: center; gap: 10px; }
+.ejemplo svg { width: 100%; height: auto; max-height: 120px; }
+.caramelo { fill: var(--amarillo); stroke: var(--tinta); stroke-width: 2; }
+.pasos { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.criba { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-width: 34rem; }
+.celda {
+  aspect-ratio: 1; min-width: 0; border-radius: 10px; border: 2px solid var(--borde); background: var(--ficha); color: var(--tinta);
+  font: 700 clamp(0.85rem, 3.2vw, 1.15rem)/1 var(--f-num); cursor: pointer; position: relative; padding: 0;
+  transition: background-color .25s, color .25s, border-color .25s, transform .25s; touch-action: manipulation;
+}
+.celda:hover { border-color: var(--tinta); }
+.celda.primo { background: var(--amarillo); color: var(--sobre-amarillo); border-color: var(--tinta); box-shadow: 0 2px 0 var(--tinta); }
+.celda.tachado { color: color-mix(in srgb, var(--tinta-suave) 70%, transparent); background: color-mix(in srgb, var(--cuadricula) 55%, var(--ficha)); }
+.celda.tachado::after { content: ""; position: absolute; left: 14%; right: 14%; top: 50%; border-top: 3px solid var(--tinta-suave); transform: rotate(-35deg); border-radius: 2px; }
+.celda.uno { color: var(--gris); border-style: dashed; }
+.celda.nuevo { transform: scale(0.88); }
+.celda.elegido { outline: 3px solid var(--foco); outline-offset: 2px; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.95rem; color: var(--tinta-suave); }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.muestra { width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--tinta); display: inline-block; }
+.muestra.p { background: var(--amarillo); }
+.muestra.t { background: color-mix(in srgb, var(--cuadricula) 55%, var(--ficha)); border-color: var(--borde); position: relative; }
+.muestra.t::after { content: ""; position: absolute; left: 1px; right: 1px; top: 6px; border-top: 2px solid var(--tinta-suave); transform: rotate(-35deg); }
+.grafica { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.grafica .rejilla { stroke: var(--cuadricula); stroke-width: 1; }
+.grafica .eje { stroke: var(--tinta-suave); stroke-width: 1; }
+.grafica text { fill: var(--tinta-suave); font-size: 13px; }
+.grafica .escalon { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; }
+.grafica .guia { stroke: var(--foco); stroke-width: 1.5; }
+.grafica .punto { fill: var(--amarillo); stroke: var(--tinta); stroke-width: 2; }
+.grafica .marca-primo { fill: var(--tinta); }
+.control-x { display: grid; gap: 6px; max-width: 34rem; }
+.control-x label { font-weight: 700; }
+input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--tinta); }
+</style>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra envoltura">
+  <a href="index.html">← Mapa</a>
+  <span class="estacion">Estación 1 de 7</span>
+</header>
+<main id="contenido" class="envoltura">
+  <section class="heroe">
+    <h1>Los números primos</h1>
+    <p class="entrada">Un número es <strong>primo</strong> si solo se puede repartir en grupos iguales de dos maneras: todo junto, o de uno en uno.</p>
+  </section>
+
+  <section class="ejemplos" aria-label="Dos ejemplos">
+    <div class="ejemplo">
+      <h3><span class="chip atrapada">✓ primo</span> El 7</h3>
+      <svg viewBox="0 0 330 50" role="img" aria-label="Siete caramelos en una sola fila"><g id="siete"></g></svg>
+      <p>Con 7 caramelos solo puedes hacer una fila de 7. No hay otra forma de repartirlos en filas iguales.</p>
+    </div>
+    <div class="ejemplo">
+      <h3><span class="chip pendiente">✗ no es primo</span> El 6</h3>
+      <svg viewBox="0 0 330 92" role="img" aria-label="Seis caramelos en dos filas de tres"><g id="seis"></g></svg>
+      <p>Con 6 caramelos puedes hacer 2 filas de 3. Por eso 6&nbsp;=&nbsp;2&nbsp;×&nbsp;3 no es primo.</p>
+    </div>
+  </section>
+
+  <section class="ficha" aria-labelledby="t-criba">
+    <h2 id="t-criba">La criba: encuentra los primos tachando</h2>
+    <p class="lectura">Un sabio griego, Eratóstenes, inventó este truco. Una criba es como un colador: los números que no son primos se quedan atrapados.</p>
+    <ol class="pasos">
+      <li>El 1 no cuenta: no es primo.</li>
+      <li>Busca el primer número sin tachar. ¡Es primo!</li>
+      <li>Tacha todos sus múltiplos: el doble, el triple…</li>
+      <li>Repite hasta que no quede nada por tachar.</li>
+    </ol>
+    <div class="botones">
+      <button class="boton" id="paso" type="button">Siguiente paso</button>
+      <button class="boton secundario" id="todo" type="button">Hacer todo</button>
+      <button class="boton secundario" id="reiniciar" type="button">Empezar de nuevo</button>
+    </div>
+    <p class="vivo" id="estado-criba" aria-live="polite"><strong>Toca «Siguiente paso» para empezar.</strong></p>
+    <div class="criba" id="criba" role="group" aria-label="Los números del 1 al 100. Usa las flechas para moverte."></div>
+    <div class="leyenda" aria-hidden="true"><span><i class="muestra p"></i> primo</span><span><i class="muestra t"></i> tachado</span></div>
+    <p class="vivo" id="info-numero" aria-live="polite">Toca un número para saber de qué está hecho.</p>
+  </section>
+
+  <section class="ficha" aria-labelledby="t-escalera">
+    <h2 id="t-escalera">La escalera de los primos</h2>
+    <p class="lectura">Camina por los números de izquierda a derecha. Cada vez que pasas por un primo, subes un escalón. Los matemáticos llaman a esta escalera <strong>π(x)</strong>, «pi de x»: cuántos primos hay hasta x.</p>
+    <svg id="escalera" class="grafica" role="img" aria-labelledby="t-escalera lectura-escalera"></svg>
+    <div class="control-x">
+      <label for="x-escalera">Mueve x: <output id="x-valor" for="x-escalera" class="num">30</output></label>
+      <input type="range" id="x-escalera" min="1" max="100" value="30">
+    </div>
+    <p class="vivo" id="lectura-escalera" aria-live="polite"></p>
+    <p class="lectura">Mira bien: al principio los escalones están juntos y después se separan. Los primos se van volviendo más escasos, pero nunca se acaban.</p>
+    <details>
+      <summary>Ver la escalera como tabla</summary>
+      <div class="tabla-envoltura"><table class="datos" id="tabla-escalera"><thead><tr><th scope="col">Hasta x</th><th scope="col" class="n">Primos π(x)</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </section>
+
+  <section class="ojo" aria-label="Lo que sigue">
+    <strong>¿Y Riemann?</strong>
+    <p>Riemann descubrió que esta escalera se puede dibujar sumando ondas. Cada onda sale de un número misterioso: un <strong>cero</strong>. Lo ves en la estación 2.</p>
+  </section>
+</main>
+<footer class="pie envoltura">
+  <nav aria-label="Estaciones">
+  <a href="index.html">← Portada</a>
+  <a href="musica.html">La música de los primos →</a>
+</nav>
+
+  <p><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No demuestra la hipótesis de Riemann ni dice si es verdadera: sigue abierta.</p>
+  <p class="nota">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA. Cada número de esta página sale de <span class="num">site/datos/</span> o de la evidencia del repositorio, y dice de dónde viene.</p>
+</footer>
+
+<script>
+/* ===== Base común: igual en todas las páginas de site/ ===== */
+"use strict";
+document.documentElement.lang = "es";
+/* Números a la colombiana del repo: coma decimal y espacio fino cada tres cifras (desde 10 000). */
+function fmt(x, dec = 0) {
+  const s = Math.abs(x).toFixed(dec);
+  let [ent, frac] = s.split(".");
+  if (ent.length > 4) ent = ent.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return (x < 0 ? "−" : "") + ent + (frac ? "," + frac : "");
+}
+/* Un texto decimal del repo («14.134725142») escrito a la española. */
+function decimalEs(texto) { return String(texto).replace(".", ","); }
+function hex(buffer) { return Array.from(new Uint8Array(buffer), b => b.toString(16).padStart(2, "0")).join(""); }
+let sumasPromesa = null;
+function sumas() {
+  if (!sumasPromesa) sumasPromesa = fetch("datos/SHA256SUMS.txt").then(r => r.ok ? r.text() : "").catch(() => "");
+  return sumasPromesa;
+}
+/* Carga un archivo de datos y, en segundo plano, revisa su SHA-256 contra datos/SHA256SUMS.txt. */
+async function cargarDatos(nombre) {
+  const r = await fetch("datos/" + nombre);
+  if (!r.ok) throw new Error("no pude abrir datos/" + nombre + " (" + r.status + ")");
+  const bytes = await r.arrayBuffer();
+  revisarHuella(nombre, bytes);
+  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+}
+async function revisarHuella(nombre, bytes) {
+  const caja = document.querySelector('[data-huella="' + nombre + '"]');
+  if (!caja) return;
+  try {
+    const medida = hex(await crypto.subtle.digest("SHA-256", bytes));
+    const linea = (await sumas()).split("\n").find(l => l.trim().endsWith(" " + nombre));
+    const esperada = linea ? linea.trim().split(/\s+/)[0] : null;
+    caja.textContent = "";
+    const marca = document.createElement("span");
+    if (esperada === medida) {
+      marca.className = "ok"; marca.textContent = "✓ Datos revisados: ";
+      caja.append(marca, "la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.");
+    } else {
+      marca.className = "mal"; marca.textContent = "⚠ Ojo: ";
+      caja.append(marca, esperada ? "la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt." : "no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".");
+    }
+  } catch (e) {
+    caja.textContent = "No pude calcular la huella de datos/" + nombre + " en este navegador.";
+  }
+}
+function avisarError(donde, e) {
+  const el = document.getElementById(donde);
+  if (el) { el.hidden = false; el.textContent = "No pude cargar los datos: " + e.message + ". Si abriste el archivo directo desde el disco, sírvelo con un servidor (por ejemplo, python3 -m http.server en la carpeta site/)."; }
+}
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, padre) {
+  const n = document.createElementNS(svgNS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (padre) padre.appendChild(n);
+  return n;
+}
+</script>
+<script>
+/* Estación 1: criba de Eratóstenes del 1 al 100 y escalera π(x). Todo se calcula aquí mismo. */
+(function () {
+  const N = 100;
+  // Caramelos de los ejemplos
+  const siete = document.getElementById("siete");
+  for (let i = 0; i < 7; i++) el("circle", { class: "caramelo", cx: 25 + i * 46, cy: 25, r: 17 }, siete);
+  const seis = document.getElementById("seis");
+  for (let f = 0; f < 2; f++) for (let i = 0; i < 3; i++) el("circle", { class: "caramelo", cx: 25 + i * 46, cy: 24 + f * 44, r: 17 }, seis);
+
+  // Primos de referencia (para la escalera y para explicar cada número)
+  const esPrimo = new Array(N + 1).fill(true); esPrimo[0] = esPrimo[1] = false;
+  for (let i = 2; i * i <= N; i++) if (esPrimo[i]) for (let j = i * i; j <= N; j += i) esPrimo[j] = false;
+  const primos = []; for (let i = 2; i <= N; i++) if (esPrimo[i]) primos.push(i);
+  function factores(n) { const f = []; let m = n; for (let p = 2; p * p <= m; p++) while (m % p === 0) { f.push(p); m /= p; } if (m > 1) f.push(m); return f; }
+
+  // ---- La criba ----
+  const criba = document.getElementById("criba");
+  const estado = document.getElementById("estado-criba");
+  const info = document.getElementById("info-numero");
+  const celdas = [null];
+  let marca, tachadoPor, terminado;
+  for (let n = 1; n <= N; n++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "celda"; b.textContent = n; b.dataset.n = n; b.tabIndex = n === 1 ? 0 : -1;
+    criba.appendChild(b); celdas.push(b);
+  }
+  function etiqueta(n) {
+    const b = celdas[n];
+    let txt = String(n);
+    if (n === 1) txt += ": no es primo";
+    else if (marca[n] === "primo") txt += ": primo";
+    else if (marca[n] === "tachado") txt += ": tachado, es múltiplo de " + tachadoPor[n];
+    b.setAttribute("aria-label", txt);
+  }
+  function pintar(n, nuevo) {
+    const b = celdas[n];
+    b.classList.toggle("primo", marca[n] === "primo");
+    b.classList.toggle("tachado", marca[n] === "tachado");
+    b.classList.toggle("uno", n === 1);
+    if (nuevo) { b.classList.add("nuevo"); setTimeout(() => b.classList.remove("nuevo"), 260); }
+    etiqueta(n);
+  }
+  function reiniciar() {
+    marca = new Array(N + 1).fill(""); tachadoPor = new Array(N + 1).fill(0); terminado = false;
+    for (let n = 1; n <= N; n++) pintar(n, false);
+    document.getElementById("paso").disabled = false; document.getElementById("todo").disabled = false;
+    estado.innerHTML = "<strong>Toca «Siguiente paso» para empezar.</strong>";
+  }
+  function siguiente() {
+    if (terminado) return false;
+    let p = 2; while (p <= N && marca[p]) p++;
+    if (p > N) { terminar(); return false; }
+    if (p * p > N) {
+      const quedan = [];
+      for (let n = p; n <= N; n++) if (!marca[n]) { marca[n] = "primo"; pintar(n, true); quedan.push(n); }
+      estado.textContent = "Llegamos al " + p + ". Su primer múltiplo sin tachar sería " + p + " × " + p + " = " + p * p + ", y eso ya es más que " + N + ". Así que todos los que quedan son primos: " + quedan.length + " más.";
+      terminar(true);
+      return false;
+    }
+    marca[p] = "primo"; pintar(p, true);
+    const nuevos = [];
+    for (let m = 2 * p; m <= N; m += p) if (!marca[m]) { marca[m] = "tachado"; tachadoPor[m] = p; nuevos.push(m); }
+    const pausa = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 18;
+    nuevos.forEach((m, i) => setTimeout(() => pintar(m, true), i * pausa));
+    estado.textContent = "El " + p + " es primo. Tachamos sus múltiplos que quedaban: " + (nuevos.length ? nuevos.slice(0, 6).join(", ") + (nuevos.length > 6 ? "… (" + nuevos.length + " en total)" : "") : "ninguno") + ".";
+    return true;
+  }
+  function terminar(conMensaje) {
+    terminado = true;
+    document.getElementById("paso").disabled = true; document.getElementById("todo").disabled = true;
+    const cuantos = marca.filter(m => m === "primo").length;
+    if (!conMensaje) estado.textContent = "";
+    estado.append(" ¡Listo! Del 1 al " + N + " hay " + cuantos + " primos.");
+  }
+  document.getElementById("paso").addEventListener("click", siguiente);
+  document.getElementById("todo").addEventListener("click", () => { while (siguiente()) {} });
+  document.getElementById("reiniciar").addEventListener("click", reiniciar);
+  criba.addEventListener("click", e => {
+    const b = e.target.closest(".celda"); if (!b) return;
+    const n = +b.dataset.n;
+    celdas.forEach(c => c && c.classList.remove("elegido")); b.classList.add("elegido");
+    if (n === 1) info.textContent = "El 1 no es primo: solo se puede repartir de una manera.";
+    else if (esPrimo[n]) info.textContent = n + " es primo: solo se reparte todo junto o de uno en uno." + (marca[n] === "primo" ? "" : " (La criba todavía no llega hasta él.)");
+    else info.textContent = n + " = " + factores(n).join(" × ") + ". No es primo." + (marca[n] === "tachado" ? " Lo tachó el " + tachadoPor[n] + "." : "");
+  });
+  criba.addEventListener("keydown", e => {
+    const b = e.target.closest(".celda"); if (!b) return;
+    const n = +b.dataset.n;
+    const mov = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 10, ArrowUp: -10, Home: 1 - n, End: N - n }[e.key];
+    if (mov === undefined) return;
+    const m = Math.min(N, Math.max(1, n + mov));
+    e.preventDefault(); b.tabIndex = -1; celdas[m].tabIndex = 0; celdas[m].focus();
+  });
+  reiniciar();
+
+  // ---- La escalera π(x) ----
+  const svg = document.getElementById("escalera");
+  const rango = document.getElementById("x-escalera");
+  const salida = document.getElementById("x-valor");
+  const lectura = document.getElementById("lectura-escalera");
+  const pi = x => primos.filter(p => p <= x).length;
+  const yMax = Math.ceil(pi(N) / 5) * 5;
+  let geo = null;
+  function dibujar() {
+    const ancho = Math.max(280, Math.round(svg.getBoundingClientRect().width || 600));
+    const alto = ancho < 500 ? 260 : 320;
+    svg.setAttribute("viewBox", "0 0 " + ancho + " " + alto);
+    while (svg.firstChild) svg.firstChild.remove();
+    const m = { i: 42, d: 14, a: 14, b: 40 };
+    const X = x => m.i + (ancho - m.i - m.d) * x / N;
+    const Y = y => alto - m.b - (alto - m.a - m.b) * y / yMax;
+    geo = { X, Y, m, ancho, alto };
+    for (let y = 0; y <= yMax; y += 5) {
+      el("line", { class: "rejilla", x1: m.i, x2: ancho - m.d, y1: Y(y), y2: Y(y) }, svg);
+      const t = el("text", { x: m.i - 8, y: Y(y) + 4, "text-anchor": "end" }, svg); t.textContent = y;
+    }
+    const pasoX = ancho < 500 ? 20 : 10;
+    for (let x = 0; x <= N; x += pasoX) {
+      el("line", { class: "eje", x1: X(x), x2: X(x), y1: Y(0), y2: Y(0) + 6 }, svg);
+      const t = el("text", { x: X(x), y: Y(0) + 22, "text-anchor": "middle" }, svg); t.textContent = x;
+    }
+    el("line", { class: "eje", x1: m.i, x2: ancho - m.d, y1: Y(0), y2: Y(0) }, svg);
+    const tx = el("text", { x: ancho - m.d, y: alto - 4, "text-anchor": "end" }, svg); tx.textContent = "x →";
+    const ty = el("text", { x: m.i - 8, y: m.a - 2 + 0, "text-anchor": "end" }, svg); ty.textContent = "";
+    let d = "M" + X(0) + " " + Y(0), cuenta = 0;
+    for (const p of primos) { d += " H" + X(p).toFixed(1); cuenta++; d += " V" + Y(cuenta).toFixed(1); }
+    d += " H" + X(N);
+    el("path", { class: "escalon", d }, svg);
+    for (const p of primos) el("circle", { class: "marca-primo", cx: X(p), cy: Y(0), r: 2.2 }, svg);
+    el("line", { class: "guia", id: "guia", x1: 0, x2: 0, y1: m.a, y2: Y(0) }, svg);
+    el("circle", { class: "punto", id: "punto", r: 6, cx: 0, cy: 0 }, svg);
+    mostrar(+rango.value);
+  }
+  function mostrar(x) {
+    if (!geo) return;
+    const c = pi(x);
+    svg.getElementById("guia").setAttribute("x1", geo.X(x)); svg.getElementById("guia").setAttribute("x2", geo.X(x));
+    svg.getElementById("punto").setAttribute("cx", geo.X(x)); svg.getElementById("punto").setAttribute("cy", geo.Y(c));
+    salida.textContent = x;
+    const lista = primos.filter(p => p <= x);
+    lectura.textContent = c === 0 ? "Hasta " + x + " no hay ningún primo todavía." : "Hasta " + x + " hay " + c + (c === 1 ? " primo: " : " primos: ") + (lista.length > 12 ? lista.slice(0, 6).join(", ") + " … " + lista.slice(-3).join(", ") : lista.join(", ")) + ".";
+  }
+  rango.addEventListener("input", () => mostrar(+rango.value));
+  function desdePuntero(e) {
+    if (!geo) return;
+    const r = svg.getBoundingClientRect();
+    const px = (e.clientX - r.left) * geo.ancho / r.width;
+    const x = Math.round((px - geo.m.i) / (geo.ancho - geo.m.i - geo.m.d) * N);
+    if (x >= 1 && x <= N) { rango.value = x; mostrar(x); }
+  }
+  svg.addEventListener("pointermove", desdePuntero);
+  svg.addEventListener("pointerdown", desdePuntero);
+  const cuerpo = document.querySelector("#tabla-escalera tbody");
+  for (let x = 10; x <= N; x += 10) { const tr = document.createElement("tr"); tr.innerHTML = "<td>" + x + "</td><td class=\"n\">" + pi(x) + "</td>"; cuerpo.appendChild(tr); }
+  dibujar();
+  let espera; new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(dibujar, 120); }).observe(svg);
+  window.__listo = true;
+})();
+</script>

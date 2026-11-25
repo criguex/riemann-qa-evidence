@@ -1,0 +1,340 @@
+<meta charset="utf-8">
+<title>Riemann para niños</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Siete estaciones para niños de primaria sobre la hipótesis de Riemann: primos, ondas, un paisaje 3D, guardianes que gritan, huellas digitales y candados. Nadie la ha demostrado; nosotros revisamos a los revisores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&amp;family=Baloo+2:wght@600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+/* ===== Base común: igual en todas las páginas de site/ ===== */
+/* Concepto: cuaderno cuadriculado de la clase de matemáticas (tema claro) y tablero de tiza (tema oscuro).
+   Una columna de lectura con frases cortas; las fichas blancas son para jugar. El rojo es solo para la cuerda floja (σ = ½). */
+:root {
+  --papel: #f7faff;
+  --cuadricula: #e0e9f4;
+  --ficha: #ffffff;
+  --borde: #c3d1e4;
+  --tinta: #1b2a49;
+  --tinta-suave: #475775;
+  --rojo: #c8203a;
+  --amarillo: #ffd23f;
+  --sobre-amarillo: #1b2a49;
+  --verde: #16734a;
+  --naranja: #9e4a08;
+  --gris: #5b6780;
+  --foco: #1f5fd1;
+  --f-titulo: "Baloo 2", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Andika", "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+  --f-num: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+    --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a;
+    --sobre-amarillo: #11272a; --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+  --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a;
+  --sobre-amarillo: #11272a; --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--papel);
+  background-image: linear-gradient(var(--cuadricula) 1px, transparent 1px), linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+[hidden] { display: none !important; }
+img, svg, canvas { max-width: 100%; }
+table { font: inherit; color: inherit; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--rojo); }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.55rem, 4.6vw, 2.15rem); font-weight: 800; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; overflow-wrap: break-word; }
+.envoltura {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.lectura { max-width: 42rem; }
+.saltar { position: absolute; left: -999px; top: 8px; background: var(--amarillo); color: var(--sobre-amarillo); padding: 8px 14px; border-radius: 10px; font-weight: 700; z-index: 20; }
+.saltar:focus { left: max(16px, env(safe-area-inset-left, 0px)); }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
+.barra a { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.barra a:hover { text-decoration: underline; }
+.estacion { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.6rem; padding-bottom: 2.5rem; }
+.heroe { display: grid; gap: 0.9rem; padding-top: 0.6rem; }
+.entrada { font-size: clamp(1.15rem, 3.4vw, 1.35rem); max-width: 40rem; }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.ficha { background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: clamp(14px, 3vw, 24px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.boton {
+  font: 700 1.05rem/1.2 var(--f-texto);
+  min-height: 48px; min-width: 48px; padding: 0.55em 1.05em;
+  border-radius: 14px; border: 2px solid var(--tinta);
+  background: var(--amarillo); color: var(--sobre-amarillo);
+  box-shadow: 0 3px 0 var(--tinta); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+  touch-action: manipulation;
+}
+.boton:hover { filter: brightness(1.04); }
+.boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
+.boton[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.boton.secundario { background: var(--ficha); color: var(--tinta); }
+.boton:disabled { opacity: 0.45; cursor: not-allowed; }
+.chip { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.1em 0.7em; border-radius: 999px; border: 2px solid currentColor; font-size: 0.92rem; font-weight: 700; white-space: nowrap; }
+.chip.atrapada { color: var(--verde); }
+.chip.escapo { color: var(--naranja); }
+.chip.pendiente { color: var(--gris); }
+.chip.invalida { color: var(--naranja); }
+.nota { color: var(--tinta-suave); font-size: 0.95rem; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.hash { font-family: var(--f-num); font-size: 0.9rem; overflow-wrap: anywhere; word-break: break-all; }
+.resaltado { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--amarillo) 75%, transparent) 62%); padding-inline: 2px; }
+.cuerda { color: var(--rojo); font-weight: 700; }
+.nw { white-space: nowrap; }
+.ojo { background: var(--amarillo); color: var(--sobre-amarillo); border-radius: 6px 18px 18px 18px; padding: 16px 18px; display: grid; gap: 0.4rem; box-shadow: 0 4px 0 color-mix(in srgb, var(--tinta) 25%, transparent); }
+.ojo strong:first-child { font-family: var(--f-titulo); font-size: 1.25rem; }
+.lista { margin: 0; padding-left: 1.3em; display: grid; gap: 0.35rem; }
+.tabla-envoltura { overflow-x: auto; min-width: 0; }
+table.datos { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+table.datos th, table.datos td { text-align: left; padding: 0.45em 0.6em; border-bottom: 1px solid var(--borde); vertical-align: top; }
+table.datos td.n, table.datos th.n { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.vivo { min-height: 1.5em; }
+.pie { border-top: 2px dashed var(--borde); padding-block: 1.6rem 2.2rem; display: grid; gap: 1rem; font-size: 0.98rem; }
+.pie nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.pie nav a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.ia { font-weight: 700; }
+.huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
+.huella-datos .ok { color: var(--verde); font-weight: 700; }
+.huella-datos .mal { color: var(--naranja); font-weight: 700; }
+svg text { font-family: var(--f-texto); }
+@media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+/* ===== Esta página ===== */
+.marca { font-family: var(--f-titulo); font-size: 1.25rem; font-weight: 800; }
+.heroe h1 { max-width: 15ch; }
+.ojo p { font-size: clamp(1.2rem, 3.6vw, 1.5rem); font-weight: 700; line-height: 1.35; }
+.mini { width: 100%; height: auto; display: block; }
+.mini .banda { fill: color-mix(in srgb, var(--cuadricula) 70%, var(--ficha)); }
+.mini .borde-banda { stroke: var(--borde); stroke-width: 1.5; fill: none; }
+.mini .linea-roja { stroke: var(--rojo); stroke-width: 3; }
+.mini .cero { fill: var(--amarillo); stroke: var(--tinta); stroke-width: 1.5; }
+.mini .eje { stroke: var(--tinta-suave); stroke-width: 1; }
+.mini text { fill: var(--tinta-suave); font-size: 13px; }
+.mini text.fuerte { fill: var(--tinta); font-weight: 700; }
+.camino { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; max-width: 50rem; }
+.camino::before { content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; border-left: 4px dotted var(--borde); }
+.camino li { position: relative; }
+.camino a { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; text-decoration: none; background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: 12px 16px 12px 0; margin-left: 0; min-height: 88px; }
+.camino a:hover { border-color: var(--tinta); }
+.camino a:hover .ir { text-decoration: underline; }
+.numero { width: 56px; height: 56px; border-radius: 50%; background: var(--amarillo); color: var(--sobre-amarillo); border: 3px solid var(--tinta); display: grid; place-items: center; font: 800 1.6rem/1 var(--f-titulo); margin-left: -2px; position: relative; z-index: 1; }
+.camino .texto { display: grid; gap: 2px; min-width: 0; }
+.camino h3 { font-size: 1.3rem; }
+.camino p { color: var(--tinta-suave); }
+.camino .ir { font-weight: 700; color: var(--tinta); }
+.camino .principal .numero { background: var(--tinta); color: var(--papel); }
+.glosario { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px; margin: 0; }
+.glosario div { background: var(--ficha); border: 2px solid var(--borde); border-radius: 14px; padding: 12px 14px; }
+.glosario dt { font-family: var(--f-titulo); font-weight: 800; font-size: 1.15rem; }
+.glosario dd { margin: 0; }
+</style>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra envoltura">
+  <span class="marca">Riemann para niños</span>
+  <span class="estacion">Portada · 7 estaciones</span>
+</header>
+<main id="contenido" class="envoltura">
+  <section class="heroe">
+    <p class="estacion">Para niños de primaria, y para curiosos de cualquier edad</p>
+    <h1>La regla de los primos que <span class="resaltado">nadie ha demostrado</span></h1>
+    <p class="entrada">Hay una regla sobre los números primos que nadie ha podido demostrar. Las computadoras la han revisado muchísimas veces y siempre se cumple. Pero revisar muchas veces no es demostrar.</p>
+  </section>
+
+  <section class="ojo" aria-label="Lo más importante">
+    <strong>Lo más importante</strong>
+    <p>Nadie ha demostrado esta regla. Nosotros tampoco. Nosotros revisamos a los revisores.</p>
+  </section>
+
+  <section class="ficha" aria-labelledby="t-cuerda">
+    <h2 id="t-cuerda">Los ceros, en fila sobre la cuerda roja</h2>
+    <p class="lectura">La regla habla de unos números especiales: los <strong>ceros</strong> de la función zeta. Cada punto amarillo es un cero de verdad. Todos los que se han encontrado están sobre la <span class="cuerda">cuerda floja roja</span>.</p>
+    <figure style="margin:0; display:grid; gap:8px">
+      <svg id="mini-cuerda" class="mini" viewBox="0 0 1000 170" role="img" aria-labelledby="mini-cuerda-texto"></svg>
+      <figcaption id="mini-cuerda-texto" class="nota">Cargando los ceros de la tabla de Odlyzko…</figcaption>
+    </figure>
+    <p id="error-datos" class="nota" hidden></p>
+  </section>
+
+  <section aria-labelledby="t-mapa">
+    <h2 id="t-mapa">El mapa: siete estaciones</h2>
+    <p class="lectura">Puedes ir en orden o saltar a la que quieras. La estación 3, el paisaje en 3D, es la más grande.</p>
+    <ol class="camino">
+      <li><a href="primos.html"><span class="numero" aria-hidden="true">1</span><span class="texto"><h3>Los primos</h3><p>Tacha números en una criba y descubre los primos. Mira la escalera que forman.</p><span class="ir">Ir a la estación 1 →</span></span></a></li>
+      <li><a href="musica.html"><span class="numero" aria-hidden="true">2</span><span class="texto"><h3>La música de los primos</h3><p>Suma ondas, una por cada cero, y mira cómo una rampa se vuelve escalera.</p><span class="ir">Ir a la estación 2 →</span></span></a></li>
+      <li class="principal"><a href="paisaje.html"><span class="numero" aria-hidden="true">3</span><span class="texto"><h3>El paisaje zeta en 3D</h3><p>Gira con el dedo un paisaje de montañas y pozos. Los pozos están sobre la cuerda roja.</p><span class="ir">Ir a la estación 3 →</span></span></a></li>
+      <li><a href="guardianes.html"><span class="numero" aria-hidden="true">4</span><span class="texto"><h3>Los guardianes</h3><p>Rompemos cosas a propósito. ¿El guardián grita o se queda dormido?</p><span class="ir">Ir a la estación 4 →</span></span></a></li>
+      <li><a href="huella.html"><span class="numero" aria-hidden="true">5</span><span class="texto"><h3>La huella digital</h3><p>Escribe un texto y cambia una letra: su huella cambia por completo.</p><span class="ir">Ir a la estación 5 →</span></span></a></li>
+      <li><a href="candados.html"><span class="numero" aria-hidden="true">6</span><span class="texto"><h3>Candados de primos</h3><p>Cierra un mensaje con dos primos. Y descubre por qué dos primos parecidos son mala idea.</p><span class="ir">Ir a la estación 6 →</span></span></a></li>
+      <li><a href="demostrado.html"><span class="numero" aria-hidden="true">7</span><span class="texto"><h3>¿Está demostrado?</h3><p>No. Revisar muchísimos casos no es demostrar. Lo que hicimos y lo que no.</p><span class="ir">Ir a la estación 7 →</span></span></a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="t-palabras">
+    <h2 id="t-palabras">Palabras difíciles</h2>
+    <dl class="glosario">
+      <div><dt>Número primo</dt><dd>Solo se puede dividir exacto entre 1 y entre sí mismo. El 7 es primo. El 6 no: 6 = 2 × 3.</dd></div>
+      <div><dt>Cero</dt><dd>Un punto donde la función zeta vale 0. En el paisaje 3D es el fondo de un pozo.</dd></div>
+      <div><dt>Cuerda floja roja</dt><dd>La línea σ = ½ (se lee «sigma igual a un medio»). Ahí están todos los ceros que se han encontrado.</dd></div>
+      <div><dt>Hipótesis de Riemann</dt><dd>La regla: todos los ceros importantes están sobre la cuerda roja. Nadie sabe si es verdad.</dd></div>
+      <div><dt>Guardián</dt><dd>Un programa que revisa a otro programa. Si algo está mal, debe gritar.</dd></div>
+      <div><dt>Atrapada (KILLED)</dt><dd>Rompimos algo a propósito y el guardián gritó. ¡Buena noticia!</dd></div>
+      <div><dt>Se escapó (SURVIVED)</dt><dd>Rompimos algo y el guardián no gritó. Hay que averiguar por qué.</dd></div>
+      <div><dt>Huella (SHA-256)</dt><dd>Un código de 64 letras y números. Si cambias una sola letra de un archivo, la huella cambia toda.</dd></div>
+      <div><dt>Demostración</dt><dd>Una explicación que sirve para todos los casos, también para los que nadie ha revisado.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="t-quien" class="lectura">
+    <h2 id="t-quien">¿Quién hizo esto?</h2>
+    <p>Cristian Guerra, que trabaja en QA en Medellín, Colombia. QA quiere decir revisar que los programas hagan lo que dicen. Su método se llama <strong>WAR Paradigm</strong>: probar al que prueba.</p>
+  </section>
+</main>
+<footer class="pie envoltura">
+  <nav aria-label="Estaciones">
+  <span></span>
+  <a href="primos.html">Los primos →</a>
+</nav>
+  <p class="huella-datos" data-huella="ceros.json">Revisando la huella de datos/ceros.json…</p>
+  <p><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No demuestra la hipótesis de Riemann ni dice si es verdadera: sigue abierta.</p>
+  <p class="nota">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA. Cada número de esta página sale de <span class="num">site/datos/</span> o de la evidencia del repositorio, y dice de dónde viene.</p>
+</footer>
+
+<script>
+/* ===== Base común: igual en todas las páginas de site/ ===== */
+"use strict";
+document.documentElement.lang = "es";
+/* Números a la colombiana del repo: coma decimal y espacio fino cada tres cifras (desde 10 000). */
+function fmt(x, dec = 0) {
+  const s = Math.abs(x).toFixed(dec);
+  let [ent, frac] = s.split(".");
+  if (ent.length > 4) ent = ent.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return (x < 0 ? "−" : "") + ent + (frac ? "," + frac : "");
+}
+/* Un texto decimal del repo («14.134725142») escrito a la española. */
+function decimalEs(texto) { return String(texto).replace(".", ","); }
+function hex(buffer) { return Array.from(new Uint8Array(buffer), b => b.toString(16).padStart(2, "0")).join(""); }
+let sumasPromesa = null;
+function sumas() {
+  if (!sumasPromesa) sumasPromesa = fetch("datos/SHA256SUMS.txt").then(r => r.ok ? r.text() : "").catch(() => "");
+  return sumasPromesa;
+}
+/* Carga un archivo de datos y, en segundo plano, revisa su SHA-256 contra datos/SHA256SUMS.txt. */
+async function cargarDatos(nombre) {
+  const r = await fetch("datos/" + nombre);
+  if (!r.ok) throw new Error("no pude abrir datos/" + nombre + " (" + r.status + ")");
+  const bytes = await r.arrayBuffer();
+  revisarHuella(nombre, bytes);
+  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+}
+async function revisarHuella(nombre, bytes) {
+  const caja = document.querySelector('[data-huella="' + nombre + '"]');
+  if (!caja) return;
+  try {
+    const medida = hex(await crypto.subtle.digest("SHA-256", bytes));
+    const linea = (await sumas()).split("\n").find(l => l.trim().endsWith(" " + nombre));
+    const esperada = linea ? linea.trim().split(/\s+/)[0] : null;
+    caja.textContent = "";
+    const marca = document.createElement("span");
+    if (esperada === medida) {
+      marca.className = "ok"; marca.textContent = "✓ Datos revisados: ";
+      caja.append(marca, "la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.");
+    } else {
+      marca.className = "mal"; marca.textContent = "⚠ Ojo: ";
+      caja.append(marca, esperada ? "la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt." : "no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".");
+    }
+  } catch (e) {
+    caja.textContent = "No pude calcular la huella de datos/" + nombre + " en este navegador.";
+  }
+}
+function avisarError(donde, e) {
+  const el = document.getElementById(donde);
+  if (el) { el.hidden = false; el.textContent = "No pude cargar los datos: " + e.message + ". Si abriste el archivo directo desde el disco, sírvelo con un servidor (por ejemplo, python3 -m http.server en la carpeta site/)."; }
+}
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, padre) {
+  const n = document.createElementNS(svgNS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (padre) padre.appendChild(n);
+  return n;
+}
+</script>
+<script>
+/* Portada: dibuja los ceros reales (datos/ceros.json) sobre la cuerda roja. */
+(async function () {
+  const svg = document.getElementById("mini-cuerda");
+  const pie = document.getElementById("mini-cuerda-texto");
+  let datos;
+  try { datos = await cargarDatos("ceros.json"); } catch (e) { avisarError("error-datos", e); pie.textContent = ""; return; }
+  const gammas = datos.gamma.map(Number);
+  function dibujar() {
+    const ancho = Math.max(280, Math.round(svg.getBoundingClientRect().width || 1000));
+    const alto = 176;
+    svg.setAttribute("viewBox", "0 0 " + ancho + " " + alto);
+    const cuantos = ancho < 520 ? 10 : ancho < 800 ? 20 : 30;
+    const tMax = Math.ceil(gammas[cuantos - 1] / 10) * 10 + 5;
+    while (svg.firstChild) svg.firstChild.remove();
+    const x0 = 58, x1 = ancho - 12, y0 = 40, y1 = 122, yMedio = (y0 + y1) / 2;
+    const X = t => x0 + (x1 - x0) * t / tMax;
+    el("rect", { class: "banda", x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, svg);
+    el("line", { class: "borde-banda", x1: x0, y1: y0, x2: x1, y2: y0 }, svg);
+    el("line", { class: "borde-banda", x1: x0, y1: y1, x2: x1, y2: y1 }, svg);
+    el("line", { class: "linea-roja", x1: x0, y1: yMedio, x2: x1, y2: yMedio }, svg);
+    for (const [txt, y, cls] of [["σ = 1", y0 + 5, ""], ["σ = ½", yMedio + 5, "fuerte"], ["σ = 0", y1 + 5, ""]]) {
+      const t = el("text", { x: x0 - 8, y, "text-anchor": "end", class: cls }, svg); t.textContent = txt;
+    }
+    const r = ancho < 520 ? 7 : 6;
+    gammas.slice(0, cuantos).forEach((g, i) => {
+      const c = el("circle", { class: "cero", cx: X(g), cy: yMedio, r }, svg);
+      const titulo = el("title", {}, c); titulo.textContent = "Cero " + (i + 1) + ": altura " + decimalEs(datos.gamma[i]);
+      if (i < 3) {
+        const arriba = i % 2 === 0;
+        const t = el("text", { x: X(g), y: arriba ? y0 - 10 : y1 + 20, "text-anchor": "middle", class: "fuerte" }, svg);
+        t.textContent = fmt(g, 2);
+        el("line", { class: "eje", x1: X(g), y1: arriba ? y0 - 6 : y1 + 6, x2: X(g), y2: arriba ? yMedio - r - 2 : yMedio + r + 2 }, svg);
+      }
+    });
+    el("line", { class: "eje", x1: x0, y1: 150, x2: x1, y2: 150 }, svg);
+    const paso = tMax > 60 ? 20 : 10;
+    for (let t = 0; t <= tMax; t += paso) {
+      el("line", { class: "eje", x1: X(t), y1: 146, x2: X(t), y2: 154 }, svg);
+      const tx = el("text", { x: X(t), y: 170, "text-anchor": "middle" }, svg); tx.textContent = fmt(t);
+    }
+    const tt = el("text", { x: x0 - 8, y: 170, "text-anchor": "end" }, svg); tt.textContent = "altura t";
+    pie.textContent = "Los primeros " + cuantos + " ceros de la tabla de Odlyzko (evidence/A/zeros1.gz). Cada uno es ½ + i·t: está a la altura t, justo sobre la línea σ = ½. Los tres primeros están a la altura " + datos.gamma.slice(0, 3).map(decimalEs).join("; ") + ".";
+  }
+  dibujar();
+  let espera;
+  new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(dibujar, 120); }).observe(svg);
+})();
+</script>

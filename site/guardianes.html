@@ -1,0 +1,493 @@
+<meta charset="utf-8">
+<title>Guardianes que gritan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Estación 4: rompemos cosas a propósito para ver si el guardián grita. El marcador real de las pruebas A, B, B2, C y R0, los 12 casos del plan pendientes y el juego del par de Lehmer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&amp;family=Baloo+2:wght@600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+/* ===== Base común: igual en todas las páginas de site/ ===== */
+/* Concepto: cuaderno cuadriculado de la clase de matemáticas (tema claro) y tablero de tiza (tema oscuro).
+   Una columna de lectura con frases cortas; las fichas blancas son para jugar. El rojo es solo para la cuerda floja (σ = ½). */
+:root {
+  --papel: #f7faff;
+  --cuadricula: #e0e9f4;
+  --ficha: #ffffff;
+  --borde: #c3d1e4;
+  --tinta: #1b2a49;
+  --tinta-suave: #475775;
+  --rojo: #c8203a;
+  --amarillo: #ffd23f;
+  --sobre-amarillo: #1b2a49;
+  --verde: #16734a;
+  --naranja: #9e4a08;
+  --gris: #5b6780;
+  --foco: #1f5fd1;
+  --f-titulo: "Baloo 2", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Andika", "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+  --f-num: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+    --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a;
+    --sobre-amarillo: #11272a; --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+  --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a;
+  --sobre-amarillo: #11272a; --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--papel);
+  background-image: linear-gradient(var(--cuadricula) 1px, transparent 1px), linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+[hidden] { display: none !important; }
+img, svg, canvas { max-width: 100%; }
+table { font: inherit; color: inherit; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--rojo); }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.55rem, 4.6vw, 2.15rem); font-weight: 800; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; overflow-wrap: break-word; }
+.envoltura {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.lectura { max-width: 42rem; }
+.saltar { position: absolute; left: -999px; top: 8px; background: var(--amarillo); color: var(--sobre-amarillo); padding: 8px 14px; border-radius: 10px; font-weight: 700; z-index: 20; }
+.saltar:focus { left: max(16px, env(safe-area-inset-left, 0px)); }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
+.barra a { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.barra a:hover { text-decoration: underline; }
+.estacion { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.6rem; padding-bottom: 2.5rem; }
+.heroe { display: grid; gap: 0.9rem; padding-top: 0.6rem; }
+.entrada { font-size: clamp(1.15rem, 3.4vw, 1.35rem); max-width: 40rem; }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.ficha { background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: clamp(14px, 3vw, 24px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.boton {
+  font: 700 1.05rem/1.2 var(--f-texto);
+  min-height: 48px; min-width: 48px; padding: 0.55em 1.05em;
+  border-radius: 14px; border: 2px solid var(--tinta);
+  background: var(--amarillo); color: var(--sobre-amarillo);
+  box-shadow: 0 3px 0 var(--tinta); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+  touch-action: manipulation;
+}
+.boton:hover { filter: brightness(1.04); }
+.boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
+.boton[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.boton.secundario { background: var(--ficha); color: var(--tinta); }
+.boton:disabled { opacity: 0.45; cursor: not-allowed; }
+.chip { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.1em 0.7em; border-radius: 999px; border: 2px solid currentColor; font-size: 0.92rem; font-weight: 700; white-space: nowrap; }
+.chip.atrapada { color: var(--verde); }
+.chip.escapo { color: var(--naranja); }
+.chip.pendiente { color: var(--gris); }
+.chip.invalida { color: var(--naranja); }
+.nota { color: var(--tinta-suave); font-size: 0.95rem; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.hash { font-family: var(--f-num); font-size: 0.9rem; overflow-wrap: anywhere; word-break: break-all; }
+.resaltado { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--amarillo) 75%, transparent) 62%); padding-inline: 2px; }
+.cuerda { color: var(--rojo); font-weight: 700; }
+.nw { white-space: nowrap; }
+.ojo { background: var(--amarillo); color: var(--sobre-amarillo); border-radius: 6px 18px 18px 18px; padding: 16px 18px; display: grid; gap: 0.4rem; box-shadow: 0 4px 0 color-mix(in srgb, var(--tinta) 25%, transparent); }
+.ojo strong:first-child { font-family: var(--f-titulo); font-size: 1.25rem; }
+.lista { margin: 0; padding-left: 1.3em; display: grid; gap: 0.35rem; }
+.tabla-envoltura { overflow-x: auto; min-width: 0; }
+table.datos { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+table.datos th, table.datos td { text-align: left; padding: 0.45em 0.6em; border-bottom: 1px solid var(--borde); vertical-align: top; }
+table.datos td.n, table.datos th.n { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.vivo { min-height: 1.5em; }
+.pie { border-top: 2px dashed var(--borde); padding-block: 1.6rem 2.2rem; display: grid; gap: 1rem; font-size: 0.98rem; }
+.pie nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.pie nav a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.ia { font-weight: 700; }
+.huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
+.huella-datos .ok { color: var(--verde); font-weight: 700; }
+.huella-datos .mal { color: var(--naranja); font-weight: 700; }
+svg text { font-family: var(--f-texto); }
+@media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+/* ===== Esta página ===== */
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 12px; }
+.veredicto { display: grid; gap: 6px; background: var(--ficha); border: 2px solid var(--borde); border-radius: 14px; padding: 14px; }
+.marcador { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 12px; }
+.tile { background: var(--ficha); border: 2px solid var(--borde); border-radius: 16px; padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.tile .num, .casos .num, .trampa .num { overflow-wrap: anywhere; }
+.tile .grande { font-family: var(--f-titulo); font-weight: 800; font-size: 2.1rem; line-height: 1; }
+.tile .grande small { font-size: 1rem; font-weight: 600; color: var(--tinta-suave); }
+.tile .cabeza { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tile .cabeza b { font-family: var(--f-num); }
+.casos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.casos li { min-width: 0; background: var(--ficha); border: 2px solid var(--borde); border-radius: 12px; padding: 8px 12px; display: grid; gap: 4px; }
+.casos .fila { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.casos b { font-family: var(--f-num); }
+.mutantes .botones .boton { min-width: 64px; }
+.guardias { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 10px; }
+.guardia { min-width: 0; border: 2px solid var(--borde); border-radius: 14px; padding: 12px; display: grid; gap: 6px; background: var(--ficha); align-content: start; }
+.guardia .quien { display: flex; align-items: center; gap: 10px; }
+.cara { width: 44px; height: 44px; flex: none; }
+.cara .cabeza-g { fill: var(--amarillo); stroke: var(--tinta); stroke-width: 2.5; }
+.cara .rasgo { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; }
+.cara .boca-abierta { fill: var(--tinta); }
+.guardia.grita { border-color: var(--verde); }
+.guardia .dice { font-weight: 700; }
+.guardia.grita .dice { color: var(--verde); }
+.guardia.callado .dice { color: var(--tinta-suave); }
+@keyframes sacudir { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.guardia.grita .cara { animation: sacudir .35s ease-in-out 2; }
+.resultado-mutante { display: grid; gap: 8px; }
+.trampas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 12px; }
+.trampa { background: var(--ficha); border: 2px solid var(--borde); border-radius: 16px; padding: 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.trampa h3 { font-size: 1.2rem; }
+.cita { font-family: var(--f-num); font-size: 0.85rem; background: color-mix(in srgb, var(--cuadricula) 60%, var(--ficha)); border-radius: 8px; padding: 6px 8px; overflow-wrap: anywhere; }
+.grafica { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.grafica .rejilla { stroke: var(--cuadricula); stroke-width: 1; }
+.grafica .eje { stroke: var(--tinta-suave); stroke-width: 1; }
+.grafica text { fill: var(--tinta-suave); font-size: 12px; }
+.grafica .z { fill: none; stroke: var(--tinta); stroke-width: 2; }
+.grafica .cero-v { stroke: var(--rojo); stroke-width: 1.5; }
+.grafica .mas { fill: var(--amarillo); stroke: var(--tinta); stroke-width: 1.5; }
+.grafica .menos { fill: var(--ficha); stroke: var(--tinta); stroke-width: 2; }
+.grafica .tramo { stroke: var(--tinta-suave); stroke-width: 1.5; }
+.malla-controles { display: grid; gap: 10px; }
+input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--tinta); }
+.grita-caja { border-radius: 14px; padding: 12px 14px; font-weight: 700; border: 2px solid currentColor; }
+.grita-caja.si { color: var(--verde); }
+.grita-caja.no { color: var(--tinta-suave); }
+.etiqueta-control { font-weight: 700; }
+</style>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra envoltura">
+  <a href="index.html">← Mapa</a>
+  <span class="estacion">Estación 4 de 7</span>
+</header>
+<main id="contenido" class="envoltura">
+  <section class="heroe">
+    <h1>Rompemos cosas a propósito</h1>
+    <p class="entrada">Un <strong>guardián</strong> es un programa que revisa a otro. Si algo está mal, debe gritar. Pero un guardián que nunca grita puede ser muy bueno… o estar dormido. Para saberlo, rompemos algo a propósito y miramos.</p>
+    <div class="dos">
+      <div class="veredicto"><span class="chip atrapada">✓ ATRAPADA · KILLED</span><p>El guardián gritó. Sabemos que está despierto.</p></div>
+      <div class="veredicto"><span class="chip escapo">! SE ESCAPÓ · SURVIVED</span><p>El guardián no gritó. Hay que averiguar por qué: eso es un hallazgo.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-marcador">
+    <h2 id="t-marcador">El marcador de verdad</h2>
+    <p class="lectura">Estos números salen de la evidencia del proyecto, no de la memoria. Cada tarjeta dice de qué archivo viene.</p>
+    <div class="marcador" id="marcador"></div>
+    <h3>Los 12 casos del plan externo</h3>
+    <p class="lectura" id="resumen-casos">Cargando…</p>
+    <ul class="casos" id="casos"></ul>
+    <p id="error-datos" class="nota" hidden></p>
+  </section>
+
+  <section class="ficha mutantes" aria-labelledby="t-juego">
+    <h2 id="t-juego">El juego de los mutantes</h2>
+    <p class="lectura">En la prueba C hicimos un contador de ceros y cuatro guardianes que lo vigilan. Luego hicimos cinco copias rotas del contador: los <strong>mutantes</strong>. Elige uno y suéltalo.</p>
+    <p id="linea-base" class="nota"></p>
+    <div class="botones" role="group" aria-label="Elige un mutante" id="botones-mutantes"></div>
+    <div class="resultado-mutante" id="resultado-mutante" aria-live="polite"></div>
+    <div class="guardias" id="guardias"></div>
+  </section>
+
+  <section aria-labelledby="t-trampas">
+    <h2 id="t-trampas">Cuatro trampas del plan externo</h2>
+    <p class="lectura">Alguien nos entregó un plan de pruebas (el plan externo). Estas son cuatro de sus trampas. Las pruebas que las corren todavía no tienen resultado: por eso dicen <span class="chip pendiente">⏳ pendiente</span>.</p>
+    <div class="trampas" id="trampas"></div>
+  </section>
+
+  <section class="ficha" aria-labelledby="t-malla">
+    <h2 id="t-malla">¿La malla ve los dos ceros?</h2>
+    <p class="lectura">La función Z cambia de signo en cada cero: pasa de arriba a abajo o de abajo a arriba. Un contador mira Z cada cierto paso, como pisadas. Si pisa muy separado, puede saltarse dos ceros que están muy juntos: el <strong>par de Lehmer</strong>.</p>
+    <svg id="malla" class="grafica" role="img" aria-labelledby="t-malla lectura-malla"></svg>
+    <div class="malla-controles">
+      <span class="etiqueta-control" id="t-paso">Paso de la malla:</span>
+      <div class="botones" role="group" aria-labelledby="t-paso" id="pasos"></div>
+      <label class="etiqueta-control" for="corrimiento">Mueve la malla: <output id="corrimiento-valor" class="num">0</output></label>
+      <input type="range" id="corrimiento" min="0" max="99" value="0">
+      <div class="botones"><button class="boton secundario" type="button" id="de-cerca" aria-pressed="false">Ver de cerca el par</button></div>
+    </div>
+    <p class="grita-caja vivo" id="lectura-malla" aria-live="polite"></p>
+    <p class="nota" id="nota-malla"></p>
+  </section>
+</main>
+<footer class="pie envoltura">
+  <nav aria-label="Estaciones">
+  <a href="paisaje.html">← El paisaje zeta en 3D</a>
+  <a href="huella.html">La huella digital →</a>
+</nav>
+  <p class="huella-datos" data-huella="marcador.json">Revisando la huella de datos/marcador.json…</p>
+  <p class="huella-datos" data-huella="lehmer.json">Revisando la huella de datos/lehmer.json…</p>
+  <p><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No demuestra la hipótesis de Riemann ni dice si es verdadera: sigue abierta.</p>
+  <p class="nota">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA. Cada número de esta página sale de <span class="num">site/datos/</span> o de la evidencia del repositorio, y dice de dónde viene.</p>
+</footer>
+
+<script>
+/* ===== Base común: igual en todas las páginas de site/ ===== */
+"use strict";
+document.documentElement.lang = "es";
+/* Números a la colombiana del repo: coma decimal y espacio fino cada tres cifras (desde 10 000). */
+function fmt(x, dec = 0) {
+  const s = Math.abs(x).toFixed(dec);
+  let [ent, frac] = s.split(".");
+  if (ent.length > 4) ent = ent.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return (x < 0 ? "−" : "") + ent + (frac ? "," + frac : "");
+}
+/* Un texto decimal del repo («14.134725142») escrito a la española. */
+function decimalEs(texto) { return String(texto).replace(".", ","); }
+function hex(buffer) { return Array.from(new Uint8Array(buffer), b => b.toString(16).padStart(2, "0")).join(""); }
+let sumasPromesa = null;
+function sumas() {
+  if (!sumasPromesa) sumasPromesa = fetch("datos/SHA256SUMS.txt").then(r => r.ok ? r.text() : "").catch(() => "");
+  return sumasPromesa;
+}
+/* Carga un archivo de datos y, en segundo plano, revisa su SHA-256 contra datos/SHA256SUMS.txt. */
+async function cargarDatos(nombre) {
+  const r = await fetch("datos/" + nombre);
+  if (!r.ok) throw new Error("no pude abrir datos/" + nombre + " (" + r.status + ")");
+  const bytes = await r.arrayBuffer();
+  revisarHuella(nombre, bytes);
+  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+}
+async function revisarHuella(nombre, bytes) {
+  const caja = document.querySelector('[data-huella="' + nombre + '"]');
+  if (!caja) return;
+  try {
+    const medida = hex(await crypto.subtle.digest("SHA-256", bytes));
+    const linea = (await sumas()).split("\n").find(l => l.trim().endsWith(" " + nombre));
+    const esperada = linea ? linea.trim().split(/\s+/)[0] : null;
+    caja.textContent = "";
+    const marca = document.createElement("span");
+    if (esperada === medida) {
+      marca.className = "ok"; marca.textContent = "✓ Datos revisados: ";
+      caja.append(marca, "la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.");
+    } else {
+      marca.className = "mal"; marca.textContent = "⚠ Ojo: ";
+      caja.append(marca, esperada ? "la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt." : "no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".");
+    }
+  } catch (e) {
+    caja.textContent = "No pude calcular la huella de datos/" + nombre + " en este navegador.";
+  }
+}
+function avisarError(donde, e) {
+  const el = document.getElementById(donde);
+  if (el) { el.hidden = false; el.textContent = "No pude cargar los datos: " + e.message + ". Si abriste el archivo directo desde el disco, sírvelo con un servidor (por ejemplo, python3 -m http.server en la carpeta site/)."; }
+}
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, padre) {
+  const n = document.createElementNS(svgNS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (padre) padre.appendChild(n);
+  return n;
+}
+</script>
+<script>
+/* Estación 4: el marcador real (datos/marcador.json) y el juego de la malla (datos/lehmer.json). */
+(async function () {
+  let m, lehmer;
+  try { [m, lehmer] = await Promise.all([cargarDatos("marcador.json"), cargarDatos("lehmer.json")]); }
+  catch (e) { avisarError("error-datos", e); return; }
+  const porId = Object.fromEntries(m.pruebas.map(p => [p.id, p]));
+  const casoPorId = Object.fromEntries(m.casos_del_plan.map(c => [c.id, c]));
+  const nodo = (tag, clase, texto) => { const n = document.createElement(tag); if (clase) n.className = clase; if (texto !== undefined) n.textContent = texto; return n; };
+  const limpiarLatex = t => t.replace(/\$/g, "").replace(/\\rho_\{\\text\{fake\}\}/g, "ρ_falso").replace(/\\Delta t \\approx/g, "Δt ≈").replace(/\\epsilon/g, "ε").replace(/s\.\\text\{re\}/g, "s.re");
+  function chipCaso(c) {
+    if (c.pendiente) return nodo("span", "chip pendiente", "⏳ pendiente");
+    if (c.estado === "invalida") return nodo("span", "chip invalida", "! inválida");
+    if (c.estado === "bloqueada") return nodo("span", "chip pendiente", "⛔ bloqueada");
+    return nodo("span", "chip atrapada", c.total != null ? "✓ " + c.atrapadas + " de " + c.total : "✓ hecha");
+  }
+  // ---- Marcador ----
+  const caja = document.getElementById("marcador");
+  for (const p of m.pruebas) {
+    const t = nodo("div", "tile");
+    const cab = nodo("div", "cabeza"); cab.append(nodo("b", "", "Prueba " + p.id));
+    cab.append(p.valida ? nodo("span", "chip atrapada", "✓ válida") : nodo("span", "chip invalida", "! inválida"));
+    t.append(cab);
+    if (p.marcador) {
+      const g = nodo("p", "grande"); g.append(p.marcador.atrapadas + " "); g.append(nodo("small", "", "de " + p.marcador.total)); t.append(g);
+      t.append(nodo("p", "", p.marcador.que_cuenta + "."));
+    } else {
+      t.append(nodo("p", "grande", "Inválida"));
+      t.append(nodo("p", "", "Su propio control falló: con la tabla perfecta debían salir 0 casos raros y salieron " + fmt(p.control.casos_por_encima) + " de " + fmt(p.control.ceros) + ". Fue un error nuestro de diseño. La repetimos bien: prueba B2."));
+    }
+    t.append(nodo("p", "nota", p.pregunta));
+    if (p.id === "R0") t.append(nodo("p", "nota", p.cifras_del_plan.mal_o_mal_planteadas + " de " + p.cifras_del_plan.revisadas + " cifras del plan externo estaban mal o mal planteadas."));
+    t.append(nodo("p", "nota num", "Fuente: " + p.fuente[0]));
+    caja.append(t);
+  }
+  const hechos = m.casos_del_plan.filter(c => !c.pendiente).length;
+  document.getElementById("resumen-casos").textContent = "Hechos: " + hechos + " de " + m.casos_del_plan.length + ". Pendientes: " + (m.casos_del_plan.length - hechos) + ". Otros programas los están corriendo; cuando terminen, este marcador se actualiza con su resultado real.";
+  const lista = document.getElementById("casos");
+  for (const c of m.casos_del_plan) {
+    const li = nodo("li"), fila = nodo("div", "fila"), quien = nodo("span");
+    quien.append(nodo("b", "", c.id + " "), c.nombre);
+    fila.append(quien, chipCaso(c)); li.append(fila);
+    li.append(nodo("span", "nota", "Revisión del plan: " + c.revision));
+    if (!c.pendiente && c.resumen) li.append(nodo("span", "", c.resumen));
+    if (!c.pendiente && c.fuente) li.append(nodo("span", "nota num", "Fuente: " + c.fuente));
+    lista.append(li);
+  }
+
+  // ---- Juego de los mutantes (prueba C) ----
+  const C = porId.C, base = C.linea_base;
+  document.getElementById("linea-base").textContent = "Sin trampa: el contador vio " + base.cambios_de_signo + " cambios de signo hasta t = " + fmt(base.T) + "; FLINT cuenta " + base.conteo_riguroso + " ceros y la tabla de Odlyzko tiene " + base.ceros_tabla + ". Ningún guardián grita, y está bien que no grite.";
+  const NINOS = {
+    M1: "Le damos la vuelta a la función Z: lo de arriba queda abajo.",
+    M2: "El contador se salta un pedacito del camino, justo donde vive un cero.",
+    M3: "El contador hace las cuentas con muy poquitos dígitos, como una calculadora rota.",
+    M4: "Cambiamos una pieza de la fórmula por otra parecida.",
+    M5: "El contador mira muchas menos veces: solo en unos puntos especiales.",
+  };
+  const GUARDIAS = {
+    K1: "Compara con el contador oficial de FLINT.",
+    K2: "Compara con la tabla de Odlyzko.",
+    K3: "Revisa que ninguna cuenta salga borrosa.",
+    K4: "Revisa que cada cero de la tabla tenga su cambio de signo.",
+  };
+  const cajaG = document.getElementById("guardias");
+  const tarjetas = {};
+  for (const [k, g] of Object.entries(C.guardias)) {
+    const d = nodo("div", "guardia"), quien = nodo("div", "quien");
+    quien.innerHTML = '<svg class="cara" viewBox="0 0 44 44" aria-hidden="true"><circle class="cabeza-g" cx="22" cy="22" r="19"/><path class="rasgo" d="M14 18 v2 M30 18 v2"/><path class="rasgo boca" d="M15 29 h14"/></svg>';
+    const nombre = nodo("strong", "", "Guardián " + k);
+    quien.append(nombre); d.append(quien, nodo("p", "", GUARDIAS[k] || g.regla), nodo("p", "dice", "Esperando…"), nodo("p", "nota", "Regla: " + g.regla));
+    cajaG.append(d); tarjetas[k] = d;
+  }
+  function poner(k, grita) {
+    const d = tarjetas[k];
+    d.classList.toggle("grita", grita); d.classList.toggle("callado", !grita);
+    d.querySelector(".dice").textContent = grita ? "¡GRITA!" : "callado";
+    const boca = d.querySelector(".boca");
+    boca.setAttribute("d", grita ? "M15 27 q7 10 14 0 z" : "M15 29 h14");
+    boca.setAttribute("class", grita ? "boca-abierta boca" : "rasgo boca");
+  }
+  const resultado = document.getElementById("resultado-mutante");
+  const grupoM = document.getElementById("botones-mutantes");
+  function soltar(mu) {
+    grupoM.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === mu.id)));
+    resultado.textContent = "";
+    const t = nodo("p"); t.append(nodo("strong", "", mu.id + ": "), NINOS[mu.id] || ""); resultado.append(t);
+    resultado.append(nodo("p", "nota", "Lo que rompimos, dicho como en el registro: " + mu.que_se_rompe + "."));
+    const vio = nodo("p", "", "El contador roto vio " + mu.cambios_de_signo + " cambios de signo (debían ser " + base.cambios_de_signo + ")" + (mu.indeterminados ? " y " + fmt(mu.indeterminados) + " cuentas borrosas" : "") + ".");
+    resultado.append(vio);
+    const fila = nodo("p");
+    fila.append(mu.observado === "KILLED" ? nodo("span", "chip atrapada", "✓ ATRAPADA · KILLED") : nodo("span", "chip escapo", "! SE ESCAPÓ · SURVIVED"));
+    fila.append(" Predicción antes de correr: " + mu.prediccion + (mu.coincide_con_prediccion ? " — se cumplió." : " — no se cumplió."));
+    resultado.append(fila);
+    if (mu.observado === "SURVIVED") resultado.append(nodo("p", "", "Ningún guardián gritó. Este cambio no mueve los ceros: el contador sigue contando bien, así que no hay nada que gritar. Por eso lo habíamos predicho. Y enseña algo: ningún guardián mira el valor de Z, solo dónde cambia de signo."));
+    for (const k of Object.keys(tarjetas)) poner(k, mu.guardias_que_gritaron.includes(k));
+  }
+  C.mutantes.forEach(mu => {
+    const b = nodo("button", "boton", mu.id); b.type = "button"; b.dataset.id = mu.id; b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", "Soltar el mutante " + mu.id);
+    b.addEventListener("click", () => soltar(mu)); grupoM.append(b);
+  });
+  soltar(C.mutantes[1]);
+
+  // ---- Las cuatro trampas del plan ----
+  const A = porId.A, R0 = porId.R0, h1 = R0.cifras_del_plan.detalle.find(d => d.hipotesis === "H1");
+  const sep = (h1.medido.match(/[\d.]+/) || ["?"])[0];
+  const trampas = [
+    { tc: "TC-005", titulo: "El cero falso 0,500001", texto: "Meter en la lista un cero falso que está casi sobre la cuerda, pero no del todo. Un buen guardián debe notarlo.", cita: m.citas.cero_falso_del_plan, extra: "Parecido a lo que ya hicimos en la prueba A: «" + A.controles[0].que_se_rompio + "». " + (A.controles[0].atrapado ? "El comparador lo atrapó." : "El comparador no lo vio.") },
+    { tc: "TC-001", titulo: "La recta movida", texto: "Cambiar la regla para que diga «½ + un poquito» en vez de «½». El guardián debe notar que ya no es la misma regla.", cita: m.citas.recta_movida_del_plan, extra: "" },
+    { tc: "TC-011", titulo: "El bit volteado", texto: "Cambiar un solo bit (un 0 por un 1) en un archivo de resultados. La huella SHA-256 debe cambiar y el guardián debe gritar.", cita: m.citas.bit_volteado_del_plan, extra: "Pruébalo tú en la estación 5, la huella digital.", enlace: "huella.html" },
+    { tc: "TC-004", titulo: "El par de Lehmer", texto: "Dos ceros muy juntos. Si el contador mira con pasos grandes, puede saltárselos. Juega con eso aquí abajo.", cita: { texto: h1.dice_el_plan.texto, fuente: h1.dice_el_plan.fuente }, extra: "La prueba R0 midió la separación de verdad: " + decimalEs(sep.slice(0, 12)) + "… Es " + fmt(h1.veces_mas_grande, 0) + " veces más grande de lo que decía el plan." },
+  ];
+  const cajaT = document.getElementById("trampas");
+  for (const tr of trampas) {
+    const d = nodo("div", "trampa"), c = casoPorId[tr.tc];
+    const cab = nodo("div", "cabeza"); cab.style.display = "flex"; cab.style.justifyContent = "space-between"; cab.style.gap = "8px"; cab.style.flexWrap = "wrap";
+    cab.append(nodo("b", "num", tr.tc), chipCaso(c));
+    d.append(cab, nodo("h3", "", tr.titulo), nodo("p", "", tr.texto));
+    const ci = nodo("p", "cita", "Plan: «" + limpiarLatex(tr.cita.texto) + "» (" + tr.cita.fuente + ")"); d.append(ci);
+    if (tr.extra) { const p = nodo("p", "", tr.extra); if (tr.enlace) { p.textContent = ""; const a = nodo("a", "", tr.extra); a.href = tr.enlace; p.append(a); } d.append(p); }
+    cajaT.append(d);
+  }
+
+  // ---- ¿La malla ve los ceros? ----
+  const Zs = lehmer.Z, t0 = lehmer.t_desde, dt = lehmer.t_paso, N = Zs.length;
+  const T = i => t0 + i * dt;
+  const ceros = lehmer.ceros_en_la_ventana;
+  const PASOS = [1, 0.5, 0.2, 0.1, 0.05, 0.01];
+  let paso = 0.2, corr = 0, cerca = false;
+  const svg = document.getElementById("malla");
+  const grupoP = document.getElementById("pasos");
+  PASOS.forEach(p => {
+    const b = nodo("button", "boton secundario", fmt(p, p < 0.1 ? 2 : 1).replace(/,0$/, "")); b.type = "button";
+    b.setAttribute("aria-pressed", String(p === paso)); b.setAttribute("aria-label", "Paso de " + decimalEs(p));
+    b.addEventListener("click", () => { paso = p; grupoP.querySelectorAll("button").forEach(c => c.setAttribute("aria-pressed", String(c === b))); dibujar(); });
+    grupoP.append(b);
+  });
+  const rango = document.getElementById("corrimiento");
+  rango.addEventListener("input", () => { corr = +rango.value; dibujar(); });
+  document.getElementById("de-cerca").addEventListener("click", e => { cerca = !cerca; e.currentTarget.setAttribute("aria-pressed", String(cerca)); dibujar(); });
+  function dibujar() {
+    const ancho = Math.max(280, Math.round(svg.getBoundingClientRect().width || 700)), alto = ancho < 500 ? 280 : 340;
+    svg.setAttribute("viewBox", "0 0 " + ancho + " " + alto);
+    while (svg.firstChild) svg.firstChild.remove();
+    const pasoI = Math.round(paso / dt), offI = Math.round(corr / 100 * pasoI);
+    const malla = []; for (let i = offI; i < N; i += pasoI) malla.push(i);
+    let cambios = 0; for (let k = 1; k < malla.length; k++) if ((Zs[malla[k - 1]] > 0) !== (Zs[malla[k]] > 0)) cambios++;
+    const [ta, tb] = cerca ? [7004.95, 7005.2] : [T(0), T(N - 1)];
+    const visibles = []; for (let i = 0; i < N; i++) if (T(i) >= ta - 1e-9 && T(i) <= tb + 1e-9) visibles.push(i);
+    let yMin = Math.min(...visibles.map(i => Zs[i])), yMax = Math.max(...visibles.map(i => Zs[i]));
+    const pad = (yMax - yMin) * 0.12; yMin -= pad; yMax += pad;
+    const mg = { i: 56, d: 12, a: 12, b: 36 };
+    const X = t => mg.i + (ancho - mg.i - mg.d) * (t - ta) / (tb - ta);
+    const Y = z => alto - mg.b - (alto - mg.a - mg.b) * (z - yMin) / (yMax - yMin);
+    const nTicks = 4; for (let k = 0; k <= nTicks; k++) {
+      const z = yMin + (yMax - yMin) * k / nTicks;
+      el("line", { class: "rejilla", x1: mg.i, x2: ancho - mg.d, y1: Y(z), y2: Y(z) }, svg);
+      const tx = el("text", { x: mg.i - 6, y: Y(z) + 4, "text-anchor": "end" }, svg); tx.textContent = fmt(z, cerca ? 3 : 1);
+    }
+    el("line", { class: "eje", x1: mg.i, x2: ancho - mg.d, y1: Y(0), y2: Y(0) }, svg);
+    const etqT = cerca ? [7005, 7005.1, 7005.2] : [7004, 7005, 7006, 7007];
+    for (const t of etqT) { const tx = el("text", { x: X(t), y: alto - 10, "text-anchor": "middle" }, svg); tx.textContent = fmt(t, cerca ? 1 : 0); }
+    let d = ""; const salto = cerca ? 1 : Math.max(1, Math.round(visibles.length / 900));
+    visibles.forEach((i, k) => { if (k % salto === 0 || k === visibles.length - 1) d += (d ? " L" : "M") + X(T(i)).toFixed(1) + " " + Y(Zs[i]).toFixed(1); });
+    el("path", { class: "z", d }, svg);
+    for (const c of ceros) {
+      const g = +c.gamma; if (g < ta || g > tb) continue;
+      el("line", { class: "cero-v", x1: X(g), x2: X(g), y1: Y(0) - 8, y2: Y(0) + 8 }, svg);
+    }
+    const enVista = malla.filter(i => T(i) >= ta - 1e-9 && T(i) <= tb + 1e-9);
+    let dm = ""; enVista.forEach(i => { dm += (dm ? " L" : "M") + X(T(i)).toFixed(1) + " " + Y(Zs[i]).toFixed(1); });
+    if (enVista.length > 1 && enVista.length < 400) el("path", { class: "tramo", d: dm, fill: "none" }, svg);
+    if (enVista.length < 400) enVista.forEach(i => el("circle", { class: Zs[i] > 0 ? "mas" : "menos", cx: X(T(i)), cy: Y(Zs[i]), r: 5 }, svg));
+    document.getElementById("corrimiento-valor").textContent = fmt(offI * dt, 3);
+    const caja = document.getElementById("lectura-malla");
+    const faltan = ceros.length - cambios;
+    caja.className = "grita-caja vivo " + (faltan > 0 ? "si" : "no");
+    caja.textContent = "Con pasos de " + decimalEs(paso) + ", la malla vio " + cambios + " cambios de signo. La tabla dice que aquí hay " + ceros.length + " ceros (del " + ceros[0].n + " al " + ceros[ceros.length - 1].n + "). " +
+      (faltan > 0 ? "¡El guardián que cuenta grita: faltan " + faltan + "! La malla se los saltó." : "La malla vio todos los ceros: el guardián no tiene por qué gritar.");
+  }
+  document.getElementById("nota-malla").textContent = "Dibujo calculado con FLINT (" + lehmer.precision_bits + " bits) para esta página: site/datos/lehmer.json. Los puntos amarillos son pisadas donde Z es positiva; los blancos, donde es negativa; las rayitas rojas, los ceros de la tabla. Entre los ceros " + ceros[1].n + " y " + ceros[2].n + ", Z sube apenas " + fmt(lehmer.Z_extremo_entre_6709_y_6710, 4) + "; un poco más allá llega a " + fmt(lehmer.Z_extremo_en_la_ventana, 1) + ". " + lehmer.advertencia;
+  dibujar();
+  let espera; new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(dibujar, 120); }).observe(svg);
+  window.__listo = true;
+})();
+</script>
