@@ -56,7 +56,7 @@ M=$!
 paso build_B bash -c "cd $B && env -i $ENV_B lake build --no-cache Statements"
 rm -f "$OUT/.corriendo"; wait $M
 paso fechas_B python3 -I "$E/fechas.py" "$B" "$OUT/inicio_build_B.txt" --json "$OUT/fechas_B.json"
-paso caches bash -c "echo 'xdg-B (tiene que seguir vacía):'; find $W/xdg-B | sed 's|^$W/||'; echo 'xdg-A:'; find $W/xdg-A -maxdepth 2 | sed 's|^$W/||'; du -sk $W/xdg-A; echo '~/.cache/mathlib:'; ls $HOME/.cache/mathlib | wc -l; ls -t $HOME/.cache/mathlib | head -1; test \$(find $W/xdg-B | wc -l) -eq 1"
+paso caches bash -c "echo 'xdg-B (tiene que seguir vacía):'; find $W/xdg-B | sed 's|^$W/||'; echo 'xdg-A:'; find $W/xdg-A -maxdepth 2 | sed 's|^$W/||'; du -sk $W/xdg-A; echo 'B/.lake/cache (con LAKE_CACHE_DIR vacía, Lake la pone ahí; tiene que no existir o estar vacía):'; find $B/.lake/cache 2>&1 | head -20; echo 'A/.lake/cache:'; find $A/.lake/cache 2>&1 | head -5; echo '~/.cache/mathlib:'; ls $HOME/.cache/mathlib | wc -l; ls -t $HOME/.cache/mathlib | head -1; test \$(find $W/xdg-B | wc -l) -eq 1 && { [ ! -e $B/.lake/cache ] || [ \$(find $B/.lake/cache -type f | wc -l) -eq 0 ]; }"
 paso fuentes_A_despues python3 -I "$E/fuentes.py" "$A" --json "$OUT/fuentes_A_despues.json"
 paso fuentes_B_despues python3 -I "$E/fuentes.py" "$B" --json "$OUT/fuentes_B_despues.json"
 # --- Comparaciones
