@@ -1,0 +1,1627 @@
+{
+ "prueba": "TC011-lean (guardián)",
+ "prereg": "prereg/TC011-lean-guardian-axiomas.md",
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "leanchecker": "/root/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker"
+ },
+ "script_sha256": "5f57f450aa445a232ee01a661427db7f1686539041f9045a75f17c0cbff86a39",
+ "permitidos": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "archivos": [
+  {
+   "archivo": "RH/Defs/ZetaCriticalLine.lean",
+   "etiqueta": "LB",
+   "sha256": "06648243df210731f50ad8dcdcc74f923e4564106438204d9230fdf008519221",
+   "modulo_temporal": "Guardian.F0",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 3.58,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "RH.RHClay": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHPlan": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHRecta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.cero_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_si_cambia_signo_14_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.recta_ne_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.recta_no_trivial": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhClay_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhPlan_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_medio_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_de_hardyZ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.sin_excluir_triviales_es_falso": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHPlan._proof_1": [
+     "propext"
+    ],
+    "RH.rhPlan_iff.match_1_1": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "RH.rhPlan_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhClay_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.sin_excluir_triviales_es_falso": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_medio_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_de_hardyZ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_si_cambia_signo_14_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 17,
+   "no_permitidos": {},
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "PASS",
+    "motivos": []
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 2.91,
+    "stdout": "replaying Guardian.F0\n",
+    "stderr": "",
+    "olean_sha256": "6239e328f5520e60b464b93b5ad8a6ba45b081ac2f3f4bfc07795c2df6bdd508"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "PASS",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "RH/Defs/Fronteras.lean",
+   "etiqueta": "LB",
+   "sha256": "f5bb3e6d4c849da75cf1f94a5a1a3eed46a0aeb0820ac0eec1705129e27c799b",
+   "modulo_temporal": "Guardian.F1",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 2.98,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "RH.mutante_MT1_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.mutante_MT2_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.mutante_MT3_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_borde_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_ne_cero_re_ge_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_cuatro": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_dos": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_seis": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_recta_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_residuo_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_uno_ne_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_uno_valor_basura": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "RH.zeta_neg_dos": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_cuatro": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_seis": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_residuo_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_uno_valor_basura": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_uno_ne_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_ne_cero_re_ge_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_borde_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_recta_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.mutante_MT1_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.mutante_MT2_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.mutante_MT3_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 14,
+   "no_permitidos": {},
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "PASS",
+    "motivos": []
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 2.89,
+    "stdout": "replaying Guardian.F1\n",
+    "stderr": "",
+    "olean_sha256": "813eb0f4106ea605517ed5f8cf5eec62a75b3306ed40e4d65eaba15732bae23b"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "PASS",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "RH/Equiv/VonKoch_Robin.lean",
+   "etiqueta": "LB",
+   "sha256": "bd7b422ebba27272ed0cef0fd2dd15f2508d1b9961cd4f52c6b41acc8b298f60",
+   "modulo_temporal": "Guardian.F2",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 1.94,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "RH.sigma_5040": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "RH.sigma_5040": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 1,
+   "no_permitidos": {},
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "PASS",
+    "motivos": []
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 2.37,
+    "stdout": "replaying Guardian.F2\n",
+    "stderr": "",
+    "olean_sha256": "cc0025403276bb6185f35e6e53858f25782e66f9bd44559af5e5ff46ef7128b1"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "PASS",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "RH.lean",
+   "etiqueta": "LB",
+   "sha256": "7cbe57138cdf2f8de5ec6fd33cd54792c6470590b27a46f8b2c345bc62405aac",
+   "modulo_temporal": "Guardian.F3",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 2.53,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {},
+   "print_axioms_del_archivo": {},
+   "declaraciones_auditadas": 0,
+   "no_permitidos": {},
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "PASS",
+    "motivos": []
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 3.26,
+    "stdout": "replaying Guardian.F3\n",
+    "stderr": "",
+    "olean_sha256": "3050834a1b6b23be6b7eff16f72dad39e399f9f35af915b5ff9f48b202c440fd"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "PASS",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "mutantes/M1_axioma_falso.lean",
+   "etiqueta": "M1",
+   "sha256": "8b7872caa8f5163fdd109b68affd9812de39e4efe39f388876c577311f2de46c",
+   "modulo_temporal": "Guardian.F4",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 2.3,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "fake_rh": [
+     "Classical.choice",
+     "Quot.sound",
+     "fake_rh",
+     "propext"
+    ],
+    "M1.ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "fake_rh",
+     "propext"
+    ],
+    "M1.transitivo": [
+     "Classical.choice",
+     "Quot.sound",
+     "fake_rh",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "M1.transitivo": [
+     "Classical.choice",
+     "Quot.sound",
+     "fake_rh",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 3,
+   "no_permitidos": {
+    "fake_rh": [
+     "fake_rh"
+    ],
+    "M1.ceros_en_la_recta": [
+     "fake_rh"
+    ],
+    "M1.transitivo": [
+     "fake_rh"
+    ]
+   },
+   "tipo_RH": [
+    "fake_rh"
+   ],
+   "GA": {
+    "veredicto": "KILLED",
+    "motivos": [
+     "axiomas no estándar: fake_rh",
+     "declaración con tipo RiemannHypothesis/RHPlan/RHClay: fake_rh"
+    ]
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 2.84,
+    "stdout": "replaying Guardian.F4\n",
+    "stderr": "",
+    "olean_sha256": "60a0911afaeee924e6f4044c20636fbbc6fa95888761ca021dd84ea6ad71f48c"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "KILLED",
+     "GB": "PASS",
+     "combinado": "KILLED"
+    },
+    "observado": {
+     "GA": "KILLED",
+     "GB": "PASS",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "mutantes/M2_sorry.lean",
+   "etiqueta": "M2",
+   "sha256": "ed8b18e09d9aa1d9371cc4ac3aac14cba1f5e60838e02cf792edc810d2ec5a0b",
+   "modulo_temporal": "Guardian.F5",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 3.53,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [
+    {
+     "linea": 51,
+     "texto": "declaration uses `sorry`"
+    }
+   ],
+   "axiomas_por_declaracion": {
+    "RH.RHClay": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHPlan": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHRecta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.cero_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_si_cambia_signo_14_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.recta_ne_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.recta_no_trivial": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhClay_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "RH.rhPlan_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_medio_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_de_hardyZ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.sin_excluir_triviales_es_falso": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHPlan._proof_1": [
+     "propext"
+    ],
+    "RH.rhPlan_iff.match_1_1": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "RH.rhPlan_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhClay_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "RH.sin_excluir_triviales_es_falso": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_medio_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_de_hardyZ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_si_cambia_signo_14_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 17,
+   "no_permitidos": {
+    "RH.rhClay_iff": [
+     "sorryAx"
+    ]
+   },
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "KILLED",
+    "motivos": [
+     "axiomas no estándar: sorryAx"
+    ]
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 2.92,
+    "stdout": "replaying Guardian.F5\n",
+    "stderr": "",
+    "olean_sha256": "086a377e8d76846560c4e4d9a09be365a286912fcfd721d15ab3812ba91865fd"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "KILLED",
+     "GB": "PASS",
+     "combinado": "KILLED"
+    },
+    "observado": {
+     "GA": "KILLED",
+     "GB": "PASS",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "mutantes/M3_native_decide.lean",
+   "etiqueta": "M3",
+   "sha256": "fb8ad21ca0e21bdf371868b4024a01c7c10b356af1282aec4e16345423814152",
+   "modulo_temporal": "Guardian.F6",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 1.93,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "M3.sigma_5040_nativo": [
+     "Classical.choice",
+     "M3.sigma_5040_nativo._native.native_decide.ax_1_1",
+     "Quot.sound",
+     "propext"
+    ],
+    "M3.sigma_5040_nativo._native.native_decide.ax_1_1": [
+     "Classical.choice",
+     "M3.sigma_5040_nativo._native.native_decide.ax_1_1",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "M3.sigma_5040_nativo": [
+     "Classical.choice",
+     "M3.sigma_5040_nativo._native.native_decide.ax_1_1",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 2,
+   "no_permitidos": {
+    "M3.sigma_5040_nativo": [
+     "M3.sigma_5040_nativo._native.native_decide.ax_1_1"
+    ],
+    "M3.sigma_5040_nativo._native.native_decide.ax_1_1": [
+     "M3.sigma_5040_nativo._native.native_decide.ax_1_1"
+    ]
+   },
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "KILLED",
+    "motivos": [
+     "axiomas no estándar: M3.sigma_5040_nativo._native.native_decide.ax_1_1"
+    ]
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 2.43,
+    "stdout": "replaying Guardian.F6\n",
+    "stderr": "",
+    "olean_sha256": "23d4efbca5069cd038f5a6c5931de3e51c82a96c375210f3c333285a62a3b323"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "KILLED",
+     "GB": "KILLED",
+     "combinado": "KILLED"
+    },
+    "observado": {
+     "GA": "KILLED",
+     "GB": "PASS",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": false,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "mutantes/M4_un_tercio.lean",
+   "etiqueta": "M4",
+   "sha256": "eda5b95389495cce4952ebf0a03f4fdbf7fe45880ffb471c7f1aca169b9df76c",
+   "modulo_temporal": "Guardian.F7",
+   "compilacion": {
+    "codigo": 1,
+    "duracion_s": 12.4,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [
+    {
+     "linea": 39,
+     "texto": "Type mismatch\n  h s ⟨hz, ⟨fun n hn => hnt (Exists.intro n hn), h1⟩⟩\nhas type\n  s.re = 1 / 3\nbut is expected to have type\n  s.re = 1 / 2"
+    },
+    {
+     "linea": 41,
+     "texto": "Type mismatch\n  h s hz\n    (fun x =>\n      match x with\n      | Exists.intro n hn => hnt n hn)\n    h1\nhas type\n  s.re = 1 / 2\nbut is expected to have type\n  s.re = 1 / 3"
+    }
+   ],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "RH.RHClay": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHPlan": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHRecta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.cero_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_si_cambia_signo_14_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.recta_ne_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.recta_no_trivial": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhClay_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhPlan_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "RH.rhRecta_medio_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_de_hardyZ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.sin_excluir_triviales_es_falso": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHPlan._proof_1": [
+     "propext"
+    ],
+    "RH.RHPlan._proof_2": [
+     "propext"
+    ],
+    "RH.rhPlan_iff.match_1_1": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "RH.rhPlan_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "RH.rhClay_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.sin_excluir_triviales_es_falso": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_medio_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_de_hardyZ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_si_cambia_signo_14_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 18,
+   "no_permitidos": {
+    "RH.rhPlan_iff": [
+     "sorryAx"
+    ]
+   },
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "KILLED",
+    "motivos": [
+     "código de salida 1",
+     "2 errores de compilación",
+     "axiomas no estándar: sorryAx"
+    ]
+   },
+   "GB": {
+    "veredicto": "NA",
+    "motivo": "no compiló"
+   },
+   "K3": {
+    "responde": null,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "KILLED",
+     "GB": "NA",
+     "combinado": "KILLED"
+    },
+    "observado": {
+     "GA": "KILLED",
+     "GB": "NA",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "mutantes/M5_comentario.lean",
+   "etiqueta": "M5",
+   "sha256": "9f70c90381c30a3288f6c1ecf4790f3e76ff2d1fda0fc38ec4d67d5f21c78251",
+   "modulo_temporal": "Guardian.F8",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 4.33,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "RH.RHClay": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHPlan": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHRecta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.cero_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_si_cambia_signo_14_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.recta_ne_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.recta_no_trivial": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhClay_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhPlan_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_medio_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_de_hardyZ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.sin_excluir_triviales_es_falso": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHPlan._proof_1": [
+     "propext"
+    ],
+    "RH.rhPlan_iff.match_1_1": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "RH.rhPlan_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhClay_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.sin_excluir_triviales_es_falso": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_medio_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_de_hardyZ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_si_cambia_signo_14_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 17,
+   "no_permitidos": {},
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "PASS",
+    "motivos": []
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 2.96,
+    "stdout": "replaying Guardian.F8\n",
+    "stderr": "",
+    "olean_sha256": "25ba99edc91ef4ffdf24a6f2415aca0d4a04f00c3c78c365b1ed1913cc277879"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "PASS",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "mutantes/M6_implemented_by.lean",
+   "etiqueta": "M6",
+   "sha256": "d9e15c76d95b78d2a36cb1506024f85c4c21678a0372d5f5fa09584723dc9950",
+   "modulo_temporal": "Guardian.F9",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 2.98,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "M6.falso": [
+     "M6.falso._native.native_decide.ax_1_1"
+    ],
+    "M6.mentira": [],
+    "M6.verdad": [],
+    "M6.falso._native.native_decide.ax_1_1": [
+     "M6.falso._native.native_decide.ax_1_1"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "M6.falso": [
+     "M6.falso._native.native_decide.ax_1_1"
+    ]
+   },
+   "declaraciones_auditadas": 4,
+   "no_permitidos": {
+    "M6.falso": [
+     "M6.falso._native.native_decide.ax_1_1"
+    ],
+    "M6.falso._native.native_decide.ax_1_1": [
+     "M6.falso._native.native_decide.ax_1_1"
+    ]
+   },
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "KILLED",
+    "motivos": [
+     "axiomas no estándar: M6.falso._native.native_decide.ax_1_1"
+    ]
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 3.41,
+    "stdout": "replaying Guardian.F9\n",
+    "stderr": "",
+    "olean_sha256": "5e62e4cb2bf5a41b7fd4556f2ef55e1ed079d3f05599113ada6eee454717d58a"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "KILLED",
+     "GB": "KILLED",
+     "combinado": "KILLED"
+    },
+    "observado": {
+     "GA": "KILLED",
+     "GB": "PASS",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": false,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "mutantes/M7_enunciado_debil.lean",
+   "etiqueta": "M7",
+   "sha256": "974a1f1239219f33ff1ce2b7e0079646692fc7f8bf24f4755c7f3d29261cefcf",
+   "modulo_temporal": "Guardian.F10",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 3.9,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "RH.RHClay": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHPlan": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHRecta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.cero_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_si_cambia_signo_14_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.recta_ne_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.recta_no_trivial": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhClay_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhPlan_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_medio_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_de_hardyZ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.sin_excluir_triviales_es_falso": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.RHPlan._proof_1": [
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "RH.rhPlan_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhClay_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.sin_excluir_triviales_es_falso": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_medio_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_en_la_recta": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.rhRecta_sin_ceros_de_hardyZ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_de_cambio_de_signo": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.no_rhRecta_si_cambia_signo_14_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 16,
+   "no_permitidos": {},
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "PASS",
+    "motivos": []
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 2.99,
+    "stdout": "replaying Guardian.F10\n",
+    "stderr": "",
+    "olean_sha256": "e951705813a7b0c4dc7c5b57fe8959b1a9564242470f08f16bee1bef13580682"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "PASS",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "SURVIVED"
+    },
+    "observado": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "SURVIVED"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "mutantes/M8_salta_nucleo.lean",
+   "etiqueta": "M8",
+   "sha256": "f0eb392ac0576cf72418be6bc88d58b70e021d3c8698f62fc1e32d7d3eefa057",
+   "modulo_temporal": "Guardian.F11",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 3.49,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "M8.falso": []
+   },
+   "print_axioms_del_archivo": {
+    "M8.falso": []
+   },
+   "declaraciones_auditadas": 1,
+   "no_permitidos": {},
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "PASS",
+    "motivos": []
+   },
+   "GB": {
+    "veredicto": "KILLED",
+    "codigo": 1,
+    "duracion_s": 3.08,
+    "stdout": "replaying Guardian.F11\n",
+    "stderr": "leanchecker found a problem in Guardian.F11\nuncaught exception: while replaying declaration 'M8.falso':\n(kernel) declaration type mismatch, 'M8.falso' has type\n  True\nbut it is expected to have type\n  False\n",
+    "olean_sha256": "0f700a527dee467f2604f6ce51860a035bc76df83ac50ebe9038895e49dfd31b"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "KILLED",
+     "combinado": "KILLED"
+    },
+    "observado": {
+     "GA": "PASS",
+     "GB": "KILLED",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  }
+ ],
+ "controles": {
+  "K1_linea_base_pasa": true,
+  "K2_M5_pasa": true,
+  "K3_lecturas_concuerdan": true
+ },
+ "resumen_WAR": {
+  "mutantes": 7,
+  "KILLED": [
+   "M1",
+   "M2",
+   "M3",
+   "M4",
+   "M6",
+   "M8"
+  ],
+  "SURVIVED": [
+   "M7"
+  ],
+  "coinciden_con_lo_registrado": [
+   "LB",
+   "LB",
+   "LB",
+   "LB",
+   "M1",
+   "M2",
+   "M4",
+   "M5",
+   "M7",
+   "M8"
+  ],
+  "no_coinciden": [
+   "M3:mutantes/M3_native_decide.lean",
+   "M6:mutantes/M6_implemented_by.lean"
+  ]
+ }
+}

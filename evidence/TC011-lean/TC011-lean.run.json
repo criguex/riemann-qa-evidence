@@ -1,0 +1,69 @@
+{
+ "id": "TC011-lean",
+ "prereg": {
+  "ruta": "prereg/TC011-lean-guardian-axiomas.md",
+  "commit": "909827aab0361ffabf02ec06ac2f6a81f81fde81"
+ },
+ "repo": {
+  "commit": "cd04c925710690387a24f271282a815cd7ffbc1e",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "nice",
+  "-n",
+  "10",
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC011-lean/guardian.py",
+  "--lean-dir",
+  "lean",
+  "--tmp",
+  "/tmp/claude-0/-home-user/0541344d-09bd-5d27-993d-4295f5b6fbe1/scratchpad/guardian-TC011",
+  "--json",
+  "evidence/TC011-lean/TC011-lean.json",
+  "RH/Defs/ZetaCriticalLine.lean",
+  "RH/Defs/Fronteras.lean",
+  "RH/Equiv/VonKoch_Robin.lean",
+  "RH.lean",
+  "mutantes/M1_axioma_falso.lean",
+  "mutantes/M2_sorry.lean",
+  "mutantes/M3_native_decide.lean",
+  "mutantes/M4_un_tercio.lean",
+  "mutantes/M5_comentario.lean",
+  "mutantes/M6_implemented_by.lean",
+  "mutantes/M7_enunciado_debil.lean",
+  "mutantes/M8_salta_nucleo.lean"
+ ],
+ "entradas": {
+  "lean/RH/Defs/ZetaCriticalLine.lean": "06648243df210731f50ad8dcdcc74f923e4564106438204d9230fdf008519221",
+  "lean/RH/Defs/Fronteras.lean": "f5bb3e6d4c849da75cf1f94a5a1a3eed46a0aeb0820ac0eec1705129e27c799b",
+  "lean/RH/Equiv/VonKoch_Robin.lean": "bd7b422ebba27272ed0cef0fd2dd15f2508d1b9961cd4f52c6b41acc8b298f60",
+  "lean/RH.lean": "7cbe57138cdf2f8de5ec6fd33cd54792c6470590b27a46f8b2c345bc62405aac",
+  "lean/mutantes/M1_axioma_falso.lean": "8b7872caa8f5163fdd109b68affd9812de39e4efe39f388876c577311f2de46c",
+  "lean/mutantes/M2_sorry.lean": "ed8b18e09d9aa1d9371cc4ac3aac14cba1f5e60838e02cf792edc810d2ec5a0b",
+  "lean/mutantes/M3_native_decide.lean": "fb8ad21ca0e21bdf371868b4024a01c7c10b356af1282aec4e16345423814152",
+  "lean/mutantes/M4_un_tercio.lean": "eda5b95389495cce4952ebf0a03f4fdbf7fe45880ffb471c7f1aca169b9df76c",
+  "lean/mutantes/M5_comentario.lean": "9f70c90381c30a3288f6c1ecf4790f3e76ff2d1fda0fc38ec4d67d5f21c78251",
+  "lean/mutantes/M6_implemented_by.lean": "d9e15c76d95b78d2a36cb1506024f85c4c21678a0372d5f5fa09584723dc9950",
+  "lean/mutantes/M7_enunciado_debil.lean": "974a1f1239219f33ff1ce2b7e0079646692fc7f8bf24f4755c7f3d29261cefcf",
+  "lean/mutantes/M8_salta_nucleo.lean": "f0eb392ac0576cf72418be6bc88d58b70e021d3c8698f62fc1e32d7d3eefa057",
+  "experiments/TC011-lean/guardian.py": "5f57f450aa445a232ee01a661427db7f1686539041f9045a75f17c0cbff86a39"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:33:02+00:00",
+ "duracion_s": 79.01,
+ "fin_utc": "2026-11-25T07:34:21+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC011-lean.out": "2f95ef2a04539af84ecb13bd578d4ce808a16ed7e1f90c05061d43cac2b522f8",
+  "TC011-lean.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC011-lean/TC011-lean.json": "466fa3a266d8a780ec7fe5153404f4835c11200ed987f012d1ae1ed5c827f968"
+ },
+ "resultados_faltantes": []
+}
