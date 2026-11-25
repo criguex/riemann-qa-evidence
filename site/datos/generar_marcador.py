@@ -8,11 +8,15 @@ comprueba que el texto citado esté de verdad en ese archivo. También recalcula
 el SHA-256 del plan externo y de la tabla de Odlyzko y lo compara con el
 registrado.
 
-Para completar un caso del plan cuando exista su resultado, escribe un JSON con
-una lista de objetos {"id": "TC-005", "estado": "hecha", "total": 3,
-"atrapadas": 3, "resumen": "…", "fuente": "experiments/…/RESULTADOS.md"} y corre:
-    /home/user/venv-rh/bin/python -I site/datos/generar_marcador.py --tc resultados_tc.json
-Luego vuelve a escribir site/datos/SHA256SUMS.txt (ver generar_todo.sh).
+Para completar un caso del plan cuando exista su resultado, escribe
+site/datos/tc_resultados.json con una lista de objetos {"id": "TC-005",
+"estado": "hecha", "total": 3, "atrapadas": 3, "resumen": "…",
+"fuente": "experiments/…/RESULTADOS.md"} (estado: hecha, invalida o bloqueada;
+total y atrapadas son opcionales y van juntos) y corre
+    bash site/datos/generar_todo.sh
+que le pasa ese archivo a este script (--tc) y reescribe SHA256SUMS.txt.
+El script valida que el caso exista, que la fuente esté en el repo y que
+atrapadas ≤ total; si algo falla, se detiene sin escribir nada.
 
 Uso: /home/user/venv-rh/bin/python -I site/datos/generar_marcador.py
 """

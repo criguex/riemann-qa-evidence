@@ -2,7 +2,7 @@
  "que_es": "Marcador de las pruebas del proyecto, para la página de los guardianes. Cada cifra sale de la evidencia commiteada (ver «fuente» y «entradas»).",
  "generador": {
   "script": "site/datos/generar_marcador.py",
-  "sha256": "e636b1ccdd5876011b24da6036cd8d802ebdb2f7fd697db800fd23acd65fe812"
+  "sha256": "024418e5dc81a1b7383438072a3cec749c2ab0c1baef84b6a22dc4cc0c24d073"
  },
  "pruebas": [
   {

@@ -6,11 +6,19 @@ set -euo pipefail
 PY="${PY:-/home/user/venv-rh/bin/python}"
 DATOS="$(cd "$(dirname "$0")" && pwd)"
 cd "$DATOS/../.."
-for g in generar_ceros generar_musica generar_paisaje generar_lehmer generar_marcador; do
+for g in generar_ceros generar_musica generar_paisaje generar_lehmer; do
   nice -n 10 "$PY" -I "site/datos/$g.py"
 done
+# El marcador: si existe datos/tc_resultados.json (resultados de TC-001…TC-012), se incorpora
+if [ -f site/datos/tc_resultados.json ]; then
+  "$PY" -I site/datos/generar_marcador.py --tc site/datos/tc_resultados.json
+else
+  "$PY" -I site/datos/generar_marcador.py
+fi
 cd "$DATOS"
-sha256sum ceros.json musica.json paisaje.json lehmer.json marcador.json ../descargas/paisaje_zeta.stl \
+EXTRA=""
+[ -f tc_resultados.json ] && EXTRA="tc_resultados.json"
+sha256sum ceros.json musica.json paisaje.json lehmer.json marcador.json ../descargas/paisaje_zeta.stl $EXTRA \
   _comun.py generar_ceros.py generar_musica.py generar_paisaje.py generar_lehmer.py generar_marcador.py generar_todo.sh \
   > SHA256SUMS.txt
 cat SHA256SUMS.txt
