@@ -1,0 +1,48 @@
+{
+ "id": "TC003C-comparacion",
+ "prereg": {
+  "ruta": "prereg/TC003C-millon-de-ceros-completo.md",
+  "commit": "11c30228f638060d019790f070c640b6194c4b85"
+ },
+ "repo": {
+  "commit": "9559917e92abd24e169954375e9218037f5b191a",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC003C/comparar.py",
+  "evidence/TC003/zeros6.gz",
+  "evidence/TC003C/cache/flint.tsv",
+  "--previo",
+  "evidence/TC003/cache/flint.tsv",
+  "--salida",
+  "evidence/TC003C/resumen.json",
+  "--difs",
+  "evidence/TC003C/cache/difs.tsv"
+ ],
+ "entradas": {
+  "evidence/TC003/zeros6.gz": "6acacb4707c429bf368f32823a8eef0e0737b6318d3e144c78975a4986d155da",
+  "evidence/TC003C/cache/flint.tsv": "13e55846b051e6f48ffefb17b243d4ae2138f1168925888f3d3efa932f3c23f5",
+  "evidence/TC003/cache/flint.tsv": "5f0fc1b9e7fc35fdb17cefdeb93594ebf0864c57dd3d45b30d7083915a49ca65",
+  "experiments/TC003C/comparar.py": "3810b60ef6adfa3e9f2e967b01f3664fb9ef17af14fd971cbf470acfa1116b7e"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T08:13:37+00:00",
+ "duracion_s": 11.99,
+ "fin_utc": "2026-11-25T08:13:49+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003C-comparacion.out": "06c1d4212d28d2cdde50444d272d1bdd1408963025cc455ea02735130877689e",
+  "TC003C-comparacion.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC003C/resumen.json": "3a7ccc45c3138e9fde3e702f5d9ca8778e60e32bbf84a803826eb1ce0a59baba",
+  "evidence/TC003C/cache/difs.tsv": "0b7ced0680fecd2af3f7596eccaa49133905abc6123f4d172c494cc03ab3b9a4"
+ },
+ "resultados_faltantes": []
+}
