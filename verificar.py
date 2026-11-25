@@ -2,11 +2,18 @@
 """Un comando para repetir las comprobaciones de integridad y los recálculos livianos del repo.
 
 Uso:  python verificar.py        (en Mac o Linux puede ser python3 verificar.py)
-Necesita Python 3.9 o más reciente y nada más (solo biblioteca estándar, sin FLINT).
+Necesita Python 3.9 o más reciente (solo biblioteca estándar, sin FLINT). Usa git si está:
+sin git, los recibos cuyo script cambió después de correr dan FALLA (ver el chequeo 2).
 
 Qué revisa:
   1. Las sumas SHA-256 que ya existen (SHA256SUMS*.txt y *.sha256).
   2. Cada recibo *.run.json de evidence/: hashes de sus salidas, entradas y resultados.
+     Un archivo de los datos que falta o no coincide da FALLA, con dos excepciones que dan aviso
+     (cambio posterior G1, decidido por Cristian; registro previo en prereg/G1-guardian-recibos.md):
+     a. Lo que por diseño no va en git (binarios, tablas grandes, cachés): lo declara un .gitignore
+        dentro de los datos, y esos .gitignore están en el manifiesto de Merkle.
+     b. Un script de experiments/, prereg/ o plan-externo/ que cambió después de correr, si git
+        tiene en el commit del recibo un archivo con el mismo SHA-256. Nunca para evidence/.
   3. El manifiesto y la raíz de Merkle publicados en trazabilidad/ (ver tools/merkle.py).
   4. σ(5040) = 19344.
   5. Los 27 fallos de la desigualdad de Robin entre 2 y 5040, con un margen seguro.
@@ -21,12 +28,15 @@ Este programa no demuestra nada sobre la hipótesis de Riemann.
 """
 
 import argparse
+import fnmatch
 import gzip
 import hashlib
 import importlib.util
 import json
 import os
 import platform
+import re
+import subprocess
 import sys
 import time
 from decimal import Decimal, getcontext
@@ -118,9 +128,80 @@ def chequeo_sumas():
     return True, valor, valor, []
 
 
+def reglas_no_versionado():
+    """Reglas de los .gitignore que están dentro de los datos: lo que por diseño no va en git.
+
+    Lee solo el subconjunto que usa el repo: un nombre o comodín sin barra (vale en cualquier nivel
+    debajo de su carpeta), con barra final (solo carpetas) o con barra inicial (solo el primer nivel).
+    Una regla que no sabe leer (negación «!», «**», una barra en el medio) es un error, y el chequeo
+    da FALLA: es mejor fallar que adivinar qué quiso excluir alguien.
+    """
+    reglas = []
+    for gi in archivos(".gitignore"):
+        carpeta = gi.parent.relative_to(ROOT).parts
+        for n, linea in enumerate(gi.read_text(encoding="utf-8").splitlines(), 1):
+            linea = linea.strip()
+            if not linea or linea.startswith("#"):
+                continue
+            solo_carpetas = linea.endswith("/")
+            anclada = linea.startswith("/")
+            patron = linea.strip("/")
+            if linea.startswith("!") or "**" in linea or not patron or "/" in patron:
+                raise ValueError(f"{rel(gi)}:{n}: verificar.py no sabe leer esta regla de .gitignore: {linea!r}")
+            reglas.append((carpeta, patron, solo_carpetas, anclada, f"{rel(gi)}:{n}"))
+    return reglas
+
+
+def no_versionado(ruta, reglas):
+    """La regla (archivo:línea) que deja fuera de git a esta ruta relativa a la raíz, o None."""
+    partes = Path(ruta).parts
+    for carpeta, patron, solo_carpetas, anclada, origen in reglas:
+        if partes[:len(carpeta)] != carpeta or len(partes) <= len(carpeta):
+            continue
+        resto = partes[len(carpeta):]
+        candidatos = resto[:-1] if solo_carpetas else resto
+        if anclada:
+            candidatos = candidatos[:1]
+        if any(fnmatch.fnmatchcase(c, patron) for c in candidatos):
+            return origen
+    return None
+
+
+_HEX40 = re.compile(r"^[0-9a-f]{40}$")
+_RAIZ_GIT = []
+
+
+def raiz_git():
+    """True si ROOT es la raíz de un repositorio git que se puede consultar (se pregunta una vez)."""
+    if not _RAIZ_GIT:
+        try:
+            r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--show-toplevel"],
+                               capture_output=True, text=True, timeout=60)
+            _RAIZ_GIT.append(r.returncode == 0 and Path(r.stdout.strip()).resolve() == ROOT)
+        except (OSError, subprocess.SubprocessError):
+            _RAIZ_GIT.append(False)
+    return _RAIZ_GIT[0]
+
+
+def sha256_en_git(commit, ruta):
+    """SHA-256 del archivo tal como estaba en ese commit; None si no hay git, ni ese commit, ni el archivo."""
+    if not commit or not _HEX40.match(commit) or ruta.startswith("-") or ".." in Path(ruta).parts:
+        return None
+    if not raiz_git():
+        return None
+    try:
+        r = subprocess.run(["git", "-C", str(ROOT), "cat-file", "blob", f"{commit}:{ruta}"],
+                           capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return hashlib.sha256(r.stdout).hexdigest() if r.returncode == 0 else None
+
+
 def chequeo_recibos():
     recibos = [p for p in archivos("*.run.json") if p.relative_to(ROOT).parts[0] == "evidence"]
+    reglas = reglas_no_versionado()
     problemas, avisos, sin_commit = [], [], 0
+    n_no_versionados = n_en_git = 0
     for rc in recibos:
         try:
             d = json.loads(rc.read_text(encoding="utf-8"))
@@ -130,28 +211,45 @@ def chequeo_recibos():
         if d.get("repo", {}).get("cambios_sin_commit"):
             sin_commit += 1
             avisos.append(f"{rel(rc)}: se corrió con cambios sin commit (cambios_sin_commit = true)")
+        commit = d.get("repo", {}).get("commit")
         ruta_prereg = d.get("prereg", {}).get("ruta")
         if not ruta_prereg or not (ROOT / ruta_prereg).is_file():
             problemas.append(f"{rel(rc)}: no existe su registro previo {ruta_prereg}")
-        grupos = [(rc.parent, d.get("salidas", {})), (ROOT, d.get("entradas", {})), (ROOT, d.get("resultados", {}))]
-        for base, hashes in grupos:
+        grupos = [("salidas", rc.parent, d.get("salidas", {})), ("entradas", ROOT, d.get("entradas", {})),
+                  ("resultados", ROOT, d.get("resultados", {}))]
+        for grupo, base, hashes in grupos:
             for nombre, esperado in sorted(hashes.items()):
                 p = base / nombre
-                es_codigo = base == ROOT and Path(nombre).parts[0] not in DATOS
-                if not p.is_file():
-                    (avisos if es_codigo else problemas).append(f"{rel(rc)}: falta {nombre}")
-                elif sha256(p) != esperado:
-                    msg = f"{rel(rc)}: {razon_distinto(p, esperado)} {nombre}"
-                    if es_codigo:
-                        avisos.append(msg + " (código fuera de los datos: cambió después de la corrida)")
-                    else:
-                        problemas.append(msg)
+                falta = not p.is_file()
+                if not falta and sha256(p) == esperado:
+                    continue
+                msg = f"{rel(rc)}: falta {nombre}" if falta else f"{rel(rc)}: {razon_distinto(p, esperado)} {nombre}"
+                if base == ROOT and Path(nombre).parts[0] not in DATOS:
+                    avisos.append(msg if falta else msg + " (código fuera de los datos: cambió después de la corrida)")
+                    continue
+                ruta = rel(p)
+                regla = no_versionado(ruta, reglas)
+                if regla:
+                    n_no_versionados += 1
+                    avisos.append(f"{msg}: no se versiona por diseño ({regla}); el recibo guarda su SHA-256 {esperado[:16]}…")
+                    continue
+                if grupo == "entradas" and not falta and Path(ruta).parts[0] != "evidence":
+                    en_git = sha256_en_git(commit, ruta)
+                    if en_git == esperado:
+                        n_en_git += 1
+                        avisos.append(f"{rel(rc)}: {ruta} cambió después de la corrida; la versión que corrió "
+                                      f"está en git, commit {commit[:7]} (mismo SHA-256)")
+                        continue
+                    msg += (f": git no tiene esa versión en el commit {str(commit)[:7]}" if en_git
+                            else ": no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)")
+                problemas.append(msg)
         if d.get("resultados_faltantes"):
             problemas.append(f"{rel(rc)}: resultados_faltantes = {d['resultados_faltantes']}")
     valor = f"{len(recibos)} recibos,{sin_commit} con cambios_sin_commit"
+    detalle = f"{valor}; con aviso: {n_no_versionados} no versionados por diseño, {n_en_git} versiones encontradas en git"
     if problemas:
-        return False, f"{valor}, {len(problemas)} problemas:\n" + "\n".join(problemas[:20]), valor, avisos
-    return True, valor, valor, avisos
+        return False, f"{detalle}; {len(problemas)} problemas:\n" + "\n".join(problemas[:20]), valor, avisos
+    return True, detalle, valor, avisos
 
 
 def chequeo_merkle():
