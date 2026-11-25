@@ -25,8 +25,9 @@ Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisi
 | [alpoge/05-vigencia-del-kernel.feature](alpoge/05-vigencia-del-kernel.feature) | HU-ALP-4 · El kernel que aceptó la prueba trae los parches de solidez conocidos | TC016 | 3 | 2 cumple · 1 medición |
 | [alpoge/06-mutantes-del-enunciado.feature](alpoge/06-mutantes-del-enunciado.feature) | HU-ALP-6 · Cada símbolo del enunciado de Alpöge hace trabajo, o se sabe cuál sobra | TC018 (y TC018-b) | 6 | 5 cumple · 1 falla (corrida caída en el resumen) |
 | [alpoge/07-es-la-zeta.feature](alpoge/07-es-la-zeta.feature) | HU-ALP-7 · El riemannZeta de Mathlib que usa Alpöge es la zeta clásica | TC023 | 4 | 3 cumple · 1 sobrevive |
+| [alpoge/09-lo-que-afirma-alpoge.feature](alpoge/09-lo-que-afirma-alpoge.feature) | HU-ALP-NOTA · Lo que afirma Alpöge en su nota se separa en medido, pendiente y no comprobable | Lectura de la nota contra TC013, TC014, TC015, TC016, TC018, TC023 y B0 (pendiente de B1, TC017 y TC019 a TC022) | 25 | 4 cumple · 4 pendiente · 17 no comprobable |
 
-En total, 134 escenarios: 90 cumple, 14 sobrevive, 15 falla (2 de ellos inválidos), 3 bloqueado, 8 pendiente y 4 medición. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
+En total, 159 escenarios: 94 cumple, 14 sobrevive, 15 falla (2 de ellos inválidos), 3 bloqueado, 12 pendiente, 4 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
 
 ## Cómo leer las etiquetas
 
@@ -39,6 +40,9 @@ En total, 134 escenarios: 90 cumple, 14 sobrevive, 15 falla (2 de ellos inválid
 - `@bloqueado`: no se puede hacer hoy, con la razón (DEF-02, DEF-12).
 - `@pendiente`: falta algo para decidir; el escenario dice qué.
 - `@medición`: un dato que se publica sin hipótesis.
+- `@contradice`: lo que afirma un tercero (por ejemplo, la nota de Alpöge) choca con lo medido. Hoy no hay ninguno.
+- `@no-comprobable`: una afirmación de un tercero que no podemos medir con lo que tenemos (matemática de fondo, opiniones, el proceso con Claude). No quiere decir que sea falsa.
+- En `alpoge/09-lo-que-afirma-alpoge.feature`, `@cumple` quiere decir que la afirmación de la nota está medida y coincide con el repo, y `@pendiente` que falta B1 o un caso que depende de él.
 
 Cada escenario apunta a su evidencia (`evidence/…`) y cada archivo nombra, en el comentario de cabecera, su registro previo con el commit que lo agregó.
 
