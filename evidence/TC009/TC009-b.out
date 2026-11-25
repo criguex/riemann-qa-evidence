@@ -1,0 +1,62 @@
+{
+ "base": {
+  "dup": {
+   "duplicados": 0,
+   "alerta_dup": false
+  },
+  "B=1": [
+   1.82,
+   70,
+   56.4,
+   false
+  ],
+  "B=1000": [
+   -15.04,
+   70,
+   348.2,
+   true
+  ]
+ },
+ "M1_multiplos_de_3": {
+  "dup": {
+   "duplicados": 0,
+   "alerta_dup": false
+  },
+  "B=1": [
+   -7.52,
+   0,
+   56.4,
+   true
+  ]
+ },
+ "M2_cribado_B1000": {
+  "dup": {
+   "duplicados": 0,
+   "alerta_dup": false
+  },
+  "B=1": [
+   38.49,
+   345,
+   56.4,
+   true
+  ],
+  "B=1000": [
+   -0.17,
+   345,
+   348.2,
+   false
+  ]
+ },
+ "M3_500_distintos": {
+  "dup": {
+   "duplicados": 19500,
+   "alerta_dup": true
+  },
+  "B=1": [
+   19.15,
+   200,
+   56.4,
+   true
+  ]
+ }
+}
