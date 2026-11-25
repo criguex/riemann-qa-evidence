@@ -1,0 +1,2 @@
+recibo	repeticion	motivo
+evidence/TC018/TC018.run.json	evidence/TC018-b/TC018-b.run.json	FINDINGS F10: resumen.py se cayó; los pasos de Lean y FLINT dieron lo mismo que en TC018-b
