@@ -8,7 +8,23 @@ Por **Cristian Guerra**, QA Automation, Medellín, Colombia. Mismo método que [
 
 ## Explicado para un niño de 8 años
 
-Hay una regla sobre unos números especiales que nadie ha podido demostrar en 160 años. Las computadoras ya revisaron billones de casos y en todos se cumple, pero revisar muchos casos no es demostrarla. Nosotros no intentamos demostrarla: revisamos a los revisores. ¿La regla que la computadora revisó es la misma que escribió el Instituto Clay? ¿Si rompemos a propósito el programa que cuenta los ceros, se da cuenta?
+Hay una regla sobre unos números especiales que nadie ha podido demostrar todavía. Las computadoras ya revisaron billones de casos y en todos se cumple, pero revisar muchos casos no es demostrarla. Nosotros no intentamos demostrarla: revisamos a los revisores. ¿La regla que la computadora revisó es la misma que escribió el Instituto Clay? ¿Si rompemos a propósito el programa que cuenta los ceros, se da cuenta?
+
+## Para niños: las estaciones
+
+Nueve páginas para niños de primaria, en español y en inglés, en [`site/`](site/). Cada GIF muestra la página funcionando. En GitHub, el enlace al `.html` abre el código, no la página: para jugar con ella hay que bajar el repo y abrir `site/` con un servidor (`cd site && python3 -m http.server`), porque las páginas leen sus datos de `site/datos/`.
+
+| | Estación | Qué vas a ver |
+|---|---|---|
+| <img src="docs/assets/ninos/index.gif" width="320" alt="Portada: la página en movimiento"> | [Portada](site/index.html) | Los ceros, como puntos amarillos en fila sobre una cuerda roja, y el mapa de las 8 estaciones. |
+| <img src="docs/assets/ninos/primos.gif" width="320" alt="Los primos: la página en movimiento"> | [1 · Los primos](site/primos.html) | Tachas los números que se pueden repartir en filas, y quedan los primos. |
+| <img src="docs/assets/ninos/musica.gif" width="320" alt="La música de los primos: la página en movimiento"> | [2 · La música de los primos](site/musica.html) | Sumas ondas, una por cada cero, y una rampa se vuelve escalera. |
+| <img src="docs/assets/ninos/paisaje.gif" width="320" alt="El paisaje zeta: la página en movimiento"> | [3 · El paisaje zeta en 3D](site/paisaje.html) | Giras un paisaje de montañas y pozos. Los pozos están sobre la cuerda roja. |
+| <img src="docs/assets/ninos/guardianes.gif" width="320" alt="Los guardianes: la página en movimiento"> | [4 · Los guardianes](site/guardianes.html) | Rompemos el contador a propósito, y miras si el guardián grita o se queda dormido. |
+| <img src="docs/assets/ninos/huella.gif" width="320" alt="La huella: la página en movimiento"> | [5 · La huella digital](site/huella.html) | Escribes una frase, cambias una letra y la huella cambia casi toda. |
+| <img src="docs/assets/ninos/candados.gif" width="320" alt="Los candados: la página en movimiento"> | [6 · Candados de primos](site/candados.html) | Cierras un mensaje con dos primos, y un espía abre el candado si los primos se parecen. |
+| <img src="docs/assets/ninos/demostrado.gif" width="320" alt="¿Está demostrado?: la página en movimiento"> | [7 · ¿Está demostrado?](site/demostrado.html) | Una regla acierta 40 veces seguidas y falla en la siguiente. Revisar muchas veces no es demostrar. |
+| <img src="docs/assets/ninos/revisores.gif" width="320" alt="La prueba gigante: la página en movimiento"> | [8 · La prueba gigante](site/revisores.html) | Cambias ½ por ⅓ en la demostración de Alpöge: un guardián se queda callado y el otro grita. |
 
 ## Qué se audita
 
@@ -44,7 +60,20 @@ El 25-nov se ejecutó el [plan externo v1.0](plan-externo/v1.0/riemann_hypothesi
 | [TC011-datos](experiments/TC011-datos/RESULTADOS.md) y [TC011-lean](experiments/TC011-lean/RESULTADOS.md) | ¿Se detecta un bit volteado o un axioma falso? | 10 de 10 cambios de datos; 6 de 7 trampas en Lean (se escapa un enunciado debilitado con el mismo nombre) |
 | [TC012](experiments/TC012/RESULTADOS.md) | ¿La huella sale igual en otros entornos? | Sí con Python 3.13, 3.12 y 3.9 y en 9 entornos; en GitHub, igual con las tres versiones |
 | [G1](experiments/G1/RESULTADOS.md) | ¿El guardián de recibos sigue atrapando cambios con su regla nueva? | Sí: 9 de 9 casos como se predijo. Un script cambiado cuya versión está en git queda como aviso en el chequeo 2, pero el manifiesto de Merkle lo atrapa |
-| [Páginas para niños](site/index.html) | ¿Se puede explicar a un niño de primaria? | 8 páginas en español e inglés, con el paisaje zeta en 3D; 49 de 49 pruebas en Chromium |
+| [F1](experiments/F1/RESULTADOS.md) | ¿Lo que salió de memoria sobre los primos está en la fuente? | Confirmado en OEIS, FIPS 186-5 y arXiv: π(10^k), π(2³²), A014233, FIPS 186-5 A.1.3 y el rango 2657 ≤ x ≤ 1,101·10²⁶ |
+| [F2](experiments/F2/RESULTADOS.md) | ¿Schoenfeld 1976 y Bach 1990 dicen lo que citan TC006 y TC010? | Sí, leídos en la imagen de las páginas porque el OCR pierde los exponentes; Bach, con matices (ERH; el logaritmo natural es inferido) |
+| [G2](experiments/G2/RESULTADOS.md) | ¿El guardián acepta listas de hashes ajenas y corridas repetidas sin dejar pasar trampas? | Sí, en G2-c: 7 de 7 casos como se predijo. G2 y G2-b se cayeron y quedan registradas. `verificar.py` da 6 de 6 |
+| [TC013](experiments/TC013/RESULTADOS.md) | ¿Los guardianes del espejo tamnd ven cambios a la prueba de Alpöge? | Cada uno deja pasar 2 de 6 mutantes (½ → ⅓ le pasa a `verify-source.sh`); el nuestro mata los 6; 21 de 21 predicciones |
+| [TC014](experiments/TC014/RESULTADOS.md) | ¿Cuadran las cifras publicadas y sobra algún módulo? | 175 187 archivos, 17 374 215 líneas y 1 061 425 declaraciones; no sobra ningún módulo: esa predicción falló |
+| [TC015](experiments/TC015/RESULTADOS.md) | ¿Los escáneres de texto ven los atajos sembrados? | Los dos dejan pasar 3 de 10 trampas en común, y el de tamnd una más; 22 de 22 predicciones |
+| [TC016](experiments/TC016/RESULTADOS.md) | ¿El kernel de Lean 4.33.1 trae los parches de solidez? | Sí: la misma huella que 4.34.x. Los cambios posteriores no son de solidez, según su título (sin confirmar) |
+| [TC018](experiments/TC018/RESULTADOS.md) | ¿Cada símbolo del enunciado de Alpöge hace trabajo? | 14 de 14 como se predijo, en TC018-b (TC018 se cayó en el resumen: F10). `(χ ≠ 1 ∨ s ≠ 1)` sobra si un valor basura no es 0 |
+| [TC023](experiments/TC023/RESULTADOS.md) | ¿El `riemannZeta` de Mathlib que usa Alpöge es la zeta clásica? | 16 de 16 como se predijo: es la única continuación derivable de la serie (demostrado en Lean). Un error de 10⁻¹⁰ en la tabla sobrevive, como se predijo |
+| [B0](experiments/B0/RESULTADOS.md) | ¿Cuánto cuesta compilar la prueba de Alpöge? | 2 014 módulos en 28 min sin errores, con 10,2 GB de RAM. El límite es el disco: ~160 GB si se borran los `setup.json` |
+| [B1](prereg/B1-build-completo-alpoge-war.md) | ¿La prueba de Alpöge compila entera? | **En curso** en war (B0 estimó de 42 a 47 h). Todavía sin resultados |
+| [Nota de Alpöge](docs/alpoge/REVISION-remark.md) | ¿Qué afirma su nota y qué podemos comprobar? | 25 afirmaciones: 4 medidas y coinciden, 0 contradichas, 4 pendientes de B1 y 17 que no podemos comprobar. [Traducción no oficial](docs/alpoge/remark.es.md) |
+| [Escenarios Gherkin](features/README.md) | ¿Cada resultado se puede leer como historia de usuario? | 168 escenarios en 19 archivos: 100 cumple, 14 sobrevive, 15 falla, 3 bloqueado, 14 pendiente, 5 medición y 17 no comprobable |
+| [Páginas para niños](site/index.html) | ¿Se puede explicar a un niño de primaria? | 9 páginas (portada y 8 estaciones) en español e inglés, con el paisaje zeta en 3D; 64 de 64 pruebas en Chromium ([revisión del 25-nov](site/pruebas/REVISION-2026-11-25.md)) |
 
 **Guardián de recibos, cambio G1 (25-nov):** `python verificar.py` da OK en los 6 chequeos. Lo que por diseño no se versiona (binarios de Rust, tablas y salidas grandes) queda como aviso con su SHA-256. Los 4 recibos de TC009 cuyo script cambió después de correr se comprueban contra la versión que guarda git; sin git, como en un ZIP bajado de GitHub, esos 4 dan FALLA. Lo decidió Cristian, y el cambio se hizo con registro previo y trampas: [G1](experiments/G1/RESULTADOS.md). Ver también [FINDINGS.md](FINDINGS.md).
 

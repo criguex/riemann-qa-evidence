@@ -401,8 +401,8 @@ function el(tag, attrs = {}, padre) {
   // ---- ¿Y Riemann? ----
   if (m) {
     const r0 = m.pruebas.find(p => p.id === "R0");
-    $("texto-riemann").textContent = T("Si alguien demuestra la hipótesis de Riemann, ¿se abren los candados? No. Los candados dependen de que des-multiplicar es difícil, no de dónde están los ceros. En nuestra revisión lo escribimos así: «" + m.citas.rsa_no_depende_de_rh.texto + "» (" + m.citas.rsa_no_depende_de_rh.fuente + "). El plan externo suponía otra cosa. Revisión del plan: " + r0.resultado_readme.replace(" (revisión)", "") + ".",
-      "If someone proves the Riemann hypothesis, will the locks open? No. The locks depend on un-multiplying being hard, not on where the zeros are. Our review says so in Spanish: «" + m.citas.rsa_no_depende_de_rh.texto + "» («RSA's security does not depend on RH», " + m.citas.rsa_no_depende_de_rh.fuente + "). The external plan assumed otherwise; it is one of the defects we found in it.");
+    $("texto-riemann").textContent = T("Si alguien demuestra la hipótesis de Riemann, ¿se abren los candados? No. Los candados dependen de que des-multiplicar es difícil, no de dónde están los ceros. En nuestra revisión lo escribimos así: «" + m.citas.rsa_no_depende_de_rh.texto + "» (" + m.citas.rsa_no_depende_de_rh.fuente + "). (RH quiere decir hipótesis de Riemann.) El plan externo suponía otra cosa. Revisión del plan: " + r0.cifras_del_plan.mal_o_mal_planteadas + " de " + r0.cifras_del_plan.revisadas + " cifras estaban mal o mal planteadas, y en total le encontramos " + r0.defectos_del_plan.total + " errores.",
+      "If someone proves the Riemann hypothesis, will the locks open? No. The locks depend on un-multiplying being hard, not on where the zeros are. Our review says so in Spanish: «" + m.citas.rsa_no_depende_de_rh.texto + "» («RSA's security does not depend on RH», " + m.citas.rsa_no_depende_de_rh.fuente + "). (RH means Riemann hypothesis.) The external plan assumed otherwise; it is one of the " + r0.defectos_del_plan.total + " mistakes we found in it.");
   }
   window.__listo = true;
 })();

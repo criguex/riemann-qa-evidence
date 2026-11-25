@@ -1,5 +1,5 @@
 {
- "navegador": "chromium 158.0.8127.36",
+ "navegador": "chromium 153.0.8010.12",
  "playwright": "1.63.0",
  "paginas": {
   "index": {
@@ -19,7 +19,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/index-390.png",
+    "captura": "site/capturas/2026-11-25/index-390.png",
     "interaccion": {
      "ok": true,
      "detalle": "10 ceros dibujados"
@@ -41,7 +41,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/index-1280.png",
+    "captura": "site/capturas/2026-11-25/index-1280.png",
     "interaccion": {
      "ok": true,
      "detalle": "30 ceros dibujados"
@@ -84,7 +84,13 @@
    "artefacto-390-oscuro": {
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
-    "captura": "site/capturas/index-390-oscuro.png",
+    "captura": "site/capturas/2026-11-25/index-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-1280-oscuro": {
+    "errores_de_consola": [],
+    "scroll_horizontal_px": 0,
+    "captura": "site/capturas/2026-11-25/index-1280-oscuro.png",
     "ok": true
    },
    "artefacto-390-ingles": {
@@ -110,7 +116,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/primos-390.png",
+    "captura": "site/capturas/2026-11-25/primos-390.png",
     "interaccion": {
      "ok": true,
      "detalle": "primer paso tacha 49; primos marcados 25 (esperado 25); 91: «91 = 7 × 13. No es primo. Lo tachó el 7.»"
@@ -130,7 +136,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/primos-1280.png",
+    "captura": "site/capturas/2026-11-25/primos-1280.png",
     "interaccion": {
      "ok": true,
      "detalle": "primer paso tacha 49; primos marcados 25 (esperado 25); 91: «91 = 7 × 13. No es primo. Lo tachó el 7.»"
@@ -169,7 +175,13 @@
    "artefacto-390-oscuro": {
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
-    "captura": "site/capturas/primos-390-oscuro.png",
+    "captura": "site/capturas/2026-11-25/primos-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-1280-oscuro": {
+    "errores_de_consola": [],
+    "scroll_horizontal_px": 0,
+    "captura": "site/capturas/2026-11-25/primos-1280-oscuro.png",
     "ok": true
    },
    "artefacto-390-ingles": {
@@ -198,7 +210,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/musica-390.png",
+    "captura": "site/capturas/2026-11-25/musica-390.png",
     "interaccion": {
      "ok": true,
      "detalle": "6 curvas distintas; lectura: «En x = 13,59: escalera exacta 7,33; suma de ondas con 100 ceros 7,33.»"
@@ -221,7 +233,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/musica-1280.png",
+    "captura": "site/capturas/2026-11-25/musica-1280.png",
     "interaccion": {
      "ok": true,
      "detalle": "6 curvas distintas; lectura: «En x = 14,55: escalera exacta 7,33; suma de ondas con 100 ceros 7,35.»"
@@ -266,7 +278,13 @@
    "artefacto-390-oscuro": {
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
-    "captura": "site/capturas/musica-390-oscuro.png",
+    "captura": "site/capturas/2026-11-25/musica-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-1280-oscuro": {
+    "errores_de_consola": [],
+    "scroll_horizontal_px": 0,
+    "captura": "site/capturas/2026-11-25/musica-1280-oscuro.png",
     "ok": true
    },
    "artefacto-390-ingles": {
@@ -284,7 +302,7 @@
     "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [
-     "[.WebGL-0x109c003c4400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+     "[.WebGL-0x3dc4001a6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     ],
     "peticiones_fallidas": [],
     "hosts_externos_no_permitidos": [],
@@ -297,10 +315,10 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/paisaje-390.png",
+    "captura": "site/capturas/2026-11-25/paisaje-390.png",
     "interaccion": {
      "ok": true,
-     "detalle": "lienzo 142936 bytes; giro 0.22→-0.86; teclado -0.74; visita zoom 0.3; 6 etiquetas de pozos visibles"
+     "detalle": "lienzo 87370 bytes; giro 0.22→-0.86; teclado -0.74; visita zoom 0.3; 6 etiquetas de pozos visibles"
     }
    },
    "artefacto-1280": {
@@ -320,10 +338,10 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/paisaje-1280.png",
+    "captura": "site/capturas/2026-11-25/paisaje-1280.png",
     "interaccion": {
      "ok": true,
-     "detalle": "lienzo 250248 bytes; giro 0.55→-0.53; teclado -0.41; visita zoom 0.3; 5 etiquetas de pozos visibles"
+     "detalle": "lienzo 140195 bytes; giro 0.55→-0.53; teclado -0.41; visita zoom 0.3; 5 etiquetas de pozos visibles"
     }
    },
    "suelto-390": {
@@ -365,7 +383,13 @@
    "artefacto-390-oscuro": {
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
-    "captura": "site/capturas/paisaje-390-oscuro.png",
+    "captura": "site/capturas/2026-11-25/paisaje-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-1280-oscuro": {
+    "errores_de_consola": [],
+    "scroll_horizontal_px": 0,
+    "captura": "site/capturas/2026-11-25/paisaje-1280-oscuro.png",
     "ok": true
    },
    "artefacto-390-ingles": {
@@ -394,7 +418,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/guardianes-390.png",
+    "captura": "site/capturas/2026-11-25/guardianes-390.png",
     "interaccion": {
      "ok": true,
      "detalle": "M1 sin gritos (0); M3 gritan 4; paso 1: «Con pasos de 1, la malla vio 1 cambios de signo. La tabla di…»; paso 0,01: «Con pasos de 0,01, la malla vio 4 cambios de signo…»; casos visto {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11} esperado {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11}"
@@ -417,7 +441,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/guardianes-1280.png",
+    "captura": "site/capturas/2026-11-25/guardianes-1280.png",
     "interaccion": {
      "ok": true,
      "detalle": "M1 sin gritos (0); M3 gritan 4; paso 1: «Con pasos de 1, la malla vio 1 cambios de signo. La tabla di…»; paso 0,01: «Con pasos de 0,01, la malla vio 4 cambios de signo…»; casos visto {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11} esperado {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11}"
@@ -462,7 +486,13 @@
    "artefacto-390-oscuro": {
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
-    "captura": "site/capturas/guardianes-390-oscuro.png",
+    "captura": "site/capturas/2026-11-25/guardianes-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-1280-oscuro": {
+    "errores_de_consola": [],
+    "scroll_horizontal_px": 0,
+    "captura": "site/capturas/2026-11-25/guardianes-1280-oscuro.png",
     "ok": true
    },
    "artefacto-390-ingles": {
@@ -490,10 +520,10 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/huella-390.png",
+    "captura": "site/capturas/2026-11-25/huella-390.png",
     "interaccion": {
      "ok": true,
-     "detalle": "sha256(\"abc\") correcto: true; tras voltear «abb»: true; revisar: «✓ Las 6 huellas coinciden. Los datos son…»; romper: «¡El guardián grita! 1 huella no coincide…»"
+     "detalle": "sha256(\"abc\") correcto: true; tras voltear «abb»: true; revisar: «✓ Las 7 huellas coinciden. Los datos son…»; romper: «¡El guardián grita! 1 huella no coincide…»"
     }
    },
    "artefacto-1280": {
@@ -512,10 +542,10 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/huella-1280.png",
+    "captura": "site/capturas/2026-11-25/huella-1280.png",
     "interaccion": {
      "ok": true,
-     "detalle": "sha256(\"abc\") correcto: true; tras voltear «abb»: true; revisar: «✓ Las 6 huellas coinciden. Los datos son…»; romper: «¡El guardián grita! 1 huella no coincide…»"
+     "detalle": "sha256(\"abc\") correcto: true; tras voltear «abb»: true; revisar: «✓ Las 7 huellas coinciden. Los datos son…»; romper: «¡El guardián grita! 1 huella no coincide…»"
     }
    },
    "suelto-390": {
@@ -555,7 +585,13 @@
    "artefacto-390-oscuro": {
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
-    "captura": "site/capturas/huella-390-oscuro.png",
+    "captura": "site/capturas/2026-11-25/huella-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-1280-oscuro": {
+    "errores_de_consola": [],
+    "scroll_horizontal_px": 0,
+    "captura": "site/capturas/2026-11-25/huella-1280-oscuro.png",
     "ok": true
    },
    "artefacto-390-ingles": {
@@ -583,7 +619,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/candados-390.png"
+    "captura": "site/capturas/2026-11-25/candados-390.png"
    },
    "artefacto-1280": {
     "titulo": "Candados de primos",
@@ -601,7 +637,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/candados-1280.png",
+    "captura": "site/capturas/2026-11-25/candados-1280.png",
     "interaccion": {
      "ok": true,
      "detalle": "RSA abre igual: true; Fermat cerca: «¡Abierto en 1 paso! a = 100000…», 1000000000039×1000000001051=n: true; lejos: no lo abrió"
@@ -644,7 +680,13 @@
    "artefacto-390-oscuro": {
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
-    "captura": "site/capturas/candados-390-oscuro.png",
+    "captura": "site/capturas/2026-11-25/candados-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-1280-oscuro": {
+    "errores_de_consola": [],
+    "scroll_horizontal_px": 0,
+    "captura": "site/capturas/2026-11-25/candados-1280-oscuro.png",
     "ok": true
    },
    "artefacto-390-ingles": {
@@ -672,7 +714,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/demostrado-390.png",
+    "captura": "site/capturas/2026-11-25/demostrado-390.png",
     "interaccion": {
      "ok": true,
      "detalle": "falla en n = 40 (1681); la página dice: «¡Falló! Con n = 40 sale 1681 = 41 × 41, que no es primo. Funcionó 40 v…»; casos del plan: «De los 12 casos del plan externo, 1 quedó bloqueado (TC-008): hacía falta un teo…»"
@@ -694,7 +736,7 @@
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
     "ok": true,
-    "captura": "site/capturas/demostrado-1280.png",
+    "captura": "site/capturas/2026-11-25/demostrado-1280.png",
     "interaccion": {
      "ok": true,
      "detalle": "falla en n = 40 (1681); la página dice: «¡Falló! Con n = 40 sale 1681 = 41 × 41, que no es primo. Funcionó 40 v…»; casos del plan: «De los 12 casos del plan externo, 1 quedó bloqueado (TC-008): hacía falta un teo…»"
@@ -737,13 +779,118 @@
    "artefacto-390-oscuro": {
     "errores_de_consola": [],
     "scroll_horizontal_px": 0,
-    "captura": "site/capturas/demostrado-390-oscuro.png",
+    "captura": "site/capturas/2026-11-25/demostrado-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-1280-oscuro": {
+    "errores_de_consola": [],
+    "scroll_horizontal_px": 0,
+    "captura": "site/capturas/2026-11-25/demostrado-1280-oscuro.png",
     "ok": true
    },
    "artefacto-390-ingles": {
     "errores_de_consola": [],
     "lang": "en",
     "titulo": "Is it proven?",
+    "scroll_horizontal_px": 0,
+    "ok": true
+   }
+  },
+  "revisores": {
+   "artefacto-390": {
+    "titulo": "La prueba gigante",
+    "palabras_titulo": 3,
+    "modo_documento": "CSS1Compat",
+    "errores_de_consola": [],
+    "avisos_de_consola": [],
+    "peticiones_fallidas": [],
+    "hosts_externos_no_permitidos": [],
+    "scroll_horizontal_px": 0,
+    "pie_ia": true,
+    "huellas_de_datos": [
+     "✓ Datos revisados:"
+    ],
+    "controles_sin_nombre": 0,
+    "imagenes_sin_texto": 0,
+    "ok": true,
+    "captura": "site/capturas/2026-11-25/revisores-390.png",
+    "interaccion": {
+     "ok": true,
+     "detalle": "archivos 175187; ½→⅓: lista calla, huella grita; arreglado: «»; trampa escondida: calla; sorry: grita; filas TC013 7, TC015 11; lo nuevo 5 de 5"
+    }
+   },
+   "artefacto-1280": {
+    "titulo": "La prueba gigante",
+    "palabras_titulo": 3,
+    "modo_documento": "CSS1Compat",
+    "errores_de_consola": [],
+    "avisos_de_consola": [],
+    "peticiones_fallidas": [],
+    "hosts_externos_no_permitidos": [],
+    "scroll_horizontal_px": 0,
+    "pie_ia": true,
+    "huellas_de_datos": [
+     "✓ Datos revisados:"
+    ],
+    "controles_sin_nombre": 0,
+    "imagenes_sin_texto": 0,
+    "ok": true,
+    "captura": "site/capturas/2026-11-25/revisores-1280.png",
+    "interaccion": {
+     "ok": true,
+     "detalle": "archivos 175187; ½→⅓: lista calla, huella grita; arreglado: «»; trampa escondida: calla; sorry: grita; filas TC013 7, TC015 11; lo nuevo 5 de 5"
+    }
+   },
+   "suelto-390": {
+    "titulo": "La prueba gigante",
+    "palabras_titulo": 3,
+    "modo_documento": "CSS1Compat",
+    "errores_de_consola": [],
+    "avisos_de_consola": [],
+    "peticiones_fallidas": [],
+    "hosts_externos_no_permitidos": [],
+    "scroll_horizontal_px": 0,
+    "pie_ia": true,
+    "huellas_de_datos": [
+     "✓ Datos revisados:"
+    ],
+    "controles_sin_nombre": 0,
+    "imagenes_sin_texto": 0,
+    "ok": true
+   },
+   "suelto-1280": {
+    "titulo": "La prueba gigante",
+    "palabras_titulo": 3,
+    "modo_documento": "CSS1Compat",
+    "errores_de_consola": [],
+    "avisos_de_consola": [],
+    "peticiones_fallidas": [],
+    "hosts_externos_no_permitidos": [],
+    "scroll_horizontal_px": 0,
+    "pie_ia": true,
+    "huellas_de_datos": [
+     "✓ Datos revisados:"
+    ],
+    "controles_sin_nombre": 0,
+    "imagenes_sin_texto": 0,
+    "ok": true
+   },
+   "artefacto-390-oscuro": {
+    "errores_de_consola": [],
+    "scroll_horizontal_px": 0,
+    "captura": "site/capturas/2026-11-25/revisores-390-oscuro.png",
+    "ok": true
+   },
+   "artefacto-1280-oscuro": {
+    "errores_de_consola": [],
+    "scroll_horizontal_px": 0,
+    "captura": "site/capturas/2026-11-25/revisores-1280-oscuro.png",
+    "ok": true
+   },
+   "artefacto-390-ingles": {
+    "errores_de_consola": [],
+    "lang": "en",
+    "titulo": "The giant proof",
     "scroll_horizontal_px": 0,
     "ok": true
    }

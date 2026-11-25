@@ -15,7 +15,7 @@ if [ -f site/datos/tc_resultados.json ]; then
 else
   "$PY" -I site/datos/generar_marcador.py
 fi
-# Estación 8: resultados de TC013 a TC016 sobre la prueba de Alpöge
+# Estación 8: resultados de TC013 a TC016, TC018, TC023 y B0 sobre la prueba de Alpöge, B1 y la nota
 "$PY" -I site/datos/generar_alpoge.py
 cd "$DATOS"
 EXTRA=""
