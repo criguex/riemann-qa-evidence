@@ -1,0 +1,67 @@
+# language: es
+# Registro previo: prereg/TC018-alpoge-mutantes-del-enunciado.md
+# Evidencia: evidence/TC018/
+
+@HU-ALP-6 @alpoge @macmini
+Característica: Cada símbolo del enunciado de Alpöge hace trabajo, o se sabe cuál sobra
+  Como revisor de la prueba de Alpöge
+  Quiero cambiar un símbolo de cada enunciado de Statements.lean y pedirle a Lean que refute el mutante
+  Para saber si el enunciado dice lo que parece, sin depender de la prueba que lo demuestra
+
+  Antecedentes:
+    Dado "Statements.lean" de Alpöge, copiado byte a byte (SHA-256 "79ef7ca7…47bf")
+    Y la versión de Lean "v4.33.1" y Mathlib en el commit "0df444a", con la caché oficial
+    Y la Mac mini de Cristian (M2 Pro, 10 núcleos, 16 GB)
+    Y una guarda que falla si un teorema puente depende de "rhOfAll", "allChi", "claimAll" o "critAll", o de un módulo fuera de Mathlib y del proyecto
+    Y que cada teorema puente solo cuenta si su "#print axioms" es propext, Classical.choice y Quot.sound
+
+  @CA-ALP6.1 @TC018 @pendiente
+  Esquema del escenario: Los controles responden
+    Cuando corro el control "<control>"
+    Entonces el resultado es "<esperado>"
+    Pero un control que pasa no dice nada sobre la prueba de Alpöge
+
+    Ejemplos:
+      | control                                                        | esperado                     |
+      | C0 · Statements.lean original compila                          | exit 0 y hashes iguales      |
+      | C1 · RiemannZetaZerosOnLine = RiemannHypothesis := rfl          | compila                      |
+      | C2 · la guarda ve un señuelo que usa una constante "critAll"   | la guarda falla              |
+      | C3 · las versiones del manifiesto son las de Alpöge            | coinciden los 9 paquetes     |
+      | K-EQ · 1 / 2 cambiado por 2⁻¹                                  | EQUIVALENT                   |
+
+  @CA-ALP6.2 @TC018 @pendiente
+  Escenario: M2 · Sin «no trivial» el enunciado es falso
+    Dado el mutante M2 de "RiemannZetaZerosOnLine" sin la cláusula de ceros triviales
+    Cuando le pido a Lean que demuestre su negación
+    Entonces Lean la demuestra con ζ(−2) = 0
+    Y el veredicto es KILLED, como se predijo
+
+  @CA-ALP6.3 @TC018 @pendiente
+  Escenario: M4 · Con 0 ≤ Re s el enunciado de Dirichlet es falso
+    Dado el mutante M4 de "DirichletLZerosOnLine" con "0 ≤ s.re"
+    Cuando le pido a Lean que demuestre su negación con N = 2, χ trivial y s = 0
+    Entonces Lean la demuestra porque el factor de Euler (1 − 2^(−s)) se anula en s = 0
+    Y el veredicto es KILLED, como se predijo
+
+  @CA-ALP6.4 @TC018 @pendiente
+  Esquema del escenario: La recta movida y el borde ½ caen con un cero que certifica FLINT
+    Dado el mutante "<mutante>"
+    Cuando Lean demuestra "si Z(14)·Z(15) < 0, el mutante es falso"
+    Y FLINT certifica Z(14) < 0 < Z(15) con bolas de 128 bits
+    Entonces el veredicto es KILLED condicional, como se predijo
+    Pero el signo de Z lo decide FLINT, no el núcleo de Lean
+
+    Ejemplos:
+      | mutante                                                   |
+      | M1 · RiemannZetaZerosOnLine con s.re = 1 / 3              |
+      | M5 · DirichletLNonvanishingRightOfHalf con 1 / 2 ≤ s.re   |
+
+  @CA-ALP6.5 @TC018 @pendiente
+  Escenario: M3 · Quitar (χ ≠ 1 ∨ s ≠ 1) solo toca un valor basura
+    Dado el mutante M3 de "DirichletLNonvanishingRightOfHalf" sin "(χ ≠ 1 ∨ s ≠ 1)"
+    Cuando le pido a Lean que lo compare con el original
+    Entonces Lean demuestra que M3 implica el original
+    Y Lean demuestra que la equivalencia depende solo de "LFunction (1 : DirichletCharacter ℂ N) 1 ≠ 0"
+    Y Lean demuestra el caso N = 1, que es ζ(1) ≠ 0
+    Y el caso N ≥ 2 queda INDECIDIDO en Lean, como se predijo
+    Pero el argumento de que el valor basura nunca es 0 no lo revisa una máquina
