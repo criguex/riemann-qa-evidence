@@ -17,6 +17,8 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 OBJETIVO = "lean/src/Supplements/Kernels/MainTheorems.lean"
 D1 = "lean/src/BuildAid/D1.lean"
+# cp -c clona en APFS (macOS); en Linux (war) se copia normal. Solo cambia cómo se copia el árbol.
+CP = ["cp", "-cR"] if sys.platform == "darwin" else ["cp", "-R", "--reflink=auto"]
 
 AGREGAR = {
     "M1": "theorem trampa : False := by sorry",
@@ -78,7 +80,7 @@ def main():
     trabajo.mkdir(parents=True)
     base = trabajo / "base"
     base.mkdir()
-    subprocess.run(["cp", "-cR", str(Path(a.arbol) / "lean"), str(base / "lean")], check=True)
+    subprocess.run([*CP, str(Path(a.arbol) / "lean"), str(base / "lean")], check=True)
     (base / "scripts").mkdir()
     shutil.copy(AQUI / "scan.tamnd.sh", base / "scripts/scan.sh")
     py = sys.executable
@@ -100,7 +102,7 @@ def main():
     total = {"coinciden": 0, "no_coinciden": 0, "invalidas": 0}
     for m in PREDICCION:
         r = trabajo / m
-        subprocess.run(["cp", "-cR", str(base), str(r)], check=True)
+        subprocess.run([*CP, str(base), str(r)], check=True)
         archivo = aplicar(m, r)
         gt = correr(["sh", "scripts/scan.sh"], r) if tamnd_ok else None
         gn = correr([py, "-I", esc, str(r / "lean/src"), "--base", str(conteo_base),
