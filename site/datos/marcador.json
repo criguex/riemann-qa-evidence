@@ -1,0 +1,538 @@
+{
+ "que_es": "Marcador de las pruebas del proyecto, para la página de los guardianes. Cada cifra sale de la evidencia commiteada (ver «fuente» y «entradas»).",
+ "generador": {
+  "script": "site/datos/generar_marcador.py",
+  "sha256": "024418e5dc81a1b7383438072a3cec749c2ab0c1baef84b6a22dc4cc0c24d073"
+ },
+ "pruebas": [
+  {
+   "id": "A",
+   "pregunta": "¿Coinciden los 100 000 ceros de Odlyzko con FLINT?",
+   "resultado_readme": "Sí, a ≤ 3·10⁻⁹; los 3 controles fallaron como debían",
+   "estado": "hecha",
+   "valida": true,
+   "datos": {
+    "ceros": 100000,
+    "fallos": 0,
+    "peor_diferencia": 2.9976945370435715e-09,
+    "margen": 3e-09,
+    "codigo_salida": 0
+   },
+   "controles": [
+    {
+     "id": "C1",
+     "que_se_rompio": "Un solo valor alterado en 10⁻⁶ (índice 81 009, semilla 20261028)",
+     "prediccion": "Falla solo en ese índice",
+     "observado": "1 fallo, en el índice 81 009",
+     "fallos": 1,
+     "valores": 100000,
+     "codigo_salida": 1,
+     "atrapado": true
+    },
+    {
+     "id": "C2",
+     "que_se_rompio": "Índices corridos en uno (sin la primera línea)",
+     "prediccion": "Falla masiva",
+     "observado": "99 999 de 99 999 fallan; diferencia máxima 6,89",
+     "fallos": 99999,
+     "valores": 99999,
+     "codigo_salida": 1,
+     "atrapado": true
+    },
+    {
+     "id": "C3",
+     "que_se_rompio": "Tolerancia de 10⁻¹², por debajo del redondeo de la tabla",
+     "prediccion": "Falla la mayoría",
+     "observado": "99 465 de 100 000 fallan",
+     "fallos": 99465,
+     "valores": 100000,
+     "codigo_salida": 1,
+     "atrapado": true
+    }
+   ],
+   "marcador": {
+    "total": 3,
+    "atrapadas": 3,
+    "que_cuenta": "controles (errores sembrados) que el comparador detectó"
+   },
+   "fuente": ["experiments/A/RESULTADOS.md","evidence/A/real.json","evidence/A/codigos.txt"]
+  },
+  {
+   "id": "B",
+   "pregunta": "¿Cuánto error tiene la tabla? (coma flotante)",
+   "resultado_readme": "Inválida: falló su control, por un error de diseño nuestro",
+   "estado": "invalida",
+   "valida": false,
+   "control": {
+    "que_se_probo": "C1 · tabla perfecta (FLINT redondeado a 9 decimales)",
+    "prediccion": "0 casos por encima de 5·10⁻¹⁰ + radio",
+    "observado": "156 de 100 000 (máximo 5,020·10⁻¹⁰)",
+    "casos_por_encima": 156,
+    "ceros": 100000,
+    "paso": false
+   },
+   "causa": {
+    "texto": "Error nuestro de diseño, no de la tabla ni de FLINT.",
+    "fuente": "experiments/B/RESULTADOS.md"
+   },
+   "fuente": ["experiments/B/RESULTADOS.md","evidence/B/C1.json"]
+  },
+  {
+   "id": "B2",
+   "pregunta": "Lo mismo, con decimales exactos",
+   "resultado_readme": "Válida: sin sesgo; en el 23 % de los ceros el error supera al redondeo",
+   "estado": "hecha",
+   "valida": true,
+   "control": {
+    "casos_por_encima": 0,
+    "paso": true
+   },
+   "datos": {
+    "ceros": 100000,
+    "por_encima_del_redondeo": 22955,
+    "fraccion": 0.22955,
+    "spearman_altura_error": 0.014969250039872924
+   },
+   "marcador": {
+    "total": 1,
+    "atrapadas": 1,
+    "que_cuenta": "control de la tabla perfecta que pasó"
+   },
+   "fuente": ["experiments/B2/RESULTADOS.md","evidence/B2/C1.json","evidence/B2/real.json"]
+  },
+  {
+   "id": "C",
+   "pregunta": "¿Los guardianes detectan errores sembrados en un contador de ceros?",
+   "resultado_readme": "4 de 5 mutantes muertos; el sobreviviente es equivalente, como se predijo",
+   "estado": "hecha",
+   "valida": true,
+   "linea_base": {
+    "T": 1000.0,
+    "cambios_de_signo": 649,
+    "conteo_riguroso": "649",
+    "ceros_tabla": 649,
+    "guardias_que_gritaron": []
+   },
+   "guardias": {
+    "K1": {
+     "nombre": "conteo riguroso",
+     "regla": "el número de cambios de signo es igual a arb.zeta_nzeros(T) de FLINT."
+    },
+    "K2": {
+     "nombre": "tabla",
+     "regla": "el número de cambios de signo es igual al número de ceros de Odlyzko zeros1 menores que T."
+    },
+    "K3": {
+     "nombre": "precisión",
+     "regla": "ninguna evaluación de Z da una bola que contenga el 0 (signo indeterminado)."
+    },
+    "K4": {
+     "nombre": "ubicación",
+     "regla": "cada cero de Odlyzko menor que T cae dentro de un intervalo donde el contador vio un cambio de signo."
+    }
+   },
+   "mutantes": [
+    {
+     "id": "M1",
+     "que_se_rompe": "Z(t) cambia de signo en todo t (se multiplica por −1)",
+     "prediccion": "SURVIVED",
+     "prediccion_texto": "SURVIVED: los ceros no se mueven; es un mutante equivalente para este contador",
+     "observado": "SURVIVED",
+     "cambios_de_signo": 649,
+     "indeterminados": 0,
+     "guardias_que_gritaron": [],
+     "coincide_con_prediccion": true
+    },
+    {
+     "id": "M2",
+     "que_se_rompe": "Se salta el intervalo de Gram que contiene al cero número 100",
+     "prediccion": "KILLED",
+     "prediccion_texto": "KILLED por K1, K2 y K4",
+     "observado": "KILLED",
+     "cambios_de_signo": 648,
+     "indeterminados": 0,
+     "guardias_que_gritaron": ["K1","K2","K4"],
+     "coincide_con_prediccion": true
+    },
+    {
+     "id": "M3",
+     "que_se_rompe": "Precisión de 6 bits en vez de 64",
+     "prediccion": "KILLED",
+     "prediccion_texto": "KILLED por K3",
+     "observado": "KILLED",
+     "cambios_de_signo": 1,
+     "indeterminados": 5896,
+     "guardias_que_gritaron": ["K1","K2","K3","K4"],
+     "coincide_con_prediccion": true
+    },
+    {
+     "id": "M4",
+     "que_se_rompe": "θ(t) usa log(2π) en vez de log π",
+     "prediccion": "KILLED",
+     "prediccion_texto": "KILLED por K1 o K2 (cambia el patrón de signos)",
+     "observado": "KILLED",
+     "cambios_de_signo": 738,
+     "indeterminados": 0,
+     "guardias_que_gritaron": ["K1","K2","K4"],
+     "coincide_con_prediccion": true
+    },
+    {
+     "id": "M5",
+     "que_se_rompe": "k = 1: solo se evalúa en los puntos de Gram (la \"ley de Gram\")",
+     "prediccion": "KILLED",
+     "prediccion_texto": "KILLED por K1: la ley de Gram falla antes de T = 1000 y se pierden ceros",
+     "observado": "KILLED",
+     "cambios_de_signo": 605,
+     "indeterminados": 0,
+     "guardias_que_gritaron": ["K1","K2","K4"],
+     "coincide_con_prediccion": true
+    }
+   ],
+   "marcador": {
+    "total": 5,
+    "atrapadas": 4,
+    "que_cuenta": "mutantes atrapados (KILLED)"
+   },
+   "sobreviviente": {
+    "texto": "el sobreviviente es el equivalente que se predijo",
+    "fuente": "experiments/C/RESULTADOS.md"
+   },
+   "fuente": ["experiments/C/RESULTADOS.md","prereg/C-mutar-el-contador.md","evidence/C/ninguno.json","evidence/C/M1.json","evidence/C/M2.json","evidence/C/M3.json","evidence/C/M4.json","evidence/C/M5.json"]
+  },
+  {
+   "id": "R0",
+   "pregunta": "¿Son correctas las cifras del plan externo v1.0?",
+   "resultado_readme": "3 de 4 están mal o mal planteadas; el plan tiene 17 defectos (revisión)",
+   "estado": "hecha",
+   "valida": true,
+   "controles": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "marcador": {
+    "total": 4,
+    "atrapadas": 4,
+    "que_cuenta": "controles que respondieron"
+   },
+   "cifras_del_plan": {
+    "revisadas": 4,
+    "mal_o_mal_planteadas": 3,
+    "detalle": [
+     {
+      "hipotesis": "H1",
+      "tema": "separación del par de Lehmer",
+      "dice_el_plan": {
+       "texto": "spacing $\\Delta t \\approx 0.00018$",
+       "fuente": "plan-externo/v1.0/riemann_hypothesis_test_suite.md"
+      },
+      "medido": "[0.03769849772614018837664839 +/- 6.76e-28]",
+      "mal": true,
+      "veces_mas_grande": 209.4
+     },
+     {
+      "hipotesis": "H2",
+      "tema": "intervalo del primer millón de ceros",
+      "dice_el_plan": {
+       "texto": "$0 < t \\le 600,269.677$",
+       "fuente": "plan-externo/v1.0/riemann_hypothesis_test_suite.md"
+      },
+      "medido": "[600269.6770124449555212339 +/- 1.43e-20]",
+      "mal": true
+     },
+     {
+      "hipotesis": "H3",
+      "tema": "Robin en 5040",
+      "dice_el_plan": {
+       "texto": "Fails as expected at $n = 5040$ (equality/violation boundary)",
+       "fuente": "plan-externo/v1.0/riemann_hypothesis_test_suite.md"
+      },
+      "medido": "[106.938468336 +/- 3.03e-10]",
+      "mal": false,
+      "nota": {
+       "texto": "La cuarta (Robin en 5040) es correcta en lo esencial, pero no es una igualdad.",
+       "fuente": "experiments/R0/RESULTADOS.md"
+      }
+     },
+     {
+      "hipotesis": "H4",
+      "tema": "parte real de los ceros",
+      "dice_el_plan": {
+       "texto": "$\\operatorname{Re}(\\rho_n) = 0.5 \\pm 2^{-128}$",
+       "fuente": "plan-externo/v1.0/riemann_hypothesis_test_suite.md"
+      },
+      "medido": "1000 de 1000 con parte real ½ exacta",
+      "mal": true
+     }
+    ]
+   },
+   "fuente": ["experiments/R0/RESULTADOS.md","evidence/R0/R0.json"]
+  }
+ ],
+ "casos_del_plan": [
+  {
+   "id": "TC-001",
+   "nombre": "La regla escrita en Lean es la misma de Mathlib",
+   "revision": "Con corrección (DEF-01)",
+   "que_se_haria": "Equivalencia con RiemannHypothesis de Mathlib + auditoría de axiomas + mutantes del guardián (axioma falso, sorry, native_decide, ½ → ⅓, cambio solo de comentario)",
+   "ya_cubierto": "No (la fase 1 del plan propio la tenía pendiente)",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-002",
+   "nombre": "Los bordes: el polo, los ceros triviales y la orilla de la franja",
+   "revision": "Tal cual",
+   "que_se_haria": "Ceros triviales, ζ(0) = −½, residuo 1 en s = 1, sin ceros en Re s ≥ 1 (Mathlib); el borde σ = 0 hay que demostrarlo con la ecuación funcional",
+   "ya_cubierto": "No",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-003",
+   "nombre": "Un millón de ceros contra la tabla",
+   "revision": "Con corrección (DEF-03, DEF-08, DEF-09)",
+   "que_se_haria": "Un millón de ceros contra zeros6 de Odlyzko (2 001 052 ceros), más un motor independiente",
+   "ya_cubierto": "En parte: la prueba A cubrió 100 000 ceros",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-004",
+   "nombre": "El par de Lehmer: dos ceros muy juntos",
+   "revision": "Con corrección (DEF-05)",
+   "que_se_haria": "Aislar el par 6709–6710 y mutar el paso de la malla para ver cuándo se lo salta y si el conteo N(T) lo detecta",
+   "ya_cubierto": "No",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-005",
+   "nombre": "El cero falso 0,500001",
+   "revision": "Tal cual",
+   "que_se_haria": "Validador de certificados; mutante con el cero falso 0,500001 + 14,134725i (formato, conteo, simetría)",
+   "ya_cubierto": "Parecido: control C1 de la prueba A",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-006",
+   "nombre": "Contar primos y compararlos con la curva li(x)",
+   "revision": "Parte numérica tal cual; parte formal bloqueada (DEF-02)",
+   "que_se_haria": "π(x) exacto hasta 10¹² con dos algoritmos, contra li(x) y la cota de Schoenfeld",
+   "ya_cubierto": "No",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-007",
+   "nombre": "La desigualdad de Robin",
+   "revision": "Con corrección (DEF-02, DEF-11)",
+   "que_se_haria": "Robin hasta 10⁸ (o más) con bolas; σ(5040) = 19 344 demostrado en Lean",
+   "ya_cubierto": "En parte: R0/H3 hasta 100 000 (sin registrar como hipótesis)",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-008",
+   "nombre": "Una cota falsa que no se puede demostrar",
+   "revision": "Bloqueado (DEF-12)",
+   "que_se_haria": "Solo la tabla de cocientes, como dato",
+   "ya_cubierto": "No",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-009",
+   "nombre": "Primos de verdad para candados RSA",
+   "revision": "Reformulado (DEF-06, DEF-07, DEF-10)",
+   "que_se_haria": "Densidad real 1024/2048 bits + monitor mutado + simulación contrafactual rotulada",
+   "ya_cubierto": "No",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-010",
+   "nombre": "Los testigos de Miller–Rabin",
+   "revision": "Con corrección (DEF-14)",
+   "que_se_haria": "Menor testigo de Miller–Rabin ≤ 2 ln² n en un rango; pseudoprimos fuertes conocidos; mutante «solo base 2»",
+   "ya_cubierto": "No",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-011",
+   "nombre": "Un bit volteado en un archivo",
+   "revision": "Con corrección (DEF-15)",
+   "que_se_haria": "Manifiesto + raíz de Merkle con un bit volteado; mutantes de Lean",
+   "ya_cubierto": "En parte: el guardián de recibos de tools/evidencia.py",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  },
+  {
+   "id": "TC-012",
+   "nombre": "La misma huella en varias máquinas",
+   "revision": "Con corrección (DEF-13)",
+   "que_se_haria": "Misma huella en Linux x86_64 (aquí), GitHub Actions (Ubuntu y macOS) y la Mac mini si se conecta",
+   "ya_cubierto": "No",
+   "pendiente": true,
+   "estado": "pendiente",
+   "total": null,
+   "atrapadas": null,
+   "resumen": null,
+   "fuente": null
+  }
+ ],
+ "como_completar": "Cada caso TC tiene pendiente=true. Para completarlo, corre generar_marcador.py --tc <json> con {id, estado (hecha|invalida|bloqueada), total, atrapadas, resumen, fuente}; el script valida que la fuente exista y que atrapadas ≤ total.",
+ "huellas": {
+  "plan": {
+   "archivo": "plan-externo/v1.0/riemann_hypothesis_test_suite.md",
+   "sha256": "77622e2c1ce9badedcc7b67b183ab86e01942443eff4e68e8efef61e822c395c",
+   "registrado_en": "plan-externo/v1.0/SHA256SUMS.txt",
+   "coincide": true,
+   "bytes": 16273
+  },
+  "tabla_odlyzko": {
+   "archivo": "evidence/A/zeros1.gz",
+   "sha256": "0d17d50f8b2a8bd128219ea03c8bce55d7d947ec8f27d7f56f30973c2e91bad0",
+   "registrado_en": "evidence/A/zeros1.gz.sha256",
+   "coincide": true,
+   "bytes": 733392
+  },
+  "tamano_que_imprime_el_plan": {
+   "impreso": 16249,
+   "bytes_reales": 16273,
+   "fuente": "evidence/R0/R0.json"
+  }
+ },
+ "citas": {
+  "record_platt_trudgian": {
+   "ceros": 12363153437138,
+   "altura": 3000175332800,
+   "texto": "H = 3 000 175 332 800; los primeros 12 363 153 437 138 ceros no triviales tienen Re = ½",
+   "referencia": "D. Platt y T. Trudgian, The Riemann hypothesis is true up to 3·10^12, arXiv:2004.09765 (v1, 21-abr-2020), Bull. LMS 2021",
+   "fuente": "docs/INVENTARIO.md"
+  },
+  "sigue_abierta": {
+   "texto": "Certificar ceros hasta una altura es evidencia, no demostración",
+   "fuente": "plan-externo/v1.0/REVISION.md"
+  },
+  "readme_ninos": {
+   "texto": "nadie ha podido demostrar en 160 años",
+   "fuente": "README.md"
+  },
+  "robin": {
+   "fallos_entre_2_y_5040": [2,3,4,5,6,8,9,10,12,16,18,20,24,30,36,48,60,72,84,120,180,240,360,720,840,2520,5040],
+   "cuantos_fallos": 27,
+   "exceso_en_5040": 106.94,
+   "revisado_hasta": 100000,
+   "fallos_entre_5041_y_revisado_hasta": [],
+   "nota_revisado_hasta": {
+    "texto": "**Robin entre 5041 y 100 000** con la constante real: ningún fallo ni caso indeterminado.",
+    "fuente": "experiments/R0/RESULTADOS.md"
+   },
+   "equivale_a_rh": {
+    "texto": "Robin para todo n > 5040 **equivale** a RH (Robin, 1984)",
+    "fuente": "plan-externo/v1.0/REVISION.md"
+   },
+   "fuente": "evidence/R0/R0.json"
+  },
+  "rsa_no_depende_de_rh": {
+   "texto": "La seguridad de RSA no depende de RH",
+   "fuente": "plan-externo/v1.0/REVISION.md"
+  },
+  "rsa_tamano_del_plan": {
+   "texto": "1024-bit prime generation (`p`, `q`) for RSA-2048",
+   "fuente": "plan-externo/v1.0/riemann_hypothesis_test_suite.md"
+  },
+  "cero_falso_del_plan": {
+   "texto": "$\\rho_{\\text{fake}} = 0.500001 + 14.134725i$",
+   "fuente": "plan-externo/v1.0/riemann_hypothesis_test_suite.md"
+  },
+  "recta_movida_del_plan": {
+   "texto": "altering the critical line to $s.\\text{re} = 1/2 + \\epsilon$",
+   "fuente": "plan-externo/v1.0/riemann_hypothesis_test_suite.md"
+  },
+  "bit_volteado_del_plan": {
+   "texto": "Flip 1 bit in binary Arb zero-enclosure certificate",
+   "fuente": "plan-externo/v1.0/riemann_hypothesis_test_suite.md"
+  },
+  "lehmer_del_plan": {
+   "texto": "Usar 0,0377; diseñar la prueba de que una malla gruesa se lo salta",
+   "fuente": "plan-externo/v1.0/REVISION.md"
+  }
+ },
+ "entradas": {
+  "README.md": "eb90be31fc0d8ed38d7c05f32bae8eba2f1a16222da9e9e489b613a72b7ccf80",
+  "docs/INVENTARIO.md": "e9b4a45610a15284f015354814ea126022c4f9007bc466c0a58d3afe03f62a87",
+  "evidence/A/C1.json": "e1f52241244c698fe91ddaffedd26ca53b79290f93f5f8678e9e0bea87aee980",
+  "evidence/A/C2.json": "a26600df848d8df6a461e49c789660d4edba42011d6b2e7274999d2695005983",
+  "evidence/A/C3.json": "90ba3fae14006ce28d99cb474e9d4ed82648bff8b24b7ff4b61dd8292a63e87d",
+  "evidence/A/codigos.txt": "aef035bf9efc320631187d31ea2d554221681c1ecf97851f56429698d8b80d72",
+  "evidence/A/real.json": "39e13ca04e939fe6018d581823a948f16c5fb33df5af89f77173f0f72851b841",
+  "evidence/A/zeros1.gz.sha256": "e0382efc6a1615cbd8990e7a14c5994b8fccc987a0367aa5b6678a5848b4a779",
+  "evidence/B/C1.json": "d9dd7cbc7609332d951f5a8595b43f9f2d260926f58cc0ce3f2b59d0a267a006",
+  "evidence/B2/C1.json": "933c44915e72dea1438a9d0c76f62a19e3c04c12f25d0937f73956001b756f03",
+  "evidence/B2/real.json": "516d68c54e4da27aea034c6efecaf5007c07fac3831df7d3d491309fea90ad20",
+  "evidence/C/M1.json": "4c09f506912644ca08f9b253084ea81f2cb30ff2aa3d5fa7dad185481db93fae",
+  "evidence/C/M2.json": "ffb463bb2a9face3f0ae54aa4ad767f9bfef7c2abe5b639bf7a4de0b12f61998",
+  "evidence/C/M3.json": "e567d2ae178b9367b4476786abf3a8ad9831be6b4631ebbb61c99bcdac9d3ca5",
+  "evidence/C/M4.json": "fd401a5ab397f9ed3e6fac4f978996935c4d50dbdb9fa82598649272f0835a44",
+  "evidence/C/M5.json": "ed435b86543bd65d88f28794a3ce4e3405247e960b190ac014f91736f2087555",
+  "evidence/C/ninguno.json": "f2def3495add7cdfb7c2b847e6e848f2a24bbdba91109e3f584b080242dfc8d7",
+  "evidence/R0/R0.json": "18d643d51eb6dd1ee8bfaff3c1969d85bc441a42fd385919f2ad8fe09bc092ab",
+  "experiments/A/RESULTADOS.md": "250e408d93eb7f6886cbd9a8949da5ebc88fe5430bcb427a1406171080b3e11d",
+  "experiments/B/RESULTADOS.md": "79fdfe218beb268cceabaf898bfc94c04eaf7b43fec5768b7c7a9e92a7e3ad01",
+  "experiments/C/RESULTADOS.md": "95c20c2b0010cc660523e9697e554961cdc907958d93df5dfbeefb28ad7ba3dd",
+  "experiments/R0/RESULTADOS.md": "3c18bab890b1721885828017688150f3d48de45baeedbed8fd9f08d1ca9c5da0",
+  "plan-externo/v1.0/REVISION.md": "665e6f2a708be8f14d10d09f91f6e538051e9c6454830579859746a81213d3eb",
+  "plan-externo/v1.0/SHA256SUMS.txt": "b6c9f7a6f5f8dcdc344839d2ab7d3bc6434d337084e7e3a6dfd5eeed01288a58",
+  "plan-externo/v1.0/riemann_hypothesis_test_suite.md": "77622e2c1ce9badedcc7b67b183ab86e01942443eff4e68e8efef61e822c395c",
+  "prereg/C-mutar-el-contador.md": "518f9456e03570ee0c3f7c40e2c21d7006e1ff532ae0eab2cfca443098aba19b"
+ }
+}
