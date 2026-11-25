@@ -335,7 +335,7 @@ def main():
         "generador": generador(__file__),
         "pruebas": pruebas,
         "casos_del_plan": casos,
-        "como_completar": "Cada caso TC tiene pendiente=true. Para completarlo, corre generar_marcador.py --tc <json> con {id, estado (hecha|invalida|bloqueada), total, atrapadas, resumen, fuente}; el script valida que la fuente exista y que atrapadas ≤ total.",
+        "como_completar": "Un caso TC con pendiente=true todavía no tiene resultado. Para completarlo, corre generar_marcador.py --tc <json> con {id, estado (hecha|invalida|bloqueada), total, atrapadas, resumen, fuente}; el script valida que la fuente exista y que atrapadas ≤ total.",
         "huellas": huellas(),
         "citas": citas(),
     }

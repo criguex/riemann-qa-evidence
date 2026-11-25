@@ -284,7 +284,7 @@
     "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [
-     "[.WebGL-0x229c003c3800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+     "[.WebGL-0x1814003bec00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     ],
     "peticiones_fallidas": [],
     "hosts_externos_no_permitidos": [],

@@ -2,7 +2,7 @@
  "que_es": "Marcador de las pruebas del proyecto, para la página de los guardianes. Cada cifra sale de la evidencia commiteada (ver «fuente» y «entradas»).",
  "generador": {
   "script": "site/datos/generar_marcador.py",
-  "sha256": "024418e5dc81a1b7383438072a3cec749c2ab0c1baef84b6a22dc4cc0c24d073"
+  "sha256": "3175c48a6e4a5fcd9377c8f85bebc06f51462c01a3b81fabffe13690d02f2b10"
  },
  "pruebas": [
   {
@@ -428,7 +428,7 @@
    "fuente": "experiments/TC012/RESULTADOS.md"
   }
  ],
- "como_completar": "Cada caso TC tiene pendiente=true. Para completarlo, corre generar_marcador.py --tc <json> con {id, estado (hecha|invalida|bloqueada), total, atrapadas, resumen, fuente}; el script valida que la fuente exista y que atrapadas ≤ total.",
+ "como_completar": "Un caso TC con pendiente=true todavía no tiene resultado. Para completarlo, corre generar_marcador.py --tc <json> con {id, estado (hecha|invalida|bloqueada), total, atrapadas, resumen, fuente}; el script valida que la fuente exista y que atrapadas ≤ total.",
  "huellas": {
   "plan": {
    "archivo": "plan-externo/v1.0/riemann_hypothesis_test_suite.md",
