@@ -1,0 +1,27 @@
+{
+ "formato": 1,
+ "algoritmo": "SHA-256; árbol de Merkle estilo RFC 6962",
+ "hoja": "SHA-256(0x00 || ruta utf-8 || 0x00 || sha256(archivo))",
+ "nodo": "SHA-256(0x01 || izquierda || derecha)",
+ "raiz": "d78c9d0d26e7183392d5355f7b899a78de20ebdf2507c64b9e08c20c1d0ff43f",
+ "archivos": 113,
+ "directorios": [
+  "evidence",
+  "experiments",
+  "prereg",
+  "plan-externo"
+ ],
+ "excluye": {
+  "directorios": [
+   "__pycache__",
+   "target",
+   ".lake",
+   ".git",
+   "node_modules"
+  ],
+  "archivos": [
+   ".DS_Store",
+   "*.pyc"
+  ]
+ }
+}
