@@ -1,0 +1,38 @@
+{
+ "id": "B0-posterior",
+ "prereg": {
+  "ruta": "prereg/B0-piloto-build-alpoge-war.md",
+  "commit": "27749c28bb36eb218783af371626ce96e1f29e4c"
+ },
+ "repo": {
+  "commit": "8e1235ec45671f1a94cbccaf0e30712b7d969f99",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "bash",
+  "experiments/B0/posterior.sh",
+  "/home/nse/alpoge_build/lean",
+  "evidence/B0/posterior"
+ ],
+ "entradas": {
+  "experiments/B0/posterior.sh": "6b71c0e3b0263c680f4b78257540bd519e56acd7dc09cf8de982f9c13968ae9e"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-11-25T20:21:42+00:00",
+ "duracion_s": 8.79,
+ "fin_utc": "2026-11-25T20:21:50+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "B0-posterior.out": "69a31bb9668bc71fbd8ad52e3dea314572df0580aa93b2df479905dec5a00d21",
+  "B0-posterior.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/B0/posterior/disco_por_tipo.tsv": "259c77f244083e776f758799b4f7c01ca44925742039fe4e740779960995edbe",
+  "evidence/B0/posterior/prueba_setup_json.txt": "681bacbfc506f1f0cff147fe25a3aeea5e460db7c66a98cac4c63f972795f84f"
+ },
+ "resultados_faltantes": []
+}

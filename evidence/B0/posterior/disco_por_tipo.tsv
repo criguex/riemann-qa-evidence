@@ -1,0 +1,13 @@
+# tamaño por tipo en .lake/build (bytes)
+setup.json	2031	12102875310
+olean	2020	1633496264
+ilean	2020	81390762
+c	2020	26893928
+trace	2020	9519895
+hash	6060	96960
+# total .lake/build y .lake/packages
+13854273119	.lake/build
+7598268414	.lake/packages
+# .olean: mediana y media (bytes)
+n 2020 mediana 396032 media 808662
+# disco de Windows (C:) se mide aparte, desde PowerShell

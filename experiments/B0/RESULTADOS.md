@@ -50,12 +50,36 @@ Versión legible: [features/alpoge/01-piloto-build.feature](../../features/alpog
 
 Se hizo después de ver que `.lake/build` pesaba 13,9 GB con solo 2 014 módulos. La evidencia queda en `evidence/B0/posterior/`, con su propio recibo `B0-posterior.run.json`.
 
-> **Pendiente:** WSL en war no arrancó (`ERROR_SHARING_VIOLATION`), porque diskpart tenía montado su disco virtual mientras Cristian liberaba espacio. Cuando WSL vuelva se corre `experiments/B0/posterior.sh` y se completa esta sección.
+Se corrió el 2026-11-25 a las 20:21 UTC en war, con el repo en `8e1235e` y `cambios_sin_commit: false`.
 
-Lo que ya se vio a mano en war (sin recibo; se repite con recibo en el posterior):
-- `.lake/build/ir/` pesa unos 12 GB y casi todo son archivos `*.setup.json` de unos 6 MB cada uno. Cada uno trae la lista de todas las importaciones del módulo (`importArts`, con 10 294 entradas en el que se miró).
-- **`lake` no necesita el `setup.json` después de compilar.** Se quitó el de `Development.AbelianVarietyTheory.Definitions.Divisors.IsUnifAt` y `lake build` de ese módulo dijo «Build completed successfully»: no lo recompiló ni volvió a crear el archivo. Después se devolvió a su lugar.
-- Los `.olean` de los 2 020 módulos que había en ese momento sumaban 1,52 GB, con una mediana de 0,38 MB.
+- **Antes del recibo:** WSL no arrancaba (`ERROR_SHARING_VIOLATION`). diskpart tenía montado su disco virtual mientras Cristian liberaba espacio en C:, que pasó de 65 a 231 GB libres. Se esperó a que terminara.
+- **Primero se hizo a mano, sin recibo:** se quitó el `setup.json` de `…Divisors.IsUnifAt`, 6 284 944 bytes. Por la caída de WSL se devolvió a su lugar más tarde de lo previsto, ya restaurado antes del recibo. Después se repitió con recibo sobre `BuildAid.D2`.
+
+### Tamaño por tipo en `.lake/build` (`evidence/B0/posterior/disco_por_tipo.tsv`)
+
+| Tipo | Archivos | Bytes | Por módulo |
+|---|---|---|---|
+| `*.setup.json` | 2 031 | **12 102 875 310** | ~6,0 MB en promedio. Depende de cuántas importaciones tenga el módulo: el de `BuildAid.D2` pesa 267 bytes |
+| `*.olean` | 2 020 | 1 633 496 264 | mediana 396 032 y media 808 662 |
+| `*.ilean` | 2 020 | 81 390 762 | |
+| `*.c` | 2 020 | 26 893 928 | |
+| `*.trace` | 2 020 | 9 519 895 | |
+
+### ¿`lake` necesita el `setup.json` después de compilar? (`prueba_setup_json.txt`)
+
+- **No.** Se quitó `.lake/build/ir/BuildAid/D2.setup.json` y `lake build BuildAid.D2` dijo «Build completed successfully (2 jobs)», igual que el control.
+- El `.olean` quedó con el **mismo tamaño, la misma fecha y el mismo SHA-256** (`e445b212…`), y el `setup.json` no se volvió a crear. Después se restauró.
+
+### Extrapolación a los 175 187 módulos (supuesto: los primeros 2 020 representan al resto, cosa que no está probada)
+
+| Qué | Estimado |
+|---|---|
+| `.olean` | ~142 GB |
+| `.ilean`, `.c` y `.trace` | ~10 GB |
+| `setup.json`, **si se dejan** | **~1 TB**: no cabe |
+| Total sin los `setup.json`, más los 7,6 GB de Mathlib | **~160 GB** frente a **231 GB** libres en C: |
+
+**Conclusión:** el build completo en war cabe solo si se van borrando los `setup.json` de los módulos ya compilados mientras corre. Si los módulos que faltan pesan más que los primeros, el margen de ~70 GB se puede acabar. Por eso hay que medir el disco durante la corrida y parar si C: baja de un umbral.
 
 ## Evidencia
 
@@ -69,6 +93,7 @@ Lo que ya se vio a mano en war (sin recibo; se repite con recibo en el posterior
 | `evidence/B0/video/b0-build.mp4` y `.gif` | El build en video: 28 minutos reales **acelerados 60×**, con pausas recortadas a 1 s (`b0-build.video.json`) |
 | `evidence/B0/video/b0-cache.mp4` y `.gif` | La descarga de la caché: 5 minutos reales **acelerados 10×** |
 | `evidence/B0/video/b0-recursos.svg` | La gráfica de módulos, RAM y disco por minuto |
+| `evidence/B0/posterior/` | El análisis posterior: disco por tipo, la prueba del `setup.json` y su recibo `B0-posterior.run.json` |
 
 ![Recursos del piloto B0](../../evidence/B0/video/b0-recursos.svg)
 
