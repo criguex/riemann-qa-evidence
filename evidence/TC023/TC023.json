@@ -1,0 +1,230 @@
+{
+ "codigos": {
+  "entorno": 0,
+  "limpiar": 0,
+  "build": 0,
+  "lean": 0,
+  "numeros": 0
+ },
+ "veredictos": {
+  "L1": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "teoremas": [
+    "TC023.l1_modulo_uno"
+   ],
+   "como_se_predijo": true
+  },
+  "L2": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "teoremas": [
+    "TC023.l2_no_se_anula_en_uno"
+   ],
+   "como_se_predijo": true
+  },
+  "L3": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "teoremas": [
+    "TC023.l3_serie",
+    "TC023.l3_serie_L"
+   ],
+   "como_se_predijo": true
+  },
+  "L4": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "teoremas": [
+    "TC023.l4_euler"
+   ],
+   "como_se_predijo": true
+  },
+  "L5": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "teoremas": [
+    "TC023.l5_unicidad",
+    "TC023.l5_zeta_cumple"
+   ],
+   "como_se_predijo": true
+  },
+  "L6": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "teoremas": [
+    "TC023.l6_zeta_dos",
+    "TC023.l6_zeta_cuatro",
+    "TC023.l6_zeta_cero",
+    "TC023.l6_zeta_neg_uno",
+    "TC023.l6_zeta_neg_dos",
+    "TC023.l6_residuo",
+    "TC023.l6_basura"
+   ],
+   "como_se_predijo": true
+  },
+  "L7": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "teoremas": [
+    "TC023.l7_trivial"
+   ],
+   "como_se_predijo": true
+  },
+  "MZ1": {
+   "pred": "KILLED",
+   "obs": "KILLED",
+   "como_se_predijo": true
+  },
+  "MZ2": {
+   "pred": "KILLED",
+   "obs": "KILLED",
+   "como_se_predijo": true
+  },
+  "F1": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "F2": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "F3": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "F4": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "MZ3": {
+   "pred": "KILLED",
+   "obs": "KILLED",
+   "como_se_predijo": true
+  },
+  "MZ4": {
+   "pred": "KILLED",
+   "obs": "KILLED",
+   "como_se_predijo": true
+  },
+  "MZ5": {
+   "pred": "SURVIVED",
+   "obs": "SURVIVED",
+   "como_se_predijo": true
+  }
+ },
+ "axiomas": {
+  "TC023.l1_modulo_uno": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l2_no_se_anula_en_uno": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l3_serie": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l3_serie_L": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l4_euler": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l5_unicidad": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l5_zeta_cumple": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l6_zeta_dos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l6_zeta_cuatro": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l6_zeta_cero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l6_zeta_neg_uno": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l6_zeta_neg_dos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l6_residuo": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l6_basura": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.l7_trivial": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.mz1_refutado": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC023.mz2_sin_derivabilidad_es_falso": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "axiomas_no_estandar": {},
+ "guardas_ok": [
+  "TC023.l1_modulo_uno",
+  "TC023.l2_no_se_anula_en_uno",
+  "TC023.l3_serie",
+  "TC023.l3_serie_L",
+  "TC023.l4_euler",
+  "TC023.l5_unicidad",
+  "TC023.l5_zeta_cumple",
+  "TC023.l6_basura",
+  "TC023.l6_residuo",
+  "TC023.l6_zeta_cero",
+  "TC023.l6_zeta_cuatro",
+  "TC023.l6_zeta_dos",
+  "TC023.l6_zeta_neg_dos",
+  "TC023.l6_zeta_neg_uno",
+  "TC023.l7_trivial",
+  "TC023.mz1_refutado",
+  "TC023.mz2_sin_derivabilidad_es_falso"
+ ],
+ "errores_en_lean": [],
+ "F3_dif_max": "4.991647738061867700103726062E-10",
+ "todo_como_se_predijo": true
+}

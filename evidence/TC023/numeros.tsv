@@ -1,0 +1,10 @@
+# inicio_epoch	1795641061.046
+# comando	/Users/cris/Projects/tc018-venv/bin/python -I experiments/TC023/numeros.py --tabla evidence/A/zeros1.gz --sha evidence/A/zeros1.gz.sha256 --json evidence/TC023/numeros.json
+0.22	{"F1_veredicto": "PASS", "F2_veredicto": "PASS", "F3_veredicto": "PASS", "F4_veredicto": "PASS", "todo_como_se_predijo": true}
+0.22	F3 dif_max: 4.991647738061867700103726062E-10 · F4 L(χ,1) no principales: 248
+0.22	MZ3 ζ(2) cerrado cambiado a π²/8 → KILLED (predicho KILLED)
+0.22	MZ4 cero 50 + 1e-6 → KILLED (predicho KILLED)
+0.22	MZ5 cero 50 + 1e-10 → SURVIVED (predicho SURVIVED)
+0.22	agregado ζ(1): |límite − (γ − log 4π)/2| ≤ 5.1798e-41
+# fin_s	0.22
+# codigo_salida	0

@@ -1,0 +1,22 @@
+# inicio_epoch	1795641061.298
+# comando	python3 -I experiments/TC023/resumen.py evidence/TC023
+0.02	L1    predicho PASS      observado PASS      ✓
+0.02	L2    predicho PASS      observado PASS      ✓
+0.02	L3    predicho PASS      observado PASS      ✓
+0.02	L4    predicho PASS      observado PASS      ✓
+0.02	L5    predicho PASS      observado PASS      ✓
+0.02	L6    predicho PASS      observado PASS      ✓
+0.02	L7    predicho PASS      observado PASS      ✓
+0.02	MZ1   predicho KILLED    observado KILLED    ✓
+0.02	MZ2   predicho KILLED    observado KILLED    ✓
+0.02	F1    predicho PASS      observado PASS      ✓
+0.02	F2    predicho PASS      observado PASS      ✓
+0.02	F3    predicho PASS      observado PASS      ✓
+0.02	F4    predicho PASS      observado PASS      ✓
+0.02	MZ3   predicho KILLED    observado KILLED    ✓
+0.02	MZ4   predicho KILLED    observado KILLED    ✓
+0.02	MZ5   predicho SURVIVED  observado SURVIVED  ✓
+0.02	axiomas fuera de lo estándar: ninguno · 17 teoremas auditados · 17 guardas OK
+0.02	todo como se predijo: True
+# fin_s	0.03
+# codigo_salida	0
