@@ -192,7 +192,8 @@
    ],
    "pruebas": [
     "TC011-datos",
-    "TC011-lean"
+    "TC011-lean",
+    "G1"
    ]
   },
   {
@@ -292,6 +293,11 @@
    "titulo": "FLINT: los 687 000 ceros que faltaban del millón contra zeros6",
    "estado_manual": "con resultados",
    "veredicto": "Válida. FLINT contra zeros6 en los 687 000 ceros que faltaban; junto con TC003 cubre n = 1…10⁶ sin solaparse. 0 fallos; diferencia máxima 3,0194·10⁻⁹ (n = 969 646) con tolerancia 4·10⁻⁹ + radio; parte real ½ exacta en todas; N exacto en los 14 extremos; 4 de 4 controles."
+  },
+  "G1": {
+   "titulo": "Guardián de recibos: lo no versionado por diseño da aviso; scripts con su versión en git",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Cambio del chequeo 2 de verificar.py decidido por Cristian (opción A). 9 de 9 casos coinciden con lo registrado: C0 (con git) 6 de 6 OK; C1 (sin git) FALLA solo en los 4 recibos de TC009; M1, M2, M3, M5, M6 y M7 KILLED; M4 (script cambiado con su versión en git) SURVIVED en el chequeo 2 por diseño y KILLED en el total por Merkle. C2 árbol real intacto; C3 el lector de .gitignore coincide con git check-ignore en 324 rutas."
   }
  },
  "previas": {

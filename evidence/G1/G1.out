@@ -1,0 +1,10 @@
+C0: exit 0, chequeos {'sumas': 'OK', 'recibos': 'OK', 'merkle': 'OK', 'sigma': 'OK', 'robin': 'OK', 'lehmer': 'OK'}, coincide
+C1: exit 1, chequeos {'sumas': 'OK', 'recibos': 'FALLA', 'merkle': 'OK', 'sigma': 'OK', 'robin': 'OK', 'lehmer': 'OK'}, coincide
+M1: exit 1, chequeos {'sumas': 'OK', 'recibos': 'FALLA', 'merkle': 'FALLA', 'sigma': 'OK', 'robin': 'OK', 'lehmer': 'OK'}, coincide
+M2: exit 1, chequeos {'sumas': 'OK', 'recibos': 'FALLA', 'merkle': 'FALLA', 'sigma': 'OK', 'robin': 'OK', 'lehmer': 'OK'}, coincide
+M3: exit 1, chequeos {'sumas': 'OK', 'recibos': 'FALLA', 'merkle': 'FALLA', 'sigma': 'OK', 'robin': 'OK', 'lehmer': 'OK'}, coincide
+M4: exit 1, chequeos {'sumas': 'OK', 'recibos': 'OK', 'merkle': 'FALLA', 'sigma': 'OK', 'robin': 'OK', 'lehmer': 'OK'}, coincide
+M5: exit 1, chequeos {'sumas': 'OK', 'recibos': 'FALLA', 'merkle': 'FALLA', 'sigma': 'OK', 'robin': 'OK', 'lehmer': 'OK'}, coincide
+M6: exit 1, chequeos {'sumas': 'OK', 'recibos': 'FALLA', 'merkle': 'FALLA', 'sigma': 'OK', 'robin': 'OK', 'lehmer': 'OK'}, coincide
+M7: exit 1, chequeos {'sumas': 'OK', 'recibos': 'FALLA', 'merkle': 'FALLA', 'sigma': 'OK', 'robin': 'OK', 'lehmer': 'OK'}, coincide
+C2 árbol real intacto: True   C3 lector contra git: 324 rutas, 0 diferencias

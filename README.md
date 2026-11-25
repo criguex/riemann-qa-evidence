@@ -43,8 +43,9 @@ El 25-nov se ejecutó el [plan externo v1.0](plan-externo/v1.0/riemann_hypothesi
 | [TC010](experiments/TC010/RESULTADOS.md) | ¿Se cumple la cota de Bach para Miller–Rabin? | Sí en los impares compuestos menores que 2³²: el menor testigo nunca pasa de 11 |
 | [TC011-datos](experiments/TC011-datos/RESULTADOS.md) y [TC011-lean](experiments/TC011-lean/RESULTADOS.md) | ¿Se detecta un bit volteado o un axioma falso? | 10 de 10 cambios de datos; 6 de 7 trampas en Lean (se escapa un enunciado debilitado con el mismo nombre) |
 | [TC012](experiments/TC012/RESULTADOS.md) | ¿La huella sale igual en otros entornos? | Sí con Python 3.13, 3.12 y 3.9 y en 9 entornos; en GitHub, igual con 3.12 y 3.13 |
+| [G1](experiments/G1/RESULTADOS.md) | ¿El guardián de recibos sigue atrapando cambios con su regla nueva? | Sí: 9 de 9 casos como se predijo. Un script cambiado cuya versión está en git queda como aviso en el chequeo 2, pero el manifiesto de Merkle lo atrapa |
 | [Páginas para niños](site/index.html) | ¿Se puede explicar a un niño de primaria? | 8 páginas en español e inglés, con el paisaje zeta en 3D; 49 de 49 pruebas en Chromium |
 
-**Lo que hoy da rojo, a propósito:** `python verificar.py` marca FALLA en el chequeo de recibos (46 problemas). Son archivos que por diseño no se versionan (binarios de Rust, tablas y salidas grandes) y 4 recibos de TC009 cuyo script cambió después de correr. El guardián no se tocó: cambiar su regla es una decisión pendiente. Ver [FINDINGS.md](FINDINGS.md).
+**Guardián de recibos, cambio G1 (25-nov):** `python verificar.py` da OK en los 6 chequeos. Lo que por diseño no se versiona (binarios de Rust, tablas y salidas grandes) queda como aviso con su SHA-256. Los 4 recibos de TC009 cuyo script cambió después de correr se comprueban contra la versión que guarda git; sin git, como en un ZIP bajado de GitHub, esos 4 dan FALLA. Lo decidió Cristian, y el cambio se hizo con registro previo y trampas: [G1](experiments/G1/RESULTADOS.md). Ver también [FINDINGS.md](FINDINGS.md).
 
 Corrección: hasta el 25-nov este README decía «Nada se ha corrido todavía», aunque A, B, B2 y C tenían resultados desde el 28-oct.

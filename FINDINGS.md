@@ -11,7 +11,7 @@ Lo que salió mal, o distinto de lo previsto, al ejecutar el plan externo el 25-
 | # | Qué pasó | Dónde se ve | Qué se hizo |
 |---|---|---|---|
 | F1 | El orquestador les dijo a los agentes que mpmath era 1.4.1. Al instalar sympy 1.14.0, pip lo había bajado a 1.3.0 | `experiments/TC006/RESULTADOS.md`, donde el agente lo declaró | Se corrige aquí. Ninguna conclusión dependía de esa versión |
-| F2 | En TC009 se agregó la repetición `d2` al mismo script que ya habían usado las corridas a, b, c y d | Recibos `evidence/TC009/TC009-{a,b,c,d}.run.json`; chequeo 2 de `verificar.py` | El guardián lo detecta y queda en FALLA. La versión original está en el commit `9ae0321`. Lo correcto era un script nuevo |
+| F2 | En TC009 se agregó la repetición `d2` al mismo script que ya habían usado las corridas a, b, c y d | Recibos `evidence/TC009/TC009-{a,b,c,d}.run.json`; chequeo 2 de `verificar.py` | El guardián lo detectó y dio FALLA. Desde G1 da aviso, porque git tiene la versión que corrió cada recibo (commits `9ae0321`, `1f6a284`, `c6bd29c` y `b0489f1`); sin git sigue en FALLA. Lo correcto era un script nuevo |
 | F3 | El recibo de R0 dice `cambios_sin_commit: true` por la carpeta `lean/`, que se instalaba en paralelo | `evidence/R0/R0.run.json` | Declarado en `experiments/R0/RESULTADOS.md` |
 | F4 | La prueba de la página de guardianes exigía «12 pendientes», y su texto decía que las pruebas no tenían resultado. Las dos cosas quedaron viejas cuando llegaron los resultados | `site/pruebas/probar.mjs`, `site/guardianes.html` | Corregido. Lo esperado ahora sale de `marcador.json`, y la prueba cuenta también los casos hechos y bloqueados |
 | F5 | Dos agentes escribieron de memoria y lo corrigieron antes de commitear: un SHA-256 inventado (TC003D) y una constante de C₄ (TC003B) | `RESULTADOS.md` de TC003B y TC003D | Declarado por cada agente |
@@ -27,10 +27,16 @@ Lo que salió mal, o distinto de lo previsto, al ejecutar el plan externo el 25-
 - **TC006, C1:** la envolvente apretada falló primero en x = 10, no cerca de 10⁴ como se supuso. Bastaba con que fallara.
 - **TC007, M1:** H2 no falló, porque la constante no entra en el cociente.
 
-## Guardianes que esperan decisión
+## Decisiones de Cristian sobre los guardianes (25-nov)
 
-- **Chequeo 2 de `verificar.py`:** los archivos que por diseño no se versionan (binarios de Rust bajo `target/`, la tabla `zeros6.gz` de 14 MB, salidas grandes de FLINT) dan FALLA en vez de aviso. Hoy son 42 de los 46 problemas; los otros 4 son F2.
-- **CI:** `actions/setup-python` no tiene Python 3.9 para Ubuntu 26.04, que es `ubuntu-latest` desde noviembre de 2026. Propuesta: correr solo esa versión en `ubuntu-24.04`. El modo automático bloqueó al orquestador cuando quiso cambiar el CI, y la decisión quedó para Cristian.
+Respondió «A en las dos, dale» a las opciones que le propuso el orquestador.
+
+- **Chequeo 2 de `verificar.py`, opción A:**
+  - Lo que un `.gitignore` de los datos deja fuera de git da aviso, no FALLA. Antes eran 42 de los 46 problemas.
+  - Un script que cambió después de correr da aviso si git tiene, en el commit del recibo, la versión que corrió. Esos eran los otros 4 problemas (F2).
+  - El guardián se cambió después de ver su falla, así que el cambio se hizo con registro previo y trampas: [G1](experiments/G1/RESULTADOS.md), 9 de 9 casos como se predijo.
+  - El costo queda a la vista: un script cambiado cuya versión está en git ya no hace fallar el chequeo 2. Sí lo atrapa el chequeo 3 (Merkle).
+- **CI, opción A:** Python 3.9 corre en `ubuntu-24.04`, porque `ubuntu-latest` (Ubuntu 26.04) ya no lo trae; 3.12 y 3.13 siguen en `ubuntu-latest`. El checkout trae todo el historial (`fetch-depth: 0`) para la búsqueda en git de G1.
 
 ## Sin confirmar
 
