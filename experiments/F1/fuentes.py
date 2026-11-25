@@ -41,7 +41,7 @@ def sha256(datos):
 
 
 def bajar(url):
-    # curl y no urllib: OEIS y NIST responden 403 al cliente de Python (primera corrida, evidence/F1/primera-urllib/).
+    # curl y no urllib: OEIS y NIST responden 403 al cliente de Python (primera corrida: evidence/F1/F1.run.json; la buena es F1-b).
     r = subprocess.run(["curl", "-sSfL", "--max-time", "90", url], capture_output=True)
     if r.returncode != 0:
         raise RuntimeError(f"curl {r.returncode}: {r.stderr.decode(errors='replace').strip()}")
