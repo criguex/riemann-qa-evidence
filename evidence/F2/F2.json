@@ -1,0 +1,87 @@
+{
+ "B1": {
+  "archivo": "bach1990.pdf",
+  "bytes": 1971995,
+  "sha256": "a550983a9758ea38548a73ac33b4d45c9ffd7c900beda7a41cf706951b6fed30",
+  "pdftotext_exit": 0,
+  "caracteres_texto": 69622,
+  "estado": "POR_LEER",
+  "total_pasajes": 14,
+  "pasajes": [
+   {
+    "linea": 21,
+    "patron": "witness",
+    "texto": "            ial multiplicative subgroup of the integers modulo m omits a number that is\n            0(log m). This has been generalized by Lagañas. Montgomery, and Odlyzko\n            to give a similar bound for the least prime ideal that does not split completely\n            in an abelian extension of number fields. This paper gives a different proof of\n            this theorem, in which explicit constants are supplied. The bounds imply that\n            if the ERH holds, a composite number m has a witness for its compositeness\n            (in the sense of Miller or Solovay-Strassen) that is at most 2 log m .\n\n\n                                         1. Introduction\n   Many number-theoretic algorithms rely on the ability to quickly find a number"
+   },
+   {
+    "linea": 22,
+    "patron": "2\\s*\\(?log",
+    "texto": "            0(log m). This has been generalized by Lagañas. Montgomery, and Odlyzko\n            to give a similar bound for the least prime ideal that does not split completely\n            in an abelian extension of number fields. This paper gives a different proof of\n            this theorem, in which explicit constants are supplied. The bounds imply that\n            if the ERH holds, a composite number m has a witness for its compositeness\n            (in the sense of Miller or Solovay-Strassen) that is at most 2 log m .\n\n\n                                         1. Introduction\n   Many number-theoretic algorithms rely on the ability to quickly find a number\noutside a nontrivial subgroup of the multiplicative integers modulo m . In this"
+   },
+   {
+    "linea": 91,
+    "patron": "witness",
+    "texto": "over finite fields [2, 20, 38], methods for integer factoring [27, 39, 40], and an\n\"almost\" polynomial-time primality test [3, 11],\n    Lifting a term from the argot of computation theory, most of these algo-\nrithms are of \"Las Vegas\" type: any answer produced by them is correct, and\nthe correctness does not depend on the ERH. However, the polynomial-time\nprimality tests referred to above are different: they search for \"witnesses\" to a\nnumber's compositeness up to the bound given by Ankeny's theorem, and de-\nclare the number prime if none are found. To implement such algorithms, or\neven to compare them to other methods, explicit constants are essential.\n    Even assuming the ERH, it is an open question if the estimates given here\nare of the right order of magnitude. From the available numerical evidence,"
+   },
+   {
+    "linea": 99,
+    "patron": "witness",
+    "texto": "even to compare them to other methods, explicit constants are essential.\n    Even assuming the ERH, it is an open question if the estimates given here\nare of the right order of magnitude. From the available numerical evidence,\nthe least quadratic nonresidue modulo p appears to grow no more quickly than\na small constant times log p [26], The scant evidence on prime testing [35]\nsuggests a bound of perhaps 0(log n) for the least witness to the compositeness\nof n . Graham and Ringrose [ 18] have shown that the least quadratic nonresidue\n\n                     EXPLICIT BOUNDS FOR PRIMALITYTESTING                     357\n\n"
+   },
+   {
+    "linea": 106,
+    "patron": "2\\s*\\(?log",
+    "texto": "\n                     EXPLICIT BOUNDS FOR PRIMALITYTESTING                     357\n\n\nmodulo a prime p is infinitely often Q(logp log log log/?), and Montgomery\n[31] gave a bound of f2(log/?loglog/?) assuming the ERH. However, in our\npresent ignorance about the vertical distribution of the roots of zeta and L\nfunctions, choosing among these growth rates seems impossible, even with the\nERH.\n   The remainder of the paper is organized as follows. Motivation for the proof\nis given in §2, and then §3 is devoted to summarizing the definitions and results"
+   },
+   {
+    "linea": 428,
+    "patron": "Theorem 2",
+    "texto": "                               l.-ß±             ,-1,t\n                                           +^2(a-k)2xk'\n\nProof. Formally, this results from evaluating the integral in Lemma 4.3 by\nresidues, using the table at the end of §3. It can be justified similarly to the\nproof of Theorem 28 in [21], using estimates for L'/L given in (5.6), (6.2) and\n(6.3) of [22]. a\n\n   The equality in Lemma 4.4 implies that x cannot be too large, as its left-hand\nside is proportional to x, whereas its right-hand side is 0(y/x) if the ERH is\ntrue. To derive actual bounds on x , it is necessary to estimate the terms on the"
+   },
+   {
+    "linea": 858,
+    "patron": "Theorem 2",
+    "texto": "\nProof. The first assertion is due to Robin [36], under the assumption of the\nRiemann hypothesis. To prove the second, note that there is a number x,\nbetween 3 and 4, for which li(x)/x = 1/logx.         For x > x, li(x)/x is a\ndecreasing function of x . This easily implies the second assertion, o\nTheorem 2 (ERH). Let G be a nontrivial subgroup of Z/(m)* such that n e G\nfor all positive n < x. Then x < 2(log m) .\nProof. Without loss of generality, G is maximal. There is then a nonprincipal\ncharacter x with G c kernel(x), and it will suffice to assume that x(n) = I\nfor all n < x .\n   First assume m > 1000, and take a = 1/2 in Lemma 6.1. By Lemma 6.3,"
+   },
+   {
+    "linea": 859,
+    "patron": "2\\s*\\(?log",
+    "texto": "Proof. The first assertion is due to Robin [36], under the assumption of the\nRiemann hypothesis. To prove the second, note that there is a number x,\nbetween 3 and 4, for which li(x)/x = 1/logx.         For x > x, li(x)/x is a\ndecreasing function of x . This easily implies the second assertion, o\nTheorem 2 (ERH). Let G be a nontrivial subgroup of Z/(m)* such that n e G\nfor all positive n < x. Then x < 2(log m) .\nProof. Without loss of generality, G is maximal. There is then a nonprincipal\ncharacter x with G c kernel(x), and it will suffice to assume that x(n) = I\nfor all n < x .\n   First assume m > 1000, and take a = 1/2 in Lemma 6.1. By Lemma 6.3,\n0 < log m + t(x) < log m (appropriate values for y/ and Ç'/Ç can be found in"
+   },
+   {
+    "linea": 873,
+    "patron": "2\\s*\\(?log",
+    "texto": "                                 log m                      log 1000\nBut the right side is less than \\/2\\og m , which proves the bound.\n   Now let m < 1000. If m < 3 , there are no nontrivial subgroups of Z/(m)*,\nso there is nothing to prove. If m > 3 is a prime, m has a primitive root less\nthan 1.7(log m) [48]. Finally, if m is composite, it must have a divisor that\nis at most y/m, and yfm < 2(log m)~ for 6 < m < 1000, by a convexity\nargument.    D\n\nTheorem 3 (ERH). Let G be a nontrivial subgroup of Z/(m)* such that n e G\nfor all positive n < x relatively prime to m . Then x < 3(log m) .\nProof. We will show this holds for m > m0 = 10 ; the other values of m can"
+   },
+   {
+    "linea": 896,
+    "patron": "witness",
+    "texto": "and compute 4>(m), then express Z/(m)* as a direct product of its p-Sylow\nsubgroups for all p\\4>(m). For each such p , use the characters of order p to\nfind a generating set for the subgroup; then take the union of these generating\nsets.\n   Two consequences of Theorems 2 and 3 are notable. First, if the ERH is\ntrue, then a composite number m has a witness for its compositeness          (in the\n\n                          EXPLICITBOUNDSFOR PRIMALITYTESTING                               373\n\n\nsense of [30 or 43]) that is at most 2 log m . Second, if the ERH is true, then"
+   },
+   {
+    "linea": 901,
+    "patron": "2\\s*\\(?log",
+    "texto": "true, then a composite number m has a witness for its compositeness          (in the\n\n                          EXPLICITBOUNDSFOR PRIMALITYTESTING                               373\n\n\nsense of [30 or 43]) that is at most 2 log m . Second, if the ERH is true, then\n                                                   2\n   (m) is generated by the numbers less than 3 log m that are relatively prime\nto m .\n   The process used to prove Theorems 2 and 3 can be automated.             We\nwill illustrate using Lemma 6.1, which implies bounds of the form x <"
+   },
+   {
+    "linea": 957,
+    "patron": "Theorem 2",
+    "texto": "\n374                                          ERIC BACH\n\n\n   These computations, and the computations used to verify Theorem 3 for\nsmall m, showed that in Theorem 2, one can replace \"2\" by 2/ log 3 =\n1.657071... , which is the best possible constant. Possibly this is also true\nof Theorem 3, but no attempt has been made to verify such a claim.\n\n                    7. Explicit       bounds for the algebraic        case\n  The purpose of this section is to provide explicit versions of Theorem 1 for"
+   },
+   {
+    "linea": 1079,
+    "patron": "2\\s*\\(?log",
+    "texto": "which estimate prime ideals p with a particular value of x(p) ■ Here, Theorem\n4 only estimates p for which x(p) is nontrivial in some sense. However, the\ntwo bounds are similar when x has degree 2; in the present notation, Oesterlé\ngives 70 log (A A/f) as a bound for a p of least norm with x(p) 7^0, 1 , whereas\n                                          2    2\nTheorem 4 gives a bound of 12 log (A A/f).\n   Theorem 4 implies also that the class group of a field of discriminant A\nis generated by the prime ideals of norm at most 12 log A. In the quadratic\ncase, this may be improved by working directly with Lemma 7.2 (take n = 2,\na = 0.7, and use Minkowski's bound [25, p. 119] for small values of A), to\nshow that the prime ideals of norm less than 6 log\" A generate the class group."
+   },
+   {
+    "linea": 1081,
+    "patron": "2\\s*\\(?log",
+    "texto": "two bounds are similar when x has degree 2; in the present notation, Oesterlé\ngives 70 log (A A/f) as a bound for a p of least norm with x(p) 7^0, 1 , whereas\n                                          2    2\nTheorem 4 gives a bound of 12 log (A A/f).\n   Theorem 4 implies also that the class group of a field of discriminant A\nis generated by the prime ideals of norm at most 12 log A. In the quadratic\ncase, this may be improved by working directly with Lemma 7.2 (take n = 2,\na = 0.7, and use Minkowski's bound [25, p. 119] for small values of A), to\nshow that the prime ideals of norm less than 6 log\" A generate the class group.\n   As explained in the previous section, one can find a good value of a, compute\nthe least x0 for which a bound holds, and use this to get explicit estimates of"
+   }
+  ]
+ },
+ "S1": {
+  "archivo": "schoenfeld1976.pdf",
+  "estado": "SIN_ARCHIVO"
+ }
+}
