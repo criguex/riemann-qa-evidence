@@ -1,0 +1,57 @@
+{
+ "id": "TC003B-M3",
+ "prereg": {
+  "ruta": "prereg/TC003B-motor-riemann-siegel.md",
+  "commit": "22853f8981015dc3073b7f7aaebf4e4076f8324e"
+ },
+ "repo": {
+  "commit": "d4b75521af78730862ceee3e869f78094b1d5973",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC003B/correr.py",
+  "--modo",
+  "real",
+  "--mutante",
+  "theta-signo",
+  "--motor",
+  "experiments/TC003B/target/release/tc003b-motor",
+  "--oraculo",
+  "evidence/TC003B/oraculo.json",
+  "--tabla",
+  "evidence/A/zeros1.gz",
+  "--flint-b2",
+  "evidence/B2/flint_ceros.txt",
+  "--json",
+  "evidence/TC003B/M3.json",
+  "--ceros",
+  "evidence/TC003B/M3.ceros.gz"
+ ],
+ "entradas": {
+  "experiments/TC003B/correr.py": "024f78963ca717c674942d29ce9354dc4aae49e1009cdeb00b4bcff2601073d4",
+  "experiments/TC003B/target/release/tc003b-motor": "9e4714bf858e3e3de081d7d61aff3726746a68a19bbe212491041357198d5916",
+  "evidence/TC003B/oraculo.json": "77fd3d430e6ab73aa9f8047ee1a9ad29a467b3c4b4b258ece95cbbcf2a5d519d",
+  "evidence/A/zeros1.gz": "0d17d50f8b2a8bd128219ea03c8bce55d7d947ec8f27d7f56f30973c2e91bad0",
+  "evidence/B2/flint_ceros.txt": "5562bb2aa73505afd4fac8613ff4c9b50d9827bac04734ae3a44c6b16a5a7a21"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:32:57+00:00",
+ "duracion_s": 21.1,
+ "fin_utc": "2026-11-25T07:33:18+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003B-M3.out": "2c96a24077dd225264129075c79a4b0198374f2de1494b02544700775f155af1",
+  "TC003B-M3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC003B/M3.json": "b4b2f3f78f99ac92266ad1e565a74cdbedaf8d5c78ffd1ecaf94601e8eafc564",
+  "evidence/TC003B/M3.ceros.gz": "fe25e5636c9e76f98190a9f14dcbd019a19399354a801c96996dfeef485e1fce"
+ },
+ "resultados_faltantes": []
+}
