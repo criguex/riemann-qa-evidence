@@ -1,0 +1,85 @@
+{
+ "C_c1": {
+  "claves": 158,
+  "pasan_g1": 158,
+  "min_log2_dif": 1011.8423468726222
+ },
+ "C_c2": {
+  "fermat_10007_10009": [
+   10007,
+   10009,
+   1
+  ],
+  "fermat_1009_99991_presupuesto10": null
+ },
+ "C_c3": {
+  "pollard_2311_1019_B11": 2311,
+  "pollard_1019_1031_B11": 1
+ },
+ "C_c4": {
+  "fermat_recuperadas": 0,
+  "pollard_factorizadas": 0,
+  "claves": 20,
+  "seg_fermat": 5.746488094329834,
+  "seg_pollard": 45.317744970321655
+ }
+}
+{
+ "M4": {
+  "rechazadas_por_g1": 20,
+  "fermat_recupera": 20,
+  "max_iter": 1
+ },
+ "M4_frontera": [
+  {
+   "k": 500,
+   "log2_dif": 500.0,
+   "pasa_g1": false,
+   "recupera": true,
+   "iter": 1,
+   "seg": 0.0,
+   "iter_esperadas_log2": -26.3
+  },
+  {
+   "k": 520,
+   "log2_dif": 520.0,
+   "pasa_g1": false,
+   "recupera": true,
+   "iter": 9664,
+   "seg": 0.0,
+   "iter_esperadas_log2": 13.2
+  },
+  {
+   "k": 530,
+   "log2_dif": 530.0,
+   "pasa_g1": false,
+   "recupera": false,
+   "iter": null,
+   "seg": 0.29,
+   "iter_esperadas_log2": 34.0
+  },
+  {
+   "k": 540,
+   "log2_dif": 540.0,
+   "pasa_g1": false,
+   "recupera": false,
+   "iter": null,
+   "seg": 0.31,
+   "iter_esperadas_log2": 53.5
+  },
+  {
+   "k": 560,
+   "log2_dif": 560.0,
+   "pasa_g1": false,
+   "recupera": false,
+   "iter": null,
+   "seg": 0.28,
+   "iter_esperadas_log2": 93.9
+  }
+ ],
+ "M5": {
+  "pasan_g1": 5,
+  "pollard_factoriza": 5,
+  "intentos_total": 2041
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "n_primos_pool": 317,
+ "B": 1048576,
+ "presupuesto_fermat": 1048576,
+ "C_c2": {
+  "fermat_10007_10009": [
+   10007,
+   10009,
+   1
+  ],
+  "fermat_1009_99991_presupuesto10": null
+ },
+ "C_c3": {
+  "pollard_2311_1019_B11": 2311,
+  "pollard_1019_1031_B11": 1
+ },
+ "C_c1": {
+  "claves": 158,
+  "pasan_g1": 158,
+  "min_log2_dif": 1011.8423468726222
+ },
+ "C_c4": {
+  "fermat_recuperadas": 0,
+  "pollard_factorizadas": 0,
+  "claves": 20,
+  "seg_fermat": 5.746488094329834,
+  "seg_pollard": 45.317744970321655
+ },
+ "M4": {
+  "claves": [
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   },
+   {
+    "bits_p": 1024,
+    "bits_q": 1024,
+    "log2_dif": 64.0,
+    "pasa_g1": false,
+    "iter": 1,
+    "recupera": true
+   }
+  ],
+  "rechazadas_por_g1": 20,
+  "fermat_recupera": 20,
+  "max_iter": 1
+ },
+ "M4_frontera": [
+  {
+   "k": 500,
+   "log2_dif": 500.0,
+   "pasa_g1": false,
+   "recupera": true,
+   "iter": 1,
+   "seg": 0.0,
+   "iter_esperadas_log2": -26.3
+  },
+  {
+   "k": 520,
+   "log2_dif": 520.0,
+   "pasa_g1": false,
+   "recupera": true,
+   "iter": 9664,
+   "seg": 0.0,
+   "iter_esperadas_log2": 13.2
+  },
+  {
+   "k": 530,
+   "log2_dif": 530.0,
+   "pasa_g1": false,
+   "recupera": false,
+   "iter": null,
+   "seg": 0.29,
+   "iter_esperadas_log2": 34.0
+  },
+  {
+   "k": 540,
+   "log2_dif": 540.0,
+   "pasa_g1": false,
+   "recupera": false,
+   "iter": null,
+   "seg": 0.31,
+   "iter_esperadas_log2": 53.5
+  },
+  {
+   "k": 560,
+   "log2_dif": 560.0,
+   "pasa_g1": false,
+   "recupera": false,
+   "iter": null,
+   "seg": 0.28,
+   "iter_esperadas_log2": 93.9
+  }
+ ],
+ "M5": {
+  "claves": [
+   {
+    "bits_p": 1002,
+    "bits_q": 1024,
+    "primos_en_p_menos_1": 55,
+    "pasa_g1": true,
+    "pollard_g_es_p": true,
+    "pollard_g_es_N": false,
+    "seg": 2.25
+   },
+   {
+    "bits_p": 1006,
+    "bits_q": 1024,
+    "primos_en_p_menos_1": 54,
+    "pasa_g1": true,
+    "pollard_g_es_p": true,
+    "pollard_g_es_N": false,
+    "seg": 2.22
+   },
+   {
+    "bits_p": 1010,
+    "bits_q": 1024,
+    "primos_en_p_menos_1": 55,
+    "pasa_g1": true,
+    "pollard_g_es_p": true,
+    "pollard_g_es_N": false,
+    "seg": 2.3
+   },
+   {
+    "bits_p": 1010,
+    "bits_q": 1024,
+    "primos_en_p_menos_1": 54,
+    "pasa_g1": true,
+    "pollard_g_es_p": true,
+    "pollard_g_es_N": false,
+    "seg": 2.35
+   },
+   {
+    "bits_p": 1015,
+    "bits_q": 1024,
+    "primos_en_p_menos_1": 55,
+    "pasa_g1": true,
+    "pollard_g_es_p": true,
+    "pollard_g_es_N": false,
+    "seg": 2.36
+   }
+  ],
+  "pasan_g1": 5,
+  "pollard_factoriza": 5,
+  "intentos_total": 2041
+ },
+ "duracion_s": 64.5
+}
