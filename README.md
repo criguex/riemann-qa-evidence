@@ -18,6 +18,16 @@ Hay una regla sobre unos números especiales que nadie ha podido demostrar en 16
 
 El plan detallado está en [PLAN.md](PLAN.md).
 
-## Estado
+## Estado (25-nov-2026)
 
-Fase 0: inventario de lo que existe. Nada se ha corrido todavía.
+| Prueba | Qué responde | Resultado |
+|---|---|---|
+| Fase 0 | ¿Qué existe y qué es auditable de verdad? | Hecha: [docs/INVENTARIO.md](docs/INVENTARIO.md) |
+| [A](experiments/A/RESULTADOS.md) | ¿Coinciden los 100 000 ceros de Odlyzko con FLINT? | Sí, a ≤ 3·10⁻⁹; los 3 controles fallaron como debían |
+| [B](experiments/B/RESULTADOS.md) | ¿Cuánto error tiene la tabla? (coma flotante) | **Inválida**: falló su control, por un error de diseño nuestro |
+| [B2](experiments/B2/RESULTADOS.md) | Lo mismo, con decimales exactos | Válida: sin sesgo; en el 23 % de los ceros el error supera al redondeo |
+| [C](experiments/C/RESULTADOS.md) | ¿Los guardianes detectan errores sembrados en un contador de ceros? | 4 de 5 mutantes muertos; el sobreviviente es equivalente, como se predijo |
+| [R0](experiments/R0/RESULTADOS.md) | ¿Son correctas las cifras del plan externo v1.0? | 3 de 4 están mal o mal planteadas; el plan tiene 17 defectos ([revisión](plan-externo/v1.0/REVISION.md)) |
+| Fase 1 | Puente del enunciado en Lean | Lean 4.36.0 + Mathlib v4.36.0 listos ([instalación](evidence/lean-setup-2026-11-25/README.md)); las pruebas falta registrarlas |
+
+Corrección: hasta el 25-nov este README decía «Nada se ha corrido todavía», aunque A, B, B2 y C tenían resultados desde el 28-oct.
