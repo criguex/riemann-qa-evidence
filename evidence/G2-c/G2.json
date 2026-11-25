@@ -1,0 +1,211 @@
+{
+ "commit": "ba046543231ca608b68fd4f9a6d9c830c9bbd063",
+ "python": "3.15.2",
+ "casos": {
+  "C0": {
+   "trampa": "control: el commit tal cual",
+   "prediccion": {
+    "exit": 0,
+    "sumas": "OK",
+    "recibos": "OK",
+    "merkle": "OK",
+    "avisos_ajena": 16,
+    "avisos_repetida": 1
+   },
+   "observado": {
+    "exit": 0,
+    "sumas": "OK",
+    "recibos": "OK",
+    "merkle": "OK",
+    "otros": {
+     "4": "OK",
+     "5": "OK",
+     "6": "OK"
+    },
+    "sumas_detalle": "7 listas,32 archivos",
+    "recibos_detalle": "",
+    "avisos_ajena": 16,
+    "avisos_repetida": 1
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  "T1": {
+   "trampa": "un bit en entradas-alpoge/lakefile.toml",
+   "prediccion": {
+    "exit": 1,
+    "sumas": "FALLA",
+    "recibos": "OK",
+    "merkle": "FALLA",
+    "contiene": [
+     "lean/lakefile.toml"
+    ]
+   },
+   "observado": {
+    "exit": 1,
+    "sumas": "FALLA",
+    "recibos": "OK",
+    "merkle": "FALLA",
+    "otros": {
+     "4": "OK",
+     "5": "OK",
+     "6": "OK"
+    },
+    "sumas_detalle": "7 listas,32 archivos, 1 con problemas:\ndistinto: lean/lakefile.toml (listado en experiments/TC018/entradas-alpoge/tamnd-54f24d40-files.sha256)",
+    "recibos_detalle": "",
+    "avisos_ajena": 16,
+    "avisos_repetida": 1
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  "T2": {
+   "trampa": "quitar parts.sha256 del registro de listas ajenas",
+   "prediccion": {
+    "exit": 1,
+    "sumas": "FALLA",
+    "recibos": "OK",
+    "merkle": "FALLA",
+    "falta_partes": 14
+   },
+   "observado": {
+    "exit": 1,
+    "sumas": "FALLA",
+    "recibos": "OK",
+    "merkle": "FALLA",
+    "otros": {
+     "4": "OK",
+     "5": "OK",
+     "6": "OK"
+    },
+    "sumas_detalle": "7 listas,32 archivos, 14 con problemas:\nfalta: lean.tar.gz.part01 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part02 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part03 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part04 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part05 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part06 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part07 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part08 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part09 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part10 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part11 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part12 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part13 (listado en experiments/TC013/tamnd/parts.sha256)\nfalta: lean.tar.gz.part14 (listado en experiments/TC013/tamnd/parts.sha256)",
+    "recibos_detalle": "",
+    "avisos_ajena": 2,
+    "avisos_repetida": 1
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  "T3": {
+   "trampa": "quitar TC018 del registro de corridas repetidas",
+   "prediccion": {
+    "exit": 1,
+    "sumas": "OK",
+    "recibos": "FALLA",
+    "merkle": "FALLA",
+    "contiene": [
+     "resultados_faltantes"
+    ]
+   },
+   "observado": {
+    "exit": 1,
+    "sumas": "OK",
+    "recibos": "FALLA",
+    "merkle": "FALLA",
+    "otros": {
+     "4": "OK",
+     "5": "OK",
+     "6": "OK"
+    },
+    "sumas_detalle": "7 listas,32 archivos",
+    "recibos_detalle": "103 recibos,14 con cambios_sin_commit; con aviso: 42 no versionados por diseño, 5 versiones encontradas en git; 1 problemas:\nevidence/TC018/TC018.run.json: resultados_faltantes = ['evidence/TC018/TC018.json']",
+    "avisos_ajena": 16,
+    "avisos_repetida": 0
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  "T4": {
+   "trampa": "borrar el recibo de TC018-b",
+   "prediccion": {
+    "exit": 1,
+    "sumas": "OK",
+    "recibos": "FALLA",
+    "merkle": "FALLA",
+    "contiene": [
+     "su repetición declarada"
+    ]
+   },
+   "observado": {
+    "exit": 1,
+    "sumas": "OK",
+    "recibos": "FALLA",
+    "merkle": "FALLA",
+    "otros": {
+     "4": "OK",
+     "5": "OK",
+     "6": "OK"
+    },
+    "sumas_detalle": "7 listas,32 archivos",
+    "recibos_detalle": "102 recibos,14 con cambios_sin_commit; con aviso: 42 no versionados por diseño, 5 versiones encontradas en git; 1 problemas:\nevidence/TC018/TC018.run.json: resultados_faltantes = ['evidence/TC018/TC018.json']: su repetición declarada evidence/TC018-b/TC018-b.run.json no existe, no es JSON o no terminó bien",
+    "avisos_ajena": 16,
+    "avisos_repetida": 0
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  "T5": {
+   "trampa": "un byte agregado a la salida (vacía) de la corrida fallida de TC018",
+   "prediccion": {
+    "exit": 1,
+    "sumas": "OK",
+    "recibos": "FALLA",
+    "merkle": "FALLA",
+    "contiene": [
+     "TC018.out"
+    ]
+   },
+   "observado": {
+    "exit": 1,
+    "sumas": "OK",
+    "recibos": "FALLA",
+    "merkle": "FALLA",
+    "otros": {
+     "4": "OK",
+     "5": "OK",
+     "6": "OK"
+    },
+    "sumas_detalle": "7 listas,32 archivos",
+    "recibos_detalle": "103 recibos,14 con cambios_sin_commit; con aviso: 42 no versionados por diseño, 5 versiones encontradas en git; 1 problemas:\nevidence/TC018/TC018.run.json: distinto TC018.out",
+    "avisos_ajena": 16,
+    "avisos_repetida": 1
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  "T6": {
+   "trampa": "lista nueva sin registrar con un archivo ausente",
+   "prediccion": {
+    "exit": 1,
+    "sumas": "FALLA",
+    "recibos": "OK",
+    "merkle": "FALLA",
+    "contiene": [
+     "no-existe.bin"
+    ]
+   },
+   "observado": {
+    "exit": 1,
+    "sumas": "FALLA",
+    "recibos": "OK",
+    "merkle": "FALLA",
+    "otros": {
+     "4": "OK",
+     "5": "OK",
+     "6": "OK"
+    },
+    "sumas_detalle": "8 listas,33 archivos, 1 con problemas:\nfalta: no-existe.bin (listado en experiments/G2/trampa.sha256)",
+    "recibos_detalle": "",
+    "avisos_ajena": 16,
+    "avisos_repetida": 1
+   },
+   "coincide": true,
+   "diferencias": []
+  }
+ },
+ "C2_raiz_real": {
+  "antes": "c99d87e9b5ecc474e48fb6dbaac1fd01fd7e72b0fc1eaf925d7c5c115b06e7a7",
+  "despues": "c99d87e9b5ecc474e48fb6dbaac1fd01fd7e72b0fc1eaf925d7c5c115b06e7a7",
+  "igual": true
+ }
+}

@@ -1,3 +1,6 @@
 lean/.lake
 __pycache__/
 *.pyc
+
+# Copias de fuentes externas (PDF y archivos de OEIS, NIST, arXiv y AMS). No se versionan por derechos de autor y quedan fuera de los datos de Merkle.
+/fuentes-externas/

@@ -193,7 +193,8 @@
    "pruebas": [
     "TC011-datos",
     "TC011-lean",
-    "G1"
+    "G1",
+    "G2"
    ]
   },
   {
@@ -242,7 +243,7 @@
   "TC006": {
    "titulo": "π(x) y la cota de Schoenfeld",
    "estado_manual": "con resultados",
-   "veredicto": "Válida. 6 de 6 hipótesis PASS: criba (hasta 10¹¹) y Lucy (hasta 10¹²) coinciden en 89 puntos; la cota de Schoenfeld se cumple en 69 puntos ≥ 2657 y en todo entero de 2657 a 10⁶; 4 de 4 controles; 4 de 4 mutantes muertos. La tabla de π(10^k) es de memoria del asistente: sin confirmar."
+   "veredicto": "Válida. 6 de 6 hipótesis PASS: criba (hasta 10¹¹) y Lucy (hasta 10¹²) coinciden en 89 puntos; la cota de Schoenfeld se cumple en 69 puntos ≥ 2657 y en todo entero de 2657 a 10⁶; 4 de 4 controles; 4 de 4 mutantes muertos. La tabla de π(10^k) es de memoria del asistente: sin confirmar. Después: la tabla de π(10^k) y el rango 2657 ≤ x ≤ 1,101·10²⁶ quedaron confirmados en la fuente en F1, y el corolario 1 de Schoenfeld en F2."
   },
   "TC007": {
    "titulo": "Robin y σ(5040)",
@@ -257,12 +258,12 @@
   "TC009": {
    "titulo": "Densidad de primos y monitor",
    "estado_manual": "con resultados",
-   "veredicto": "Válida, con una parte repetida. (a) Densidad real: 1024 bits, 317 primos contra 281,9 esperados (z = +2,09); 2048 bits, 74 contra 70,5 (z = +0,42): dentro de 3σ. (b) M1 y M3 KILLED; con candidatos cribados, el monitor ingenuo da falsa alarma (z = +38,5) y el ajustado no. (c) M4 (p y q cercanos) KILLED; Fermat los recupera en 1 iteración. M5 (p−1 liso) SURVIVED: punto ciego del guardián, por diseño. (d) MODELO: el control C-d2 falló en TC009-d y M6 quedó inválido; se repitió como TC009-d2 con la rejilla desde 10⁴, declarada: el control responde y M6b (β = 0,75) KILLED. Fuentes (FIPS 186-5, Schoenfeld) sin confirmar."
+   "veredicto": "Válida, con una parte repetida. (a) Densidad real: 1024 bits, 317 primos contra 281,9 esperados (z = +2,09); 2048 bits, 74 contra 70,5 (z = +0,42): dentro de 3σ. (b) M1 y M3 KILLED; con candidatos cribados, el monitor ingenuo da falsa alarma (z = +38,5) y el ajustado no. (c) M4 (p y q cercanos) KILLED; Fermat los recupera en 1 iteración. M5 (p−1 liso) SURVIVED: punto ciego del guardián, por diseño. (d) MODELO: el control C-d2 falló en TC009-d y M6 quedó inválido; se repitió como TC009-d2 con la rejilla desde 10⁴, declarada: el control responde y M6b (β = 0,75) KILLED. Fuentes (FIPS 186-5, Schoenfeld) sin confirmar. Después: FIPS 186-5 A.1.3 quedó confirmada en la fuente en F1 y Schoenfeld 1976 (Teorema 10) en F2; Pollard 1974 y Cramér siguen sin confirmar."
   },
   "TC010": {
    "titulo": "Testigos de Miller-Rabin",
    "estado_manual": "con resultados",
-   "veredicto": "Válida. Cota de Bach comprobada en los 1 944 203 427 impares compuestos menores que 2³²: 0 violaciones; menor testigo máximo 11, en 3 215 031 751. Python y Rust coinciden hasta 10⁷. 5 pseudoprimos fuertes verificados por cálculo (OEIS sin confirmar). 6 de 6 mutantes fatales KILLED; 3 SURVIVED, clasificados como punto ciego del conjunto de prueba."
+   "veredicto": "Válida. Cota de Bach comprobada en los 1 944 203 427 impares compuestos menores que 2³²: 0 violaciones; menor testigo máximo 11, en 3 215 031 751. Python y Rust coinciden hasta 10⁷. 5 pseudoprimos fuertes verificados por cálculo (OEIS sin confirmar). 6 de 6 mutantes fatales KILLED; 3 SURVIVED, clasificados como punto ciego del conjunto de prueba. Después: π(2³²) y A014233 quedaron confirmados en la fuente en F1, y Bach 1990 en F2."
   },
   "TC011-lean": {
    "titulo": "Mutantes de Lean (axioma falso, sorry, .olean)",
@@ -282,7 +283,7 @@
   "R0": {
    "titulo": "Revisión de las cifras del plan externo",
    "estado_manual": "con resultados",
-   "veredicto": "Válida. 3 de 4 cifras del plan están mal o mal planteadas; 17 defectos (plan-externo/v1.0/REVISION.md)."
+   "veredicto": "Válida. 3 de 4 cifras del plan están mal o mal planteadas. La revisión halló 17 defectos; con DEF-18, hallado después al ejecutar TC002, son 18 (plan-externo/v1.0/REVISION.md; FINDINGS.md, «Del plan externo»; CLAIMS.md)."
   },
   "TC003D": {
    "titulo": "Motor propio de Riemann–Siegel hasta el cero 10⁶ contra zeros6",
@@ -298,6 +299,11 @@
    "titulo": "Guardián de recibos: lo no versionado por diseño da aviso; scripts con su versión en git",
    "estado_manual": "con resultados",
    "veredicto": "Válida. Cambio del chequeo 2 de verificar.py decidido por Cristian (opción A). 9 de 9 casos coinciden con lo registrado: C0 (con git) 6 de 6 OK; C1 (sin git) FALLA solo en los 4 recibos de TC009; M1, M2, M3, M5, M6 y M7 KILLED; M4 (script cambiado con su versión en git) SURVIVED en el chequeo 2 por diseño y KILLED en el total por Merkle. C2 árbol real intacto; C3 el lector de .gitignore coincide con git check-ignore en 324 rutas."
+  },
+  "G2": {
+   "titulo": "Guardián: listas de hashes ajenas (chequeo 1) y corridas fallidas con repetición declarada (chequeo 2)",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida en G2-c (G2 se cayó en T5 y G2-b dio C2 falso; las dos quedan registradas como repetidas). Cambio aprobado por Cristian. 7 de 7 casos coinciden: C0 6 de 6 OK con 16 avisos de listas ajenas y 1 de corrida repetida; T1 a T6 hacen fallar los chequeos predichos; C2 árbol real intacto. Con esto verificar.py da 6 de 6."
   }
  },
  "previas": {
@@ -321,5 +327,75 @@
    "relacion": "parecido a TC-005",
    "veredicto": "4 de 5 mutantes muertos; el sobreviviente es equivalente, como se predijo (README)."
   }
- }
+ },
+ "aparte": [
+  {
+   "titulo": "Prueba de Alpöge (fuera del plan externo)",
+   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC022 dependen del build completo (B1) y todavía no tienen registro previo.",
+   "pruebas": {
+    "B0": {
+     "titulo": "Piloto del build en war (y su análisis posterior)",
+     "evidencia_extra": [
+      "B0/posterior"
+     ],
+     "estado_manual": "con resultados",
+     "veredicto": "H1, H2 y H3 PASS: caché de Mathlib bajada, `Statements` compila y 30 min de `lake build` con 0 líneas `error:`. 2 014 módulos, 62 a 68 `.olean`/min, RAM máxima 10,2 GB de 30; estimación de 42 a 47 h para los 175 187 módulos. El límite es el disco. B0-posterior (no estaba en el registro previo, con recibo propio): los `setup.json` pesan 12,1 de 13,9 GB y `lake` no los necesita después de compilar; sin ellos el build completo se estima en ~160 GB."
+    },
+    "B1": {
+     "titulo": "Build completo de la prueba de Alpöge en war",
+     "estado_manual": "en curso (sin evidencia ni RESULTADOS.md en el repo)",
+     "veredicto": "en curso"
+    },
+    "TC013": {
+     "titulo": "Integridad del espejo y sus guardianes",
+     "estado_manual": "con resultados",
+     "veredicto": "21 de 21 predicciones. Línea base PASS: el árbol de alpo.ge coincide archivo por archivo con el manifiesto de tamnd. Nuestro guardián mató los 6 mutantes, sin falsa alarma en M7. `verify-source.sh` de tamnd dejó pasar M1 (`1 / 3` en `Statements.lean`, con «ok: lean/ is the same as the release») y M6 (CRLF); el CI de tamnd, M2 y M3."
+    },
+    "TC014": {
+     "titulo": "Cifras publicadas y cierre de imports",
+     "estado_manual": "con resultados",
+     "veredicto": "H1, H2, H3 y H5 PASS: 175 187 `.lean`, 17 374 215 líneas, 1 061 425 declaraciones (conteo textual), 0 imports sin resolver, `CutCptCopy` en el cierre. H4 FAIL, predicción fallida: no hay módulos muertos, los 175 187 están en el cierre de `Main`. 3 de 3 controles responden."
+    },
+    "TC015": {
+     "titulo": "Escáneres de atajos (sorry, axiom, skipKernelTC…)",
+     "estado_manual": "con resultados",
+     "veredicto": "22 de 22 predicciones, sin inválidas (corrida completa en war; la de la Mac se interrumpió, FINDINGS F8). De 10 mutantes, `scan.sh` de tamnd mata 6 y el nuestro 7; los dos dejan pasar M4, M5 y M8, y `scan.sh` además M7. C1 (comentario con «sorry») da falsa alarma en los dos."
+    },
+    "TC016": {
+     "titulo": "Vigencia del kernel v4.33.1",
+     "estado_manual": "con resultados",
+     "veredicto": "H1 y H2 PASS: el árbol de `src/kernel` de v4.33.1 es `636837af…`, igual al de v4.34.0 y v4.34.1; el control C1 responde. H3 (exploratoria): 3 commits tocan el kernel hasta v4.36.0; por su título, ninguno es un parche de solidez (sin confirmar en el diff)."
+    },
+    "TC018": {
+     "titulo": "Mutantes del enunciado (y la repetición TC018-b)",
+     "evidencia_extra": [
+      "TC018-b"
+     ],
+     "estado_manual": "con resultados (cuenta TC018-b)",
+     "veredicto": "La corrida TC018 terminó con código 1: el resumen se cayó por un error del script (FINDINGS F10) y se repitió como TC018-b con un script nuevo. TC018-b: 14 de 14 filas como se predijo. M2 y M4 KILLED; M1 y M5 KILLED condicionales (signo de Z certificado por FLINT); M3 EQUIVALENT matemáticamente e INDECIDIDO en Lean (probado para N = 1, números para N ≤ 30); K-EQ EQUIVALENT. Solo axiomas estándar."
+    },
+    "TC023": {
+     "titulo": "¿El `riemannZeta` de Mathlib es la zeta de verdad?",
+     "estado_manual": "con resultados",
+     "veredicto": "16 de 16 filas como se predijo. L1 a L7 PASS en Lean con solo axiomas estándar (L5: única función derivable en ℂ ∖ {1} igual a la serie en Re s > 1); F1 a F4 PASS con FLINT; MZ1 a MZ4 KILLED y MZ5 SURVIVED, como se predijo (el comparador no ve 10⁻¹⁰). Recibo con `cambios_sin_commit: true` por la evidencia de TC018 (FINDINGS F11)."
+    }
+   }
+  },
+  {
+   "titulo": "Fuentes (fuera del plan externo)",
+   "nota": "Confirman en la fuente lo que otras pruebas citaron de memoria. No vienen del plan externo y no tienen requisito, historia ni caso del plan.",
+   "pruebas": {
+    "F1": {
+     "titulo": "Fuentes de las pruebas de primos (OEIS, FIPS 186-5, arXiv 2109.02249)",
+     "estado_manual": "con resultados (cuenta F1-b)",
+     "veredicto": "F1-b: 7 de 7 afirmaciones confirmadas en la fuente, 0 refutadas. La primera corrida (F1, con `urllib`) falló con 403 de OEIS y NIST; se repitió como F1-b (FINDINGS F9). Schoenfeld 1976 y Bach 1990 quedaron para F2."
+    },
+    "F2": {
+     "titulo": "Schoenfeld 1976 y Bach 1990",
+     "estado_manual": "con resultados (cuenta F2-b)",
+     "veredicto": "F2-b: Schoenfeld 1976 confirmado (Teorema 10, ψ para x ≥ 73,2; corolario 1, π − li para x ≥ 2657), 3 de 3 predicciones; Bach 1990 confirmado con matices (Teorema 2: testigo ≤ 2 log² m bajo ERH; ya leído antes del registro, declarado). F2 corrió solo con Bach, porque faltaba el PDF de Schoenfeld."
+    }
+   }
+  }
+ ]
 }

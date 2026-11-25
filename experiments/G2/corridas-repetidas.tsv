@@ -1,0 +1,4 @@
+recibo	repeticion	motivo
+evidence/TC018/TC018.run.json	evidence/TC018-b/TC018-b.run.json	FINDINGS F10: resumen.py se cayó; los pasos de Lean y FLINT dieron lo mismo que en TC018-b
+evidence/G2/G2.run.json	evidence/G2-c/G2-c.run.json	G2: T5 se cayó porque TC018.out está vacío, y C0 falló porque el manifiesto incluía fuentes ignoradas de F1 y F2
+evidence/G2-b/G2-b.run.json	evidence/G2-c/G2-c.run.json	G2-b: las 7 trampas coincidieron, pero el control C2 contó los archivos de su propia corrida (PROPIO fijo en evidence/G2/)

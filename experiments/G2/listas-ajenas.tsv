@@ -1,0 +1,4 @@
+lista	origen	prefijos
+experiments/TC013/tamnd/parts.sha256	tamnd/riemann-lean@54f24d40	
+experiments/TC013/tamnd/release.sha256	tamnd/riemann-lean@54f24d40	
+experiments/TC018/entradas-alpoge/tamnd-54f24d40-files.sha256	tamnd/riemann-lean@54f24d40	lean/src/,lean/

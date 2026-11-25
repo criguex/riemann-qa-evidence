@@ -66,3 +66,5 @@ Los PDF no se commitean (`experiments/F1/descargas/` está en `.gitignore`). Sus
 
 - Que OEIS, NIST o Johnston no tengan errores: se usan como referencia.
 - Ningún veredicto de TC006, TC009 ni TC010 cambia. Aquí solo se confirma la procedencia de lo que salió de memoria, y todo coincidió.
+
+> **Nota del 2026-11-25 (G2):** las descargas se movieron de `experiments/F1/descargas/` a `fuentes-externas/F1/`, que también está en `.gitignore` y queda fuera de los datos que cubre la raíz de Merkle. Ningún recibo de F1 cita esos archivos: sus hashes están en `F1-b.json`.
