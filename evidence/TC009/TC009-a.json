@@ -1,0 +1,43 @@
+{
+ "1024": {
+  "K": 317,
+  "N": 100000,
+  "B": 1,
+  "F": 1.0,
+  "E": 281.89823287470205,
+  "V": 281.1035666758219,
+  "sigma": 16.76614346460813,
+  "z": 2.093610089845332,
+  "alerta_z": false,
+  "duplicados": 0,
+  "alerta_dup": false,
+  "bits": 1024,
+  "semilla": "TC009/a/1024/v1",
+  "H_z_menor_3": true,
+  "discrepancias_bpsw_vs_flint": 0,
+  "primos_que_fallan_mr25": 0,
+  "densidad_observada": 0.00317,
+  "densidad_esperada": 0.0028189823287470203
+ },
+ "2048": {
+  "K": 74,
+  "N": 50000,
+  "B": 1,
+  "F": 1.0,
+  "E": 70.4593858202193,
+  "V": 70.36009531728523,
+  "sigma": 8.388092471908331,
+  "z": 0.42210004141444535,
+  "alerta_z": false,
+  "duplicados": 0,
+  "alerta_dup": false,
+  "bits": 2048,
+  "semilla": "TC009/a/2048/v1",
+  "H_z_menor_3": true,
+  "discrepancias_bpsw_vs_flint": 0,
+  "primos_que_fallan_mr25": 0,
+  "densidad_observada": 0.00148,
+  "densidad_esperada": 0.001409187716404386
+ },
+ "duracion_s": 164.6
+}
