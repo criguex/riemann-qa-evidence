@@ -1,0 +1,19 @@
+{"archivo": "RH/Defs/Fronteras.lean", "GA": "PASS", "GB": "PASS", "motivos": [], "K3": true}
+{"archivo": "RH/Equiv/VonKoch_Robin.lean", "GA": "PASS", "GB": "PASS", "motivos": [], "K3": true}
+{
+ "controles": {
+  "K1_linea_base_pasa": true,
+  "K2_M5_pasa": null,
+  "K3_lecturas_concuerdan": true
+ },
+ "resumen_WAR": {
+  "mutantes": 0,
+  "KILLED": [],
+  "SURVIVED": [],
+  "coinciden_con_lo_registrado": [
+   "LB",
+   "LB"
+  ],
+  "no_coinciden": []
+ }
+}
