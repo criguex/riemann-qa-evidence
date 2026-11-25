@@ -210,13 +210,13 @@
  "pruebas": {
   "TC001": {
    "titulo": "Equivalencia con RiemannHypothesis de Mathlib y mutantes del guardián",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. En Lean (Mathlib v4.36.0, solo axiomas estándar): la fórmula del plan y la frase 5 de Clay equivalen a RiemannHypothesis; quitar «no trivial» da un enunciado falso (ζ(−2) = 0); la recta movida (c ≠ ½) queda refutada por un cambio de signo de Z certificado por FLINT a 128 bits (Z(14) < 0 < Z(15)). Esa premisa la revisa FLINT, no el núcleo de Lean (frontera de confianza declarada). 17 declaraciones auditadas; leanchecker PASS. Mutantes del enunciado: 3 KILLED y 1 SURVIVED equivalente (quitar s ≠ 1), como se predijo."
   },
   "TC002": {
    "titulo": "Ceros triviales y polo",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Probados en Lean: ζ(−2) = ζ(−4) = ζ(−6) = 0, ζ(0) = −½, residuo 1 en s = 1, ζ(1) ≠ 0, ζ ≠ 0 en Re s ≥ 1 y en el borde σ = 0 (para todo t); σ(5040) = 19 344 sin native_decide. 3 de 3 mutantes KILLED; uno muestra un defecto de frontera del plan: «ζ(−2n) = 0» es falso con n = 0."
   },
   "TC003": {
    "titulo": "Ceros con FLINT contra la tabla de Odlyzko",
@@ -265,8 +265,8 @@
   },
   "TC011-lean": {
    "titulo": "Mutantes de Lean (axioma falso, sorry, .olean)",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Guardianes: lista blanca de axiomas (GA) y leanchecker (GB). 6 de 7 mutantes KILLED; M7 (enunciado debilitado con el mismo nombre) SURVIVED: punto ciego predicho, que cubriría un comparador de enunciados como Comparator. Dos predicciones sobre GB fallaron: leanchecker deja pasar native_decide e implemented_by, que GA sí atrapa. leanchecker RH terminó con SIGSEGV (causa sin confirmar); leanchecker --fresh RH pasó (501 208 constantes)."
   },
   "TC011-datos": {
    "titulo": "Manifiesto y raíz de Merkle; 11 mutantes",
