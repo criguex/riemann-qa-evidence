@@ -416,5 +416,36 @@ def parte_d(carpeta):
     print(json.dumps(out, indent=1))
 
 
+def parte_d2(carpeta):
+    """TC009-d2: rejilla 10^4..10^12 (ver prereg/TC009-d2-modelo-sin-rejilla-chica.md). MODELO."""
+    t0 = time.time()
+    gam = cargar_ceros()
+    out = {"rotulo": "MODELO; los primos reales no cambian"}
+    j = np.arange(4000)
+    xg = 10 ** (4 + 8 * j / 3999)
+    SK = sumas(xg, gam, {100000})[100000]
+    gp = float(gam[0])
+    base_dev = -2 * SK - math.log(2 * math.pi) - 0.5 * np.log(1 - xg ** -2.0)
+    env = cota(xg)
+
+    def resumen(dev):
+        R = np.abs(dev) / env
+        alertas = np.nonzero(R > 1)[0]
+        return {"max_R": float(R.max()), "x_max_R": float(xg[int(R.argmax())]), "n_alertas": int(len(alertas)),
+                "primer_x_alerta": float(xg[alertas[0]]) if len(alertas) else None, "alerta": bool(len(alertas))}
+
+    def par(beta):
+        return termino_extra(xg, [beta + 1j * gp, (1 - beta) + 1j * gp])
+
+    out["H7b_sano"] = resumen(base_dev)
+    out["C_d2b_par_en_la_recta"] = resumen(base_dev - 2 * (2 * termino_extra(xg, [0.5 + 1j * gp])))
+    out["M6b_par_falso_beta_0_75"] = resumen(base_dev - 2 * par(0.75))
+    out["barrido_beta"] = {str(b): resumen(base_dev - 2 * par(b)) for b in (0.55, 0.6, 0.75, 0.9)}
+    out["cociente_amplitud_par_sobre_cota_en_1e12"] = {str(b): float(np.max(np.abs(2 * par(b)[-200:])) / env[-1]) for b in (0.55, 0.6, 0.75, 0.9)}
+    out["duracion_s"] = round(time.time() - t0, 1)
+    (Path(carpeta) / "TC009-d2.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
-    {"a": parte_a, "b": parte_b, "c": parte_c, "d": parte_d}[sys.argv[1]](sys.argv[2])
+    {"a": parte_a, "b": parte_b, "c": parte_c, "d": parte_d, "d2": parte_d2}[sys.argv[1]](sys.argv[2])
