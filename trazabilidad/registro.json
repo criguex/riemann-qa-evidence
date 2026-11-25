@@ -240,18 +240,18 @@
   },
   "TC006": {
    "titulo": "π(x) y la cota de Schoenfeld",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. 6 de 6 hipótesis PASS: criba (hasta 10¹¹) y Lucy (hasta 10¹²) coinciden en 89 puntos; la cota de Schoenfeld se cumple en 69 puntos ≥ 2657 y en todo entero de 2657 a 10⁶; 4 de 4 controles; 4 de 4 mutantes muertos. La tabla de π(10^k) es de memoria del asistente: sin confirmar."
   },
   "TC007": {
    "titulo": "Robin y σ(5040)",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. 0 violaciones de Robin en [5041, 10⁹]; máximo de σ(n)/(n·ln ln n) = 1,7558143389 en n = 10080 (visto antes en una prueba de humo, declarado); sympy coincide en 110 000 valores; 2 de 2 controles; 4 de 4 mutantes muertos."
   },
   "TC008": {
    "titulo": "Cocientes con x^0,49 (dato)",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "bloqueado (formal); datos publicados",
+   "veredicto": "Bloqueado en lo formal (DEF-12). Solo una tabla de |π − li|/x^0,49 en 92 puntos, sin hipótesis; su control coincide con mpmath y su mutante murió."
   },
   "TC009": {
    "titulo": "Densidad de primos y monitor",

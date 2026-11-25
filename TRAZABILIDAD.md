@@ -27,9 +27,9 @@ Cada celda sale de un archivo o de `git log`. «pendiente» = todavía no existe
 | **TC-003** Primer millón de ceros contra tablas y motor independiente | DEF-03, DEF-08, DEF-09 | TC003, TC003B | TC003: pendiente; TC003B: pendiente |
 | **TC-004** Par de Lehmer 6709-6710 y malla gruesa | DEF-05 | TC004 | TC004: pendiente |
 | **TC-005** Validador de certificados; cero falso 0,500001 + 14,134725i | - | TC005 | TC005: pendiente |
-| **TC-006** π(x) exacto contra li(x) y la cota de Schoenfeld (parte formal bloqueada) | DEF-02 | TC006 | TC006: pendiente |
-| **TC-007** Desigualdad de Robin hasta una cota; σ(5040) = 19344 | DEF-02, DEF-11 | TC007 | TC007: pendiente |
-| **TC-008** Tabla de \|π(x) − li(x)\|/x^0,49 como dato (bloqueado) | DEF-12 | TC008 | TC008: pendiente |
+| **TC-006** π(x) exacto contra li(x) y la cota de Schoenfeld (parte formal bloqueada) | DEF-02 | TC006 | TC006: con resultados |
+| **TC-007** Desigualdad de Robin hasta una cota; σ(5040) = 19344 | DEF-02, DEF-11 | TC007 | TC007: con resultados |
+| **TC-008** Tabla de \|π(x) − li(x)\|/x^0,49 como dato (bloqueado) | DEF-12 | TC008 | TC008: bloqueado (formal); datos publicados |
 | **TC-009** Densidad real de primos de 1024 y 2048 bits; monitor mutado | DEF-06, DEF-07, DEF-10 | TC009 | TC009: pendiente |
 | **TC-010** Menor testigo de Miller-Rabin; pseudoprimos fuertes | DEF-14 | TC010 | TC010: pendiente |
 | **TC-011** Integridad: manifiesto y raíz de Merkle (datos) y mutantes de Lean | DEF-15 | TC011-datos, TC011-lean | TC011-datos: con resultados; TC011-lean: pendiente |
@@ -45,9 +45,9 @@ Cada celda sale de un archivo o de `git log`. «pendiente» = todavía no existe
 | **TC003B** Motor propio en Rust, sin FLINT | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
 | **TC004** Par de Lehmer y malla | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
 | **TC005** Validador de certificados | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
-| **TC006** π(x) y la cota de Schoenfeld | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
-| **TC007** Robin y σ(5040) | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
-| **TC008** Cocientes con x^0,49 (dato) | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
+| **TC006** π(x) y la cota de Schoenfeld | `prereg/TC006-pi-contra-li.md` `e000b9e` | `experiments/TC006/.gitignore`<br>`experiments/TC006/generar_puntos.py`<br>`experiments/TC006/pi/Cargo.lock`<br>`experiments/TC006/pi/Cargo.toml`<br>`experiments/TC006/pi/src/main.rs`<br>`experiments/TC006/puntos.txt`<br>`experiments/TC006/verificar_tc006.py` | `TC006-MB1.run.json` `b65510b648a7` (exit 3)<br>`TC006-ML1.run.json` `a267ff3b11c8` (exit 3)<br>`TC006-ML2.run.json` `2e93fe367fbf` (exit 3)<br>`TC006-MS1.run.json` `a32d1549451c` (exit 3)<br>`TC006.run.json` `071f11d6be32` | `experiments/TC006/RESULTADOS.md` | con resultados | Válida. 6 de 6 hipótesis PASS: criba (hasta 10¹¹) y Lucy (hasta 10¹²) coinciden en 89 puntos; la cota de Schoenfeld se cumple en 69 puntos ≥ 2657 y en todo entero de 2657 a 10⁶; 4 de 4 controles; 4 de 4 mutantes muertos. La tabla de π(10^k) es de memoria del asistente: sin confirmar. |
+| **TC007** Robin y σ(5040) | `prereg/TC007-robin-hasta-1e9.md` `7ce2e98` | `experiments/TC007/.gitignore`<br>`experiments/TC007/robin/Cargo.lock`<br>`experiments/TC007/robin/Cargo.toml`<br>`experiments/TC007/robin/src/main.rs`<br>`experiments/TC007/verificar_tc007.py` | `TC007-C1.run.json` `4767452dc9f1`<br>`TC007-M1.run.json` `f1fe3dabced4` (exit 3)<br>`TC007-M2.run.json` `781db0f7b2b2` (exit 3)<br>`TC007-M3.run.json` `ecb726b4dce0` (exit 3)<br>`TC007-M4.run.json` `ce4e1e36f7a8` (exit 3)<br>`TC007.run.json` `f51bf0ad014c` | `experiments/TC007/RESULTADOS.md` | con resultados | Válida. 0 violaciones de Robin en [5041, 10⁹]; máximo de σ(n)/(n·ln ln n) = 1,7558143389 en n = 10080 (visto antes en una prueba de humo, declarado); sympy coincide en 110 000 valores; 2 de 2 controles; 4 de 4 mutantes muertos. |
+| **TC008** Cocientes con x^0,49 (dato) | `prereg/TC008-tabla-x049.md` `b1c04ab` | `experiments/TC008/.gitignore`<br>`experiments/TC008/tabla.py` | `TC008-M1.run.json` `9ae66758561f` (exit 3)<br>`TC008.run.json` `de1fc965c50b` | `experiments/TC008/RESULTADOS.md` | bloqueado (formal); datos publicados | Bloqueado en lo formal (DEF-12). Solo una tabla de \|π − li\|/x^0,49 en 92 puntos, sin hipótesis; su control coincide con mpmath y su mutante murió. |
 | **TC009** Densidad de primos y monitor | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
 | **TC010** Testigos de Miller-Rabin | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
 | **TC011-lean** Mutantes de Lean (axioma falso, sorry, .olean) | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
@@ -72,9 +72,6 @@ Cada celda sale de un archivo o de `git log`. «pendiente» = todavía no existe
 - TC003B: sin registro previo.
 - TC004: sin registro previo.
 - TC005: sin registro previo.
-- TC006: sin registro previo.
-- TC007: sin registro previo.
-- TC008: sin registro previo.
 - TC009: sin registro previo.
 - TC010: sin registro previo.
 - TC011-lean: sin registro previo.
