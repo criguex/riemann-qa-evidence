@@ -23,8 +23,10 @@ Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisi
 | [alpoge/03-cifras-y-cierre.feature](alpoge/03-cifras-y-cierre.feature) | HU-ALP-2 · Las cifras publicadas cuadran y todo el archivo está en el camino de Main | TC014 | 4 | 2 cumple · 1 falla · 1 pendiente |
 | [alpoge/04-escaneres-de-atajos.feature](alpoge/04-escaneres-de-atajos.feature) | HU-ALP-3 · Los escáneres de texto ven algunos atajos, no todos | TC015 | 6 | 3 cumple · 2 sobrevive · 1 pendiente |
 | [alpoge/05-vigencia-del-kernel.feature](alpoge/05-vigencia-del-kernel.feature) | HU-ALP-4 · El kernel que aceptó la prueba trae los parches de solidez conocidos | TC016 | 3 | 2 cumple · 1 medición |
+| [alpoge/06-mutantes-del-enunciado.feature](alpoge/06-mutantes-del-enunciado.feature) | HU-ALP-6 · Cada símbolo del enunciado de Alpöge hace trabajo, o se sabe cuál sobra | TC018 (y TC018-b) | 6 | 5 cumple · 1 falla (corrida caída en el resumen) |
+| [alpoge/07-es-la-zeta.feature](alpoge/07-es-la-zeta.feature) | HU-ALP-7 · El riemannZeta de Mathlib que usa Alpöge es la zeta clásica | TC023 | 4 | 3 cumple · 1 sobrevive |
 
-En total, 124 escenarios: 82 cumple, 13 sobrevive, 14 falla (2 de ellos inválidos), 3 bloqueado, 8 pendiente y 4 medición. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
+En total, 134 escenarios: 90 cumple, 14 sobrevive, 15 falla (2 de ellos inválidos), 3 bloqueado, 8 pendiente y 4 medición. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
 
 ## Cómo leer las etiquetas
 
@@ -33,6 +35,7 @@ En total, 124 escenarios: 82 cumple, 13 sobrevive, 14 falla (2 de ellos inválid
 - `@falla`: una predicción registrada que no se cumplió, un control que no respondió o una corrida que falló. Se publican igual que los aciertos.
 - `@inválida`: el control falló y la parte que controlaba no vale (B; M6 de TC009-d).
 - `@sobrevive`: un mutante que pasó a un guardián (SURVIVED). Cada escenario dice si estaba predicho y por qué pasa.
+- `@equivalente`: un mutante que no cambia el significado (EQUIVALENT), o que lo cambia solo en un valor basura. Va junto con `@cumple` si estaba predicho.
 - `@bloqueado`: no se puede hacer hoy, con la razón (DEF-02, DEF-12).
 - `@pendiente`: falta algo para decidir; el escenario dice qué.
 - `@medición`: un dato que se publica sin hipótesis.
@@ -49,4 +52,4 @@ Ninguno dice que la hipótesis de Riemann sea verdadera. Ninguno es una reproduc
 
 - Los commits de registro previo de A, B, B2 y C salen de cada `RESULTADOS.md` y de `git log` (A `8e9e56a`; B y C `342b44d`; B2 `90ad8ca`). `TRAZABILIDAD.md` pone `8a3a1ff` en los cuatro, que es el commit de los resultados de B2.
 - Para TC009, `TRAZABILIDAD.md` solo nombra el registro de d2 (`0e96c55`); el registro principal es `4a82802`.
-- TC013 a TC016, F1 y F2 todavía no están en `TRAZABILIDAD.md`.
+- TC013 a TC016, TC018, TC023, F1 y F2 todavía no están en `TRAZABILIDAD.md`.

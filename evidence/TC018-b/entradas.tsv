@@ -1,0 +1,21 @@
+# inicio_epoch	1795641185.350
+# comando	python3 -I experiments/TC018/verificar_entradas.py --json evidence/TC018-b/entradas.json
+0.03	C0 Main.lean: 017645ca448f2fd1… tamnd 017645ca448f2fd1… igual
+0.03	C0 Statements.lean: 79ef7ca776e42abe… tamnd 79ef7ca776e42abe… igual
+0.03	C0 lake-manifest.json: fee57ee9ed399d0a… tamnd fee57ee9ed399d0a… igual
+0.03	C0 lakefile.toml: b831ad8cac0babb7… tamnd b831ad8cac0babb7… igual
+0.03	C0 lean-toolchain: 3aac669c7a910ec2… tamnd 3aac669c7a910ec2… igual
+0.03	C0 copia lean-alpoge/Statements.lean: byte a byte
+0.03	C0 copia lean-alpoge/lean-toolchain: byte a byte
+0.03	C3 Cli: 6130a47896ce vs Alpöge 6130a47896ce igual
+0.03	C3 LeanSearchClient: 5f4d51b81cbd vs Alpöge 5f4d51b81cbd igual
+0.03	C3 Qq: 92c15be17b7c vs Alpöge 92c15be17b7c igual
+0.03	C3 aesop: 3448c0bcc5ce vs Alpöge 3448c0bcc5ce igual
+0.03	C3 batteries: 4488d40d070b vs Alpöge 4488d40d070b igual
+0.03	C3 importGraph: 16f02aa76428 vs Alpöge 16f02aa76428 igual
+0.03	C3 mathlib: 0df444a360ea vs Alpöge 0df444a360ea igual
+0.03	C3 plausible: b7eb3304aeae vs Alpöge b7eb3304aeae igual
+0.03	C3 proofwidgets: 4be2e3d5087e vs Alpöge 4be2e3d5087e igual
+0.03	C0: PASS · C3: PASS
+# fin_s	0.03
+# codigo_salida	0

@@ -1,0 +1,20 @@
+{
+ "cast": {
+  "ruta": "evidence/TC018-b/video/TC018-b.cast",
+  "sha256": "278d0c38c7d5c1d4d39c451dc00a4fdb8970a59b08a321277a53ff3a3e6d9049",
+  "version": 2,
+  "ancho": 150,
+  "alto": 42,
+  "titulo": "TC018-b en la Mac mini (repetición registrada)"
+ },
+ "duracion_real_s": 478.7,
+ "eventos": 141,
+ "velocidad": 1.0,
+ "pausa_max_s": 1.5,
+ "ultimo_cuadro_s": 8.0,
+ "aviso": "Velocidad 1×, pausas recortadas a 1.5 s (las esperas del build se ven cortas) y último cuadro fijo 8 s: no muestra el tiempo real.",
+ "agg": "agg 1.9.0",
+ "gif": "9e245a3e0b6f7ad2559657dcff92e3cfacf795af88ae8ab839301d7b1c229996",
+ "mp4": "bb2382d9b40504e11a580912acbddaaafdfbb57bff358586d8a1e65e6176012c",
+ "duracion_video_s": 27.1
+}

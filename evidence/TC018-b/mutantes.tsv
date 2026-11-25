@@ -1,0 +1,11 @@
+# inicio_epoch	1795641185.410
+# comando	python3 -I experiments/TC018/mutar.py --comprobar --diffs evidence/TC018-b/diffs
+0.04	original lean-alpoge/Statements.lean sha256 79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf
+0.04	M1: igual a lean-alpoge/TC018/Mutantes/M1.lean · ½ → ⅓ en RiemannZetaZerosOnLine
+0.04	M2: igual a lean-alpoge/TC018/Mutantes/M2.lean · quitar «no trivial» en RiemannZetaZerosOnLine
+0.04	M3: igual a lean-alpoge/TC018/Mutantes/M3.lean · quitar (χ ≠ 1 ∨ s ≠ 1) en DirichletLNonvanishingRightOfHalf
+0.04	M4: igual a lean-alpoge/TC018/Mutantes/M4.lean · 0 < s.re → 0 ≤ s.re en DirichletLZerosOnLine
+0.04	M5: igual a lean-alpoge/TC018/Mutantes/M5.lean · 1 / 2 < s.re → 1 / 2 ≤ s.re en DirichletLNonvanishingRightOfHalf
+0.04	KEQ: igual a lean-alpoge/TC018/Mutantes/KEQ.lean · mutante neutro: 1 / 2 → 2⁻¹ en RiemannZetaZerosOnLine
+# fin_s	0.04
+# codigo_salida	0

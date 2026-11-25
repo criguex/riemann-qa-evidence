@@ -1,0 +1,21 @@
+# inicio_epoch	1795641663.888
+# comando	python3 -I experiments/TC018/resumen_b.py evidence/TC018-b
+0.02	caso   predicho                                         observado                                       
+0.02	C0     PASS                                             PASS                                             ✓
+0.02	C1     PASS                                             PASS                                             ✓
+0.02	C2     PASS                                             PASS                                             ✓
+0.02	C3     PASS                                             PASS                                             ✓
+0.02	K-EQ   EQUIVALENT                                       EQUIVALENT                                       ✓
+0.02	M1     KILLED condicional                               KILLED condicional                               ✓
+0.02	M2     KILLED                                           KILLED                                           ✓
+0.02	M3a    PASS                                             PASS                                             ✓
+0.02	M3b    PASS                                             PASS                                             ✓
+0.02	M3c    PASS                                             PASS                                             ✓
+0.02	M3d    INDECIDIDO en Lean                               INDECIDIDO en Lean                               ✓
+0.02	M3     EQUIVALENT matemáticamente; INDECIDIDO en Lean   EQUIVALENT matemáticamente; INDECIDIDO en Lean   ✓
+0.02	M4     KILLED                                           KILLED                                           ✓
+0.02	M5     KILLED condicional                               KILLED condicional                               ✓
+0.02	axiomas fuera de lo estándar: ninguno · 17 teoremas auditados · 17 guardas OK
+0.02	todo como se predijo: True
+# fin_s	0.02
+# codigo_salida	0

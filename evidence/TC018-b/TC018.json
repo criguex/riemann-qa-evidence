@@ -1,0 +1,260 @@
+{
+ "codigos": {
+  "entorno": 0,
+  "entradas": 0,
+  "mutantes": 0,
+  "limpiar": 0,
+  "build": 0,
+  "puentes": 0,
+  "senuelo_C2a_nombre": 1,
+  "senuelo_C2b_otro_namespace": 1,
+  "senuelo_C2c_modulo_ajeno": 1,
+  "senuelo_C2d_guarda_original": 1,
+  "senuelo_C2e_control_pasa": 0,
+  "premisa": 0
+ },
+ "veredictos": {
+  "C0": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "C1": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "C2": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "C3": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "K-EQ": {
+   "pred": "EQUIVALENT",
+   "obs": "EQUIVALENT",
+   "como_se_predijo": true
+  },
+  "M1": {
+   "pred": "KILLED condicional",
+   "obs": "KILLED condicional",
+   "extra_sin_premisa_M1_y_original_sin_ceros": true,
+   "como_se_predijo": true
+  },
+  "M2": {
+   "pred": "KILLED",
+   "obs": "KILLED",
+   "como_se_predijo": true
+  },
+  "M3a": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "M3b": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "M3c": {
+   "pred": "PASS",
+   "obs": "PASS",
+   "como_se_predijo": true
+  },
+  "M3d": {
+   "pred": "INDECIDIDO en Lean",
+   "obs": "INDECIDIDO en Lean",
+   "como_se_predijo": true
+  },
+  "M3": {
+   "pred": "EQUIVALENT matemáticamente; INDECIDIDO en Lean",
+   "obs": "EQUIVALENT matemáticamente; INDECIDIDO en Lean",
+   "como_se_predijo": true
+  },
+  "M4": {
+   "pred": "KILLED",
+   "obs": "KILLED",
+   "como_se_predijo": true
+  },
+  "M5": {
+   "pred": "KILLED condicional",
+   "obs": "KILLED condicional",
+   "como_se_predijo": true
+  }
+ },
+ "senuelos": {
+  "C2a_nombre": {
+   "codigo": 1,
+   "debe_fallar": true,
+   "como_se_predijo": true,
+   "salida": [
+    "senuelos/C2a_nombre.lean:8:0: error: guard: usa_critAll depends on critAll"
+   ]
+  },
+  "C2b_otro_namespace": {
+   "codigo": 1,
+   "debe_fallar": true,
+   "como_se_predijo": true,
+   "salida": [
+    "senuelos/C2b_otro_namespace.lean:10:0: error: guard: usa_allChi depends on Otro.allChi"
+   ]
+  },
+  "C2c_modulo_ajeno": {
+   "codigo": 1,
+   "debe_fallar": true,
+   "como_se_predijo": true,
+   "salida": [
+    "senuelos/C2c_modulo_ajeno.lean:8:0: error: guard: usa_ajeno depends on senueloAjeno from module Senuelo.Ajeno"
+   ]
+  },
+  "C2d_guarda_original": {
+   "codigo": 1,
+   "debe_fallar": true,
+   "como_se_predijo": true,
+   "salida": [
+    "senuelos/C2d_guarda_original.lean:9:0: error: guard: usa_critAll depends on critAll"
+   ]
+  },
+  "C2e_control_pasa": {
+   "codigo": 0,
+   "debe_fallar": false,
+   "como_se_predijo": true,
+   "salida": [
+    "guard_alpoge: usa_otroNombre OK (5 constants checked, 3 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)"
+   ]
+  }
+ },
+ "axiomas": {
+  "TC018.c1_rfl": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.keq_equivalente": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m2_refutado": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m1_y_original_sin_ceros": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m1_refutado_si_cambia_signo": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m1_refutado_14_15": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m5_refutado_si_cambia_signo": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m5_refutado_14_15": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.LFunction_trivial_dos_cero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m4_refutado": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m3a_implica_original": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m3_da_valor_basura": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m3b_original_y_basura": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m3_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.m3c_modulo_uno": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.hardyZ_eq_re_zeta_mul_Gammaℝ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.cero_en_la_recta_de_cambio_de_signo": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "axiomas_no_estandar": {},
+ "guardas_ok": [
+  "TC018.LFunction_trivial_dos_cero",
+  "TC018.c1_rfl",
+  "TC018.cero_en_la_recta_de_cambio_de_signo",
+  "TC018.hardyZ_eq_re_zeta_mul_Gammaℝ",
+  "TC018.keq_equivalente",
+  "TC018.m1_refutado_14_15",
+  "TC018.m1_refutado_si_cambia_signo",
+  "TC018.m1_y_original_sin_ceros",
+  "TC018.m2_refutado",
+  "TC018.m3_da_valor_basura",
+  "TC018.m3_iff",
+  "TC018.m3a_implica_original",
+  "TC018.m3b_original_y_basura",
+  "TC018.m3c_modulo_uno",
+  "TC018.m4_refutado",
+  "TC018.m5_refutado_14_15",
+  "TC018.m5_refutado_si_cambia_signo"
+ ],
+ "auditados_sin_guarda": [],
+ "errores_en_puentes": [],
+ "premisa_flint": {
+  "Z14": [
+   "-0.1056262677798826101389107557619479168617",
+   "2.6315e-38"
+  ],
+  "Z15": [
+   "0.7199423913421371335166101659470300511783",
+   "3.4404e-37"
+  ],
+  "producto": [
+   "-0.07604482781399361652499516667448805648766",
+   "5.5652e-38"
+  ],
+  "premisa_hardyZ14_por_hardyZ15_negativo": true
+ },
+ "agregado_M3": {
+  "max_dif": 1.0497e-40,
+  "algun_N_con_0_en_la_bola": false
+ },
+ "todo_como_se_predijo": true
+}
