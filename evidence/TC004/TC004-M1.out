@@ -1,0 +1,1 @@
+{"mutante": "M1", "veredicto": "FALLA", "cambios": 2, "esperados": 4, "guardianes_que_fallan": ["G1", "G4"]}
