@@ -21,6 +21,8 @@ Cada paso quedó sellado línea por línea (`*.tsv`, con `experiments/B0/sellar.
 - **Causa:** después del ensayo de humo cambié `resumen.py` con un reemplazo de texto (`", False)"` → `")"`) para exigir la guarda en todos los teoremas. El reemplazo también le quitó el `False` a la tupla `("C2e_control_pasa", False)`. No volví a ensayar TC018 después de ese cambio.
 - Se publica tal cual. La repetición usa un **script nuevo** (`correr_b.sh` y `resumen_b.py`, que difieren solo en esa tupla y en los comentarios), con otro id y otra carpeta, para que el recibo de TC018 siga apuntando a lo que corrió (lección F2 y F9 de `FINDINGS.md`).
 - **Consecuencia para `verificar.py`:** el chequeo 2 marca como problema cualquier recibo con `resultados_faltantes`, así que el recibo de TC018 lo va a hacer fallar. No lo cambié: un guardián se cambia con registro previo (como G1). Lo decide Cristian.
+- **También el chequeo 1:** `entradas-alpoge/tamnd-54f24d40-files.sha256` lista rutas del árbol de Alpöge (`lean/src/…`) que no están en el repo, y suma 5 «falta» (FINDINGS F12). Ese chequeo ya fallaba en la rama por `experiments/TC013/tamnd/`.
+- Los lanzadores de la Mac mini, que estaban fuera del repo, se copiaron después en `lanzadores-macmini/`.
 
 Todo lo que sigue sale de **TC018-b**. Los pasos de Lean y FLINT de TC018 dieron lo mismo: el texto de `puentes.tsv`, `premisa.tsv`, `entradas.tsv`, `mutantes.tsv` y los cinco señuelos es idéntico al de TC018-b (comparado sin la columna de tiempos), y `premisa_flint.json` es igual salvo el campo `segundos`. Solo `build.tsv` difiere, en los tiempos que imprime `lake`.
 
