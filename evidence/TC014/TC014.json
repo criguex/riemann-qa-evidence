@@ -1,0 +1,59 @@
+{
+ "C1": {
+  "cierre_A": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "sin_resolver": [
+   [
+    "F",
+    "NoExiste"
+   ]
+  ],
+  "ok": true
+ },
+ "H1": {
+  "archivos": 175187,
+  "lineas": 17374215,
+  "veredicto": "PASS"
+ },
+ "H2": {
+  "declaraciones_textuales": 1061425,
+  "veredicto": "PASS"
+ },
+ "H3": {
+  "sin_resolver": 0,
+  "ejemplos": [],
+  "veredicto": "PASS"
+ },
+ "H4": {
+  "cierre_main": 175187,
+  "fuera_del_cierre": 0,
+  "fuera_por_libreria": {},
+  "lineas_en_cierre": 17374215,
+  "decl_en_cierre": 1061425,
+  "externos": [
+   "Batteries",
+   "Lean",
+   "Mathlib"
+  ],
+  "veredicto": "FAIL"
+ },
+ "H5": {
+  "CutCptCopy_en_cierre": true,
+  "veredicto": "PASS"
+ },
+ "C2": {
+  "cierre": [
+   "Main",
+   "Statements"
+  ],
+  "ok": true
+ },
+ "C3": {
+  "sin_resolver": 1,
+  "ok": true
+ }
+}

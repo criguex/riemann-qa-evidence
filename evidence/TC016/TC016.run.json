@@ -1,0 +1,33 @@
+{
+ "id": "TC016",
+ "prereg": {
+  "ruta": "prereg/TC016-alpoge-vigencia-del-kernel.md",
+  "commit": "be3942f9a2db4714f805e51d744e8f8beb54fdc7"
+ },
+ "repo": {
+  "commit": "9efdf600fe19f569480650b4ff503c9500eaf187",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "sh",
+  "experiments/TC016/correr.sh"
+ ],
+ "entradas": {
+  "experiments/TC016/correr.sh": "a94d245680c00198a711891d7fbe316ab0e9fa7ccb955dba59da813a7b03040f"
+ },
+ "entorno": {
+  "python": "3.14.7",
+  "plataforma": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "maquina": "MacBook-Pro-de-CRISTIAN.local"
+ },
+ "inicio_utc": "2026-11-25T16:48:48+00:00",
+ "duracion_s": 12.52,
+ "fin_utc": "2026-11-25T16:49:01+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC016.out": "806cc6cec84c3de6dacd2da2ebc159ab34916cae21bb08154898e871c7b2149d",
+  "TC016.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {},
+ "resultados_faltantes": []
+}
