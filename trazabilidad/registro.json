@@ -220,23 +220,23 @@
   },
   "TC003": {
    "titulo": "Ceros con FLINT contra la tabla de Odlyzko",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida, con alcance parcial registrado antes de correr: 314 000 de los 10⁶ ceros (n = 1…300 000 y 7 ventanas de 2000, incluida la del cero 10⁶) contra zeros6 de Odlyzko (SHA-256 coincide): 0 fallos, diferencia máxima 3,03·10⁻⁹; N(600 269,678) = 10⁶ y N(600 269,677) = 999 999, lo que confirma DEF-09; parte real ½ exacta en todas; 4 de 4 controles."
   },
   "TC003B": {
    "titulo": "Motor propio en Rust, sin FLINT",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Motor propio de Riemann–Siegel (Rust, solo std, C₀–C₄, doble-doble): 99 351 de 99 351 ceros en [1000, 74 921]; con Odlyzko a ≤ 4·10⁻⁹ y con FLINT a ≤ 6,4·10⁻¹¹; 6 de 6 controles; 5 de 5 mutantes KILLED (sin C₁ solo lo ve la tabla: punto ciego del conteo, predicho). Fórmulas y cota de Gabcke de memoria: sin confirmar en la fuente."
   },
   "TC004": {
    "titulo": "Par de Lehmer y malla",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. El par 6709–6710 se pierde exactamente en los desfases predichos (51 de 100); con el paso 0,05 del plan, en 5 de 20. El guardián de conteo detecta las 51 pérdidas sin falsas alarmas. Mutantes: 4 KILLED y 2 SURVIVED equivalentes, como se predijo."
   },
   "TC005": {
    "titulo": "Validador de certificados",
-   "estado_manual": "",
-   "veredicto": ""
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Certificado de 1000 ceros reproducible (mismo SHA-256 en dos generaciones). 9 de 9 mutantes KILLED, incluido el cero falso 0,500001 + 14,134725i del plan."
   },
   "TC006": {
    "titulo": "π(x) y la cota de Schoenfeld",
