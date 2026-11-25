@@ -282,6 +282,11 @@
    "titulo": "Revisión de las cifras del plan externo",
    "estado_manual": "con resultados",
    "veredicto": "Válida. 3 de 4 cifras del plan están mal o mal planteadas; 17 defectos (plan-externo/v1.0/REVISION.md)."
+  },
+  "TC003D": {
+   "titulo": "Motor propio de Riemann–Siegel hasta el cero 10⁶ contra zeros6",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. El motor propio (Rust, sin FLINT) halló los 999 351 ceros entre t = 1000 y el cero 10⁶; coinciden con el conteo exacto de FLINT en 101 de 101 bloques; 0 fallos contra zeros6 a 5·10⁻⁹ (peor 3,061·10⁻⁹, en el cero 991 045); contra FLINT en vivo, 199 ceros a ≤ 1,14·10⁻¹⁰. 7 de 7 controles. M6 (constante de C₄ mal escrita) KILLED contra la predicción, que decía SURVIVED (publicado); M7 (fase en f64) KILLED. Fórmulas de memoria, sin confirmar en la fuente."
   }
  },
  "previas": {
