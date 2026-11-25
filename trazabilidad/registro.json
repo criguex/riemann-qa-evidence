@@ -277,7 +277,7 @@
   "TC012": {
    "titulo": "Misma huella entre intérpretes y entornos",
    "estado_manual": "con resultados",
-   "veredicto": "Válida. H1 y H2 REPRODUCIBLE (3.13, 3.12, 3.9 y 9 entornos, huella F6D7-A505-EE09 en el commit e83723a); H3 (GitHub Actions) PENDIENTE; 4 de 5 mutantes muertos, M5 sobrevive como punto ciego (solo Linux); la predicción de M3 con semilla fija falló."
+   "veredicto": "Válida. H1 y H2 REPRODUCIBLE (3.13, 3.12, 3.9 y 9 entornos, huella F6D7-A505-EE09 en el commit e83723a); H3 (GitHub Actions) REPRODUCIBLE: misma huella que la local con 3.9, 3.12 y 3.13 en e6a5acd (3.9 en ubuntu-24.04, desviación declarada); 4 de 5 mutantes muertos, M5 sobrevive como punto ciego (solo Linux); la predicción de M3 con semilla fija falló."
   },
   "R0": {
    "titulo": "Revisión de las cifras del plan externo",

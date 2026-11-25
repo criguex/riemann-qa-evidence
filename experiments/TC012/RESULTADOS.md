@@ -74,3 +74,15 @@ Lo agregó el orquestador (un asistente de IA) después de leer los logs del CI;
 - **Python 3.9 no corrió, por infraestructura:** `actions/setup-python@v5` no tiene 3.9 para Ubuntu 26.04, que es `ubuntu-latest` desde noviembre de 2026. Es un INFRA_ERROR, no un veredicto. El trabajo `misma-huella` se saltó porque depende de los tres.
 - **Los trabajos de 3.12 y 3.13 terminan con código 1:** `verificar.py` marca FALLA en su chequeo 2 (ver FINDINGS.md). La huella se imprime igual, y es la que se compara aquí.
 - **Veredicto de H3: parcial.** En los commits revisados, las versiones que corrieron dieron en GitHub la misma huella que en este contenedor. Falta Python 3.9 en GitHub. Esa corrección del CI está pendiente de decisión.
+
+## Actualización 2 del orquestador (25-nov-2026): H3 con las tres versiones
+
+Se agregó después de que Cristian eligiera la opción A en las dos decisiones pendientes. Lo de arriba no se cambió.
+
+| Commit | Python en GitHub | Huella | Huella local en el mismo commit |
+|---|---|---|---|
+| `e6a5acd` (corridas 45620634639 y 45620643854) | 3.9.25 en `ubuntu-24.04`; 3.12.16 y 3.13.18 en `ubuntu-latest` (Ubuntu 26.04) | `E746-4B52-7128` en las tres, en las dos corridas | `E746-4B52-7128` (Python 3.13.18) |
+
+- **Desviación del registro previo, declarada:** H3 decía «en `ubuntu-latest`». Python 3.9 corre en `ubuntu-24.04` porque `ubuntu-latest` ya no lo trae (decisión de Cristian). Las otras dos versiones siguen en `ubuntu-latest`.
+- **Los tres trabajos terminan con código 0:** el chequeo 2 dejó de fallar con el cambio [G1](../G1/RESULTADOS.md). El trabajo `misma-huella` corrió y pasó: una sola huella en las tres versiones.
+- **Veredicto de H3: REPRODUCIBLE**, con la desviación de arriba. Sigue el punto ciego de M5: todo es Linux.

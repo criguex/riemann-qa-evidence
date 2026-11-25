@@ -42,7 +42,7 @@ El 25-nov se ejecutó el [plan externo v1.0](plan-externo/v1.0/riemann_hypothesi
 | [TC009](experiments/TC009/RESULTADOS.md) | ¿La densidad de primos para RSA y sus monitores se comportan como se espera? | Densidad dentro de 3σ; el monitor y la regla \|p − q\| atrapan sus trampas; p − 1 liso se escapa (punto ciego) |
 | [TC010](experiments/TC010/RESULTADOS.md) | ¿Se cumple la cota de Bach para Miller–Rabin? | Sí en los impares compuestos menores que 2³²: el menor testigo nunca pasa de 11 |
 | [TC011-datos](experiments/TC011-datos/RESULTADOS.md) y [TC011-lean](experiments/TC011-lean/RESULTADOS.md) | ¿Se detecta un bit volteado o un axioma falso? | 10 de 10 cambios de datos; 6 de 7 trampas en Lean (se escapa un enunciado debilitado con el mismo nombre) |
-| [TC012](experiments/TC012/RESULTADOS.md) | ¿La huella sale igual en otros entornos? | Sí con Python 3.13, 3.12 y 3.9 y en 9 entornos; en GitHub, igual con 3.12 y 3.13 |
+| [TC012](experiments/TC012/RESULTADOS.md) | ¿La huella sale igual en otros entornos? | Sí con Python 3.13, 3.12 y 3.9 y en 9 entornos; en GitHub, igual con las tres versiones |
 | [G1](experiments/G1/RESULTADOS.md) | ¿El guardián de recibos sigue atrapando cambios con su regla nueva? | Sí: 9 de 9 casos como se predijo. Un script cambiado cuya versión está en git queda como aviso en el chequeo 2, pero el manifiesto de Merkle lo atrapa |
 | [Páginas para niños](site/index.html) | ¿Se puede explicar a un niño de primaria? | 8 páginas en español e inglés, con el paisaje zeta en 3D; 49 de 49 pruebas en Chromium |
 

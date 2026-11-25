@@ -14,7 +14,7 @@ Cada afirmación del proyecto, con el archivo que la sostiene y lo que no dice. 
 | 8 | Robin se cumple entre 5041 y 10⁹; la cota de Schoenfeld, en los puntos probados hasta 10¹²; la cota de Bach, en los compuestos impares menores que 2³² | [TC007](experiments/TC007/RESULTADOS.md), [TC006](experiments/TC006/RESULTADOS.md), [TC010](experiments/TC010/RESULTADOS.md) | Rangos finitos: evidencia, no prueba |
 | 9 | Los guardianes atrapan las trampas sembradas: el cero falso del plan, 9 de 9; axiomas falsos en Lean, 6 de 7; cambios de datos, 10 de 10 | [TC005](experiments/TC005/RESULTADOS.md), [TC011-lean](experiments/TC011-lean/RESULTADOS.md), [TC011-datos](experiments/TC011-datos/RESULTADOS.md) | Los sobrevivientes están publicados en cada resultado |
 | 10 | La densidad de primos para RSA coincide con la teoría dentro de 3σ, y los monitores atrapan sus trampas salvo p − 1 liso | [TC009](experiments/TC009/RESULTADOS.md) | La seguridad de RSA no depende de RH; lo contrafactual es un modelo rotulado |
-| 11 | `verificar.py` da la misma huella con Python 3.13, 3.12 y 3.9, y en GitHub con 3.12 y 3.13 | [TC012](experiments/TC012/RESULTADOS.md) | Solo Linux. Faltan macOS, Windows y ARM64 |
+| 11 | `verificar.py` da la misma huella con Python 3.13, 3.12 y 3.9, aquí y en GitHub | [TC012](experiments/TC012/RESULTADOS.md) | Solo Linux. En GitHub, 3.9 corre en Ubuntu 24.04 y las otras en Ubuntu 26.04. Faltan macOS, Windows y ARM64 |
 | — | **Nada de esto dice que la hipótesis de Riemann sea verdadera** | — | Sigue abierta |
 
 Ninguna de estas pruebas es una reproducción independiente: las corrieron asistentes de IA a pedido de Cristian Guerra.
