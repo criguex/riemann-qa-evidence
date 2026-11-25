@@ -1,0 +1,11 @@
+
+   0: error_chain::backtrace::imp::InternalBacktrace::new
+   1: <error_chain::State as core::default::Default>::default
+   2: elan::config::Cfg::create_command_for_dir
+   3: elan_init::proxy_mode::main
+   4: elan_init::main
+   5: std::sys::backtrace::__rust_begin_short_backtrace
+   6: std::rt::lang_start::{{closure}}
+   7: std::rt::lang_start_internal
+   8: main
+
