@@ -1,0 +1,302 @@
+{
+ "prueba": "TC012",
+ "commit_exportado": "e83723a8095f7dea4c81d99efc984d445d581d47",
+ "python_del_script": "3.13.18",
+ "interpretes": {
+  "py313": {
+   "ruta": "/home/user/venv-rh/bin/python",
+   "version": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]"
+  },
+  "py312": {
+   "ruta": "/usr/bin/python3.12",
+   "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "py39": {
+   "ruta": "/tmp/claude-0/-home-user/0541344d-09bd-5d27-993d-4295f5b6fbe1/scratchpad/uvpy/cpython-3.9.25-linux-x86_64-gnu/bin/python3.9",
+   "version": "3.9.25 (main, Oct 31 2025, 23:00:23)  [Clang 21.1.4 ]"
+  }
+ },
+ "corridas": [
+  {
+   "exit": 0,
+   "huella": "F6D7-A505-EE09",
+   "version_datos": "d78c9d0d26e7",
+   "chequeos": [
+    "OK Sumas SHA-256 existentes",
+    "OK Recibos *.run.json de evidence/",
+    "OK Manifiesto y raíz de Merkle publicados",
+    "OK σ(5040) = 19344",
+    "OK 27 fallos de Robin entre 2 y 5040, con margen",
+    "OK Separación del par de Lehmer desde zeros1.gz"
+   ],
+   "nombre": "py313",
+   "eje": "interprete",
+   "python": "py313",
+   "env": {
+    "PYTHONHASHSEED": "0"
+   }
+  },
+  {
+   "exit": 0,
+   "huella": "F6D7-A505-EE09",
+   "version_datos": "d78c9d0d26e7",
+   "chequeos": [
+    "OK Sumas SHA-256 existentes",
+    "OK Recibos *.run.json de evidence/",
+    "OK Manifiesto y raíz de Merkle publicados",
+    "OK σ(5040) = 19344",
+    "OK 27 fallos de Robin entre 2 y 5040, con margen",
+    "OK Separación del par de Lehmer desde zeros1.gz"
+   ],
+   "nombre": "py312",
+   "eje": "interprete",
+   "python": "py312",
+   "env": {
+    "PYTHONHASHSEED": "0"
+   }
+  },
+  {
+   "exit": 0,
+   "huella": "F6D7-A505-EE09",
+   "version_datos": "d78c9d0d26e7",
+   "chequeos": [
+    "OK Sumas SHA-256 existentes",
+    "OK Recibos *.run.json de evidence/",
+    "OK Manifiesto y raíz de Merkle publicados",
+    "OK σ(5040) = 19344",
+    "OK 27 fallos de Robin entre 2 y 5040, con margen",
+    "OK Separación del par de Lehmer desde zeros1.gz"
+   ],
+   "nombre": "py39",
+   "eje": "interprete",
+   "python": "py39",
+   "env": {
+    "PYTHONHASHSEED": "0"
+   }
+  },
+  {
+   "exit": 0,
+   "huella": "F6D7-A505-EE09",
+   "version_datos": "d78c9d0d26e7",
+   "chequeos": [
+    "OK Sumas SHA-256 existentes",
+    "OK Recibos *.run.json de evidence/",
+    "OK Manifiesto y raíz de Merkle publicados",
+    "OK σ(5040) = 19344",
+    "OK 27 fallos de Robin entre 2 y 5040, con margen",
+    "OK Separación del par de Lehmer desde zeros1.gz"
+   ],
+   "nombre": "repeticion",
+   "eje": "repeticion",
+   "python": "py313",
+   "env": {
+    "PYTHONHASHSEED": "0"
+   }
+  },
+  {
+   "exit": 0,
+   "huella": "F6D7-A505-EE09",
+   "version_datos": "d78c9d0d26e7",
+   "chequeos": [
+    "OK Sumas SHA-256 existentes",
+    "OK Recibos *.run.json de evidence/",
+    "OK Manifiesto y raíz de Merkle publicados",
+    "OK σ(5040) = 19344",
+    "OK 27 fallos de Robin entre 2 y 5040, con margen",
+    "OK Separación del par de Lehmer desde zeros1.gz"
+   ],
+   "nombre": "TZ-Tokyo-LC_ALL-C",
+   "eje": "entorno",
+   "python": "py313",
+   "env": {
+    "PYTHONHASHSEED": "0",
+    "TZ": "Asia/Tokyo",
+    "LC_ALL": "C"
+   }
+  },
+  {
+   "exit": 0,
+   "huella": "F6D7-A505-EE09",
+   "version_datos": "d78c9d0d26e7",
+   "chequeos": [
+    "OK Sumas SHA-256 existentes",
+    "OK Recibos *.run.json de evidence/",
+    "OK Manifiesto y raíz de Merkle publicados",
+    "OK σ(5040) = 19344",
+    "OK 27 fallos de Robin entre 2 y 5040, con margen",
+    "OK Separación del par de Lehmer desde zeros1.gz"
+   ],
+   "nombre": "semilla-1",
+   "eje": "semilla",
+   "python": "py313",
+   "env": {
+    "PYTHONHASHSEED": "1"
+   }
+  },
+  {
+   "exit": 0,
+   "huella": "F6D7-A505-EE09",
+   "version_datos": "d78c9d0d26e7",
+   "chequeos": [
+    "OK Sumas SHA-256 existentes",
+    "OK Recibos *.run.json de evidence/",
+    "OK Manifiesto y raíz de Merkle publicados",
+    "OK σ(5040) = 19344",
+    "OK 27 fallos de Robin entre 2 y 5040, con margen",
+    "OK Separación del par de Lehmer desde zeros1.gz"
+   ],
+   "nombre": "semilla-random-a",
+   "eje": "semilla",
+   "python": "py313",
+   "env": {
+    "PYTHONHASHSEED": "random"
+   }
+  },
+  {
+   "exit": 0,
+   "huella": "F6D7-A505-EE09",
+   "version_datos": "d78c9d0d26e7",
+   "chequeos": [
+    "OK Sumas SHA-256 existentes",
+    "OK Recibos *.run.json de evidence/",
+    "OK Manifiesto y raíz de Merkle publicados",
+    "OK σ(5040) = 19344",
+    "OK 27 fallos de Robin entre 2 y 5040, con margen",
+    "OK Separación del par de Lehmer desde zeros1.gz"
+   ],
+   "nombre": "semilla-random-b",
+   "eje": "semilla",
+   "python": "py313",
+   "env": {
+    "PYTHONHASHSEED": "random"
+   }
+  },
+  {
+   "exit": 0,
+   "huella": "F6D7-A505-EE09",
+   "version_datos": "d78c9d0d26e7",
+   "chequeos": [
+    "OK Sumas SHA-256 existentes",
+    "OK Recibos *.run.json de evidence/",
+    "OK Manifiesto y raíz de Merkle publicados",
+    "OK σ(5040) = 19344",
+    "OK 27 fallos de Robin entre 2 y 5040, con margen",
+    "OK Separación del par de Lehmer desde zeros1.gz"
+   ],
+   "nombre": "ruta-con-espacios-y-ñ",
+   "eje": "ruta",
+   "python": "py313",
+   "env": {
+    "PYTHONHASHSEED": "0"
+   }
+  }
+ ],
+ "H1": {
+  "veredicto": "REPRODUCIBLE",
+  "todos_los_chequeos_OK": true,
+  "huellas": [
+   "F6D7-A505-EE09"
+  ],
+  "interpretes": [
+   "py313",
+   "py312",
+   "py39"
+  ]
+ },
+ "H2": {
+  "veredicto": "REPRODUCIBLE",
+  "huellas": [
+   "F6D7-A505-EE09"
+  ]
+ },
+ "controles": {
+  "C1_sensibilidad": {
+   "huella_cambia": true,
+   "recibos_FALLA": true,
+   "huella": "A496-C22A-7E4E",
+   "exit": 1
+  },
+  "C2_fecha_no_cambia_la_huella": {
+   "misma_huella": true,
+   "huella": "F6D7-A505-EE09"
+  },
+  "C3_comparador": {
+   "iguales": "REPRODUCIBLE",
+   "distintas": "DIVERGE"
+  },
+  "C4_interpretes_distintos": {
+   "versiones": [
+    "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+    "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "3.9.25 (main, Oct 31 2025, 23:00:23)  [Clang 21.1.4 ]"
+   ],
+   "todas_distintas": true
+  }
+ },
+ "controles_responden": true,
+ "mutantes": {
+  "M1": {
+   "prediccion": "KILLED",
+   "eje_predicho": "interprete",
+   "veredicto": "KILLED",
+   "ejes_que_divergen_de_la_base": [
+    "interprete"
+   ],
+   "mata_sin_variar_la_semilla": true,
+   "huellas_distintas": 3,
+   "huella_distinta_de_la_real": true,
+   "veredicto_coincide": true
+  },
+  "M2": {
+   "prediccion": "KILLED",
+   "eje_predicho": "repeticion",
+   "veredicto": "KILLED",
+   "ejes_que_divergen_de_la_base": [
+    "entorno",
+    "interprete",
+    "repeticion",
+    "ruta",
+    "semilla"
+   ],
+   "mata_sin_variar_la_semilla": true,
+   "huellas_distintas": 9,
+   "huella_distinta_de_la_real": true,
+   "veredicto_coincide": true
+  },
+  "M3": {
+   "prediccion": "KILLED",
+   "eje_predicho": "semilla",
+   "veredicto": "KILLED",
+   "ejes_que_divergen_de_la_base": [
+    "interprete",
+    "semilla"
+   ],
+   "mata_sin_variar_la_semilla": true,
+   "huellas_distintas": 5,
+   "huella_distinta_de_la_real": true,
+   "veredicto_coincide": true
+  },
+  "M4": {
+   "prediccion": "KILLED",
+   "eje_predicho": "ruta",
+   "veredicto": "KILLED",
+   "ejes_que_divergen_de_la_base": [
+    "ruta"
+   ],
+   "mata_sin_variar_la_semilla": true,
+   "huellas_distintas": 2,
+   "huella_distinta_de_la_real": true,
+   "veredicto_coincide": true
+  },
+  "M5": {
+   "prediccion": "SURVIVED",
+   "eje_predicho": "ninguno",
+   "veredicto": "SURVIVED",
+   "ejes_que_divergen_de_la_base": [],
+   "mata_sin_variar_la_semilla": false,
+   "huellas_distintas": 1,
+   "huella_distinta_de_la_real": true,
+   "veredicto_coincide": true
+  }
+ }
+}

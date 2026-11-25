@@ -1,0 +1,46 @@
+{
+ "id": "TC012",
+ "prereg": {
+  "ruta": "prereg/TC012-reproducibilidad.md",
+  "commit": "ba7cc8d1963e616a8a614f55f405f0a8548e3f59"
+ },
+ "repo": {
+  "commit": "e83723a8095f7dea4c81d99efc984d445d581d47",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC012/reproducir.py",
+  "--python",
+  "py313=/home/user/venv-rh/bin/python",
+  "--python",
+  "py312=/usr/bin/python3.12",
+  "--python",
+  "py39=/tmp/claude-0/-home-user/0541344d-09bd-5d27-993d-4295f5b6fbe1/scratchpad/uvpy/cpython-3.9.25-linux-x86_64-gnu/bin/python3.9",
+  "--json",
+  "evidence/TC012/TC012.json"
+ ],
+ "entradas": {
+  "verificar.py": "76ee40b14790afb91ab6fadfb3101cfb51eb6822506dec9a00e6298411ceda41",
+  "tools/merkle.py": "fe69340b0e49928939db5dfe360772d18c28291446585b5d9f472d0a1f3b69f5",
+  "experiments/TC012/reproducir.py": "8acc9503d544200a487a20cdbfbaa8b8b2061c24f17615b5f438c0f7cec965fd"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:17:15+00:00",
+ "duracion_s": 28.26,
+ "fin_utc": "2026-11-25T07:17:43+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC012.out": "178a9e3e0b1dd130edb89d59cacaf6cf5456af1fc71bd10181a041ea83b6d78b",
+  "TC012.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC012/TC012.json": "2ffdf2e856d3672000f0efffa4c1ca9936718266d123d1113020ddfefc493fcc"
+ },
+ "resultados_faltantes": []
+}

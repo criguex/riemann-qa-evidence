@@ -1,0 +1,68 @@
+commit exportado: e83723a8095f7dea4c81d99efc984d445d581d47
+rejilla del verificador real:
+  py313                        exit=0 huella=F6D7-A505-EE09 datos=d78c9d0d26e7
+  py312                        exit=0 huella=F6D7-A505-EE09 datos=d78c9d0d26e7
+  py39                         exit=0 huella=F6D7-A505-EE09 datos=d78c9d0d26e7
+  repeticion                   exit=0 huella=F6D7-A505-EE09 datos=d78c9d0d26e7
+  TZ-Tokyo-LC_ALL-C            exit=0 huella=F6D7-A505-EE09 datos=d78c9d0d26e7
+  semilla-1                    exit=0 huella=F6D7-A505-EE09 datos=d78c9d0d26e7
+  semilla-random-a             exit=0 huella=F6D7-A505-EE09 datos=d78c9d0d26e7
+  semilla-random-b             exit=0 huella=F6D7-A505-EE09 datos=d78c9d0d26e7
+  ruta-con-espacios-y-ñ        exit=0 huella=F6D7-A505-EE09 datos=d78c9d0d26e7
+controles responden: True
+M1:
+  py313                        exit=0 huella=A795-ADE4-1775 datos=d78c9d0d26e7
+  py312                        exit=0 huella=6364-8E3B-AFF9 datos=d78c9d0d26e7
+  py39                         exit=0 huella=7685-E27D-54A7 datos=d78c9d0d26e7
+  repeticion                   exit=0 huella=A795-ADE4-1775 datos=d78c9d0d26e7
+  TZ-Tokyo-LC_ALL-C            exit=0 huella=A795-ADE4-1775 datos=d78c9d0d26e7
+  semilla-1                    exit=0 huella=A795-ADE4-1775 datos=d78c9d0d26e7
+  semilla-random-a             exit=0 huella=A795-ADE4-1775 datos=d78c9d0d26e7
+  semilla-random-b             exit=0 huella=A795-ADE4-1775 datos=d78c9d0d26e7
+  ruta-con-espacios-y-ñ        exit=0 huella=A795-ADE4-1775 datos=d78c9d0d26e7
+  -> KILLED (predicho KILLED) ejes: ['interprete']
+M2:
+  py313                        exit=0 huella=527B-7FD8-F471 datos=d78c9d0d26e7
+  py312                        exit=0 huella=0B15-B952-5283 datos=d78c9d0d26e7
+  py39                         exit=0 huella=E4DD-8B3E-9E69 datos=d78c9d0d26e7
+  repeticion                   exit=0 huella=D6DA-1644-2B5F datos=d78c9d0d26e7
+  TZ-Tokyo-LC_ALL-C            exit=0 huella=FB56-7F66-2EDF datos=d78c9d0d26e7
+  semilla-1                    exit=0 huella=5417-6F19-9894 datos=d78c9d0d26e7
+  semilla-random-a             exit=0 huella=818F-125F-D9E6 datos=d78c9d0d26e7
+  semilla-random-b             exit=0 huella=F4A1-4C92-7DB3 datos=d78c9d0d26e7
+  ruta-con-espacios-y-ñ        exit=0 huella=BB8F-52AE-63D7 datos=d78c9d0d26e7
+  -> KILLED (predicho KILLED) ejes: ['entorno', 'interprete', 'repeticion', 'ruta', 'semilla']
+M3:
+  py313                        exit=0 huella=B0A0-BCBA-B258 datos=d78c9d0d26e7
+  py312                        exit=0 huella=B0A0-BCBA-B258 datos=d78c9d0d26e7
+  py39                         exit=0 huella=645F-DB80-5350 datos=d78c9d0d26e7
+  repeticion                   exit=0 huella=B0A0-BCBA-B258 datos=d78c9d0d26e7
+  TZ-Tokyo-LC_ALL-C            exit=0 huella=B0A0-BCBA-B258 datos=d78c9d0d26e7
+  semilla-1                    exit=0 huella=E938-2DD7-16FB datos=d78c9d0d26e7
+  semilla-random-a             exit=0 huella=0F46-12FF-E301 datos=d78c9d0d26e7
+  semilla-random-b             exit=0 huella=1824-0BBC-9EC3 datos=d78c9d0d26e7
+  ruta-con-espacios-y-ñ        exit=0 huella=B0A0-BCBA-B258 datos=d78c9d0d26e7
+  -> KILLED (predicho KILLED) ejes: ['interprete', 'semilla']
+M4:
+  py313                        exit=0 huella=6633-0161-B9D6 datos=d78c9d0d26e7
+  py312                        exit=0 huella=6633-0161-B9D6 datos=d78c9d0d26e7
+  py39                         exit=0 huella=6633-0161-B9D6 datos=d78c9d0d26e7
+  repeticion                   exit=0 huella=6633-0161-B9D6 datos=d78c9d0d26e7
+  TZ-Tokyo-LC_ALL-C            exit=0 huella=6633-0161-B9D6 datos=d78c9d0d26e7
+  semilla-1                    exit=0 huella=6633-0161-B9D6 datos=d78c9d0d26e7
+  semilla-random-a             exit=0 huella=6633-0161-B9D6 datos=d78c9d0d26e7
+  semilla-random-b             exit=0 huella=6633-0161-B9D6 datos=d78c9d0d26e7
+  ruta-con-espacios-y-ñ        exit=0 huella=6DEB-2F6A-A4BB datos=d78c9d0d26e7
+  -> KILLED (predicho KILLED) ejes: ['ruta']
+M5:
+  py313                        exit=0 huella=7E13-CCAB-8254 datos=d78c9d0d26e7
+  py312                        exit=0 huella=7E13-CCAB-8254 datos=d78c9d0d26e7
+  py39                         exit=0 huella=7E13-CCAB-8254 datos=d78c9d0d26e7
+  repeticion                   exit=0 huella=7E13-CCAB-8254 datos=d78c9d0d26e7
+  TZ-Tokyo-LC_ALL-C            exit=0 huella=7E13-CCAB-8254 datos=d78c9d0d26e7
+  semilla-1                    exit=0 huella=7E13-CCAB-8254 datos=d78c9d0d26e7
+  semilla-random-a             exit=0 huella=7E13-CCAB-8254 datos=d78c9d0d26e7
+  semilla-random-b             exit=0 huella=7E13-CCAB-8254 datos=d78c9d0d26e7
+  ruta-con-espacios-y-ñ        exit=0 huella=7E13-CCAB-8254 datos=d78c9d0d26e7
+  -> SURVIVED (predicho SURVIVED) ejes: []
+H1: REPRODUCIBLE | H2: REPRODUCIBLE | controles: True
