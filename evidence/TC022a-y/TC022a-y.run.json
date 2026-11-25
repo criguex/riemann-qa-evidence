@@ -1,0 +1,54 @@
+{
+ "id": "TC022a-y",
+ "prereg": {
+  "ruta": "prereg/TC022a-y-hilos.md",
+  "commit": "6bb7524fbd7ec81b73721d4b4674623580626fec"
+ },
+ "repo": {
+  "commit": "3c15c58d04bc1695c9dd1ba16a18d4416aea3a16",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "asciinema",
+  "rec",
+  "-q",
+  "-f",
+  "asciicast-v2",
+  "--headless",
+  "--window-size",
+  "150x42",
+  "--return",
+  "-t",
+  "TC022a-y en la Mac mini (exploratoria de hilos)",
+  "-c",
+  "bash experiments/TC022a/correr_y.sh evidence/TC022a-y",
+  "evidence/TC022a-y/video/TC022a-y.cast"
+ ],
+ "entradas": {
+  "experiments/TC022a/correr_y.sh": "f9a5f6a0d73ee9b891ee8ab7c09800f2ae0027ca2942dcf47bb7cf7a875d2eb1",
+  "experiments/TC022a/reelaborar_hilos.py": "aade5ddf2a975bb61084ce66fae2ace98d4482cdfb86aba8ca45eee42b52d2f7",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f"
+ },
+ "entorno": {
+  "python": "3.15.0",
+  "plataforma": "Darwin-25.2.0-arm64-arm-64bit-Mach-O",
+  "maquina": "Mac-mini-de-CRIS.local"
+ },
+ "inicio_utc": "2026-11-25T23:25:33+00:00",
+ "duracion_s": 301.79,
+ "fin_utc": "2026-11-25T23:30:35+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC022a-y.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "TC022a-y.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC022a-y/hilos_1.json": "30ad4c4196a463110b445819b9042ccec2c761d78f7ba7296dcb7c25577eea92",
+  "evidence/TC022a-y/hilos_2.json": "2de75101bb141d4ab07af4cee392dc257fa7a57fb5075ec1a8907f4767ddb2af",
+  "evidence/TC022a-y/hilos_4.json": "a61b91eba776723fa7e604e87a383bbb1e2be4fbf21c19cc6b31920012f4d6c2",
+  "evidence/TC022a-y/hilos_16.json": "30d86ea402c186d1f6c44b2b41bd33060312a83d0a5eec5f9e8458cdce7f1058",
+  "evidence/TC022a-y/hilos_64.json": "3cbfab4daa5f7463d5c7f351f6705208c4e4ebffce02da5053e781082dc69b18",
+  "evidence/TC022a-y/video/TC022a-y.cast": "41fb68859b10e620787114c6ad7d5bc2feeb55a5195823e64e502d7dcf56c8ea"
+ },
+ "resultados_faltantes": []
+}

@@ -1,0 +1,6 @@
+entorno 0
+hilos_1 0
+hilos_2 0
+hilos_4 0
+hilos_16 0
+hilos_64 0
