@@ -1,0 +1,9 @@
+ulimit -s: 8192
+modulo=RH codigo=139
+modulo=RH codigo=139
+replaying RH.Defs.ZetaCriticalLine
+modulo=RH.Defs.ZetaCriticalLine codigo=0
+replaying RH.Defs.Fronteras
+modulo=RH.Defs.Fronteras codigo=0
+replaying RH.Equiv.VonKoch_Robin
+modulo=RH.Equiv.VonKoch_Robin codigo=0
