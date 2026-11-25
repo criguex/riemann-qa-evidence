@@ -18,6 +18,7 @@ Lo que salió mal, o distinto de lo previsto, al ejecutar el plan externo el 25-
 | F6 | En TC009-d, el control con un par sobre la recta (β = ½) alertó en x ≈ 100, y M6 quedó inválido | `experiments/TC009/RESULTADOS.md` | Repetido como TC009-d2, con un registro nuevo que declara lo ya visto (como B → B2) |
 | F7 | TC003 cubrió solo 314 000 de los 10⁶ ceros, por tiempo de CPU. El recorte se registró antes de correr | `experiments/TC003/RESULTADOS.md` | Completado después con TC003C, con un registro nuevo |
 | F8 | La Mac (16 GB) se colgó a las 12:43 del 25-nov mientras corrían TC015 y otras cuatro sesiones con subagentes. El disco estaba casi lleno y el árbol de Alpöge estaba en `/private/tmp`, que macOS borra al reiniciar | `evidence/TC015/interrumpida-mac/LEEME.md` | TC015 se corrió otra vez completa en war. Desde entonces lo pesado va a war, y un vigía de recursos avisa antes de lanzar algo en la Mac |
+| F9 | Para archivar la primera corrida de F1 (la que falló con `urllib`), el orquestador movió sus archivos a otra carpeta. Su recibo seguía apuntando a `evidence/F1/F1.json`, que ya era de otra corrida | Chequeo 2 de `verificar.py` en el commit `6f712c1` | El guardián lo detectó. La primera corrida volvió a su lugar y la buena se repitió como F1-b. Un recibo no se mueve: cada corrida lleva su propio nombre |
 
 ## Predicciones que fallaron (publicadas como tales)
 
