@@ -27,8 +27,9 @@ Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisi
 | [alpoge/07-es-la-zeta.feature](alpoge/07-es-la-zeta.feature) | HU-ALP-7 · El riemannZeta de Mathlib que usa Alpöge es la zeta clásica | TC023 | 4 | 3 cumple · 1 sobrevive |
 | [alpoge/08-build-completo.feature](alpoge/08-build-completo.feature) | HU-B1 · La prueba de Alpöge compila entera en war | B1 (en curso) | 6 | 5 pendiente · 1 medición |
 | [alpoge/09-lo-que-afirma-alpoge.feature](alpoge/09-lo-que-afirma-alpoge.feature) | HU-ALP-NOTA · Lo que afirma Alpöge en su nota se separa en medido, pendiente y no comprobable | Lectura de la nota contra TC013, TC014, TC015, TC016, TC018, TC023 y B0 (pendiente de B1, TC017 y TC019 a TC022) | 25 | 4 cumple · 4 pendiente · 17 no comprobable |
+| [alpoge/10-cache-de-mathlib.feature](alpoge/10-cache-de-mathlib.feature) | HU-ALP-10 · La caché oficial de Mathlib es lo que sale de compilar Mathlib desde la fuente | TC022a (y x, x-b, y) | 10 | 5 cumple · 4 falla · 1 medición |
 
-En total, 168 escenarios: 100 cumple, 14 sobrevive, 15 falla (2 de ellos inválidos), 3 bloqueado, 14 pendiente, 5 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
+En total, 178 escenarios: 105 cumple, 14 sobrevive, 19 falla (2 de ellos inválidos), 3 bloqueado, 14 pendiente, 6 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
 
 ## Cómo leer las etiquetas
 

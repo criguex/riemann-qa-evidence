@@ -70,7 +70,7 @@ Característica: La caché oficial de Mathlib es lo que sale de compilar Mathlib
     Entonces marca exactamente ese .olean, con un byte distinto en la posición 29 224, y ese .ilean
     Y comparar A contra sí misma da 0 diferencias
 
-  @CA-ALP10.8 @TC022a @medicion
+  @CA-ALP10.8 @TC022a @medición
   Escenario: Cuánto cuesta compilar Mathlib en la Mac mini
     Cuando compilo Mathlib desde la fuente en B
     Entonces tarda 3 523,6 s y ocupa 12,5 GB de artefactos (A ocupa 7,1 GB)

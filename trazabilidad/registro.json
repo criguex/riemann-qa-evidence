@@ -331,7 +331,7 @@
  "aparte": [
   {
    "titulo": "Prueba de Alpöge (fuera del plan externo)",
-   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC022 dependen del build completo (B1) y todavía no tienen registro previo.",
+   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1) y todavía no tienen registro previo; de TC022 está hecha la primera parte (TC022a, solo Mathlib).",
    "pruebas": {
     "B0": {
      "titulo": "Piloto del build en war (y su análisis posterior)",
@@ -378,6 +378,16 @@
      "titulo": "¿El `riemannZeta` de Mathlib es la zeta de verdad?",
      "estado_manual": "con resultados",
      "veredicto": "16 de 16 filas como se predijo. L1 a L7 PASS en Lean con solo axiomas estándar (L5: única función derivable en ℂ ∖ {1} igual a la serie en Re s > 1); F1 a F4 PASS con FLINT; MZ1 a MZ4 KILLED y MZ5 SURVIVED, como se predijo (el comparador no ve 10⁻¹⁰). Recibo con `cambios_sin_commit: true` por la evidencia de TC018 (FINDINGS F11)."
+    },
+    "TC022a": {
+     "titulo": "La caché oficial de Mathlib frente a compilar Mathlib desde la fuente (Mac mini)",
+     "evidencia_extra": [
+      "TC022a-x",
+      "TC022a-x-b",
+      "TC022a-y"
+     ],
+     "estado_manual": "con resultados",
+     "veredicto": "Los 8 691 `.olean` públicos de la caché son idénticos byte a byte a los compilados en la Mac mini y `#print axioms` da lo mismo en los 12 nombres (solo los 3 axiomas estándar). Fallaron H3a, H3b y H5: difieren 10 `.olean.private` y 11 `.ilean`, y B tiene 6 constantes privadas auxiliares más. Las exploratorias x (6 repeticiones) e y (1 a 64 hilos) muestran que el build local es determinista: la diferencia viene del lado de la caché. Controles K0 y K1 PASS."
     }
    }
   },
