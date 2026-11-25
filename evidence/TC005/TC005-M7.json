@@ -1,0 +1,27 @@
+{
+ "certificado_sha256": "c70aa35c6b036be4f1d5b2a17e867f94f50a5f3d05347e882ab93e135cacfcb1",
+ "chequeos": {
+  "V1": "FALLA (1)",
+  "V2": "PASA",
+  "V3": "PASA",
+  "V4": "PASA",
+  "V5": "PASA",
+  "V6": "PASA"
+ },
+ "fallan": [
+  "V1"
+ ],
+ "detalle": {
+  "V1": [
+   "sha256 distinto"
+  ]
+ },
+ "mutante": "M7",
+ "mutado_sha256": "c70aa35c6b036be4f1d5b2a17e867f94f50a5f3d05347e882ab93e135cacfcb1",
+ "codigo_validador": 1,
+ "prediccion_fallan": [
+  "V1"
+ ],
+ "coincide_con_prediccion": true,
+ "veredicto": "KILLED"
+}
