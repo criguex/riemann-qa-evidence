@@ -1,0 +1,378 @@
+{
+ "prueba": "TC011-datos",
+ "python": "3.13.18",
+ "controles": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true
+ },
+ "controles_responden": true,
+ "linea_base": {
+  "fallaron": [],
+  "detalle": {},
+  "merkle_exit": 0,
+  "merkle_salida": [
+   "[OK] manifiesto coincide con la raíz publicada",
+   "[OK] archivos coinciden con el manifiesto: 106 archivos revisados",
+   "[OK] raíz de los archivos coincide con la publicada: raíz 14e6ad89e70b0e1f…",
+   "Todo coincide. Raíz publicada: 14e6ad89e70b0e1f654aedd32b5fe2f9f5066acd40a7909a81383c6f411f8ed0"
+  ],
+  "verificar_exit": 0,
+  "huella": "F265-657A-A97E",
+  "pasa": true
+ },
+ "archivos_en_manifiesto": 106,
+ "valida": true,
+ "mutantes": {
+  "M1": {
+   "fallaron": [
+    "merkle",
+    "recibos"
+   ],
+   "detalle": {
+    "recibos": [
+     "13 recibos,11 con cambios_sin_commit, 1 problemas:",
+     "evidence/C/M3.run.json: distinto evidence/C/M3.json"
+    ],
+    "merkle": [
+     "archivos coinciden con el manifiesto: 1 diferencias",
+     "raíz de los archivos coincide con la publicada: los archivos dan 4a45e2baf07fc751… y la publicada es 14e6ad89e70b0e1f…",
+     "modificado: evidence/C/M3.json"
+    ]
+   },
+   "merkle_exit": 1,
+   "merkle_salida": [
+    "[OK] manifiesto coincide con la raíz publicada",
+    "[FALLA] archivos coinciden con el manifiesto: 1 diferencias",
+    "[FALLA] raíz de los archivos coincide con la publicada: los archivos dan 4a45e2baf07fc751… y la publicada es 14e6ad89e70b0e1f…",
+    "  modificado: evidence/C/M3.json",
+    "HAY DIFERENCIAS. Raíz publicada: 14e6ad89e70b0e1f654aedd32b5fe2f9f5066acd40a7909a81383c6f411f8ed0"
+   ],
+   "verificar_exit": 1,
+   "huella": "7BA1-3C39-4230",
+   "prediccion": "KILLED",
+   "guardianes_predichos": [
+    "merkle",
+    "recibos"
+   ],
+   "veredicto": "KILLED",
+   "archivos_tocados": [
+    "evidence/C/M3.json"
+   ],
+   "mensaje_nombra_los_archivos": true,
+   "veredicto_coincide": true,
+   "guardianes_coinciden": true,
+   "huella_cambia": true
+  },
+  "M1b": {
+   "fallaron": [
+    "merkle"
+   ],
+   "detalle": {
+    "merkle": [
+     "archivos coinciden con el manifiesto: 1 diferencias",
+     "raíz de los archivos coincide con la publicada: los archivos dan 0e97472091621a22… y la publicada es 14e6ad89e70b0e1f…",
+     "modificado: evidence/A/C1.json"
+    ]
+   },
+   "merkle_exit": 1,
+   "merkle_salida": [
+    "[OK] manifiesto coincide con la raíz publicada",
+    "[FALLA] archivos coinciden con el manifiesto: 1 diferencias",
+    "[FALLA] raíz de los archivos coincide con la publicada: los archivos dan 0e97472091621a22… y la publicada es 14e6ad89e70b0e1f…",
+    "  modificado: evidence/A/C1.json",
+    "HAY DIFERENCIAS. Raíz publicada: 14e6ad89e70b0e1f654aedd32b5fe2f9f5066acd40a7909a81383c6f411f8ed0"
+   ],
+   "verificar_exit": 1,
+   "huella": "27DF-61DC-1013",
+   "prediccion": "KILLED",
+   "guardianes_predichos": [
+    "merkle"
+   ],
+   "veredicto": "KILLED",
+   "archivos_tocados": [
+    "evidence/A/C1.json"
+   ],
+   "mensaje_nombra_los_archivos": true,
+   "veredicto_coincide": true,
+   "guardianes_coinciden": true,
+   "huella_cambia": true
+  },
+  "M2": {
+   "fallaron": [
+    "merkle"
+   ],
+   "detalle": {
+    "merkle": [
+     "manifiesto coincide con la raíz publicada: el manifiesto da e1912aac0bf34b97… y la raíz publicada es 14e6ad89e70b0e1f…",
+     "archivos coinciden con el manifiesto: 1 diferencias",
+     "modificado: evidence/A/C3.time"
+    ]
+   },
+   "merkle_exit": 1,
+   "merkle_salida": [
+    "[FALLA] manifiesto coincide con la raíz publicada: el manifiesto da e1912aac0bf34b97… y la raíz publicada es 14e6ad89e70b0e1f…",
+    "[FALLA] archivos coinciden con el manifiesto: 1 diferencias",
+    "[OK] raíz de los archivos coincide con la publicada: raíz 14e6ad89e70b0e1f…",
+    "  modificado: evidence/A/C3.time",
+    "HAY DIFERENCIAS. Raíz publicada: 14e6ad89e70b0e1f654aedd32b5fe2f9f5066acd40a7909a81383c6f411f8ed0"
+   ],
+   "verificar_exit": 1,
+   "huella": "8234-3AB5-D9CA",
+   "prediccion": "KILLED",
+   "guardianes_predichos": [
+    "merkle"
+   ],
+   "veredicto": "KILLED",
+   "archivos_tocados": [
+    "evidence/A/C3.time"
+   ],
+   "mensaje_nombra_los_archivos": true,
+   "veredicto_coincide": true,
+   "guardianes_coinciden": true,
+   "huella_cambia": true
+  },
+  "M2b": {
+   "fallaron": [
+    "merkle"
+   ],
+   "detalle": {
+    "merkle": [
+     "manifiesto coincide con la raíz publicada: el manifiesto da 14e6ad89e70b0e1f… y la raíz publicada es 04e6ad89e70b0e1f…",
+     "raíz de los archivos coincide con la publicada: los archivos dan 14e6ad89e70b0e1f… y la publicada es 04e6ad89e70b0e1f…"
+    ]
+   },
+   "merkle_exit": 1,
+   "merkle_salida": [
+    "[FALLA] manifiesto coincide con la raíz publicada: el manifiesto da 14e6ad89e70b0e1f… y la raíz publicada es 04e6ad89e70b0e1f…",
+    "[OK] archivos coinciden con el manifiesto: 106 archivos revisados",
+    "[FALLA] raíz de los archivos coincide con la publicada: los archivos dan 14e6ad89e70b0e1f… y la publicada es 04e6ad89e70b0e1f…",
+    "HAY DIFERENCIAS. Raíz publicada: 04e6ad89e70b0e1f654aedd32b5fe2f9f5066acd40a7909a81383c6f411f8ed0"
+   ],
+   "verificar_exit": 1,
+   "huella": "8234-3AB5-D9CA",
+   "prediccion": "KILLED",
+   "guardianes_predichos": [
+    "merkle"
+   ],
+   "veredicto": "KILLED",
+   "archivos_tocados": [
+    "merkle.json"
+   ],
+   "mensaje_nombra_los_archivos": false,
+   "veredicto_coincide": true,
+   "guardianes_coinciden": true,
+   "huella_cambia": true
+  },
+  "M3": {
+   "fallaron": [
+    "merkle",
+    "recibos"
+   ],
+   "detalle": {
+    "recibos": [
+     "13 recibos,11 con cambios_sin_commit, 3 problemas:",
+     "evidence/B/C1-perfecta.run.json: no existe su registro previo prereg/B-error-de-la-tabla.md",
+     "evidence/B/flint.run.json: no existe su registro previo prereg/B-error-de-la-tabla.md",
+     "evidence/B/real.run.json: no existe su registro previo prereg/B-error-de-la-tabla.md"
+    ],
+    "merkle": [
+     "archivos coinciden con el manifiesto: 1 diferencias",
+     "raíz de los archivos coincide con la publicada: los archivos dan 6a2286c0d8460bbb… y la publicada es 14e6ad89e70b0e1f…",
+     "renombrado: prereg/B-error-de-la-tabla.md -> prereg/B-error-de-la-tabla.copia.md"
+    ]
+   },
+   "merkle_exit": 1,
+   "merkle_salida": [
+    "[OK] manifiesto coincide con la raíz publicada",
+    "[FALLA] archivos coinciden con el manifiesto: 1 diferencias",
+    "[FALLA] raíz de los archivos coincide con la publicada: los archivos dan 6a2286c0d8460bbb… y la publicada es 14e6ad89e70b0e1f…",
+    "  renombrado: prereg/B-error-de-la-tabla.md -> prereg/B-error-de-la-tabla.copia.md",
+    "HAY DIFERENCIAS. Raíz publicada: 14e6ad89e70b0e1f654aedd32b5fe2f9f5066acd40a7909a81383c6f411f8ed0"
+   ],
+   "verificar_exit": 1,
+   "huella": "19B7-DE4B-D298",
+   "prediccion": "KILLED",
+   "guardianes_predichos": [
+    "merkle",
+    "recibos"
+   ],
+   "veredicto": "KILLED",
+   "archivos_tocados": [
+    "prereg/B-error-de-la-tabla.md",
+    "prereg/B-error-de-la-tabla.copia.md"
+   ],
+   "mensaje_nombra_los_archivos": true,
+   "veredicto_coincide": true,
+   "guardianes_coinciden": true,
+   "huella_cambia": true
+  },
+  "M4": {
+   "fallaron": [
+    "merkle"
+   ],
+   "detalle": {
+    "merkle": [
+     "archivos coinciden con el manifiesto: 1 diferencias",
+     "raíz de los archivos coincide con la publicada: los archivos dan 5662169052a9a5ef… y la publicada es 14e6ad89e70b0e1f…",
+     "agregado: evidence/R0/intruso.txt"
+    ]
+   },
+   "merkle_exit": 1,
+   "merkle_salida": [
+    "[OK] manifiesto coincide con la raíz publicada",
+    "[FALLA] archivos coinciden con el manifiesto: 1 diferencias",
+    "[FALLA] raíz de los archivos coincide con la publicada: los archivos dan 5662169052a9a5ef… y la publicada es 14e6ad89e70b0e1f…",
+    "  agregado: evidence/R0/intruso.txt",
+    "HAY DIFERENCIAS. Raíz publicada: 14e6ad89e70b0e1f654aedd32b5fe2f9f5066acd40a7909a81383c6f411f8ed0"
+   ],
+   "verificar_exit": 1,
+   "huella": "0769-13E0-DA65",
+   "prediccion": "KILLED",
+   "guardianes_predichos": [
+    "merkle"
+   ],
+   "veredicto": "KILLED",
+   "archivos_tocados": [
+    "evidence/R0/intruso.txt"
+   ],
+   "mensaje_nombra_los_archivos": true,
+   "veredicto_coincide": true,
+   "guardianes_coinciden": true,
+   "huella_cambia": true
+  },
+  "M5": {
+   "fallaron": [
+    "merkle",
+    "recibos",
+    "sumas"
+   ],
+   "detalle": {
+    "sumas": [
+     "4 listas,11 archivos, 1 con problemas:",
+     "distinto (solo cambian los finales de línea CRLF/LF): riemann_hypothesis_test_suite.md (listado en plan-externo/v1.0/SHA256SUMS.txt)"
+    ],
+    "recibos": [
+     "13 recibos,11 con cambios_sin_commit, 1 problemas:",
+     "evidence/R0/R0.run.json: distinto (solo cambian los finales de línea CRLF/LF) plan-externo/v1.0/riemann_hypothesis_test_suite.md"
+    ],
+    "merkle": [
+     "archivos coinciden con el manifiesto: 1 diferencias",
+     "raíz de los archivos coincide con la publicada: los archivos dan 42a13e50e0a0a399… y la publicada es 14e6ad89e70b0e1f…",
+     "modificado: plan-externo/v1.0/riemann_hypothesis_test_suite.md (solo cambian los finales de línea CRLF/LF)"
+    ]
+   },
+   "merkle_exit": 1,
+   "merkle_salida": [
+    "[OK] manifiesto coincide con la raíz publicada",
+    "[FALLA] archivos coinciden con el manifiesto: 1 diferencias",
+    "[FALLA] raíz de los archivos coincide con la publicada: los archivos dan 42a13e50e0a0a399… y la publicada es 14e6ad89e70b0e1f…",
+    "  modificado: plan-externo/v1.0/riemann_hypothesis_test_suite.md (solo cambian los finales de línea CRLF/LF)",
+    "HAY DIFERENCIAS. Raíz publicada: 14e6ad89e70b0e1f654aedd32b5fe2f9f5066acd40a7909a81383c6f411f8ed0"
+   ],
+   "verificar_exit": 1,
+   "huella": "A95D-E678-A8AC",
+   "prediccion": "KILLED",
+   "guardianes_predichos": [
+    "merkle",
+    "recibos",
+    "sumas"
+   ],
+   "veredicto": "KILLED",
+   "archivos_tocados": [
+    "plan-externo/v1.0/riemann_hypothesis_test_suite.md"
+   ],
+   "mensaje_nombra_los_archivos": true,
+   "veredicto_coincide": true,
+   "guardianes_coinciden": true,
+   "huella_cambia": true,
+   "dice_finales_de_linea": true
+  },
+  "M5b": {
+   "fallaron": [
+    "merkle"
+   ],
+   "detalle": {
+    "merkle": [
+     "archivos coinciden con el manifiesto: 1 diferencias",
+     "raíz de los archivos coincide con la publicada: los archivos dan 915896f06190f004… y la publicada es 14e6ad89e70b0e1f…",
+     "modificado: experiments/A/RESULTADOS.md (solo cambian los finales de línea CRLF/LF)"
+    ]
+   },
+   "merkle_exit": 1,
+   "merkle_salida": [
+    "[OK] manifiesto coincide con la raíz publicada",
+    "[FALLA] archivos coinciden con el manifiesto: 1 diferencias",
+    "[FALLA] raíz de los archivos coincide con la publicada: los archivos dan 915896f06190f004… y la publicada es 14e6ad89e70b0e1f…",
+    "  modificado: experiments/A/RESULTADOS.md (solo cambian los finales de línea CRLF/LF)",
+    "HAY DIFERENCIAS. Raíz publicada: 14e6ad89e70b0e1f654aedd32b5fe2f9f5066acd40a7909a81383c6f411f8ed0"
+   ],
+   "verificar_exit": 1,
+   "huella": "7A26-C57F-A534",
+   "prediccion": "KILLED",
+   "guardianes_predichos": [
+    "merkle"
+   ],
+   "veredicto": "KILLED",
+   "archivos_tocados": [
+    "experiments/A/RESULTADOS.md"
+   ],
+   "mensaje_nombra_los_archivos": true,
+   "veredicto_coincide": true,
+   "guardianes_coinciden": true,
+   "huella_cambia": true,
+   "dice_finales_de_linea": true
+  },
+  "M6": {
+   "fallaron": [],
+   "detalle": {},
+   "merkle_exit": 0,
+   "merkle_salida": [
+    "[OK] manifiesto coincide con la raíz publicada",
+    "[OK] archivos coinciden con el manifiesto: 106 archivos revisados",
+    "[OK] raíz de los archivos coincide con la publicada: raíz 14e6ad89e70b0e1f…",
+    "Todo coincide. Raíz publicada: 14e6ad89e70b0e1f654aedd32b5fe2f9f5066acd40a7909a81383c6f411f8ed0"
+   ],
+   "verificar_exit": 0,
+   "huella": "F265-657A-A97E",
+   "prediccion": "PASS",
+   "guardianes_predichos": [],
+   "veredicto": "PASS",
+   "archivos_tocados": [],
+   "mensaje_nombra_los_archivos": true,
+   "veredicto_coincide": true,
+   "guardianes_coinciden": true,
+   "huella_cambia": false
+  },
+  "M7": {
+   "prediccion": "KILLED",
+   "controles_que_fallan_predichos": [
+    "C3"
+   ],
+   "controles_que_fallan": [
+    "C2",
+    "C3"
+   ],
+   "veredicto": "KILLED",
+   "veredicto_coincide": true,
+   "guardianes_coinciden": false
+  },
+  "M8": {
+   "prediccion": "KILLED",
+   "controles_que_fallan_predichos": [
+    "C2",
+    "C3"
+   ],
+   "controles_que_fallan": [
+    "C2",
+    "C3"
+   ],
+   "veredicto": "KILLED",
+   "veredicto_coincide": true,
+   "guardianes_coinciden": true
+  }
+ },
+ "arbol_real_intacto": true,
+ "raiz_arbol_real_sin_esta_prueba": "5983692a200bbdcfa50996d21e91f6393b24ea1edb081bb7280395809272f5b8"
+}

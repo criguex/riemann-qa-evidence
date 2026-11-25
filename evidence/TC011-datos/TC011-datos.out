@@ -1,0 +1,14 @@
+controles: {'C1': True, 'C2': True, 'C3': True, 'C4': True}
+línea base: PASS [] F265-657A-A97E
+M1 KILLED (predicho KILLED) fallaron: ['merkle', 'recibos'] merkle_exit 1
+M1b KILLED (predicho KILLED) fallaron: ['merkle'] merkle_exit 1
+M2 KILLED (predicho KILLED) fallaron: ['merkle'] merkle_exit 1
+M2b KILLED (predicho KILLED) fallaron: ['merkle'] merkle_exit 1
+M3 KILLED (predicho KILLED) fallaron: ['merkle', 'recibos'] merkle_exit 1
+M4 KILLED (predicho KILLED) fallaron: ['merkle'] merkle_exit 1
+M5 KILLED (predicho KILLED) fallaron: ['merkle', 'recibos', 'sumas'] merkle_exit 1
+M5b KILLED (predicho KILLED) fallaron: ['merkle'] merkle_exit 1
+M6 PASS (predicho PASS) fallaron: [] merkle_exit 0
+M7 KILLED controles que fallan: ['C2', 'C3']
+M8 KILLED controles que fallan: ['C2', 'C3']
+válida: True árbol real intacto: True
