@@ -1,0 +1,74 @@
+[setup] inicio 2026-11-25T06:30:57Z
+f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b  /tmp/elan.tgz
+[setup] elan exit=0
+elan 4.1.2 (58e8d545e 2025-05-26)
+Cloning into 'mathlib'...
+Note: switching to 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+[setup] mathlib HEAD fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+[setup] toolchain leanprover/lean4:v4.36.0
+  13: main
+
+[setup] toolchain exit=1
+[setup] cache URLs:
+https://acct.example
+https://acct.example/devbucket
+https://acct.example/devbucket/prefix
+https://acct.example/otherbucket/prefix/mathlib4-forks
+https://acct.r2.cloudflarestorage.com
+https://acct.r2.cloudflarestorage.com/devbucket
+https://bucket.example.org/mirror
+https://bucket.example.org/mirror/mathlib4-forks/m/alice/mathlib4/abc123
+https://cache.example.org
+https://cache.example.org///
+https://cache.example.org/mathlib4
+https://cache.example.org/mathlib4-forks/f/alice/mathlib4/abc.ltar
+https://cache.example.org/mathlib4-forks/f/alice/mathlib4/abc123def/H.ltar
+https://cache.example.org/mathlib4-forks/f/leanprover-community/mathlib4/abc.ltar
+https://cache.example.org/mathlib4-forks/f/leanprover-community/mathlib4/abc123def/H.ltar
+https://cache.example.org/mathlib4-master/f/abc.ltar
+https://cache.example/bucket///
+https://cache.example/bucket/f/alice/mathlib4/abc1/x.ltar
+https://cache.example/bucket/mathlib4-forks/f/alice/mathlib4/abc1/x.ltar
+https://cache.mathlib.org
+https://custom.example/cache
+https://custom.example/cache/f/abc.ltar
+https://custom.example/cache/f/alice/mathlib4/abc.ltar
+https://example.invalid/mathlib4-master
+https://example.invalid/mathlib4-master/f/00000000deadbeef.ltar
+https://github.com/alice/mathlib4
+https://github.com/alice/mathlib4.git
+https://github.com/leanprover-community/mathlib4.git
+https://github.com/leanprover-community/static-curl
+https://github.com/leanprover-community/static-curl/releases/download/v
+https://github.com/leanprover/lean4/tree/master/src/lake
+https://host.example
+https://host.example/bucket/
+https://host.example/bucket/prefix
+https://my.example.org
+https://my.example.org/bucket
+https://my.example.org/bucket///
+https://my.example.org/bucket/f/x.ltar
+https://my.example.org/f/x.ltar
+https://s3.example.org
+https://s3.example.org/bucket-prefix
+https://s3.example.org/bucket-prefix//
+https://s3.example.org/bucket-prefix/mathlib4-forks
+https://s3.example.org/x
+https://upload.example/bucket
+[setup] fin 2026-11-25T06:31:06Z

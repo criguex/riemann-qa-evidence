@@ -1,0 +1,42 @@
+[lp] update 06:42:18
+✔ [37/61] Built Cache.Query (452ms)
+✔ [39/61] Built Cache.Upload.Curl:c.o (244ms)
+✔ [40/61] Built Cache.Upload.Azure (342ms)
+✔ [42/61] Built Cache.Upload.Rclone:c.o (250ms)
+✔ [43/61] Built Cache.Upload.S3 (402ms)
+✔ [45/61] Built Cache.Query:c.o (228ms)
+✔ [46/61] Built Cache.Upload.Azure:c.o (131ms)
+✔ [47/61] Built Cache.Warning (375ms)
+✔ [49/61] Built Cache.Upload.S3:c.o (222ms)
+✔ [50/61] Built Cache.Upload.Defs (286ms)
+✔ [52/61] Built Cache.Warning:c.o (236ms)
+✔ [53/61] Built Cache.Upload.Defs:c.o (181ms)
+✔ [54/61] Built Cache.Upload (320ms)
+✔ [56/61] Built Cache.Upload:c.o (110ms)
+✔ [57/61] Built Cache.Requests:c.o (2.7s)
+✔ [58/61] Built Cache.Main (793ms)
+✔ [60/61] Built Cache.Main:c.o (889ms)
+✔ [61/61] Built cache:exe (9.0s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/9117 = 0%, 145 KB/s][KDownloaded: 3 file(s) [attempted 3/9117 = 0%, 93 KB/s][KDownloaded: 63 file(s) [attempted 63/9117 = 0%, 546 KB/s][KDownloaded: 236 file(s) [attempted 236/9117 = 2%, 1020 KB/s][KDownloaded: 424 file(s) [attempted 424/9117 = 4%, 1479 KB/s][KDownloaded: 568 file(s) [attempted 568/9117 = 6%, 1137 KB/s][KDownloaded: 718 file(s) [attempted 718/9117 = 7%, 378 KB/s][KDownloaded: 881 file(s) [attempted 881/9117 = 9%, 2350 KB/s][KDownloaded: 985 file(s) [attempted 985/9117 = 10%, 558 KB/s][KDownloaded: 1132 file(s) [attempted 1132/9117 = 12%, 1954 KB/s][KDownloaded: 1254 file(s) [attempted 1254/9117 = 13%, 8241 KB/s][KDownloaded: 1439 file(s) [attempted 1439/9117 = 15%, 390 KB/s][KDownloaded: 1593 file(s) [attempted 1593/9117 = 17%, 761 KB/s][KDownloaded: 1781 file(s) [attempted 1781/9117 = 19%, 649 KB/s][KDownloaded: 1942 file(s) [attempted 1942/9117 = 21%, 236 KB/s][KDownloaded: 2084 file(s) [attempted 2084/9117 = 22%, 233 KB/s][KDownloaded: 2238 file(s) [attempted 2238/9117 = 24%, 106 KB/s][KDownloaded: 2382 file(s) [attempted 2382/9117 = 26%, 1125 KB/s][KDownloaded: 2502 file(s) [attempted 2502/9117 = 27%, 750 KB/s][KDownloaded: 2640 file(s) [attempted 2640/9117 = 28%, 1172 KB/s][KDownloaded: 2788 file(s) [attempted 2788/9117 = 30%, 1876 KB/s][KDownloaded: 2942 file(s) [attempted 2942/9117 = 32%, 379 KB/s][KDownloaded: 3066 file(s) [attempted 3066/9117 = 33%, 278 KB/s][KDownloaded: 3220 file(s) [attempted 3220/9117 = 35%, 1738 KB/s][KDownloaded: 3387 file(s) [attempted 3387/9117 = 37%, 496 KB/s][KDownloaded: 3550 file(s) [attempted 3550/9117 = 38%, 825 KB/s][KDownloaded: 3706 file(s) [attempted 3706/9117 = 40%, 1886 KB/s][KDownloaded: 3830 file(s) [attempted 3830/9117 = 42%, 744 KB/s][KDownloaded: 4012 file(s) [attempted 4012/9117 = 44%, 1018 KB/s][KDownloaded: 4159 file(s) [attempted 4159/9117 = 45%, 6086 KB/s][KDownloaded: 4322 file(s) [attempted 4322/9117 = 47%, 174 KB/s][KDownloaded: 4493 file(s) [attempted 4493/9117 = 49%, 1490 KB/s][KDownloaded: 4654 file(s) [attempted 4654/9117 = 51%, 1587 KB/s][KDownloaded: 4830 file(s) [attempted 4830/9117 = 52%, 400 KB/s][KDownloaded: 4994 file(s) [attempted 4994/9117 = 54%, 4816 KB/s][KDownloaded: 5097 file(s) [attempted 5097/9117 = 55%, 228 KB/s][KDownloaded: 5234 file(s) [attempted 5234/9117 = 57%, 413 KB/s][KDownloaded: 5409 file(s) [attempted 5409/9117 = 59%, 3638 KB/s][KDownloaded: 5573 file(s) [attempted 5573/9117 = 61%, 119 KB/s][KDownloaded: 5748 file(s) [attempted 5748/9117 = 63%, 2191 KB/s][KDownloaded: 5914 file(s) [attempted 5914/9117 = 64%, 407 KB/s][KDownloaded: 6054 file(s) [attempted 6054/9117 = 66%, 526 KB/s][KDownloaded: 6211 file(s) [attempted 6211/9117 = 68%, 2141 KB/s][KDownloaded: 6359 file(s) [attempted 6359/9117 = 69%, 2281 KB/s][KDownloaded: 6486 file(s) [attempted 6486/9117 = 71%, 2360 KB/s][KDownloaded: 6607 file(s) [attempted 6607/9117 = 72%, 458 KB/s][KDownloaded: 6741 file(s) [attempted 6741/9117 = 73%, 323 KB/s][KDownloaded: 6895 file(s) [attempted 6895/9117 = 75%, 1718 KB/s][KDownloaded: 7076 file(s) [attempted 7076/9117 = 77%, 391 KB/s][KDownloaded: 7222 file(s) [attempted 7222/9117 = 79%, 1656 KB/s][KDownloaded: 7376 file(s) [attempted 7376/9117 = 80%, 409 KB/s][KDownloaded: 7549 file(s) [attempted 7549/9117 = 82%, 478 KB/s][KDownloaded: 7722 file(s) [attempted 7722/9117 = 84%, 336 KB/s][KDownloaded: 7794 file(s) [attempted 7794/9117 = 85%, 250 KB/s][KDownloaded: 7900 file(s) [attempted 7900/9117 = 86%, 3089 KB/s][KDownloaded: 8010 file(s) [attempted 8010/9117 = 87%, 825 KB/s][KDownloaded: 8102 file(s) [attempted 8102/9117 = 88%, 1672 KB/s][KDownloaded: 8242 file(s) [attempted 8242/9117 = 90%, 260 KB/s][KDownloaded: 8374 file(s) [attempted 8374/9117 = 91%, 3355 KB/s][KDownloaded: 8489 file(s) [attempted 8489/9117 = 93%, 125 KB/s][KDownloaded: 8626 file(s) [attempted 8626/9117 = 94%, 1240 KB/s][KDownloaded: 8725 file(s) [attempted 8725/9117 = 95%, 1360 KB/s][KDownloaded: 8824 file(s) [attempted 8824/9117 = 96%, 55 KB/s][KDownloaded: 8879 file(s) [attempted 8879/9117 = 97%, 318 KB/s][KDownloaded: 8999 file(s) [attempted 8999/9117 = 98%, 805 KB/s][KDownloaded: 9062 file(s) [attempted 9062/9117 = 99%, 188 KB/s][KDownloaded: 9117 file(s) [attempted 9117/9117 = 100%, 188 KB/s][K
+Still decompressing downloaded files...
+Decompressed 9117 file(s)
+Already decompressed 9117 file(s)
+[lp] update exit=0
+[lp] cache 06:44:18
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9117 file(s)
+[lp] cache exit=0
+[lp] build 06:44:22
+⚠ [6532/6534] Built RH (25s)
+warning: RH.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6533/6534] Ran RH:irArts
+warning: RH.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (6534 jobs).
+[lp] build exit=0
+[lp] fin 06:44:49
+7.4G	.lake
