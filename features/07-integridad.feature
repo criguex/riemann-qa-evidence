@@ -197,8 +197,8 @@ Característica: Los guardianes de datos y de Lean atrapan las trampas sembradas
       | C2 · el árbol real queda intacto                  | raíz de Merkle 70c11d61…aa9c89 antes y después     |
       | C3 · el lector de .gitignore contra git check-ignore | 324 rutas, 0 diferencias                        |
 
-  # G2 · Registro previo: prereg/G2-guardian-listas-ajenas-y-corridas-repetidas.md · Evidencia: evidence/G2/
-  @CA-G2.1 @G2 @pendiente
+  # G2 · Registro previo: prereg/G2-guardian-listas-ajenas-y-corridas-repetidas.md · Evidencia: evidence/G2-c/ (cuenta), evidence/G2/ y evidence/G2-b/ (repetidas)
+  @CA-G2.1 @G2 @cumple
   Escenario: Una lista de hashes de otro repo no se confunde con nuestros archivos
     Dado la lista "tamnd-54f24d40-files.sha256" registrada como ajena, con los prefijos "lean/src/" y "lean/"
     Cuando el chequeo 1 busca "lean/lakefile.toml"
@@ -206,7 +206,7 @@ Característica: Los guardianes de datos y de Lean atrapan las trampas sembradas
     Y los archivos del otro repo que no se guardan aquí dan aviso, no falla
     Pero un archivo copiado que no coincide sigue dando falla (trampa T1)
 
-  @CA-G2.2 @G2 @pendiente
+  @CA-G2.2 @G2 @cumple
   Escenario: Una corrida fallida con su repetición declarada da aviso
     Dado el recibo "evidence/TC018/TC018.run.json" con resultados faltantes
     Y su repetición "evidence/TC018-b/TC018-b.run.json", que terminó con código 0
@@ -214,7 +214,7 @@ Característica: Los guardianes de datos y de Lean atrapan las trampas sembradas
     Entonces da aviso y no falla
     Pero si falta la repetición o cambió un archivo del recibo, sigue dando falla (trampas T4 y T5)
 
-  @CA-G2.3 @G2 @pendiente
+  @CA-G2.3 @G2 @cumple
   Esquema del escenario: El cambio no vuelve ciego al guardián
     Cuando aplico la trampa "<trampa>" en una copia del repo
     Entonces "verificar.py" termina con código 1

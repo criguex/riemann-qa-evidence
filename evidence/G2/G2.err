@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/cristianguerragomez/Projects/riemann-qa-evidence/experiments/G2/trampas.py", line 153, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/cristianguerragomez/Projects/riemann-qa-evidence/experiments/G2/trampas.py", line 139, in main
+    obs = correr_caso(cid, trampa, commit)
+  File "/Users/cristianguerragomez/Projects/riemann-qa-evidence/experiments/G2/trampas.py", line 93, in correr_caso
+    trampa(d)
+    ~~~~~~^^^
+  File "/Users/cristianguerragomez/Projects/riemann-qa-evidence/experiments/G2/trampas.py", line 82, in <lambda>
+    ("T5", lambda d: voltear_bit(d, "evidence/TC018/TC018.out"), "un bit en la salida de la corrida fallida de TC018"),
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cristianguerragomez/Projects/riemann-qa-evidence/experiments/G2/trampas.py", line 63, in voltear_bit
+    b[len(b) // 2] ^= 0x01
+    ~^^^^^^^^^^^^^
+IndexError: bytearray index out of range

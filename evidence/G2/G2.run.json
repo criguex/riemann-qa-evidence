@@ -1,0 +1,41 @@
+{
+ "id": "G2",
+ "prereg": {
+  "ruta": "prereg/G2-guardian-listas-ajenas-y-corridas-repetidas.md",
+  "commit": "ad35332ab5cae19ce94ebd94f3fc314c88f68829"
+ },
+ "repo": {
+  "commit": "4638c69341d73df0e3d137cd58c5936aaeee16db",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "python3",
+  "-I",
+  "experiments/G2/trampas.py",
+  "--json",
+  "evidence/G2/G2.json"
+ ],
+ "entradas": {
+  "verificar.py": "40622fd6d5e854506310a450789f2ff4dd4e755f18dcec418e170dceafd058b6",
+  "experiments/G2/trampas.py": "a7c502d10672d72c3f721ba1f90f99487f40073600cb521fb0a3f1271b7d19b1",
+  "experiments/G2/listas-ajenas.tsv": "74fb00111073086e310325815a0fb1321ba92bbc2931e78f59293ab2bce1d3fd",
+  "experiments/G2/corridas-repetidas.tsv": "1598f176e79838029b5185ac2bb2c989b751ebfbd9abffe3e370260eda14ea1d"
+ },
+ "entorno": {
+  "python": "3.15.2",
+  "plataforma": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "maquina": "MacBook-Pro-de-CRISTIAN.local"
+ },
+ "inicio_utc": "2026-11-25T21:42:08+00:00",
+ "duracion_s": 6.98,
+ "fin_utc": "2026-11-25T21:42:15+00:00",
+ "codigo_salida": 1,
+ "salidas": {
+  "G2.out": "99b00485ebc4261994639c8ebc36bf0c18b19879638e4ea92501d72556e633af",
+  "G2.err": "cfa8ac91cd9e887090e41bbca8398126f3ea6c1d94e3b6d8f075d5ddd38a3c83"
+ },
+ "resultados": {},
+ "resultados_faltantes": [
+  "evidence/G2/G2.json"
+ ]
+}
