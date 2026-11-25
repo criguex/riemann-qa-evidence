@@ -38,3 +38,4 @@ Lo que salió mal, o distinto de lo previsto, al ejecutar el plan externo el 25-
 - La tabla de π(10^k) de TC006 (H2), y las fuentes de OEIS, FIPS 186-5, Bach y Schoenfeld: el proxy no dejó abrirlas.
 - Si Wikipedia da 7005.06266 para el cero 6709 (FLINT y Odlyzko dan 7005.06287).
 - La causa del SIGSEGV de `leanchecker RH` (TC011-lean, L1). `leanchecker --fresh RH` sí pasó.
+- Que el teorema de Littlewood «no está formalizado» (DEF-12, TC-008). Solo se comprobó que no está en Mathlib v4.36.0: `grep -ril littlewood` sobre `Mathlib/` no devuelve ningún archivo. Fuera de Mathlib no se buscó.
