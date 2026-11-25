@@ -1,0 +1,1081 @@
+{
+ "id": "TC006",
+ "mutante": "ML2",
+ "tope_criba": 1000000000,
+ "tope_lucy": 1000000000,
+ "versiones": {
+  "python": "3.13.18",
+  "python-flint": "0.9.0",
+  "mpmath": "1.3.0",
+  "numpy": "2.5.5"
+ },
+ "segundos": {
+  "criba": 0.86,
+  "lucy": 0.05,
+  "total": 33.52
+ },
+ "H1": {
+  "puntos_solapados": 74,
+  "solo_lucy": 0,
+  "discrepancias": [],
+  "veredicto": "PASS"
+ },
+ "H2": {
+  "detalle": [
+   {
+    "k": 1,
+    "lucy": 4,
+    "criba": 4,
+    "memoria": 4,
+    "coincide": true
+   },
+   {
+    "k": 2,
+    "lucy": 25,
+    "criba": 25,
+    "memoria": 25,
+    "coincide": true
+   },
+   {
+    "k": 3,
+    "lucy": 168,
+    "criba": 168,
+    "memoria": 168,
+    "coincide": true
+   },
+   {
+    "k": 4,
+    "lucy": 1229,
+    "criba": 1229,
+    "memoria": 1229,
+    "coincide": true
+   },
+   {
+    "k": 5,
+    "lucy": 9592,
+    "criba": 9592,
+    "memoria": 9592,
+    "coincide": true
+   },
+   {
+    "k": 6,
+    "lucy": 78498,
+    "criba": 78498,
+    "memoria": 78498,
+    "coincide": true
+   },
+   {
+    "k": 7,
+    "lucy": 664579,
+    "criba": 664579,
+    "memoria": 664579,
+    "coincide": true
+   },
+   {
+    "k": 8,
+    "lucy": 5761455,
+    "criba": 5761455,
+    "memoria": 5761455,
+    "coincide": true
+   },
+   {
+    "k": 9,
+    "lucy": 50847534,
+    "criba": 50847534,
+    "memoria": 50847534,
+    "coincide": true
+   }
+  ],
+  "veredicto": "PASS",
+  "fuente_memoria": "memoria del asistente, sin confirmar (OEIS A006880 no accesible)"
+ },
+ "H3": {
+  "puntos": 47,
+  "violaciones": [],
+  "indeterminados": [],
+  "veredicto": "PASS"
+ },
+ "H4": {
+  "enteros": 997344,
+  "violaciones": [],
+  "n_violaciones": 0,
+  "indeterminados": [],
+  "n_indeterminados": 0,
+  "veredicto": "PASS",
+  "segundos": 31.88
+ },
+ "H5": {
+  "mayor_x_menor_que_2657_que_viola": 1446,
+  "cuantos_no_cumplen_bajo_2657": 834,
+  "primeros_y_ultimos": [
+   [
+    2,
+    "viola"
+   ],
+   [
+    3,
+    "viola"
+   ],
+   [
+    5,
+    "viola"
+   ],
+   [
+    6,
+    "viola"
+   ],
+   [
+    7,
+    "viola"
+   ],
+   [
+    1437,
+    "viola"
+   ],
+   [
+    1438,
+    "viola"
+   ],
+   [
+    1444,
+    "viola"
+   ],
+   [
+    1445,
+    "viola"
+   ],
+   [
+    1446,
+    "viola"
+   ]
+  ],
+  "veredicto": "FAIL"
+ },
+ "H6": {
+  "violaciones_P": [],
+  "indeterminados_P": [],
+  "n_violaciones_denso": 0,
+  "n_indeterminados_denso": 0,
+  "violaciones_denso_primeras": [],
+  "veredicto": "PASS"
+ },
+ "C1": {
+  "violaciones_con_x0.3": 58,
+  "primera": 100,
+  "responde": true
+ },
+ "C2": {
+  "sinteticos": {
+   "1.0001": "viola",
+   "0.9999": "cumple",
+   "bola_que_contiene_la_cota": "indeterminado"
+  },
+  "responde": true
+ },
+ "C3": {
+  "puntos_malos": [
+   2,
+   3,
+   5,
+   7,
+   10,
+   16,
+   20,
+   32,
+   50,
+   64,
+   99,
+   100,
+   128,
+   200,
+   256,
+   500,
+   512,
+   999,
+   1000,
+   1024,
+   2000,
+   2048,
+   2652,
+   2653,
+   2654,
+   2655,
+   2656,
+   2657,
+   2658,
+   2659,
+   2660,
+   2661,
+   2662,
+   4096,
+   5000,
+   8192,
+   9999,
+   10000,
+   16384,
+   20000,
+   32768,
+   50000,
+   65536,
+   99999,
+   100000,
+   131072,
+   200000,
+   262144,
+   500000,
+   524288,
+   999999,
+   1000000,
+   1048576,
+   2000000,
+   2097152,
+   4194304,
+   5000000,
+   8388608,
+   9999999,
+   10000000,
+   16777216,
+   20000000,
+   33554432,
+   50000000,
+   67108864,
+   99999999,
+   100000000,
+   134217728,
+   200000000,
+   268435456,
+   500000000,
+   536870912,
+   999999999,
+   1000000000
+  ],
+  "responde": false
+ },
+ "C4": {
+  "puntos_comparados": 67,
+  "discrepancias": [],
+  "responde": true,
+  "segundos": 0.7
+ },
+ "guardianes_que_fallan": [
+  "H5",
+  "C3"
+ ],
+ "filas": [
+  {
+   "x": 2,
+   "pi": 1,
+   "li": "0e-37",
+   "li_radio": 3.2241856991728484e-38,
+   "diff": "1.00000000000000000000000000000",
+   "schoenfeld": null,
+   "plan": null,
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 25.638900728525048
+  },
+  {
+   "x": 3,
+   "pi": 2,
+   "li": "1.1184248145496991880323334781531082300",
+   "li_radio": 4.483536885505647e-38,
+   "diff": "0.881575185450300811967666521847",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 11.643783907299625
+  },
+  {
+   "x": 5,
+   "pi": 3,
+   "li": "2.5894245299151590795477538176661981348",
+   "li_radio": 5.930483286648269e-38,
+   "diff": "0.410575470084840920452246182334",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 2.8673032622614403
+  },
+  {
+   "x": 7,
+   "pi": 4,
+   "li": "3.711887985880113284447801686255518688",
+   "li_radio": 7.534941284165435e-38,
+   "diff": "0.288112014119886715552198313744",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 1.4064666057668918
+  },
+  {
+   "x": 10,
+   "pi": 4,
+   "li": "5.120435724669805152678392863474909613",
+   "li_radio": 1.184506789634231e-37,
+   "diff": "-1.12043572466980515267839286347",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 3.867328990099453
+  },
+  {
+   "x": 16,
+   "pi": 6,
+   "li": "7.474552683593566293639224383689627186",
+   "li_radio": 1.672815871205528e-37,
+   "diff": "-1.47455268359356629363922438369",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 3.3416019050719026
+  },
+  {
+   "x": 20,
+   "pi": 8,
+   "li": "8.860136197515328351409066285475698813",
+   "li_radio": 1.9592850801518923e-37,
+   "diff": "-0.860136197515328351409066285476",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 1.613574746808398
+  },
+  {
+   "x": 32,
+   "pi": 11,
+   "li": "12.559928396974231285316277549586573559",
+   "li_radio": 2.437705135402018e-37,
+   "diff": "-1.55992839697423128531627754959",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 1.9997424656814764
+  },
+  {
+   "x": 50,
+   "pi": 15,
+   "li": "17.423532584688690653883341968132700916",
+   "li_radio": 3.706146919720231e-37,
+   "diff": "-2.42353258468869065388334196813",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 2.201923977572478
+  },
+  {
+   "x": 64,
+   "pi": 18,
+   "li": "20.889504547933502404530175501492661536",
+   "li_radio": 6.174513572547463e-37,
+   "diff": "-2.88950454793350240453017550149",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 2.182712540447035
+  },
+  {
+   "x": 99,
+   "pi": 25,
+   "li": "28.86359366410751807564114407116917484",
+   "li_radio": 7.386435924105507e-37,
+   "diff": "-3.86359366410751807564114407117",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 2.123815883337587
+  },
+  {
+   "x": 100,
+   "pi": 25,
+   "li": "29.08097780396213714105715244983757184",
+   "li_radio": 7.437583577293579e-37,
+   "diff": "-4.08097780396213714105715244984",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 2.227195846511738
+  },
+  {
+   "x": 128,
+   "pi": 31,
+   "li": "34.99738453711194238785168072968566929",
+   "li_radio": 1.115908127327498e-36,
+   "diff": "-3.99738453711194238785168072969",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 1.830152595013467
+  },
+  {
+   "x": 200,
+   "pi": 46,
+   "li": "49.14700738584629102493453502904047988",
+   "li_radio": 1.34420135608182e-36,
+   "diff": "-3.14700738584629102493453502904",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 1.0555642067884863
+  },
+  {
+   "x": 256,
+   "pi": 54,
+   "li": "59.46790155779983855779674244956209141",
+   "li_radio": 1.6898484322839142e-36,
+   "diff": "-5.46790155779983855779674244956",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 1.5489061925004257
+  },
+  {
+   "x": 500,
+   "pi": 95,
+   "li": "100.74870870850916670315183847189934119",
+   "li_radio": 2.799568187372215e-36,
+   "diff": "-5.74870870850916670315183847190",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 1.039708067969729
+  },
+  {
+   "x": 512,
+   "pi": 97,
+   "li": "102.67595338891979637327306600174054710",
+   "li_radio": 3.128615058773781e-36,
+   "diff": "-5.67595338891979637327306600174",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 1.0105917047100694
+  },
+  {
+   "x": 999,
+   "pi": 168,
+   "li": "176.41971889979934075187984824493304642",
+   "li_radio": 5.232144238287068e-36,
+   "diff": "-8.41971889979934075187984824493",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.9693501261209422
+  },
+  {
+   "x": 1000,
+   "pi": 168,
+   "li": "176.56449421003473390279603505950470484",
+   "li_radio": 5.213463517248766e-36,
+   "diff": "-8.56449421003473390279603505950",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.9853820263769045
+  },
+  {
+   "x": 1024,
+   "pi": 172,
+   "li": "180.03287590157699060849417318276997136",
+   "li_radio": 5.837912341762377e-36,
+   "diff": "-8.03287590157699060849417318277",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.9101971640137934
+  },
+  {
+   "x": 2000,
+   "pi": 303,
+   "li": "313.76408284616680616018830852037355135",
+   "li_radio": 8.401025810220202e-36,
+   "diff": "-10.7640828461668061601883085204",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.7958601036798554
+  },
+  {
+   "x": 2048,
+   "pi": 309,
+   "li": "320.0692518945661592810664865579506900",
+   "li_radio": 1.108439923416941e-35,
+   "diff": "-11.0692518945661592810664865580",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.8062598024540328
+  },
+  {
+   "x": 2652,
+   "pi": 383,
+   "li": "397.9174582474124390942151413076401861",
+   "li_radio": 1.1780270128251573e-35,
+   "diff": "-14.9174582474124390942151413076",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.9235333510618093
+  },
+  {
+   "x": 2653,
+   "pi": 383,
+   "li": "398.0443093561000579068641446447224410",
+   "li_radio": 1.1775736142992342e-35,
+   "diff": "-15.0443093561000579068641446447",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.9311665644101924
+  },
+  {
+   "x": 2654,
+   "pi": 383,
+   "li": "398.1711543997915002399617027400914838",
+   "li_radio": 1.1761604810285991e-35,
+   "diff": "-15.1711543997915002399617027401",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.9387958292379381
+  },
+  {
+   "x": 2655,
+   "pi": 383,
+   "li": "398.2979933813515975051528662298381288",
+   "li_radio": 1.1768346098465451e-35,
+   "diff": "-15.2979933813515975051528662298",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.9464211493147997
+  },
+  {
+   "x": 2656,
+   "pi": 383,
+   "li": "398.4248263036427217497985062827915621",
+   "li_radio": 1.1776239892974686e-35,
+   "diff": "-15.4248263036427217497985062828",
+   "schoenfeld": null,
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.9540425284054339
+  },
+  {
+   "x": 2657,
+   "pi": 384,
+   "li": "398.5516531695247887088130106006908669",
+   "li_radio": 1.1822886058416213e-35,
+   "diff": "-14.5516531695247887088130106007",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.8998234593990488
+  },
+  {
+   "x": 2658,
+   "pi": 384,
+   "li": "398.6784739818552608515531368683373375",
+   "li_radio": 1.1805311130022079e-35,
+   "diff": "-14.6784739818552608515531368683",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.907451551362494
+  },
+  {
+   "x": 2659,
+   "pi": 385,
+   "li": "398.8052887434891504237679270766671599",
+   "li_radio": 1.1651261434847482e-35,
+   "diff": "-13.8052887434891504237679270767",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.8532683517485584
+  },
+  {
+   "x": 2660,
+   "pi": 385,
+   "li": "398.9320974572790224846195625726477011",
+   "li_radio": 1.1832269388351474e-35,
+   "diff": "-13.9320974572790224846195625726",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.8609031353455864
+  },
+  {
+   "x": 2661,
+   "pi": 385,
+   "li": "399.0589001260749979387850161858662505",
+   "li_radio": 1.1741676743037849e-35,
+   "diff": "-14.0589001260749979387850161859",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.868533978612303
+  },
+  {
+   "x": 2662,
+   "pi": 385,
+   "li": "399.1856967527247565636483343424437772",
+   "li_radio": 1.1666949800724289e-35,
+   "diff": "-14.1856967527247565636483343424",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.8761608853010907
+  },
+  {
+   "x": 4096,
+   "pi": 564,
+   "li": "575.8773402510313919635277729833825712",
+   "li_radio": 3.290615589152382e-35,
+   "diff": "-11.8773402510313919635277729834",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "cumple",
+   "razon_diff_sobre_cota": 0.5607539952572341
+  },
+  {
+   "x": 5000,
+   "pi": 669,
+   "li": "683.2356765043729458162202517391050174",
+   "li_radio": 3.5375427636022667e-35,
+   "diff": "-14.2356765043729458162202517391",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.5940684244961101
+  },
+  {
+   "x": 8192,
+   "pi": 1028,
+   "li": "1046.706694545239479355081471235718572",
+   "li_radio": 6.209795321509011e-35,
+   "diff": "-18.7066945452394793550814712357",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.5764652456781683
+  },
+  {
+   "x": 9999,
+   "pi": 1229,
+   "li": "1244.9834779093596860977102310643942192",
+   "li_radio": 6.696636640189041e-35,
+   "diff": "-15.9834779093596860977102310644",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.4361761313076607
+  },
+  {
+   "x": 10000,
+   "pi": 1229,
+   "li": "1245.0920521192709669079265186398651793",
+   "li_radio": 6.675938677143823e-35,
+   "diff": "-16.0920521192709669079265186399",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.43911230792647593
+  },
+  {
+   "x": 16384,
+   "pi": 1900,
+   "li": "1918.843207257749821446285032509729100",
+   "li_radio": 1.060860325042358e-34,
+   "diff": "-18.8432072577498214462850325097",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.3812687567822062
+  },
+  {
+   "x": 20000,
+   "pi": 2262,
+   "li": "2287.568879309480336386276237436045709",
+   "li_radio": 1.2659081007687625e-34,
+   "diff": "-25.5688793094803363862762374360",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.45882639637520256
+  },
+  {
+   "x": 32768,
+   "pi": 3512,
+   "li": "3543.198868699557804707054589702011652",
+   "li_radio": 2.0049040299759113e-34,
+   "diff": "-31.1988686995578047070545897020",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.4166170299115885
+  },
+  {
+   "x": 50000,
+   "pi": 5133,
+   "li": "5165.501600157380822222432611454610514",
+   "li_radio": 2.829259183866073e-34,
+   "diff": "-32.5016001573808222224326114546",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.33763016367451715
+  },
+  {
+   "x": 65536,
+   "pi": 6542,
+   "li": "6582.941582634973667272553111995541867",
+   "li_radio": 3.85280844900471e-34,
+   "diff": "-40.9415826349736672725531119955",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.3624257759337481
+  },
+  {
+   "x": 99999,
+   "pi": 9592,
+   "li": "9628.67697833657757489615205650826328",
+   "li_radio": 5.439700912236465e-34,
+   "diff": "-36.6769783365775748961520565083",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.2531921660223903
+  },
+  {
+   "x": 100000,
+   "pi": 9592,
+   "li": "9628.763837270680712249414971690900346",
+   "li_radio": 5.4440719159465305e-34,
+   "diff": "-36.7638372706807122494149716909",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.2537902898554978
+  },
+  {
+   "x": 131072,
+   "pi": 12251,
+   "li": "12295.02196595312463549569088285605949",
+   "li_radio": 7.3812613298162724e-34,
+   "diff": "-44.0219659531246354956908828561",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.2593462350520846
+  },
+  {
+   "x": 200000,
+   "pi": 17984,
+   "li": "18035.00695811688342087106101538557102",
+   "li_radio": 1.0452453350991993e-33,
+   "diff": "-51.0069581168834208710610153856",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.23484338733394228
+  },
+  {
+   "x": 262144,
+   "pi": 23000,
+   "li": "23068.14795311565066598096398674575841",
+   "li_radio": 1.4219051156231907e-33,
+   "diff": "-68.1479531156506659809639867458",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.2681172451809752
+  },
+  {
+   "x": 500000,
+   "pi": 41538,
+   "li": "41605.24362265250075725157712483776451",
+   "li_radio": 2.3715107638414093e-33,
+   "diff": "-67.2436226525007572515771248378",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.18213520549030882
+  },
+  {
+   "x": 524288,
+   "pi": 43390,
+   "li": "43452.76624101584027515226997686616439",
+   "li_radio": 2.7128851484293113e-33,
+   "diff": "-62.7662410158402751522699768662",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.1654253107018715
+  },
+  {
+   "x": 999999,
+   "pi": 78498,
+   "li": "78626.43161326579427720424006900414173",
+   "li_radio": 4.582077398504728e-33,
+   "diff": "-128.431613265794277204240069004",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.2336388753649591
+  },
+  {
+   "x": 1000000,
+   "pi": 78498,
+   "li": "78626.50399568206442707806615905806655",
+   "li_radio": 4.57596167677499e-33,
+   "diff": "-128.503995682064427078066159058",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.23377041744373706
+  },
+  {
+   "x": 1048576,
+   "pi": 82025,
+   "li": "82136.48249267559253155249094495736937",
+   "li_radio": 5.267779287292173e-33,
+   "diff": "-111.482492675592531552490944957",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.19737453371656158
+  },
+  {
+   "x": 2000000,
+   "pi": 148933,
+   "li": "149053.78801034691795948153430186669559",
+   "li_radio": 8.774829070595073e-33,
+   "diff": "-120.788010346917959481534301867",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.14795220894334896
+  },
+  {
+   "x": 2097152,
+   "pi": 155611,
+   "li": "155738.9195043970653352440024258250665",
+   "li_radio": 1.0196963970109088e-32,
+   "diff": "-127.919504397065335244002425825",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.15251653062120915
+  },
+  {
+   "x": 4194304,
+   "pi": 295947,
+   "li": "296112.7930296896385745602508304521656",
+   "li_radio": 1.98062293457845e-32,
+   "diff": "-165.793029689638574560250830452",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.13342218031926323
+  },
+  {
+   "x": 5000000,
+   "pi": 348513,
+   "li": "348637.0698775311259300173632414838882",
+   "li_radio": 2.010243723109029e-32,
+   "diff": "-124.069877531125930017363241484",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.09040604887923494
+  },
+  {
+   "x": 8388608,
+   "pi": 564163,
+   "li": "564410.4672443387262234729208558611350",
+   "li_radio": 3.852273350545274e-32,
+   "diff": "-247.467244338726223472920855861",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.1346974378218889
+  },
+  {
+   "x": 9999999,
+   "pi": 664579,
+   "li": "664917.297842719759053815848182802390",
+   "li_radio": 6.87829321881615e-32,
+   "diff": "-338.297842719759053815848182802",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.1668112680456486
+  },
+  {
+   "x": 10000000,
+   "pi": 664579,
+   "li": "664917.3598847887948364280420123065985",
+   "li_radio": 6.8773789229835e-32,
+   "diff": "-338.359884788794836428042012307",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.16684185098946336
+  },
+  {
+   "x": 16777216,
+   "pi": 1077871,
+   "li": "1078220.655106071408819877096653936239",
+   "li_radio": 1.2342281556498635e-31,
+   "diff": "-349.655106071408819877096653936",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.1289683322057628
+  },
+  {
+   "x": 20000000,
+   "pi": 1270607,
+   "li": "1270903.991138556407821419572159098534",
+   "li_radio": 1.3233986591777467e-31,
+   "diff": "-296.991138556407821419572159099",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.09928154609524209
+  },
+  {
+   "x": 33554432,
+   "pi": 2063689,
+   "li": "2063983.632932023404477705869449178005",
+   "li_radio": 2.2591873499240553e-31,
+   "diff": "-294.632932023404477705869449178",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.07377016108889001
+  },
+  {
+   "x": 50000000,
+   "pi": 3001134,
+   "li": "3001556.381537921021510072491436746108",
+   "li_radio": 3.1086305935322623e-31,
+   "diff": "-422.381537921021510072491436746",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.08468597039793885
+  },
+  {
+   "x": 67108864,
+   "pi": 3957809,
+   "li": "3958348.503195162135390351495440841297",
+   "li_radio": 4.369662314431568e-31,
+   "diff": "-539.503195162135390351495440841",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.09184280266456131
+  },
+  {
+   "x": 99999999,
+   "pi": 5761455,
+   "li": "5762208.27599744109743452142490613071",
+   "li_radio": 5.974490658730937e-31,
+   "diff": "-753.275997441097434521424906131",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.10277519645219543
+  },
+  {
+   "x": 100000000,
+   "pi": 5761455,
+   "li": "5762208.33028425135007628876478009237",
+   "li_radio": 5.9873532632191e-31,
+   "diff": "-753.330284251350076288764780092",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.1027826026465495
+  },
+  {
+   "x": 134217728,
+   "pi": 7603553,
+   "li": "7604382.10574187359601534204945944100",
+   "li_radio": 8.483084757285369e-31,
+   "diff": "-829.105741873596015342049459441",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.09610713166118363
+  },
+  {
+   "x": 200000000,
+   "pi": 11078937,
+   "li": "11079973.80736171476457536239135562677",
+   "li_radio": 1.1693768387136343e-30,
+   "diff": "-1036.80736171476457536239135563",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.09639960672894987
+  },
+  {
+   "x": 268435456,
+   "pi": 14630843,
+   "li": "14631776.62881809601490177760598909654",
+   "li_radio": 1.649510775650661e-30,
+   "diff": "-933.628818096014901777605989097",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.0737922370675155
+  },
+  {
+   "x": 500000000,
+   "pi": 26355867,
+   "li": "26356831.10369812806572171373610786513",
+   "li_radio": 2.7464904674803257e-30,
+   "diff": "-964.103698128065721713736107865",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.05409972833047768
+  },
+  {
+   "x": 536870912,
+   "pi": 28192750,
+   "li": "28194304.38301695341377382867813310672",
+   "li_radio": 3.221330073370165e-30,
+   "diff": "-1554.38301695341377382867813311",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.08387634670025812
+  },
+  {
+   "x": 999999999,
+   "pi": 50847534,
+   "li": "50849233.8635830754516570869837774800",
+   "li_radio": 5.3284456329800806e-30,
+   "diff": "-1699.86358307545165708698377748",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.06519221419251939
+  },
+  {
+   "x": 1000000000,
+   "pi": 50847534,
+   "li": "50849233.91183801788651600423563471866",
+   "li_radio": 5.33143276395956e-30,
+   "diff": "-1699.91183801788651600423563472",
+   "schoenfeld": "cumple",
+   "plan": "cumple",
+   "envolvente_x0.3": "viola",
+   "razon_diff_sobre_cota": 0.0651940648032485
+  }
+ ],
+ "sha256_puntos": "d05d000a016c3f5bd338237f68739a10db9b149b5e3895ec366c3dbc28d2204f"
+}

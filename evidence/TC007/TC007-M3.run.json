@@ -1,0 +1,49 @@
+{
+ "id": "TC007-M3",
+ "prereg": {
+  "ruta": "prereg/TC007-robin-hasta-1e9.md",
+  "commit": "7ce2e98e9e704ca78d127942e9b323c8176fd2ed"
+ },
+ "repo": {
+  "commit": "5a94422a6d3baea72627e55f2993f562bb2e81f0",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "nice",
+  "-n",
+  "10",
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC007/verificar_tc007.py",
+  "--rust",
+  "experiments/TC007/robin/target/release/robin",
+  "--json",
+  "evidence/TC007/tc007-M3.json",
+  "--N",
+  "10000000",
+  "--mutante",
+  "M3"
+ ],
+ "entradas": {
+  "experiments/TC007/robin/target/release/robin": "5e1212b7ade7c07d430b756653bc42be02c2880ed6ae239608d71693e5d69a61",
+  "experiments/TC007/robin/src/main.rs": "3154d7ad2cf77f70fe6a109a348914c6149ae6a58b6dee3aa8ecd2e99297f76f",
+  "experiments/TC007/verificar_tc007.py": "c64f8f3b99faa132eb7007d4a729d64871521631ee2e0e42c1aeb1a61b2c78f9"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:19:47+00:00",
+ "duracion_s": 4.05,
+ "fin_utc": "2026-11-25T07:19:51+00:00",
+ "codigo_salida": 3,
+ "salidas": {
+  "TC007-M3.out": "1a5edfcf72f7efea518888721e00fdc03f5eecaf8282a2656871737f9c0c9032",
+  "TC007-M3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC007/tc007-M3.json": "13255ebea17c28389eca70e3e1a17e334de2c39bcd5174188c73e1e80335ec50"
+ },
+ "resultados_faltantes": []
+}

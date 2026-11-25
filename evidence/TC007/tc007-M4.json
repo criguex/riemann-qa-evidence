@@ -1,0 +1,158 @@
+{
+ "id": "TC007",
+ "mutante": "M4",
+ "N": 10000000,
+ "epsilon": 1e-09,
+ "versiones": {
+  "python": "3.13.18",
+  "python-flint": "0.9.0",
+  "sympy": "1.14.0"
+ },
+ "e_gamma_bola": "[1.78107241799019798523650410311 +/- 2.83e-30]",
+ "segundos": {
+  "rust": 0.3,
+  "total": 3.82
+ },
+ "H1": {
+  "n_violaciones_f64": 0,
+  "primeras_violaciones": [],
+  "violaciones_no_confirmadas_por_bolas": [],
+  "dudosos": 0,
+  "dudosos_redecididos": {
+   "viola": 0,
+   "cumple": 0,
+   "indeterminado": 0
+  },
+  "veredicto": "PASS"
+ },
+ "H2": {
+  "max_n": 10080,
+  "max_ratio_f64": 1.7558143389252967,
+  "veredicto": "PASS"
+ },
+ "H3": {
+  "n_comparados": 109903,
+  "de_los_cuales_en_muestra": 10000,
+  "discrepancias": [
+   [
+    367,
+    1,
+    368
+   ],
+   [
+    373,
+    1,
+    374
+   ],
+   [
+    379,
+    1,
+    380
+   ],
+   [
+    383,
+    1,
+    384
+   ],
+   [
+    389,
+    1,
+    390
+   ],
+   [
+    397,
+    1,
+    398
+   ],
+   [
+    401,
+    1,
+    402
+   ],
+   [
+    409,
+    1,
+    410
+   ],
+   [
+    419,
+    1,
+    420
+   ],
+   [
+    421,
+    1,
+    422
+   ],
+   [
+    431,
+    1,
+    432
+   ],
+   [
+    433,
+    1,
+    434
+   ],
+   [
+    439,
+    1,
+    440
+   ],
+   [
+    443,
+    1,
+    444
+   ],
+   [
+    449,
+    1,
+    450
+   ],
+   [
+    457,
+    1,
+    458
+   ],
+   [
+    461,
+    1,
+    462
+   ],
+   [
+    463,
+    1,
+    464
+   ],
+   [
+    467,
+    1,
+    468
+   ],
+   [
+    479,
+    1,
+    480
+   ]
+  ],
+  "n_discrepancias": 69348,
+  "veredicto": "FAIL",
+  "segundos": 3.49
+ },
+ "H4": {
+  "suma_rust": "25611796736606",
+  "suma_exacta": "82246711794796",
+  "veredicto": "FAIL"
+ },
+ "C2": {
+  "violaciones_encontradas": 27,
+  "faltan_de_mathworld": [],
+  "de_mas": [],
+  "dudosos": 0,
+  "responde": true
+ },
+ "guardianes_que_fallan": [
+  "H3",
+  "H4"
+ ]
+}

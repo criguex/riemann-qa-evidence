@@ -1,0 +1,53 @@
+{
+ "id": "TC006-MS1",
+ "prereg": {
+  "ruta": "prereg/TC006-pi-contra-li.md",
+  "commit": "e000b9e21a998e7b0a294c4e00f2f98c23d3ba14"
+ },
+ "repo": {
+  "commit": "ac83730f18bda6b6a52198245b7825be8e809154",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "nice",
+  "-n",
+  "10",
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC006/verificar_tc006.py",
+  "--rust",
+  "experiments/TC006/pi/target/release/pi",
+  "--puntos",
+  "experiments/TC006/puntos.txt",
+  "--tope-criba",
+  "1000000000",
+  "--tope-lucy",
+  "1000000000",
+  "--json",
+  "evidence/TC006/tc006-MS1.json",
+  "--mutante",
+  "MS1"
+ ],
+ "entradas": {
+  "experiments/TC006/pi/target/release/pi": "e6915923ca32da50dc72d0748292e6867fd1d95c593d261b4af6865feb5b8548",
+  "experiments/TC006/verificar_tc006.py": "0795cd4536f5a727e71de54bc067041f6e3f2faab936466945743e7d34d2e69d",
+  "experiments/TC006/puntos.txt": "d05d000a016c3f5bd338237f68739a10db9b149b5e3895ec366c3dbc28d2204f"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:15:10+00:00",
+ "duracion_s": 32.08,
+ "fin_utc": "2026-11-25T07:15:43+00:00",
+ "codigo_salida": 3,
+ "salidas": {
+  "TC006-MS1.out": "9ab9e0559b6e4c25227db908251bef937bcc38d2aafbae40e84d5c98d71eba92",
+  "TC006-MS1.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC006/tc006-MS1.json": "41d0af95ff828fd187bd7ef0ed3fa9bd2ca35ea9f8e478d836232b41e62365a7"
+ },
+ "resultados_faltantes": []
+}
