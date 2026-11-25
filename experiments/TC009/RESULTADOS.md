@@ -1,5 +1,7 @@
 # TC009 · Resultados
 
+> **Nota del 2026-11-25 (F1):** las cifras y fuentes de memoria de esta prueba se confirmaron después en la fuente original, salvo las que siguen anotadas como pendientes. Ver [F1](../F1/RESULTADOS.md).
+
 Registros previos: [prereg/TC009-densidad-primos-y-monitores.md](../../prereg/TC009-densidad-primos-y-monitores.md), commit `4a82802` (antes de escribir el script), y [prereg/TC009-d2-modelo-sin-rejilla-chica.md](../../prereg/TC009-d2-modelo-sin-rejilla-chica.md), commit `0e96c55` (después de ver `TC009-d`, antes de escribir d2).
 Ejecutada el 2026-11-25 en un contenedor Linux x86_64 (4 vCPU compartidos, `nice -n 10`), Python 3.13.18 (`-I`), gmpy2 2.2.1, python-flint 0.9.0 (FLINT 3.6.0), numpy 2.5.5, sympy 1.14.0. Corrió un asistente de IA (Claude) a pedido de Cristian Guerra. Cada corrida pasó por `tools/evidencia.py` con el árbol limpio (`cambios_sin_commit` = false en las cinco); evidencia en `evidence/TC009/` (`<id>.run.json`, `.out`, `.err`, `.json`).
 

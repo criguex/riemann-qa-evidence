@@ -52,7 +52,7 @@ Estos no son errores de la prueba de Alpöge, sino de los guardianes de un espej
 ## Sin confirmar
 
 - Las fórmulas de C₁ a C₄ y θ de Riemann–Siegel, y la cota de Gabcke (TC003B y TC003D), son de memoria. El piloto y las comparaciones las ponen a prueba, pero no las confirman en la fuente.
-- La tabla de π(10^k) de TC006 (H2), y las fuentes de OEIS, FIPS 186-5, Bach y Schoenfeld: el proxy no dejó abrirlas.
+- Schoenfeld 1976 (la cota de ψ para x ≥ 73,2, TC009) y Bach 1990 (el menor testigo es menor que 2 ln² n, TC010): AMS da 403. Que la cota de π − li sea el corolario 1 de Schoenfeld está confirmado solo de segunda mano, por Johnston (arXiv 2109.02249). También falta que la condición de FIPS 186-5 venga de FIPS 186-4 §B.3.3, y Pollard 1974 y Cramér. Lo demás que salió de memoria ya está confirmado en la fuente: la tabla de π(10^k), π(2³²), A014233, FIPS 186-5 A.1.3 y el rango 2657 ≤ x ≤ 1,101·10²⁶. Ver [F1](experiments/F1/RESULTADOS.md).
 - Si Wikipedia da 7005.06266 para el cero 6709 (FLINT y Odlyzko dan 7005.06287).
 - La causa del SIGSEGV de `leanchecker RH` (TC011-lean, L1). `leanchecker --fresh RH` sí pasó.
 - Que el teorema de Littlewood «no está formalizado» (DEF-12, TC-008). Solo se comprobó que no está en Mathlib v4.36.0: `grep -ril littlewood` sobre `Mathlib/` no devuelve ningún archivo. Fuera de Mathlib no se buscó.

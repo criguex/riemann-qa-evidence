@@ -1,5 +1,7 @@
 # TC-006 · π(x) contra li(x) y la cota de Schoenfeld · Resultados
 
+> **Nota del 2026-11-25 (F1):** las cifras y fuentes de memoria de esta prueba se confirmaron después en la fuente original, salvo las que siguen anotadas como pendientes. Ver [F1](../F1/RESULTADOS.md).
+
 Registro previo: [prereg/TC006-pi-contra-li.md](../../prereg/TC006-pi-contra-li.md), commit `e000b9e`, hecho antes de escribir el código.
 Código commiteado antes de correr: `5740fb5`. Ejecutada el 2026-11-25 por un asistente de IA (Claude) a pedido de Cristian Guerra, con `tools/evidencia.py` (recibos en `evidence/TC006/`, todos con `cambios_sin_commit: false`).
 Entorno: contenedor Linux x86_64 (kernel 6.18.44), Xeon 2,30 GHz, 2 hilos, `nice -n 10`; rustc 1.97.0, Python 3.13.18, python-flint 0.9.0 (FLINT 3.6.0), mpmath 1.3.0, numpy 2.5.5.
