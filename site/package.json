@@ -1,0 +1,11 @@
+{
+  "name": "riemann-ninos-site",
+  "private": true,
+  "description": "Páginas para niños sobre la hipótesis de Riemann. Solo se usa npm para las pruebas locales (Three.js servido localmente en lugar del CDN).",
+  "scripts": {
+    "test": "node pruebas/probar.mjs"
+  },
+  "devDependencies": {
+    "three": "0.128.0"
+  }
+}

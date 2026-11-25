@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Regenera todos los datos de site/ y escribe site/datos/SHA256SUMS.txt.
+# Correr desde cualquier carpeta: bash site/datos/generar_todo.sh
+# Verificar después: cd site/datos && sha256sum -c SHA256SUMS.txt
+set -euo pipefail
+PY="${PY:-/home/user/venv-rh/bin/python}"
+DATOS="$(cd "$(dirname "$0")" && pwd)"
+cd "$DATOS/../.."
+for g in generar_ceros generar_musica generar_paisaje generar_lehmer generar_marcador; do
+  nice -n 10 "$PY" -I "site/datos/$g.py"
+done
+cd "$DATOS"
+sha256sum ceros.json musica.json paisaje.json lehmer.json marcador.json ../descargas/paisaje_zeta.stl \
+  _comun.py generar_ceros.py generar_musica.py generar_paisaje.py generar_lehmer.py generar_marcador.py generar_todo.sh \
+  > SHA256SUMS.txt
+cat SHA256SUMS.txt
