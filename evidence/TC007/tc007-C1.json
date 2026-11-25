@@ -1,0 +1,30 @@
+{
+ "id": "TC007-C1",
+ "N": 100000000,
+ "dudosos_con_eps_0.02": 2,
+ "primeros_dudosos": [
+  10080,
+  55440
+ ],
+ "redecididos": {
+  "viola": 0,
+  "cumple": 2,
+  "indeterminado": 0
+ },
+ "violaciones_eps_0.02": 0,
+ "violaciones_eps_1e-9": 0,
+ "dudosos_eps_1e-9": 0,
+ "max_n": [
+  10080,
+  10080
+ ],
+ "max_ratio": [
+  1.7558143389252967,
+  1.7558143389252967
+ ],
+ "C1_responde": true,
+ "segundos": [
+  2.89,
+  1.88
+ ]
+}
