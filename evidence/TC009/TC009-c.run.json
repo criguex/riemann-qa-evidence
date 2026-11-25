@@ -1,0 +1,39 @@
+{
+ "id": "TC009-c",
+ "prereg": {
+  "ruta": "prereg/TC009-densidad-primos-y-monitores.md",
+  "commit": "4a82802587e6867827218793a57ddc2cd395746c"
+ },
+ "repo": {
+  "commit": "c6bd29c9454026d9f6561008566dee9f251a632d",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC009/tc009.py",
+  "c",
+  "evidence/TC009"
+ ],
+ "entradas": {
+  "experiments/TC009/tc009.py": "16d7315720d3cd77642965f8e319348dc7798bcfbd2b9fc8d51c8aafee10392a",
+  "evidence/TC009/primos_1024.txt": "b8ff678d3d2824d22959f0f5099b69598b26afe9d86c8be198738af8d400ba89"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:24:59+00:00",
+ "duracion_s": 65.13,
+ "fin_utc": "2026-11-25T07:26:05+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC009-c.out": "372ea0fe2eb0017e437dac370ce9d5450ca0cb31d4d541a6a38ae93b983ec998",
+  "TC009-c.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC009/TC009-c.json": "d9e4e40dd769ab724cf11ebf76e8ed325bbb97aa4381d759c1a3adfd95fb886e"
+ },
+ "resultados_faltantes": []
+}

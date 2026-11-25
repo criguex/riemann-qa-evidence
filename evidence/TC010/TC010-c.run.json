@@ -1,0 +1,38 @@
+{
+ "id": "TC010-c",
+ "prereg": {
+  "ruta": "prereg/TC010-miller-rabin-y-cota-de-bach.md",
+  "commit": "8509223e4f5233ebbd2e0ea51027db8edc6e688c"
+ },
+ "repo": {
+  "commit": "6b6b5808be2762382a578537069b49b6e1a2c09d",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC010/tc010.py",
+  "mutantes",
+  "evidence/TC010"
+ ],
+ "entradas": {
+  "experiments/TC010/tc010.py": "e31df9349f2b80f4c6f0ef84b5709d4b2365f15865b59f20e2fdf67f63e093b8"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:19:52+00:00",
+ "duracion_s": 3.92,
+ "fin_utc": "2026-11-25T07:19:56+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC010-c.out": "b492cb539fd3edc269fb1f2b78179dad15c419c0680138161ff9b1ad7ff44612",
+  "TC010-c.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC010/TC010-c.json": "68965c8530ad3730c1c5b16b535c72068dfe07feb5c380281efaa4f8402dfe84"
+ },
+ "resultados_faltantes": []
+}

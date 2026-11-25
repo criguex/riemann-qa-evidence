@@ -1,0 +1,41 @@
+{
+ "id": "TC010-a",
+ "prereg": {
+  "ruta": "prereg/TC010-miller-rabin-y-cota-de-bach.md",
+  "commit": "8509223e4f5233ebbd2e0ea51027db8edc6e688c"
+ },
+ "repo": {
+  "commit": "6d6757eba2c52b0f0e5b55de165ec84c0c071c9c",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "nice",
+  "-n",
+  "10",
+  "experiments/TC010/rust/target/release/sweep",
+  "4294967296",
+  "2",
+  "evidence/TC010/sweep_2e32_ge3.tsv"
+ ],
+ "entradas": {
+  "experiments/TC010/rust/target/release/sweep": "6eca7f8be2d6e44c6b4e64bb33ecade89ded41d2ce2821f49b2017d46567b392",
+  "experiments/TC010/rust/src/main.rs": "bca6c52326d1bc99098e06e05b1a7c945f8f7111613cc54285ca25833a58df2f"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:15:27+00:00",
+ "duracion_s": 249.72,
+ "fin_utc": "2026-11-25T07:19:37+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC010-a.out": "67536f64c17288675f2e26b27c431028b107e39d9fd48b3fdc10e21bd7eeda06",
+  "TC010-a.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC010/sweep_2e32_ge3.tsv": "2e1ca9fb8cbd74cc7b5f3e3619796cf25e741be92b9a9e202e987d30055cae83"
+ },
+ "resultados_faltantes": []
+}
