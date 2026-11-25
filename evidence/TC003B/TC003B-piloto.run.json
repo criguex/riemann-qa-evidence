@@ -1,0 +1,52 @@
+{
+ "id": "TC003B-piloto",
+ "prereg": {
+  "ruta": "prereg/TC003B-motor-riemann-siegel.md",
+  "commit": "22853f8981015dc3073b7f7aaebf4e4076f8324e"
+ },
+ "repo": {
+  "commit": "d10654793cadcde9764e707ad6c61eacb8d27c02",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC003B/correr.py",
+  "--modo",
+  "piloto",
+  "--motor",
+  "experiments/TC003B/target/release/tc003b-motor",
+  "--oraculo",
+  "evidence/TC003B/oraculo.json",
+  "--flint-b2",
+  "evidence/B2/flint_ceros.txt",
+  "--json",
+  "evidence/TC003B/piloto.json",
+  "--ceros",
+  "evidence/TC003B/piloto.ceros.gz"
+ ],
+ "entradas": {
+  "experiments/TC003B/correr.py": "024f78963ca717c674942d29ce9354dc4aae49e1009cdeb00b4bcff2601073d4",
+  "experiments/TC003B/target/release/tc003b-motor": "9e4714bf858e3e3de081d7d61aff3726746a68a19bbe212491041357198d5916",
+  "evidence/TC003B/oraculo.json": "77fd3d430e6ab73aa9f8047ee1a9ad29a467b3c4b4b258ece95cbbcf2a5d519d",
+  "evidence/B2/flint_ceros.txt": "5562bb2aa73505afd4fac8613ff4c9b50d9827bac04734ae3a44c6b16a5a7a21"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:31:31+00:00",
+ "duracion_s": 0.21,
+ "fin_utc": "2026-11-25T07:31:31+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003B-piloto.out": "d0cd850b1af823148a4547a35f576b444e9c6fe156b9a8ed15a8803fc440b983",
+  "TC003B-piloto.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC003B/piloto.json": "5dd64c2d1083ad08de085b5f9939ae0973a37fd82fb3341ec42175aa893b9a9d",
+  "evidence/TC003B/piloto.ceros.gz": "7be03c5302f5209211987bb0e994b23f284e67997428111a787168a763c81683"
+ },
+ "resultados_faltantes": []
+}
