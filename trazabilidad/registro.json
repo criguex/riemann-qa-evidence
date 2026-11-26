@@ -331,7 +331,7 @@
  "aparte": [
   {
    "titulo": "Prueba de Alpöge (fuera del plan externo)",
-   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1) y todavía no tienen registro previo; de TC022 está hecha la primera parte (TC022a, solo Mathlib).",
+   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1): ya tienen registro previo, `.feature` y scripts, y están pendientes de B1 (plan en `docs/PLAN-fase-build.md`); de TC022 está hecha la primera parte (TC022a, solo Mathlib).",
    "pruebas": {
     "B0": {
      "titulo": "Piloto del build en war (y su análisis posterior)",
@@ -388,6 +388,26 @@
      ],
      "estado_manual": "con resultados",
      "veredicto": "Los 8 691 `.olean` públicos de la caché son idénticos byte a byte a los compilados en la Mac mini y `#print axioms` da lo mismo en los 12 nombres (solo los 3 axiomas estándar). Fallaron H3a, H3b y H5: difieren 10 `.olean.private` y 11 `.ilean`, y B tiene 6 constantes privadas auxiliares más. Las exploratorias x (6 repeticiones) e y (1 a 64 hilos) muestran que el build local es determinista: la diferencia viene del lado de la caché. Controles K0 y K1 PASS."
+    },
+    "TC017": {
+     "titulo": "Axiomas de los 5 teoremas de `Main` y de todo el entorno, recalculados sin las listas de los `.olean`",
+     "estado_manual": "registrado, pendiente de B1",
+     "veredicto": "pendiente"
+    },
+    "TC019": {
+     "titulo": "Comparator: desafío de `Statements.lean` contra `Main`, mutantes, controles y las trampas de TC011-lean",
+     "estado_manual": "registrado, pendiente de B1",
+     "veredicto": "pendiente"
+    },
+    "TC020": {
+     "titulo": "Trampas sembradas en el fondo del cierre (en una copia que solo recompila el cierre inverso)",
+     "estado_manual": "registrado, pendiente de B1",
+     "veredicto": "pendiente"
+    },
+    "TC021": {
+     "titulo": "Export y replay en nanoda, lean4lean y el kernel de Lean, con controles de export mutado",
+     "estado_manual": "registrado, pendiente de B1",
+     "veredicto": "pendiente"
     }
    }
   },

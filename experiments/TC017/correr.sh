@@ -23,6 +23,6 @@ A=""; for t in $TEOS; do A="$A --teorema $t"; done; for x in $EXTRAS; do A="$A -
 paso a2_entorno bash -c "cd $L && lake env $H/axiomas-entorno/.lake/build/bin/axiomas-entorno Main $OUT/a2.json $A --modulo-generado $CUT --volcar $OUT/a2_volcado.tsv"
 gzip -9f "$OUT/a2_volcado.tsv"
 esperar_ram
-paso a3_guardian bash -c "cd $REPO && python3 -I experiments/TC011-lean/guardian.py --lean-dir $L --tmp $OUT/../TC017-guardian-tmp --json $OUT/a3_guardian.json src/Main.lean src/Supplements/Kernels/MainTheorems.lean src/Formalism/HermitianCurvature/HermitianCurvatureProofs/CutMainCpt.lean"
+paso a3_guardian bash -c "cd $REPO && python3 -I experiments/TC011-lean/guardian.py --lean-dir $L --tmp $HOME/tc017-guardian-tmp --json $OUT/a3_guardian.json src/Main.lean src/Supplements/Kernels/MainTheorems.lean src/Formalism/HermitianCurvature/HermitianCurvatureProofs/CutMainCpt.lean"
 paso copiadas bash -c "zgrep -a 'copied [0-9]* declarations' $B1LOG | tail -3; grep -cE '^(theorem|lemma|def|noncomputable def|abbrev) [^ (:]*Cpt([ (:]|$)' $L/src/Formalism/HermitianCurvature/HermitianCurvatureProofs/CutMainCpt.lean"
 paso resumen python3 -I "$E/resumen.py" "$OUT"

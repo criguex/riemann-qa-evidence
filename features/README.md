@@ -29,8 +29,12 @@ Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisi
 | [alpoge/08-build-completo.feature](alpoge/08-build-completo.feature) | HU-B1 · La prueba de Alpöge compila entera en war | B1 (en curso) | 6 | 5 pendiente · 1 medición |
 | [alpoge/09-lo-que-afirma-alpoge.feature](alpoge/09-lo-que-afirma-alpoge.feature) | HU-ALP-NOTA · Lo que afirma Alpöge en su nota se separa en medido, pendiente y no comprobable | Lectura de la nota contra TC013, TC014, TC015, TC016, TC018, TC023 y B0 (pendiente de B1, TC017 y TC019 a TC022) | 25 | 4 cumple · 4 pendiente · 17 no comprobable |
 | [alpoge/10-cache-de-mathlib.feature](alpoge/10-cache-de-mathlib.feature) | HU-ALP-10 · La caché oficial de Mathlib es lo que sale de compilar Mathlib desde la fuente | TC022a (y x, x-b, y) | 10 | 5 cumple · 4 falla · 1 medición |
+| [alpoge/11-axiomas.feature](alpoge/11-axiomas.feature) | HU-ALP-11 · La prueba de Alpöge usa solo los tres axiomas estándar, y nada del proyecto depende de otro | TC017 (registrado, pendiente de B1) | 9 | 9 pendiente |
+| [alpoge/12-comparator.feature](alpoge/12-comparator.feature) | HU-ALP-12 · Comparator acepta la prueba de Alpöge contra el desafío y atrapa las trampas que se nos escaparon | TC019 (registrado; la parte b, pendiente de B1) | 6 | 6 pendiente |
+| [alpoge/13-trampas-en-el-fondo.feature](alpoge/13-trampas-en-el-fondo.feature) | HU-ALP-13 · Una trampa compilada en el fondo del cierre de Main la ve algún guardián | TC020 (registrado, pendiente de B1) | 4 | 4 pendiente |
+| [alpoge/14-kernel-independiente.feature](alpoge/14-kernel-independiente.feature) | HU-ALP-14 · Kernels que no compilaron la prueba de Alpöge la aceptan, y rechazan un export mutado | TC021 (registrado, pendiente de B1) | 5 | 5 pendiente |
 
-En total, 188 escenarios: 113 cumple, 15 sobrevive, 20 falla (2 de ellos inválidos), 3 bloqueado, 14 pendiente, 6 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
+En total, 212 escenarios: 113 cumple, 15 sobrevive, 20 falla (2 de ellos inválidos), 3 bloqueado, 38 pendiente, 6 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
 
 ## Cómo leer las etiquetas
 
@@ -60,3 +64,4 @@ Ninguno dice que la hipótesis de Riemann sea verdadera. Ninguno es una reproduc
 - Los commits de registro previo de A, B, B2 y C salen de cada `RESULTADOS.md` y de `git log` (A `8e9e56a`; B y C `342b44d`; B2 `90ad8ca`). `TRAZABILIDAD.md` pone `8a3a1ff` en los cuatro, que es el commit de los resultados de B2.
 - Para TC009, `TRAZABILIDAD.md` solo nombra el registro de d2 (`0e96c55`); el registro principal es `4a82802`.
 - TC013 a TC016, TC018, TC023, F1 y F2 todavía no están en `TRAZABILIDAD.md`.
+- TC017, TC019, TC020 y TC021 tienen registro previo y `.feature` antes de correr: sus escenarios van `@pendiente` hasta que termine B1 (el plan está en [`docs/PLAN-fase-build.md`](../docs/PLAN-fase-build.md)).

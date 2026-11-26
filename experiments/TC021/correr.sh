@@ -31,9 +31,11 @@ paso x_export bash -c "cd $L && lake env $EXP Main -- $TEOS > $W/main5.ndjson &&
 # K1: el export real mutado (riemannHypothesis con el valor de otro teorema)
 paso k1_mutar python3 -I "$E/mutar_export_flujo.py" --input "$W/main5.ndjson" --baseline-output "$W/main5.base.ndjson" --output "$W/main5.mut.ndjson" --target riemannHypothesis --wrong LFunction_ne_zero_of_half_lt_re
 tres k1_mut "$W/main5.mut.ndjson"
+# Disco: base y mutante pesan lo mismo que el export; se guardan sus SHA-256 y se borran antes de seguir.
+paso k1_limpiar bash -c "sha256sum $W/main5.base.ndjson $W/main5.mut.ndjson > $OUT/exports_mutados.sha256 && rm -f $W/main5.base.ndjson $W/main5.mut.ndjson"
 # H1 a H3: la base. (main5.base.ndjson es main5.ndjson con riemannHypothesis movido al final: se revisa el original.)
 tres base "$W/main5.ndjson"
 # H4: leanchecker --fresh sobre los .olean
 paso l0_leanchecker bash -c "cd $L && timeout 24h lake env leanchecker --fresh Main"
-paso guardar bash -c "sha256sum $W/main5.base.ndjson $W/main5.mut.ndjson > $OUT/exports_mutados.sha256 && rm -f $W/main5.base.ndjson $W/main5.mut.ndjson && if command -v zstd >/dev/null; then zstd -q -T4 -19 --rm $W/main5.ndjson -o $W/main5.ndjson.zst; else gzip -6 $W/main5.ndjson; fi; ls -l $W/main5.ndjson.*; sha256sum $W/main5.ndjson.*"
+paso guardar bash -c "if command -v zstd >/dev/null; then zstd -q -T4 -19 --rm $W/main5.ndjson -o $W/main5.ndjson.zst; else gzip -6 $W/main5.ndjson; fi; ls -l $W/main5.ndjson.*; sha256sum $W/main5.ndjson.*"
 paso resumen python3 -I "$E/resumen.py" "$OUT"
