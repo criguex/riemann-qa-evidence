@@ -1,0 +1,23 @@
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Desafio
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Desafio -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind rh_iff zeta_dos propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Solucion
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Solucion -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind rh_iff zeta_dos propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/nanoda_lib/target/release/nanoda_bin /var/folders/fk/h8ght4dj24sdx956tm2dkdf80000gn/T/tmp.Egk1kDX1
+      200.92 real       123.44 user        51.19 sys
+          5922373632  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1227342  page reclaims
+              263758  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              321575  voluntary context switches
+              614466  involuntary context switches
+          7671968704  instructions retired
+          7385707986  cycles elapsed
+           137403968  peak memory footprint

@@ -1,0 +1,9 @@
+Building DesafioUnTercio
+⚠ [8706/8706] Replayed DesafioUnTercio
+warning: DesafioUnTercio.lean:18:8: declaration uses `sorry`
+warning: DesafioUnTercio.lean:20:8: declaration uses `sorry`
+Build completed successfully (8706 jobs).
+Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, rh_iff, zeta_dos, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from DesafioUnTercio
+Building Solucion
+Build completed successfully (8707 jobs).
+Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, rh_iff, zeta_dos, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Solucion

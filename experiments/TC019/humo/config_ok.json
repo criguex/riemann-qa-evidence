@@ -1,0 +1,1 @@
+{"challenge_module":"Desafio","solution_module":"Solucion","theorem_names":["rh_iff","zeta_dos"],"permitted_axioms":["propext","Quot.sound","Classical.choice"],"enable_nanoda":true}

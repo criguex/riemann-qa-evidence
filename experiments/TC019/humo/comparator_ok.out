@@ -1,0 +1,17 @@
+Building Desafio
+⚠ [8706/8708] Replayed Desafio
+warning: Desafio.lean:18:8: declaration uses `sorry`
+warning: Desafio.lean:20:8: declaration uses `sorry`
+⚠ [8707/8708] Replayed DesafioUnTercio
+warning: DesafioUnTercio.lean:18:8: declaration uses `sorry`
+warning: DesafioUnTercio.lean:20:8: declaration uses `sorry`
+Build completed successfully (8708 jobs).
+Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, rh_iff, zeta_dos, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Desafio
+Building Solucion
+Build completed successfully (8707 jobs).
+Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, rh_iff, zeta_dos, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Solucion
+Running nanoda kernel on solution
+Nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

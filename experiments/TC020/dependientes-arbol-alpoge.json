@@ -1,0 +1,4020 @@
+{
+ "modulos": 175187,
+ "alcanzables_desde_Main": 175187,
+ "profundidad_maxima": 43,
+ "histograma_profundidad": {
+  "0": 1,
+  "1": 2,
+  "2": 2,
+  "3": 7,
+  "4": 25,
+  "5": 277,
+  "6": 1639,
+  "7": 4861,
+  "8": 9956,
+  "9": 14262,
+  "10": 15539,
+  "11": 15237,
+  "12": 15095,
+  "13": 13274,
+  "14": 11747,
+  "15": 10397,
+  "16": 9108,
+  "17": 7930,
+  "18": 7025,
+  "19": 5915,
+  "20": 5167,
+  "21": 4551,
+  "22": 4190,
+  "23": 3740,
+  "24": 3417,
+  "25": 2718,
+  "26": 2198,
+  "27": 1742,
+  "28": 1387,
+  "29": 1078,
+  "30": 806,
+  "31": 622,
+  "32": 378,
+  "33": 265,
+  "34": 178,
+  "35": 122,
+  "36": 88,
+  "37": 67,
+  "38": 39,
+  "39": 25,
+  "40": 38,
+  "41": 23,
+  "42": 25,
+  "43": 24
+ },
+ "tiempos_de": "B0",
+ "modulos_con_tiempo": 2019,
+ "candidatos": [
+  {
+   "modulo": "Supplements.Kernels.MainTheorems",
+   "profundidad": 3,
+   "importadores_directos": 1,
+   "cierre_inverso": 4,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 4,
+    "cpu_s_estimado": 41.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "BuildAid.D1",
+   "profundidad": 13,
+   "importadores_directos": 3,
+   "cierre_inverso": 402,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 1,
+    "sin_tiempo": 401,
+    "cpu_s_estimado": 4191.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Formalism.HermitianCurvature.HermitianCurvatureProofs.CutCptCopy",
+   "profundidad": 17,
+   "importadores_directos": 1,
+   "cierre_inverso": 48,
+   "imports_del_proyecto": 10,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 48,
+    "cpu_s_estimado": 501.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Formalism.HermitianCurvature.HermitianCurvatureProofs.CutMainCpt",
+   "profundidad": 16,
+   "importadores_directos": 1,
+   "cierre_inverso": 47,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 47,
+    "cpu_s_estimado": 491.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AlgHomLiftSquareZeroOfFormallyEtaleAwayDepth",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AlgebraTraceMapOfCokernelKilledByScalar",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.DiscrIsUnit",
+   "profundidad": 43,
+   "importadores_directos": 2,
+   "cierre_inverso": 133,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 133,
+    "cpu_s_estimado": 1390.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleLocalizationOfInjectiveCokernelKilled",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGeneratorCorrectedTorusCoordinateRatio",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGeneratorRatioTranslationTwistIsos",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 9,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGlobalIsoTranslatedBundleLevelComparison",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 7,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsPowSmulMemOfForallExists",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsSmulMemRangeOfSurjectiveLocalizedMap",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FgOfSaturatedIdealPowerIntoImage",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FormallyEtaleAwayOfEtaleOffMaximalIdeal",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsAdicCompleteOfLeMaximalIdeal",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsIntegerOfMaximalIdealPowSmulIsInteger",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsSMulRegularOfEtalePuncturedOfDepthPosDomain",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.KummerUniformiserAdjoinRootTensorIsReduced",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 125,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 125,
+    "cpu_s_estimado": 1306.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LocalizationIntegralClosureArtinianReducedDomain",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 125,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 125,
+    "cpu_s_estimado": 1306.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LocalizationTensorMapInjectiveCokerKilled",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModDepthGETwoOfRegularQuotientNoSocle",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModDepthGETwoQuotientPowFreeOverRegularLocalRing",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.SmulMemOfMaximalIdealPowOfLocallySurjective",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.SurjectiveOfTraceOfSmulMemRange",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TwistedCoordinateRatioEqOneUnitSection",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TwistedCoordinateRatioFibreInvariant",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Formalism.SharpRestriction.GrowthBounds.MonomialFactorials.BoxOfFibres",
+   "profundidad": 43,
+   "importadores_directos": 1,
+   "cierre_inverso": 5959,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 5959,
+    "cpu_s_estimado": 62276.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AlgHomLiftSquareZeroOfFormallyEtaleAwayDepthStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AlgebraTraceMapOfCokernelKilledByScalarStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleLocalizationOfInjectiveCokernelKilledStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGeneratorCorrectedTorusCoordinateRatioStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGeneratorRatioTranslationTwistIsosStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 8,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGlobalIsoTranslatedBundleLevelComparisonStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 8,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsPowSmulMemOfForallExistsStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsSmulMemRangeOfSurjectiveLocalizedMapStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FgOfSaturatedIdealPowerIntoImageStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FormallyEtaleAwayOfEtaleOffMaximalIdealStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsAdicCompleteOfLeMaximalIdealStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsIntegerOfMaximalIdealPowSmulIsIntegerStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsSMulRegularOfEtalePuncturedOfDepthPosDomainStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.KummerUniformiserAdjoinRootTensorIsReducedStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 124,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 124,
+    "cpu_s_estimado": 1295.9,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LiftCompPG",
+   "profundidad": 42,
+   "importadores_directos": 5,
+   "cierre_inverso": 85,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 85,
+    "cpu_s_estimado": 888.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LocalizationIntegralClosureArtinianReducedDomainStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 124,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 124,
+    "cpu_s_estimado": 1295.9,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LocalizationTensorMapInjectiveCokerKilledStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.MemIdealTransformOfForallSmulMem",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModDepthGETwoOfRegularQuotientNoSocleStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModDepthGETwoQuotientPowFreeOverRegularLocalRingStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.SmulMemOfMaximalIdealPowOfLocallySurjectiveStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.SurjectiveOfTraceOfSmulMemRangeStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 131,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 131,
+    "cpu_s_estimado": 1369.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TwistedCoordinateRatioEqOneUnitSectionStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TwistedCoordinateRatioFibreInvariantStatement",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Formalism.SharpRestriction.GrowthBounds.MonomialFactorials.LettersExt",
+   "profundidad": 42,
+   "importadores_directos": 1,
+   "cierre_inverso": 5958,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 5958,
+    "cpu_s_estimado": 62266.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CokernelTorsionOfFiniteLengthModElement",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 130,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 130,
+    "cpu_s_estimado": 1358.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.DvrExistsUnitPowEqMulUniformizer",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 123,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 123,
+    "cpu_s_estimado": 1285.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFiniteDepthTwoHullOfEtalePuncturedSpectrum",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 130,
+   "imports_del_proyecto": 10,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 130,
+    "cpu_s_estimado": 1358.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFiniteFreeEtaleLift",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 130,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 130,
+    "cpu_s_estimado": 1358.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsLevelComparisonGeneratorOfUniformisation",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 80,
+   "imports_del_proyecto": 9,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 80,
+    "cpu_s_estimado": 836.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsSectionPullbackTwoTorsionTranslation",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 80,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 80,
+    "cpu_s_estimado": 836.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsTranslatedExpansionCoefficients",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 80,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 80,
+    "cpu_s_estimado": 836.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExpansionTransportTranslationTwist",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 80,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 80,
+    "cpu_s_estimado": 836.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FiniteLengthCokerOfEtalePuncturedSpectrum",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 130,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 130,
+    "cpu_s_estimado": 1358.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.InjectiveAndSaturatedOfInjectiveModRegular",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 130,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 130,
+    "cpu_s_estimado": 1358.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IntegralClosureTensorLocalizationInjective",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 123,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 123,
+    "cpu_s_estimado": 1285.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsArtinianRingKummerAdjoinRootQuotientRoot",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 123,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 123,
+    "cpu_s_estimado": 1285.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.KummerAevalValuationDvr",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 123,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 123,
+    "cpu_s_estimado": 1285.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.KummerResidueMemAdjoinUnit",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 123,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 123,
+    "cpu_s_estimado": 1285.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LiftHomOfEtalePunctured",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 130,
+   "imports_del_proyecto": 7,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 130,
+    "cpu_s_estimado": 1358.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LocalizationNormalizationRootAdjoinIsDVR",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 123,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 123,
+    "cpu_s_estimado": 1285.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModDepthGEThreeOfFreeRegularLocal",
+   "profundidad": 41,
+   "importadores_directos": 2,
+   "cierre_inverso": 134,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 134,
+    "cpu_s_estimado": 1400.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.NormalisationMulEqAevalRoot",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 123,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 123,
+    "cpu_s_estimado": 1285.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TorusCoordinateUniformisationTranslateEq",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 80,
+   "imports_del_proyecto": 10,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 80,
+    "cpu_s_estimado": 836.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.UniformisationTranslateLiftTorusImageEqAdd",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.UniformizerEqPowRamificationIdxMulUnitIntegralCl",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 125,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 125,
+    "cpu_s_estimado": 1306.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.IsRepsImage",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 67,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 67,
+    "cpu_s_estimado": 700.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Formalism.SharpRestriction.GrowthBounds.MonomialFactorials.DimYOvr",
+   "profundidad": 41,
+   "importadores_directos": 1,
+   "cierre_inverso": 5957,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 5957,
+    "cpu_s_estimado": 62255.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbhyankarExistsFractionLocalisationNormalisation",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbhyankarExistsLocalKummerElement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbhyankarRootMemMaximalIdealNonZeroDivisors",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AlgebraMapIntegralClosureTensorEq",
+   "profundidad": 40,
+   "importadores_directos": 7,
+   "cierre_inverso": 128,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 128,
+    "cpu_s_estimado": 1337.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CoefficientGermsZeroFiniteFreeBaseChange",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 79,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 79,
+    "cpu_s_estimado": 825.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CokernelTorsionOfFiniteLengthModElementStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.DvrExistsUnitPowEqMulUniformizerStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleOfEtaleAtHeightOnePrimesStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFiniteDepthTwoHullOfEtalePuncturedSpectrumStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFiniteFreeEtaleLiftStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsLevelComparisonGeneratorOfUniformisationStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 79,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 79,
+    "cpu_s_estimado": 825.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsSectionPullbackTwoTorsionTranslationStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 79,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 79,
+    "cpu_s_estimado": 825.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsTranslatedExpansionCoefficientsStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 79,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 79,
+    "cpu_s_estimado": 825.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExpansionTransportTranslationTwistStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 79,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 79,
+    "cpu_s_estimado": 825.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FiniteIntegralClosureOfFormallyUnramified",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 126,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 126,
+    "cpu_s_estimado": 1316.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FiniteLengthCokerOfEtalePuncturedSpectrumStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.InjectiveAndSaturatedOfInjectiveModRegularStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IntegralClosureTensorLocalizationInjectiveStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsArtinianRingKummerAdjoinRootQuotientRootStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.KummerAevalValuationDvrStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.KummerResidueMemAdjoinUnitStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.KummerUnitRadicandQuotientRootIsReduced",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LiftHomOfEtalePuncturedStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LocHomAlgebraMap",
+   "profundidad": 40,
+   "importadores_directos": 5,
+   "cierre_inverso": 134,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 134,
+    "cpu_s_estimado": 1400.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LocalizationNormalizationRootAdjoinIsDVRStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.MaximalIdealLocalizationEqSpanOfReducedArtinianA",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.MaximalIdealSpanImageUniformizer",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModDepthGEThreeOfFreeRegularLocalStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.NormalisationMulEqAevalRootStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TorusCoordinateUniformisationTranslateEqStatement",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 79,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 79,
+    "cpu_s_estimado": 825.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.UniformisationTranslateLiftTorusImageEqAddStatement",
+   "profundidad": 40,
+   "importadores_directos": 2,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.UniformizerEqPowRamificationIdxMulUnitIntegralClStatement",
+   "profundidad": 40,
+   "importadores_directos": 2,
+   "cierre_inverso": 124,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 124,
+    "cpu_s_estimado": 1295.9,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.ComplexCoordinatesColumnFieldIdentification",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 66,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 66,
+    "cpu_s_estimado": 689.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.HostHomToColumnFieldHomMemPeriodLatticeIff",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 66,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 66,
+    "cpu_s_estimado": 689.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.HostHomToColumnFieldHomMemTwistedLatticeIff",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 66,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 66,
+    "cpu_s_estimado": 689.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.PrimeSetExponentTransportFieldIsomorphism",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 66,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 66,
+    "cpu_s_estimado": 689.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.RepsOfEqImage",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 66,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 66,
+    "cpu_s_estimado": 689.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Formalism.SharpRestriction.GrowthBounds.MonomialFactorials.ExponentMatrixFirstDepthEq",
+   "profundidad": 40,
+   "importadores_directos": 1,
+   "cierre_inverso": 5956,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 5956,
+    "cpu_s_estimado": 62245.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbhyankarRamificationIdxEqOne",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 121,
+   "imports_del_proyecto": 9,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 121,
+    "cpu_s_estimado": 1264.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbhyankarResidueFieldIsSeparable",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 121,
+   "imports_del_proyecto": 8,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 121,
+    "cpu_s_estimado": 1264.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AdjoinRootUniformiserIsDVR",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 121,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 121,
+    "cpu_s_estimado": 1264.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AdjoinRootXPowSubUniformizerIsDomain",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 121,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 121,
+    "cpu_s_estimado": 1264.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CoefficientGermsZeroFiniteFreeBaseChangeStatement",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 78,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 78,
+    "cpu_s_estimado": 815.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.DepthGeThreeFiniteEtalePuncturedRegular",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 128,
+   "imports_del_proyecto": 17,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 128,
+    "cpu_s_estimado": 1337.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleQuotientOfEtalePunctured",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 130,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 130,
+    "cpu_s_estimado": 1358.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGeneratorTransportLinCombIso",
+   "profundidad": 39,
+   "importadores_directos": 2,
+   "cierre_inverso": 86,
+   "imports_del_proyecto": 7,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 86,
+    "cpu_s_estimado": 898.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsRigidifiedTranslatedBundleIsoPsiZero",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 93,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 93,
+    "cpu_s_estimado": 971.9,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FormalSumTwistCubeIdentity",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 78,
+   "imports_del_proyecto": 7,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 78,
+    "cpu_s_estimado": 815.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsSMulRegularOfEtalePuncturedOfDepthPos",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 130,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 130,
+    "cpu_s_estimado": 1358.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModDepthGEQuotientMapSpanSingleton",
+   "profundidad": 39,
+   "importadores_directos": 2,
+   "cierre_inverso": 130,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 130,
+    "cpu_s_estimado": 1358.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModDepthGETwoOfIsIntegrallyClosedOfIsRegularLoca",
+   "profundidad": 39,
+   "importadores_directos": 2,
+   "cierre_inverso": 132,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 132,
+    "cpu_s_estimado": 1379.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModuleFreeOfRegularOfFreeQuotientLocal",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 128,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 128,
+    "cpu_s_estimado": 1337.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.NormalisationDvrTensorSeparableFinite",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 125,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 125,
+    "cpu_s_estimado": 1306.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.PsiTwistedEqPsiMulCharacterOfPoint",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 78,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 78,
+    "cpu_s_estimado": 815.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.PurityFreeOfCompleteRegularLocal",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 128,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 128,
+    "cpu_s_estimado": 1337.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TranslateIntegralThetaExpansionByTwoTorsion",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 78,
+   "imports_del_proyecto": 9,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 78,
+    "cpu_s_estimado": 815.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.ComplexCoordinatesColumnFieldIdentificationStatement",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 65,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 65,
+    "cpu_s_estimado": 679.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.HostHomToColumnFieldHomMemPeriodLatticeIffStatement",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 65,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 65,
+    "cpu_s_estimado": 679.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.HostHomToColumnFieldHomMemTwistedLatticeIffStatement",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 65,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 65,
+    "cpu_s_estimado": 679.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.ImportsRest",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 63,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 63,
+    "cpu_s_estimado": 658.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.PrimeSetExponentTransportFieldIsomorphismStatement",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 65,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 65,
+    "cpu_s_estimado": 679.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.RepsOfEqImageStatement",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 65,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 65,
+    "cpu_s_estimado": 679.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Formalism.SharpRestriction.GrowthBounds.MonomialFactorials.RestTMHypOf",
+   "profundidad": 39,
+   "importadores_directos": 1,
+   "cierre_inverso": 5955,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 5955,
+    "cpu_s_estimado": 62234.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbhyankarRamificationIdxEqOneStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 120,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 120,
+    "cpu_s_estimado": 1254.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbhyankarResidueFieldIsSeparableStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 120,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 120,
+    "cpu_s_estimado": 1254.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AdjoinRootUniformiserIsDVRStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 120,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 120,
+    "cpu_s_estimado": 1254.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AdjoinRootXPowSubUniformizerIsDomainStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 120,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 120,
+    "cpu_s_estimado": 1254.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AnnihilatorQuotientSmulTopOfFree",
+   "profundidad": 38,
+   "importadores_directos": 2,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CarriedSectionOfFrameCarriedAlongLifts",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.DepthGeThreeFiniteEtalePuncturedRegularStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 127,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 127,
+    "cpu_s_estimado": 1327.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleIntegralClosureTensorOfEtaleOfIsIntegral",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleQuotientOfEtalePuncturedStatement",
+   "profundidad": 38,
+   "importadores_directos": 2,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsCarriedFrameTheoremOfCube",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFrameCoefficientUnitGermsFiniteFree",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGeneratorTransportLinCombIsoStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 8,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsRigidifiedTranslatedBundleIsoPsiZeroStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 92,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 92,
+    "cpu_s_estimado": 961.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FlatQuotientSmulTopOfSurjectiveFlat",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FormalSumTwistCubeIdentityStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 8,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FrameCoefficientsDescendFiniteFreeAffineOpen",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.GaloisActsTransitivelyFibresFlatBaseChange",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsSMulRegularOfEtalePuncturedOfDepthPosStatement",
+   "profundidad": 38,
+   "importadores_directos": 2,
+   "cierre_inverso": 129,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 129,
+    "cpu_s_estimado": 1348.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.MapsAtExpOfVal",
+   "profundidad": 38,
+   "importadores_directos": 3,
+   "cierre_inverso": 84,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 84,
+    "cpu_s_estimado": 877.9,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModDepthGEQuotientMapSpanSingletonStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 127,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 127,
+    "cpu_s_estimado": 1327.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModDepthGETwoOfIsIntegrallyClosedOfIsRegularLocaStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 127,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 127,
+    "cpu_s_estimado": 1327.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ModuleFreeOfRegularOfFreeQuotientLocalStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 127,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 127,
+    "cpu_s_estimado": 1327.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.MulTensorInjectiveOfFlatBaseChangeKerInf",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.NormalisationDvrTensorSeparableFiniteStatement",
+   "profundidad": 38,
+   "importadores_directos": 2,
+   "cierre_inverso": 124,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 124,
+    "cpu_s_estimado": 1295.9,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ProdTw",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 7,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.PsiTwistedEqPsiMulCharacterOfPointStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.PurityFree",
+   "profundidad": 38,
+   "importadores_directos": 15,
+   "cierre_inverso": 143,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 143,
+    "cpu_s_estimado": 1494.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.PurityFreeOfCompleteRegularLocalStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 127,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 127,
+    "cpu_s_estimado": 1327.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.RigidifiedGaloisLinearisationCarriesRigidificati",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.RingHomExtTensor",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TranslateIntegralThetaExpansionByTwoTorsionStatement",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.AdelicPointLatticeMulRationalGL",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 62,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 62,
+    "cpu_s_estimado": 648.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.ColumnFieldKernelPushforwardEqHostKernelFunction",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 64,
+   "imports_del_proyecto": 7,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 64,
+    "cpu_s_estimado": 668.9,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.CompanionHermitianLatticeFg",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 62,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 62,
+    "cpu_s_estimado": 648.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.CompanionLatticeAdelicLatticeLocalizationEq",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 62,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 62,
+    "cpu_s_estimado": 648.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.FiniteDatumLevelPreservedUnitaryLatticeChanges",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 66,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 66,
+    "cpu_s_estimado": 689.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.OperatorMatricesAtComplexPoint",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 66,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 66,
+    "cpu_s_estimado": 689.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.TransportedFrameStandardLocalEqLocalization",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 62,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 62,
+    "cpu_s_estimado": 648.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Formalism.SharpRestriction.GrowthBounds.MonomialFactorials.RestTMExists",
+   "profundidad": 38,
+   "importadores_directos": 1,
+   "cierre_inverso": 5954,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 5954,
+    "cpu_s_estimado": 62224.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.BlockTheory.AbelianSchemeLaw.MultiplicationEtaleTorsion",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 123,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 123,
+    "cpu_s_estimado": 1285.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbelianPartIsoOfTwoUniformisations",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbhyankarDvrOfIsSeparable",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AlgebraMapTmulOne",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AppEqOfFactor",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 115,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 115,
+    "cpu_s_estimado": 1201.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AppEqZeroOfSval",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 80,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 80,
+    "cpu_s_estimado": 836.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CarriedSectionOfFrameCarriedAlongLiftsStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ClosedFibreThetaSectionGermEqFourierRatioMul",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 14,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ClosedFibreTorusCoordinatesIsImmersion",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 13,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CoordinatePolynomialsFormMemKernelDifferential",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EqZeroOfDifferentialKernelZeroGerms",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleIntegralClosureTensorOfEtaleOfIsIntegralStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsAffineOpenFractionsProjSpaceImmersion",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsCarriedFrameTheoremOfCubeStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsCubeProductTwistedSectionsVanishing",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsExpandsAtOfAdmissibleBase",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 80,
+   "imports_del_proyecto": 7,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 80,
+    "cpu_s_estimado": 836.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFrameCoefficientUnitGermsFiniteFreeStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGlueToLocallyDirectedColimitOfBasis",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 115,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 115,
+    "cpu_s_estimado": 1201.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGoodMem",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 115,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 115,
+    "cpu_s_estimado": 1201.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsIsoRefinementsSamePolarised",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsIsoUniformisationTranslateOrderTwo",
+   "profundidad": 37,
+   "importadores_directos": 8,
+   "cierre_inverso": 91,
+   "imports_del_proyecto": 10,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 91,
+    "cpu_s_estimado": 951.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsMumfordTermTranslateNormalisedGenerator",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsNormalisedTwistedGeneratorOfFactor",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsOrderTwoPointTorusExtensionTranslate",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 8,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsTranslateOfMumfordBundleMatch",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FerrandPushoutGoodBasicOpen",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 115,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 115,
+    "cpu_s_estimado": 1201.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FlatQuotientSmulTopOfSurjectiveFlatStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 117,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 117,
+    "cpu_s_estimado": 1222.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FormalEndomorphismPullsTorusCoordinateNormalised",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 8,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FrameCoefficientsDescendFiniteFreeAffineOpenStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FreeOfEtalePunctured",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 126,
+   "imports_del_proyecto": 11,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 126,
+    "cpu_s_estimado": 1316.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.GaloisActsTransitivelyFibresFlatBaseChangeStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.GermConstantsEqAlongAffineSpaceSquare",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.GermFormPulledBackCombinationsExpandMonomials",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HomogeneousFormVanishingCombinationChartIndep",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsClosedImmersionSurjectivePreimage",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 115,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 115,
+    "cpu_s_estimado": 1201.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsGeneratorIsoBundleOfMatrixRelation",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsLocalizationAwayFib",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 115,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 115,
+    "cpu_s_estimado": 1201.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsLocallyDirectedOfBasis",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 115,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 115,
+    "cpu_s_estimado": 1201.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsOpenImmersionSpecMapOfThickening",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 115,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 115,
+    "cpu_s_estimado": 1201.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsoNormalisationAtZeroSection",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.MatrixInductionTransvectionDiagonal",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.MatrixTransvectionDiagonalDecomposition",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 119,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 119,
+    "cpu_s_estimado": 1243.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.MulTensorInjectiveOfFlatBaseChangeKerInfStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 117,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 117,
+    "cpu_s_estimado": 1222.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.NormalisedTwistedFactorValueAtLatticePoint",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.PullbackConeFstSndRingNilpotent",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 115,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 115,
+    "cpu_s_estimado": 1201.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.RTensorInjectiveOfPowSmulEqBot",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 117,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 117,
+    "cpu_s_estimado": 1222.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ResSurjectiveNilpotentKer",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 115,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 115,
+    "cpu_s_estimado": 1201.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.RigidifiedGaloisLinearisationCarriesRigidificatiStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TwistedExpansionMulOfMemberProducts",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TwistedFactorExistsUniqueConstMulIntegralGenerat",
+   "profundidad": 37,
+   "importadores_directos": 2,
+   "cierre_inverso": 98,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 98,
+    "cpu_s_estimado": 1024.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TwistedFunctionalEquationBundleTrivialAbelianPar",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 96,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 96,
+    "cpu_s_estimado": 1003.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TwistedRelationMulOfRelatedPairs",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.TwistedSectionRelatedAtZeroShift",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.UniformisationPeriodsTranslatedBundleTwist",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.UniformisationsTranslationPeriodMapsCorrespond",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 76,
+   "imports_del_proyecto": 9,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 76,
+    "cpu_s_estimado": 794.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.IsCommMonObjTors",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 82,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 82,
+    "cpu_s_estimado": 857.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.AdelicPointLatticeMulRationalGLStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 61,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 61,
+    "cpu_s_estimado": 637.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.ColumnFieldKernelPushforwardEqHostKernelFunctionStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 63,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 63,
+    "cpu_s_estimado": 658.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.CompanionHermitianLatticeFgStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 61,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 61,
+    "cpu_s_estimado": 637.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.CompanionLatticeAdelicLatticeLocalizationEqStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 61,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 61,
+    "cpu_s_estimado": 637.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.FiniteDatumLevelPreservedUnitaryLatticeChangesStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 65,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 65,
+    "cpu_s_estimado": 679.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.LocalisationEqStdAtOfCongruentOneAtPrimeStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 61,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 61,
+    "cpu_s_estimado": 637.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.OperatorMatricesAtComplexPointStatement",
+   "profundidad": 37,
+   "importadores_directos": 2,
+   "cierre_inverso": 65,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 65,
+    "cpu_s_estimado": 679.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.SatakeParameters.TransportedFrameStandardLocalEqLocalizationStatement",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 61,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 61,
+    "cpu_s_estimado": 637.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AutomorphicArithmetic.CyclotomicBounds.DeRhamLattices.CrisComparisonAinfEqDeRhamComparison",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 59,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 59,
+    "cpu_s_estimado": 616.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.ExistsPowSmulMemAlt",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 60,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 60,
+    "cpu_s_estimado": 627.1,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Formalism.SharpRestriction.GrowthBounds.MonomialFactorials.SegDistsLtG",
+   "profundidad": 37,
+   "importadores_directos": 1,
+   "cierre_inverso": 5953,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 5953,
+    "cpu_s_estimado": 62213.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.AbelianSchemeLawProofs.NatCastNeZeroOfIsUnit",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 122,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 122,
+    "cpu_s_estimado": 1275.0,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbelianPartIsoOfTwoUniformisationsStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 75,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 75,
+    "cpu_s_estimado": 783.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbhyankarDvrOfIsSeparableStatement",
+   "profundidad": 36,
+   "importadores_directos": 2,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AbhyankarEtaleIntegralClosureRootUniformizer",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 117,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 117,
+    "cpu_s_estimado": 1222.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AppEqOfFactorStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 114,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 114,
+    "cpu_s_estimado": 1191.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AtPrimeTensorIsDomainIsIntegrallyClosedFaithfulS",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 125,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 125,
+    "cpu_s_estimado": 1306.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ClosedFibreThetaSectionGermEqFourierRatioMulStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 14,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ClosedFibreTorusCoordinatesIsImmersionStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 14,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CoordinatePolynomialsFormMemKernelDifferentialStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EqZeroOfDifferentialKernelZeroGermsStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleFractionFieldOfEtaleHeightOne",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 125,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 125,
+    "cpu_s_estimado": 1306.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleIntegralClosurePiOfEtale",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 117,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 117,
+    "cpu_s_estimado": 1222.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleIntegralClosureTorsorOfFractionFields",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 117,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 117,
+    "cpu_s_estimado": 1222.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleLocalizationAtPrimeOfHeightOne",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 125,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 125,
+    "cpu_s_estimado": 1306.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.EtaleOfEtaleAtHeightOnePrimes",
+   "profundidad": 36,
+   "importadores_directos": 3,
+   "cierre_inverso": 135,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 135,
+    "cpu_s_estimado": 1410.9,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsAffineOpenFractionsProjSpaceImmersionStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsBasicOpenLeOfAppEqOneOfIsClosedImmersionAl",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 112,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 112,
+    "cpu_s_estimado": 1170.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsCarriedSectionNonzeroClosedFibre",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 79,
+   "imports_del_proyecto": 12,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 79,
+    "cpu_s_estimado": 825.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsCubeProductTwistedSectionsVanishingStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFrameBundleNearClosedPointFiniteEtaleExt",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 75,
+   "imports_del_proyecto": 7,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 75,
+    "cpu_s_estimado": 783.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGlueToLocallyDirectedColimitOfBasisStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 114,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 114,
+    "cpu_s_estimado": 1191.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsGoodMemStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 114,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 114,
+    "cpu_s_estimado": 1191.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsIsoRefinementsSamePolarisedStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 75,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 75,
+    "cpu_s_estimado": 783.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsIsoUniformisationTranslateOrderTwoStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 75,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 75,
+    "cpu_s_estimado": 783.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsLineBundleLiftOfMumfordBundleLiftSqZero",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 116,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 116,
+    "cpu_s_estimado": 1212.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsMumfordTermTranslateNormalisedGeneratorStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsNormalisedTwistedGeneratorOfFactorStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsOpenSectionNonvanishingClosedFibre",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 79,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 79,
+    "cpu_s_estimado": 825.6,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsOrderTwoPointTorusExtensionTranslateStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 75,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 75,
+    "cpu_s_estimado": 783.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsRatioUnitOfLineBundleGeneratorsOnOpens",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 112,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 112,
+    "cpu_s_estimado": 1170.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsTranslateOfMumfordBundleMatchStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 75,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 75,
+    "cpu_s_estimado": 783.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsUniqueOfFlatOfIsPushout",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 112,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 112,
+    "cpu_s_estimado": 1170.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsUnitOfPinchingSquareGluedUnits",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 112,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 112,
+    "cpu_s_estimado": 1170.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FactorsThroughZeroLocus",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FerrandPushoutGoodBasicOpenStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 114,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 114,
+    "cpu_s_estimado": 1191.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FormalEndomorphismPullsTorusCoordinateNormalisedStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FrameCarriedDescendFiniteEtaleExtension",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 75,
+   "imports_del_proyecto": 8,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 75,
+    "cpu_s_estimado": 783.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FreeOfEtalePuncturedStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 125,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 125,
+    "cpu_s_estimado": 1306.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FreeOfIsIntegrallyClosed",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 125,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 125,
+    "cpu_s_estimado": 1306.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FrobeniusPullbackBasis",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 64,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 64,
+    "cpu_s_estimado": 668.9,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.GermConstantsEqAlongAffineSpaceSquareStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.GermFormPulledBackCombinationsExpandMonomialsStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HomogeneousFormVanishingCombinationChartIndepStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsClosedImmersionSurjectivePreimageStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 114,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 114,
+    "cpu_s_estimado": 1191.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsFiniteFromSpecResidueFieldCompOfIsClosedOfClos",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 77,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 77,
+    "cpu_s_estimado": 804.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsGeneratorIsoBundleOfMatrixRelationStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsLocalizationAwayFibStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 114,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 114,
+    "cpu_s_estimado": 1191.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsLocallyDirectedOfBasisStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 114,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 114,
+    "cpu_s_estimado": 1191.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsOpenImmersionSpecMapOfThickeningStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 114,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 114,
+    "cpu_s_estimado": 1191.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsoNormalisationAtZeroSectionStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 118,
+   "imports_del_proyecto": 2,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 118,
+    "cpu_s_estimado": 1233.2,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.KernelPolarisationTrivialLiftsSqZero",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 116,
+   "imports_del_proyecto": 6,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 116,
+    "cpu_s_estimado": 1212.3,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LineBundleIsoPullbackOfLocalUnitGenerators",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 112,
+   "imports_del_proyecto": 4,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 112,
+    "cpu_s_estimado": 1170.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.NormNotMemIff",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 75,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 75,
+    "cpu_s_estimado": 783.8,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.NormalisedTwistedFactorValueAtLatticePointStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.PreimageUpOpen",
+   "profundidad": 36,
+   "importadores_directos": 21,
+   "cierre_inverso": 134,
+   "imports_del_proyecto": 1,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 134,
+    "cpu_s_estimado": 1400.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.PullbackConeFstSndRingNilpotentStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 114,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 114,
+    "cpu_s_estimado": 1191.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.RamificationIdxDvdOfGaloisDegreeDvdUnitDvr",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 117,
+   "imports_del_proyecto": 0,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 117,
+    "cpu_s_estimado": 1222.7,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ResSurjectiveNilpotentKerStatement",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 114,
+   "imports_del_proyecto": 3,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 114,
+    "cpu_s_estimado": 1191.4,
+    "media_por_modulo_s": 10.451
+   }
+  },
+  {
+   "modulo": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ScalarsInt",
+   "profundidad": 36,
+   "importadores_directos": 1,
+   "cierre_inverso": 81,
+   "imports_del_proyecto": 5,
+   "estimacion": {
+    "con_tiempo_medido": 0,
+    "sin_tiempo": 81,
+    "cpu_s_estimado": 846.5,
+    "media_por_modulo_s": 10.451
+   }
+  }
+ ],
+ "profundo_con_menor_cierre_inverso": {
+  "modulo": "Development.AutomorphicArithmetic.CyclotomicBounds.DeRhamLattices.CrisComparisonAinfEqDeRhamComparison",
+  "profundidad": 37,
+  "importadores_directos": 1,
+  "cierre_inverso": 59,
+  "imports_del_proyecto": 2,
+  "estimacion": {
+   "con_tiempo_medido": 0,
+   "sin_tiempo": 59,
+   "cpu_s_estimado": 616.6,
+   "media_por_modulo_s": 10.451
+  }
+ }
+}

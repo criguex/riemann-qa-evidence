@@ -1,0 +1,16 @@
+2026-11-26T02:21:57Z
+Darwin Mac-mini-de-CRIS.local 25.2.0 Darwin Kernel Version 25.2.0: Tue Nov 18 21:07:05 PST 2025; root:xnu-12377.61.12~1/RELEASE_ARM64_T6020 arm64
+10
+17179869184
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+lean4export 15f6055e299ad5b89345e533cc2192f4cc00f659  M lean-toolchain 
+nanoda_lib 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929 
+lean4lean f38a4509971938efcad3474120b64c9b54dcde88  M lean-toolchain 
+comparator 3927ad383f208ae977c340a91c48ac9b497d2097  M lean-toolchain 
+e775ccfbe86c08fa9fea1ec1fe45c46ed168cf48236ff8ba429aa28b05c0623e  /Users/cris/Projects/fase-build-herramientas/lean4export/.lake/build/bin/lean4export
+375119be0391bc0b50c86f81941abe7eb731fc53ecf0bd782cf9b38980dd96bf  /Users/cris/Projects/fase-build-herramientas/nanoda_lib/target/release/nanoda_bin
+c915a32ec7aefbca14434f4103dd34c5f34b969616b25cdd824afb25f941cfbe  /Users/cris/Projects/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean
+ba4b7f1ca0a6cb10bd0f73e1110f954209cd4377ef477ed6715f6072cfc80daf  /Users/cris/Projects/fase-build-herramientas/comparator/.lake/build/bin/comparator
+0584808bc443c0e736a46784112b3032caf9b0af0b883703bc0df42afd5be278  /Users/cris/Projects/fase-build-herramientas/scripts/TC021/mutate_export.py
+1e8427a0886471e4d55974acd8d567258480f66a57e233d2d46526f6c637b16b  /Users/cris/Projects/fase-build-herramientas/scripts/TC021/ReplayExport.lean

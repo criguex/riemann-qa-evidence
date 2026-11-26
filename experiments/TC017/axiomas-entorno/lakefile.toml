@@ -1,0 +1,8 @@
+# TC017: herramienta de axiomas sobre todo el entorno. Registro previo: prereg/TC017-alpoge-axiomas.md
+name = "axiomasEntorno"
+defaultTargets = ["axiomas-entorno"]
+
+[[lean_exe]]
+name = "axiomas-entorno"
+root = "AxiomasEntorno"
+supportInterpreter = true
