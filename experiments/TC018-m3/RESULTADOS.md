@@ -78,4 +78,4 @@ Pasos (`codigos.txt`, todos 0): `entorno`, `limpiar` (borra `.lake/build` de la 
 
 ## Tiempo
 
-Desde las 21:03 (hora de Colombia, inicio de la sesión) hasta la corrida registrada (21:35 a 21:52), unos 50 minutos; con este informe y la integración, menos de 1 h 30 min de las 3 h del presupuesto.
+Desde las 21:03 (hora de Colombia, inicio de la sesión) hasta el fin de la corrida registrada (21:52), 49 minutos; con este informe y la integración, unos 55 minutos de las 3 h del presupuesto.
