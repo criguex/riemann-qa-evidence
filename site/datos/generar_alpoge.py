@@ -1,9 +1,10 @@
 """Escribe site/datos/alpoge.json para la estación 8 (revisores.html): los resultados de
-TC013 a TC016 sobre la prueba en Lean de Alpöge (20-nov-2026).
+TC013 a TC016, TC018, TC023 y B0 sobre la prueba en Lean de Alpöge (20-nov-2026), el
+estado de B1 y la cuenta de la revisión de su nota.
 
-Nada se escribe a mano: cada número sale de evidence/TC013..TC016 (commiteado), y el
-SHA-256 de cada archivo leído queda en la salida. Un caso que todavía no tiene
-evidencia queda con "estado": "pendiente".
+Nada se escribe a mano: cada número sale de evidence/ (commiteado) o de un archivo del
+repo, y el SHA-256 de cada archivo leído queda en la salida. Un caso que todavía no
+tiene evidencia queda con "estado": "pendiente".
 
 Uso: python3 -I site/datos/generar_alpoge.py
 """
@@ -75,11 +76,74 @@ def tc016():
     return {"estado": "hecha", "version_alpoge": "v4.33.1", "versiones": filas}
 
 
+def todo_como_se_predijo(ruta):
+    d = leer(ruta)
+    v = d["veredictos"]
+    return {"estado": "hecha", "filas": len(v), "como_se_predijo": sum(bool(x["como_se_predijo"]) for x in v.values()),
+            "todo_como_se_predijo": d["todo_como_se_predijo"], "veredictos": {k: x["obs"] for k, x in v.items()}}
+
+
+def tc018():
+    # La corrida TC018 se cayó en el resumen (FINDINGS F10); cuenta su repetición TC018-b.
+    p = EV / "TC018-b" / "TC018.json"
+    return todo_como_se_predijo(p) if p.is_file() else {"estado": "pendiente"}
+
+
+def tc023():
+    p = EV / "TC023" / "TC023.json"
+    return todo_como_se_predijo(p) if p.is_file() else {"estado": "pendiente"}
+
+
+def b0():
+    d = leer(EV / "B0" / "resumen.json")
+    p = EV / "B0" / "recursos.csv"
+    fuentes.append({"ruta": rel(p), "sha256": sha256(p)})
+    filas = [l.split(",") for l in p.read_text(encoding="utf-8").splitlines()]
+    col = filas[0].index("oleans")
+    build = d["pasos"]["build"]
+    return {"estado": "hecha", "veredictos": d["veredictos"], "modulos_compilados": int(filas[-1][col]),
+            "lineas_error": build["lineas_error"], "minutos_de_build": round(build["duracion_s"] / 60),
+            "ram_max_gb": round(d["recursos"]["ram_usada_max_gb"], 1)}
+
+
+def b1():
+    """B1 todavía no tiene evidencia: se dice «en curso» solo si el índice de features lo dice."""
+    if (EV / "B1").exists():
+        raise SystemExit("evidence/B1 ya existe: falta enseñarle a generar_alpoge.py a leer sus resultados")
+    p = RAIZ / "features" / "README.md"
+    texto = "B1 (en curso)"
+    if texto not in p.read_text(encoding="utf-8"):
+        raise SystemExit(f"no encuentro «{texto}» en {rel(p)}")
+    fuentes.append({"ruta": rel(p), "sha256": sha256(p)})
+    return {"estado": "en_curso", "cita": {"texto": texto, "fuente": rel(p)}}
+
+
+def nota():
+    """Cuenta las afirmaciones de la nota de Alpöge por estado, según las etiquetas de su feature."""
+    p = RAIZ / "features" / "alpoge" / "09-lo-que-afirma-alpoge.feature"
+    fuentes.append({"ruta": rel(p), "sha256": sha256(p)})
+    cuenta = {"cumple": 0, "pendiente": 0, "no-comprobable": 0, "contradice": 0}
+    afirmaciones = 0
+    for linea in p.read_text(encoding="utf-8").splitlines():
+        etiquetas = linea.split()
+        if etiquetas and re.fullmatch(r"@A\d+", etiquetas[0]):
+            afirmaciones += 1
+            for e in etiquetas[1:]:
+                if e[1:] in cuenta:
+                    cuenta[e[1:]] += 1
+    if sum(cuenta.values()) != afirmaciones:
+        raise SystemExit(f"{rel(p)}: cada afirmación debe tener un solo estado")
+    return {"afirmaciones": afirmaciones, "medidas_y_coinciden": cuenta["cumple"], "pendientes": cuenta["pendiente"],
+            "no_comprobables": cuenta["no-comprobable"], "contradichas": cuenta["contradice"],
+            "revision": "docs/alpoge/REVISION-remark.md"}
+
+
 def main():
     salida = {
-        "que_es": "Resultados de TC013 a TC016 sobre la prueba en Lean de Alpöge (20-nov-2026)",
+        "que_es": "Resultados de TC013 a TC016, TC018, TC023 y B0 sobre la prueba en Lean de Alpöge (20-nov-2026), estado de B1 y revisión de su nota",
         "archivo_original": archivo_original(),
         "TC013": tc013(), "TC014": tc014(), "TC015": tc015(), "TC016": tc016(),
+        "TC018": tc018(), "TC023": tc023(), "B0": b0(), "B1": b1(), "nota": nota(),
     }
     salida["fuentes"] = fuentes
     salida["generador"] = generador(__file__)

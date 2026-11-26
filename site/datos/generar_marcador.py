@@ -198,6 +198,11 @@ def prueba_r0():
     ]
     readme = fila_tabla("README.md", "[R0](experiments/R0/RESULTADOS.md)")
     controles = r0["controles"]
+    # Los defectos se cuentan en la tabla de la revisión (filas «| DEF-nn |»), no se copian de un texto:
+    # la revisión previa halló DEF-01 a DEF-17 y DEF-18 salió después, al ejecutar TC002.
+    revision = "plan-externo/v1.0/REVISION.md"
+    defectos = sorted({m.group(1) for m in re.finditer(r"^\| (DEF-\d+) \|", leer(revision), re.M)})
+    nota_def18 = cita(revision, "en total son **18 defectos**")
     return {
         "id": "R0",
         "pregunta": readme[1],
@@ -208,6 +213,7 @@ def prueba_r0():
         "marcador": {"total": len(controles), "atrapadas": sum(bool(v) for v in controles.values()),
                      "que_cuenta": "controles que respondieron"},
         "cifras_del_plan": {"revisadas": len(cifras), "mal_o_mal_planteadas": sum(c["mal"] for c in cifras), "detalle": cifras},
+        "defectos_del_plan": {"total": len(defectos), "ids": defectos, "nota": nota_def18, "fuente": revision},
         "fuente": ["experiments/R0/RESULTADOS.md", "evidence/R0/R0.json"],
     }
 
@@ -293,6 +299,8 @@ def citas():
     altura = re.search(r"H = ([\d ]+)\*\*", fila[1]).group(1)
     ceros = re.search(r"primeros \*\*([\d ]+)\*\* ceros", fila[1]).group(1)
     r0 = json_de("evidence/R0/R0.json")["H3"]
+    tc007 = json_de("evidence/TC007/tc007.json")
+    tc007_cita = cita("experiments/TC007/RESULTADOS.md", "en 5041 ≤ n ≤ 10⁹ no hay violaciones")
     nota = cita("experiments/R0/RESULTADOS.md", "**Robin entre 5041 y 100 000** con la constante real: ningún fallo ni caso indeterminado.")
     hasta = int(re.search(r"entre 5041 y ([\d ]+)\*\*", nota["texto"]).group(1).replace(" ", ""))
     return {
@@ -300,7 +308,7 @@ def citas():
             "ceros": int(ceros.replace(" ", "")), "altura": int(altura.replace(" ", "")),
             "texto": sin_markdown(fila[1]), "referencia": sin_markdown(fila[2]).split(", DOI")[0].replace("*", ""), "fuente": inv},
         "sigue_abierta": cita("plan-externo/v1.0/REVISION.md", "Certificar ceros hasta una altura es evidencia, no demostración"),
-        "readme_ninos": cita("README.md", "nadie ha podido demostrar en 160 años"),
+        "readme_ninos": cita("README.md", "nadie ha podido demostrar todavía"),
         "robin": {
             "fallos_entre_2_y_5040": r0["fallos_2_a_5040"],
             "cuantos_fallos": r0["cantidad_fallos"],
@@ -308,6 +316,9 @@ def citas():
             "revisado_hasta": hasta,
             "fallos_entre_5041_y_revisado_hasta": r0["observacion_no_registrada_5041_a_100000_no_cumple"],
             "nota_revisado_hasta": nota,
+            "tc007": {"desde": int(re.search(r"en (\d+) ≤ n", tc007_cita["texto"]).group(1)), "hasta": tc007["N"], "violaciones": tc007["H1"]["n_violaciones_f64"],
+                      "veredicto": tc007["H1"]["veredicto"], "fuente": "evidence/TC007/tc007.json",
+                      "resultado": tc007_cita},
             "equivale_a_rh": cita("plan-externo/v1.0/REVISION.md", "Robin para todo n > 5040 **equivale** a RH (Robin, 1984)"),
             "fuente": "evidence/R0/R0.json",
         },

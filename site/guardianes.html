@@ -218,7 +218,7 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--tinta);
 
   <section class="ficha mutantes" aria-labelledby="t-juego">
     <h2 id="t-juego" data-en="The mutant game">El juego de los mutantes</h2>
-    <p class="lectura" data-en="In test C we built a zero counter and four guards that watch it. Then we made five broken copies of the counter: the <strong>mutants</strong>. Pick one and let it loose.">En la prueba C hicimos un contador de ceros y cuatro guardianes que lo vigilan. Luego hicimos cinco copias rotas del contador: los <strong>mutantes</strong>. Elige uno y suéltalo.</p>
+    <p class="lectura" data-en="In test C we built a zero counter and four guards that watch it. Then we made five broken copies of the counter: the <strong>mutants</strong>. Pick one and let it loose. (The counter draws a curve called Z, which is zeta «straightened up» on the red tightrope. Each time Z crosses the 0 line there is a zero: counting crossings is counting zeros. Those crossings are called «sign changes».)">En la prueba C hicimos un contador de ceros y cuatro guardianes que lo vigilan. Luego hicimos cinco copias rotas del contador: los <strong>mutantes</strong>. Elige uno y suéltalo. (El contador dibuja una curva que se llama Z: es zeta «puesta derechita» sobre la cuerda roja. Cada vez que Z cruza la raya del 0, hay un cero: contar cruces es contar ceros. A esos cruces les decimos «cambios de signo».)</p>
     <p id="linea-base" class="nota"></p>
     <div class="botones" role="group" aria-label="Elige un mutante" data-en-aria-label="Pick a mutant" id="botones-mutantes"></div>
     <div class="resultado-mutante" id="resultado-mutante" aria-live="polite"></div>
@@ -384,8 +384,13 @@ function el(tag, attrs = {}, padre) {
     t.append(nodo("p", "nota num", T("Fuente: ", "Source: ") + p.fuente[0]));
     caja.append(t);
   }
-  const hechos = m.casos_del_plan.filter(c => !c.pendiente).length;
-  document.getElementById("resumen-casos").textContent = T("Hechos: " + hechos + " de " + m.casos_del_plan.length + ". Pendientes: " + (m.casos_del_plan.length - hechos) + ". " + (hechos < m.casos_del_plan.length ? "Los que faltan se están corriendo; cuando terminen, este marcador mostrará su resultado real." : "Todos tienen resultado."), "Done: " + hechos + " of " + m.casos_del_plan.length + ". Pending: " + (m.casos_del_plan.length - hechos) + ". " + (hechos < m.casos_del_plan.length ? "The missing ones are being run; when they finish, this scoreboard will show their real result." : "All of them have a result."));
+  const total = m.casos_del_plan.length;
+  const cuantos = e => m.casos_del_plan.filter(c => !c.pendiente && c.estado === e);
+  const hechos = cuantos("hecha").length, bloq = cuantos("bloqueada").map(c => c.id), inval = cuantos("invalida").length;
+  const pend = m.casos_del_plan.filter(c => c.pendiente).length;
+  document.getElementById("resumen-casos").textContent = T(
+    "Hechos: " + hechos + " de " + total + "." + (bloq.length ? " Bloqueados: " + bloq.length + " (" + bloq.join(", ") + "): no se pueden hacer todavía." : "") + (inval ? " Inválidos: " + inval + "." : "") + " Pendientes: " + pend + "." + (pend ? " Los que faltan se están corriendo; cuando terminen, este marcador mostrará su resultado real." : ""),
+    "Done: " + hechos + " of " + total + "." + (bloq.length ? " Blocked: " + bloq.length + " (" + bloq.join(", ") + "): they cannot be done yet." : "") + (inval ? " Invalid: " + inval + "." : "") + " Pending: " + pend + "." + (pend ? " The missing ones are being run; when they finish, this scoreboard will show their real result." : ""));
   const lista = document.getElementById("casos");
   for (const c of m.casos_del_plan) {
     const li = nodo("li"), fila = nodo("div", "fila"), quien = nodo("span");

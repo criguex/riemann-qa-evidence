@@ -138,7 +138,7 @@ svg text { font-family: var(--f-texto); }
 .cifra { font: 800 clamp(2.2rem, 9vw, 3.6rem)/1 var(--f-titulo); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px; }
 .cifras > div { background: var(--ficha); border: 2px solid var(--borde); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
-.codigo { font-family: var(--f-num); font-size: 0.98rem; background: var(--papel); border: 2px dashed var(--borde); border-radius: 12px; padding: 12px 14px; overflow-x: auto; white-space: pre; }
+.codigo { font-family: var(--f-num); font-size: 0.98rem; background: var(--papel); border: 2px dashed var(--borde); border-radius: 12px; padding: 12px 14px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .codigo .roto { background: var(--rojo); color: var(--papel); border-radius: 4px; padding-inline: 3px; }
 .guardias { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 12px; }
 .guardia { border: 2px solid var(--borde); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; background: var(--papel); }
@@ -177,7 +177,8 @@ svg text { font-family: var(--f-texto); }
 
   <section class="ojo" aria-label="Lo más importante" data-en-aria-label="The most important thing">
     <strong data-en="The most important thing">Lo más importante</strong>
-    <p data-en="According to the author and other people who ran it, the computers say the proof is fine. People are still reading it. We are not checking the math: we check the checkers.">Según el autor y otras personas que la corrieron, las computadoras dicen que la demostración está bien. Las personas todavía la están leyendo. Nosotros no revisamos las matemáticas: revisamos a los revisores.</p>
+    <p data-en="The author says the computers accept his proof. That has not been confirmed yet: we are still checking it, and people are still reading it. We are not checking the math: we check the checkers.">El autor dice que las computadoras aceptan su demostración. Eso todavía no está comprobado: la estamos revisando, y las personas la siguen leyendo. Nosotros no revisamos las matemáticas: revisamos a los revisores.</p>
+    <p data-en="<strong>Careful, an AI is on both sides:</strong> Claude, an AI from Anthropic, helped the author make the proof. Another AI (Claude Code, which is also Claude) did this review, because Cristian asked it to. That is why this is <strong>not an independent review</strong>: people are needed to check it."><strong>Ojo, hay una IA de los dos lados:</strong> Claude, una IA de Anthropic, ayudó al autor a hacer la demostración. Otra IA (Claude Code, que también es Claude) hizo esta revisión, a pedido de Cristian. Por eso esto <strong>no es una revisión independiente</strong>: hacen falta personas que la revisen.</p>
   </section>
 
   <section class="ficha" aria-labelledby="t-gigante">
@@ -200,6 +201,7 @@ svg text { font-family: var(--f-texto); }
     <h2 id="t-copia" data-en="One tiny change in the most important line">Un cambio chiquito en la línea más importante</h2>
     <p class="lectura" data-en="Many people saved copies of the proof on the internet (on a site called GitHub). One copy has two guards that check it is the same as the original. We broke the copy on purpose: we changed <strong>½ for ⅓</strong> in the line that says where the zeros must be. The «1 / 2» at the end is the ½ of the red tightrope. Try it:">Mucha gente guardó copias de la demostración en internet (en un sitio llamado GitHub). Una copia tiene dos guardianes que revisan que sea igual a la original. Nosotros rompimos la copia a propósito: cambiamos <strong>½ por ⅓</strong> en la línea que dice dónde tienen que estar los ceros. El «1 / 2» del final es el ½ de la cuerda roja. Pruébalo:</p>
     <div class="codigo" id="linea" aria-live="polite"></div>
+    <p class="nota" data-en="In words: for every number s, if zeta of s is 0, and s is not one of the easy zeros (−2, −4, −6…), and s is not 1, then s is on the red tightrope: ½.">En palabras: para todo número s, si zeta de s vale 0, y s no es uno de los ceros fáciles (−2, −4, −6…), y s no es 1, entonces s está en la cuerda roja: ½.</p>
     <div class="botones">
       <button class="boton" id="romper" type="button" data-en="Break it: ½ → ⅓">Romper: ½ → ⅓</button>
       <button class="boton secundario" id="arreglar" type="button" data-en="Fix it">Arreglar</button>
@@ -254,14 +256,22 @@ svg text { font-family: var(--f-texto); }
     <p class="lectura" id="parches-texto"></p>
   </section>
 
+  <section class="ficha" aria-labelledby="t-despues">
+    <p class="estacion" data-en="Tests 5 to 7 · What we did next">Pruebas 5 a 7 · Lo que hicimos después</p>
+    <h2 id="t-despues" data-en="Does the rule say what it should?">¿La regla dice lo que tiene que decir?</h2>
+    <p class="lectura" data-en="Before each test we write down what we think will happen. Then we run it and compare. These are the newest ones:">Antes de cada prueba escribimos qué creemos que va a pasar. Después la corremos y comparamos. Estas son las más nuevas:</p>
+    <ul class="lista lectura" id="despues" aria-live="polite"></ul>
+  </section>
+
   <section class="ficha" aria-labelledby="t-entonces">
     <h2 id="t-entonces" data-en="So, is it proven?">¿Entonces ya está demostrada?</h2>
-    <p class="lectura" data-en="<strong>Nobody knows yet.</strong> The computers say yes; people have not finished checking it."><strong>Todavía no se sabe.</strong> Las computadoras dicen que sí; las personas todavía no terminan de revisarla.</p>
+    <p class="lectura" data-en="<strong>Nobody knows yet.</strong> The author says the computers accept it; we are still checking that, and people have not finished reading it."><strong>Todavía no se sabe.</strong> El autor dice que las computadoras la aceptan; nosotros todavía lo estamos comprobando, y las personas todavía no terminan de leerla.</p>
     <ul class="lista lectura">
-      <li data-en="According to the author and other people who ran it, <strong>the computers</strong> (Lean and other checkers written by different people) accept it. We have not run it ourselves yet.">Según el autor y otras personas que la corrieron, las <strong>computadoras</strong> (Lean y otros revisores escritos por gente distinta) la aceptan. Nosotros todavía no la hemos corrido.</li>
+      <li data-en="The author and other people say that <strong>the computers</strong> (Lean and other checkers written by different people) accept it. We have not confirmed it ourselves yet: our check is still running.">El autor y otras personas dicen que las <strong>computadoras</strong> (Lean y otros revisores escritos por gente distinta) la aceptan. Nosotros todavía no lo hemos comprobado: nuestra revisión sigue corriendo.</li>
+      <li data-en="Even if Lean finishes without errors, that is not enough. Then we have to ask Lean which «trust me» it used, and ask another chief checker, written by other people, to check it too.">Aunque Lean termine sin errores, no basta. Después hay que preguntarle a Lean qué «créeme» usó, y pedirle a otro revisor jefe, escrito por otras personas, que la revise también.</li>
       <li data-en="<strong>People</strong> still have to understand it. Nobody can read 17 million lines in a week.">Las <strong>personas</strong> todavía tienen que entenderla. Nadie puede leer 17 millones de líneas en una semana.</li>
-      <li data-en="The Clay Institute, which offers a million dollars, still lists the problem as unsolved: it waits until a mathematics journal publishes it and two years go by with nobody finding mistakes.">El Instituto Clay, que ofrece un millón de dólares, todavía la tiene como problema abierto: espera a que la publique una revista de matemáticas y a que pasen dos años sin que nadie le encuentre errores.</li>
-      <li data-en="<strong>Our job:</strong> not to decide if it is right, but to test the testers. Our next step needs a giant computer: make Lean check the 17 million lines on our own computer, and ask it which «trust me» it used, apart from the three everyone accepts.">El <strong>trabajo de nosotros</strong>: no decidir si está bien, sino probar a los que prueban. El siguiente paso necesita un computador gigante: hacer que Lean revise los 17 millones de líneas en nuestro propio computador, y preguntarle qué «créeme» usó, aparte de los tres que todos aceptan.</li>
+      <li data-en="The Clay Institute, which offers a million dollars, still lists the problem as unsolved.">El Instituto Clay, que ofrece un millón de dólares, todavía la tiene como problema abierto.</li>
+      <li data-en="<strong>Our job:</strong> not to decide if it is right, but to test the testers. Our next step: when Lean finishes checking the 17 million lines on our big computer, we will ask it which «trust me» it used, apart from the three everyone accepts.">El <strong>trabajo de nosotros</strong>: no decidir si está bien, sino probar a los que prueban. El siguiente paso: cuando Lean termine de revisar los 17 millones de líneas en nuestro computador grande, le vamos a preguntar qué «créeme» usó, aparte de los tres que todos aceptan.</li>
     </ul>
   </section>
 </main>
@@ -271,8 +281,8 @@ svg text { font-family: var(--f-texto); }
   <a href="index.html" data-en="Back to the map →">Volver al mapa →</a>
 </nav>
   <p class="huella-datos" data-huella="alpoge.json" data-en="Checking the fingerprint of datos/alpoge.json…">Revisando la huella de datos/alpoge.json…</p>
-  <p data-en="<span class='ia'>Made with the help of an AI assistant (Claude), under the direction of Cristian Guerra.</span> We do not say whether Alpöge's proof is right or wrong: we check the checkers."><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No decimos si la demostración de Alpöge está bien o mal: revisamos a los revisores.</p>
-  <p class="nota" data-en="Part of <em>riemann-qa-evidence</em>, a QA audit. The numbers come from <span class='num'>site/datos/alpoge.json</span>, which is generated from the evidence of tests TC-013 to TC-016; the examples are computed right here.">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA. Los números salen de <span class="num">site/datos/alpoge.json</span>, que se genera con la evidencia de las pruebas TC-013 a TC-016; los ejemplos se calculan aquí mismo.</p>
+  <p data-en="<span class='ia'>Made with the help of an AI assistant (Claude), under the direction of Cristian Guerra.</span> We do not say whether Alpöge's proof is right or wrong: we check the checkers. Claude, an AI from Anthropic, also helped the author make the proof, and an AI (Claude Code) did this review. That is why it is not an independent review: people are needed."><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No decimos si la demostración de Alpöge está bien o mal: revisamos a los revisores. Claude, una IA de Anthropic, también ayudó al autor a hacer la demostración, y una IA (Claude Code) hizo esta revisión. Por eso no es una revisión independiente: hacen falta personas.</p>
+  <p class="nota" data-en="Part of <em>riemann-qa-evidence</em>, a QA audit. The numbers come from <span class='num'>site/datos/alpoge.json</span>, which is generated from the evidence of tests TC-013 to TC-016, TC-018, TC-023 and B0, and from the review of Alpöge's note; the examples are computed right here.">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA. Los números salen de <span class="num">site/datos/alpoge.json</span>, que se genera con la evidencia de las pruebas TC-013 a TC-016, TC-018, TC-023 y B0, y con la revisión de la nota de Alpöge; los ejemplos se calculan aquí mismo.</p>
 </footer>
 <script>
 /* ===== Base común: igual en todas las páginas de site/ ===== */
@@ -368,7 +378,7 @@ function el(tag, attrs = {}, padre) {
   const CHIP = {
     KILLED: ["atrapada", T("gritó", "shouted")], SURVIVED: ["escapo", T("se quedó callado", "stayed quiet")],
     PASS: ["atrapada", T("todo bien", "all good")], FALSA_ALARMA: ["invalida", T("falsa alarma", "false alarm")],
-    INVALIDA: ["pendiente", T("no válida", "not valid")], pendiente: ["pendiente", T("pendiente", "pending")], INFRA_FAIL: ["pendiente", T("falla de equipo", "machine failure")],
+    INVALIDA: ["pendiente", T("no válida", "not valid")], pendiente: ["pendiente", T("pendiente", "pending")], INFRA_FAIL: ["pendiente", T("falla de equipo", "machine failure")], OJO: ["escapo", T("ojo", "careful")],
   };
   function chip(v) { const [c, t] = CHIP[v] || ["pendiente", v]; const s = document.createElement("span"); s.className = "chip " + c; s.textContent = t; return s; }
 
@@ -496,6 +506,31 @@ function el(tag, attrs = {}, padre) {
     M1: "sorry", M2: "sorryAx", M3: T("axiom al principio", "axiom at the start"), M4: "@[instance] axiom", M5: T("dos órdenes en una línea", "two commands on one line"),
     M6: "skipKernelTC", M7: 'notation "RiemannHypothesis"', M8: T("cambiar un run_cmd que ya estaba", "replace a run_cmd that was already there"), M9: "native_decide", M10: "implemented_by",
     C1: T("un comentario (no es trampa)", "a comment (not a cheat)") });
+
+  /* --- Pruebas 5 a 7: el enunciado (TC018), la zeta (TC023), el piloto del build (B0), B1 y la nota --- */
+  const despues = document.getElementById("despues");
+  function punto(estado, texto) {
+    const li = document.createElement("li");
+    li.append(chip(estado), " ", texto);
+    despues.appendChild(li);
+  }
+  function acerto(b) { return b.todo_como_se_predijo ? "PASS" : "OJO"; }
+  if (d.TC018 && d.TC018.estado === "hecha") punto(acerto(d.TC018), T(
+    "Prueba 5 (TC-018): " + (d.TC018.veredictos.C1 === "PASS" ? "comprobamos que la frase principal de la demostración sí es la hipótesis de Riemann que conoce Lean. Después " : "") + "le cambiamos pedacitos a la regla escrita en Lean, como el ½ de la prueba 1, y le pedimos a Lean que nos dijera si la regla cambiada era falsa. Acertamos " + d.TC018.como_se_predijo + " de " + d.TC018.filas + "." + (/EQUIVALENT/.test(d.TC018.veredictos.M3 || "") ? " Y vimos que un pedacito de la regla parece sobrar: en matemáticas, quitarlo no cambia lo que dice, pero Lean todavía no lo confirma del todo." : ""),
+    "Test 5 (TC-018): " + (d.TC018.veredictos.C1 === "PASS" ? "we checked that the main sentence of the proof really is the Riemann hypothesis that Lean knows. Then " : "") + "we changed little pieces of the rule written in Lean, like the ½ in test 1, and asked Lean whether the changed rule was false. We got " + d.TC018.como_se_predijo + " of " + d.TC018.filas + " right." + (/EQUIVALENT/.test(d.TC018.veredictos.M3 || "") ? " And we saw that one little piece of the rule seems not to be needed: in maths, taking it out does not change what it says, but Lean has not fully confirmed it yet." : "")));
+  if (d.TC023 && d.TC023.estado === "hecha") punto(acerto(d.TC023), T(
+    "Prueba 6 (TC-023): ¿la zeta que usa Lean es la zeta de verdad, la de Riemann? Lean demostró que es la única que cumple las reglas de esa zeta, y otro programa (FLINT) sacó los mismos números en los puntos que probamos. Acertamos " + d.TC023.como_se_predijo + " de " + d.TC023.filas + ". " + (d.TC023.veredictos.MZ5 === "SURVIVED" ? "Un error chiquitísimo en la tabla de ceros se nos escapa, y lo habíamos dicho antes: la tabla no tiene tantos decimales." : ""),
+    "Test 6 (TC-023): is the zeta that Lean uses the real one, Riemann's? Lean proved it is the only one that follows the rules of that zeta, and another program (FLINT) got the same numbers at the points we tried. We got " + d.TC023.como_se_predijo + " of " + d.TC023.filas + " right. " + (d.TC023.veredictos.MZ5 === "SURVIVED" ? "A teeny-tiny mistake in the table of zeros gets past us, and we said so before: the table does not have that many decimals." : "")));
+  if (d.B0 && d.B0.estado === "hecha") punto(d.B0.lineas_error === 0 ? "PASS" : "OJO", T(
+    "Prueba 7 (B0): empezamos a hacer que Lean revise todo en nuestro propio computador. En " + d.B0.minutos_de_build + " minutos revisó " + fmt(d.B0.modulos_compilados) + " de las " + fmt(c14.archivos) + " piezas, y " + (d.B0.lineas_error === 0 ? "ninguna dio error." : d.B0.lineas_error + " dieron error."),
+    "Test 7 (B0): we started making Lean check everything on our own computer. In " + d.B0.minutos_de_build + " minutes it checked " + fmt(d.B0.modulos_compilados) + " of the " + fmt(c14.archivos) + " pieces, and " + (d.B0.lineas_error === 0 ? "none of them gave an error." : d.B0.lineas_error + " gave errors.")));
+  if (d.B1 && d.B1.estado === "en_curso") punto("pendiente", T(
+    "Las demás piezas se están revisando ahora en un computador grande (prueba B1). Debería tardar casi dos días. Cuando termine, aparece aquí.",
+    "The other pieces are being checked right now on a big computer (test B1). It should take almost two days. When it finishes, it shows up here."));
+  if (d.nota) punto(d.nota.contradichas === 0 ? "PASS" : "OJO", T(
+    "También leímos la nota que escribió Alpöge y la tradujimos al español. Dice " + d.nota.afirmaciones + " cosas. " + d.nota.medidas_y_coinciden + " ya las medimos, y coinciden. " + d.nota.pendientes + " esperan a que termine la revisión completa. Y " + d.nota.no_comprobables + " no las podemos comprobar nosotros, como las opiniones. Eso no quiere decir que estén mal.",
+    "We also read the note Alpöge wrote and translated it into Spanish. It says " + d.nota.afirmaciones + " things. We already measured " + d.nota.medidas_y_coinciden + ", and they match. " + d.nota.pendientes + " are waiting for the full check to finish. And " + d.nota.no_comprobables + " we cannot check ourselves, like opinions. That does not mean they are wrong."));
+  window.__listo = true;
 
   function dibujarPila(metros, pisos) {
     const svg = document.getElementById("pila");

@@ -1,5 +1,5 @@
 {
- "que_es": "Resultados de TC013 a TC016 sobre la prueba en Lean de Alpöge (20-nov-2026)",
+ "que_es": "Resultados de TC013 a TC016, TC018, TC023 y B0 sobre la prueba en Lean de Alpöge (20-nov-2026), estado de B1 y revisión de su nota",
  "archivo_original": {
   "url": "https://alpo.ge/lean.tar.gz.part01 … part14",
   "sha256": "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc"
@@ -281,6 +281,79 @@
    ["v4.36.0","0f94940e"]
   ]
  },
+ "TC018": {
+  "estado": "hecha",
+  "filas": 14,
+  "como_se_predijo": 14,
+  "todo_como_se_predijo": true,
+  "veredictos": {
+   "C0": "PASS",
+   "C1": "PASS",
+   "C2": "PASS",
+   "C3": "PASS",
+   "K-EQ": "EQUIVALENT",
+   "M1": "KILLED condicional",
+   "M2": "KILLED",
+   "M3a": "PASS",
+   "M3b": "PASS",
+   "M3c": "PASS",
+   "M3d": "INDECIDIDO en Lean",
+   "M3": "EQUIVALENT matemáticamente; INDECIDIDO en Lean",
+   "M4": "KILLED",
+   "M5": "KILLED condicional"
+  }
+ },
+ "TC023": {
+  "estado": "hecha",
+  "filas": 16,
+  "como_se_predijo": 16,
+  "todo_como_se_predijo": true,
+  "veredictos": {
+   "L1": "PASS",
+   "L2": "PASS",
+   "L3": "PASS",
+   "L4": "PASS",
+   "L5": "PASS",
+   "L6": "PASS",
+   "L7": "PASS",
+   "MZ1": "KILLED",
+   "MZ2": "KILLED",
+   "F1": "PASS",
+   "F2": "PASS",
+   "F3": "PASS",
+   "F4": "PASS",
+   "MZ3": "KILLED",
+   "MZ4": "KILLED",
+   "MZ5": "SURVIVED"
+  }
+ },
+ "B0": {
+  "estado": "hecha",
+  "veredictos": {
+   "H1": "PASS",
+   "H2": "PASS",
+   "H3": "PASS"
+  },
+  "modulos_compilados": 2014,
+  "lineas_error": 0,
+  "minutos_de_build": 28,
+  "ram_max_gb": 10.2
+ },
+ "B1": {
+  "estado": "en_curso",
+  "cita": {
+   "texto": "B1 (en curso)",
+   "fuente": "features/README.md"
+  }
+ },
+ "nota": {
+  "afirmaciones": 25,
+  "medidas_y_coinciden": 4,
+  "pendientes": 4,
+  "no_comprobables": 17,
+  "contradichas": 0,
+  "revision": "docs/alpoge/REVISION-remark.md"
+ },
  "fuentes": [
   {
    "ruta": "experiments/TC013/tamnd/release.sha256",
@@ -301,10 +374,34 @@
   {
    "ruta": "evidence/TC016/TC016.out",
    "sha256": "806cc6cec84c3de6dacd2da2ebc159ab34916cae21bb08154898e871c7b2149d"
+  },
+  {
+   "ruta": "evidence/TC018-b/TC018.json",
+   "sha256": "4a35bb3faa83babfecb1461c9176fa0711eb3f054e751f7e71ee78d629303252"
+  },
+  {
+   "ruta": "evidence/TC023/TC023.json",
+   "sha256": "6c3d20438a263b4d8c6ae13693e874a8aae5585b81e188c9e3704d9b1ffb7a84"
+  },
+  {
+   "ruta": "evidence/B0/resumen.json",
+   "sha256": "0a2583ce58c7b9ee979eb4e89596d8f6717dcce066f5ed542781fcd1e75c9f0f"
+  },
+  {
+   "ruta": "evidence/B0/recursos.csv",
+   "sha256": "809ebfb09ead681db98e76b15a2f92cd8c1ff3ce75aba6068dc81c45af60cfcf"
+  },
+  {
+   "ruta": "features/README.md",
+   "sha256": "9f8e4b86476f6f20ef9c3c293e511f7972a59007072b02e82bbd0e99fa002f05"
+  },
+  {
+   "ruta": "features/alpoge/09-lo-que-afirma-alpoge.feature",
+   "sha256": "66d8d1e6bfd9432e5267024bdf85358f9dc809b17b0385a2f211ea64a0190de1"
   }
  ],
  "generador": {
   "script": "site/datos/generar_alpoge.py",
-  "sha256": "467e7df0b16ffb7d31abf51affcb5d5120a8e745c1e5221b70db57c65789a2e4"
+  "sha256": "cddb5a4009968f35de8358b4f65509b3af85b127494b4edd31c5c6708dad8e9f"
  }
 }

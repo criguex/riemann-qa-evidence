@@ -192,7 +192,7 @@ Todos son matemática de fondo con una fecha. Ninguno se puede medir con lo que 
 | A23.3 | 10/19/26+ | $qN = M^k + R$ con la cuádrica «camino»; automorfía de $N$ | no comprobable |
 | A23.4 | 10/6/26+ | $W(\mathbb{1}_S) \ge 0$ con un determinante; Stepanov con multiplicidad uno | no comprobable |
 | A23.5 | 10/20/26 | Pasar a la suma de $\Lambda$; signo de Guinand-Weil; función de prueba de varianza | no comprobable |
-| A23.6 | 10/8/26 | $W(\mathbb{1}_{(0,1]} + (\sim X^\eta)\mathbb{1}_{(0,1/X]}) \ge 0$ da $> 1 - \eta$ | no comprobable |
+| A23.6 | 10/8/26 | $`W(\mathbb{1}_{(0,1]} + (\sim X^\eta)\mathbb{1}_{(0,1/X]}) \ge 0`$ da $> 1 - \eta$ | no comprobable |
 | A23.7 | 10/14/26 | Determinantes con periodos GGP | no comprobable |
 | A23.8 | 11/15/26 | Levantamientos theta iterados; multiplicidad $m$, con $m$ del orden de $\sqrt{X}$ | no comprobable |
 | A23.9 | 11/15/26 | Normas, nivel y divisibilidad vía Chowla-Selberg, Weyl y la masa de Siegel | no comprobable |
