@@ -1,0 +1,10 @@
+# inicio_epoch	1795661538.595
+# comando	python3 -I experiments/TC018-m3/resumen.py evidence/TC018-m3 lean-alpoge/TC018/M3N.lean
+0.04	caso  predicho                 observado               
+0.04	F     Demostrada               Demostrada               ✓
+0.04	M3d   Demostrado               Demostrado               ✓
+0.04	M3    EQUIVALENT demostrado    EQUIVALENT demostrado    ✓
+0.04	axiomas fuera de lo estándar: ninguno · 5 teoremas auditados · 5 guardas OK · palabras prohibidas en la fuente: ninguna
+0.04	todo como se predijo: True
+# fin_s	0.04
+# codigo_salida	0

@@ -1,0 +1,61 @@
+# inicio_epoch	1795660533.821
+# comando	bash -c cd lean-alpoge && lake build Statements QAGuard TC018
+13.35	✔ [8706/8720] Built QAGuard.Guard (4.3s)
+30.35	✔ [8707/8720] Built TC018.HardyZ (21s)
+65.00	✔ [8708/8720] Built TC018.Mutantes.M2 (51s)
+65.00	✔ [8709/8720] Built TC018.Mutantes.M3 (55s)
+65.00	✔ [8710/8720] Built TC018.Mutantes.M1 (55s)
+94.23	✔ [8711/8720] Built TC018.Mutantes.KEQ (63s)
+100.49	✔ [8712/8720] Built QAGuard.Alpoge (6.3s)
+143.81	✔ [8714/8720] Built Statements (78s)
+143.81	✔ [8716/8720] Built TC018.Mutantes.M4 (78s)
+143.81	✔ [8717/8720] Built TC018.Mutantes.M5 (78s)
+565.02	ℹ [8718/8720] Built TC018.Puentes (421s)
+565.02	info: TC018/Puentes.lean:156:0: guard_alpoge: TC018.c1_rfl OK (52536 constants checked, 52535 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.02	info: TC018/Puentes.lean:157:0: guard_alpoge: TC018.keq_equivalente OK (52536 constants checked, 52535 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.02	info: TC018/Puentes.lean:158:0: guard_alpoge: TC018.m2_refutado OK (53155 constants checked, 53154 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.02	info: TC018/Puentes.lean:159:0: guard_alpoge: TC018.m1_y_original_sin_ceros OK (52547 constants checked, 52546 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.02	info: TC018/Puentes.lean:160:0: guard_alpoge: TC018.m1_refutado_14_15 OK (56476 constants checked, 56472 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.02	info: TC018/Puentes.lean:161:0: guard_alpoge: TC018.m5_refutado_14_15 OK (56784 constants checked, 56781 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.02	info: TC018/Puentes.lean:162:0: guard_alpoge: TC018.m4_refutado OK (56257 constants checked, 56254 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.02	info: TC018/Puentes.lean:163:0: guard_alpoge: TC018.m3_iff OK (52903 constants checked, 52899 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.02	info: TC018/Puentes.lean:164:0: guard_alpoge: TC018.m3c_modulo_uno OK (56447 constants checked, 56446 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.03	info: TC018/Puentes.lean:165:0: guard_alpoge: TC018.hardyZ_eq_re_zeta_mul_Gammaℝ OK (53164 constants checked, 53164 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.03	info: TC018/Puentes.lean:166:0: guard_alpoge: TC018.m1_refutado_si_cambia_signo OK (56475 constants checked, 56472 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.03	info: TC018/Puentes.lean:167:0: guard_alpoge: TC018.m5_refutado_si_cambia_signo OK (56783 constants checked, 56781 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.03	info: TC018/Puentes.lean:168:0: guard_alpoge: TC018.LFunction_trivial_dos_cero OK (56244 constants checked, 56242 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.03	info: TC018/Puentes.lean:169:0: guard_alpoge: TC018.m3a_implica_original OK (52898 constants checked, 52897 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.03	info: TC018/Puentes.lean:170:0: guard_alpoge: TC018.m3_da_valor_basura OK (52896 constants checked, 52895 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.03	info: TC018/Puentes.lean:171:0: guard_alpoge: TC018.m3b_original_y_basura OK (52900 constants checked, 52899 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.03	info: TC018/Puentes.lean:172:0: guard_alpoge: TC018.cero_en_la_recta_de_cambio_de_signo OK (56468 constants checked, 56468 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+565.03	info: TC018/Puentes.lean:176:0: 'TC018.c1_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:177:0: 'TC018.keq_equivalente' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:178:0: 'TC018.m2_refutado' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:179:0: 'TC018.m1_y_original_sin_ceros' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:180:0: 'TC018.m1_refutado_si_cambia_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:181:0: 'TC018.m1_refutado_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:182:0: 'TC018.m5_refutado_si_cambia_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:183:0: 'TC018.m5_refutado_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:184:0: 'TC018.LFunction_trivial_dos_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:185:0: 'TC018.m4_refutado' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:186:0: 'TC018.m3a_implica_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:187:0: 'TC018.m3_da_valor_basura' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:188:0: 'TC018.m3b_original_y_basura' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:189:0: 'TC018.m3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:190:0: 'TC018.m3c_modulo_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:191:0: 'TC018.hardyZ_eq_re_zeta_mul_Gammaℝ' depends on axioms: [propext, Classical.choice, Quot.sound]
+565.03	info: TC018/Puentes.lean:192:0: 'TC018.cero_en_la_recta_de_cambio_de_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+791.42	ℹ [8719/8720] Built TC018.M3N (226s)
+791.42	info: TC018/M3N.lean:275:0: guard_alpoge: TC018.M3N.valor_basura_complejo OK (57902 constants checked, 57889 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+791.42	info: TC018/M3N.lean:276:0: guard_alpoge: TC018.M3N.valor_basura OK (58004 constants checked, 57981 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+791.42	info: TC018/M3N.lean:277:0: guard_alpoge: TC018.M3N.valor_pos OK (27446 constants checked, 27432 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+791.42	info: TC018/M3N.lean:278:0: guard_alpoge: TC018.M3N.m3d_valor_basura_ne_cero OK (58256 constants checked, 58224 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+791.42	info: TC018/M3N.lean:279:0: guard_alpoge: TC018.M3N.m3_equivalente OK (58265 constants checked, 58232 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+791.42	info: TC018/M3N.lean:283:0: 'TC018.M3N.valor_basura_complejo' depends on axioms: [propext, Classical.choice, Quot.sound]
+791.42	info: TC018/M3N.lean:284:0: 'TC018.M3N.valor_basura' depends on axioms: [propext, Classical.choice, Quot.sound]
+791.42	info: TC018/M3N.lean:285:0: 'TC018.M3N.valor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+791.42	info: TC018/M3N.lean:286:0: 'TC018.M3N.m3d_valor_basura_ne_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+791.42	info: TC018/M3N.lean:287:0: 'TC018.M3N.m3_equivalente' depends on axioms: [propext, Classical.choice, Quot.sound]
+791.43	Build completed successfully (8720 jobs).
+# fin_s	791.46
+# codigo_salida	0

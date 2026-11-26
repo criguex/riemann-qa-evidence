@@ -1,0 +1,19 @@
+# inicio_epoch	1795660533.562
+# comando	bash -c date -u; uname -a; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; memory_pressure | tail -1; df -h . | tail -1; git rev-parse HEAD; git status --porcelain | head; echo LEAN_NUM_THREADS=$LEAN_NUM_THREADS; cd lean-alpoge && lean --version && lake --version && grep -A1 "\"name\": \"mathlib\"" -m1 lake-manifest.json; grep "\"rev\"" lake-manifest.json | head -1
+0.01	Thu Nov 26 02:35:33 UTC 2026
+0.01	Darwin Mac-mini-de-CRIS.local 25.2.0 Darwin Kernel Version 25.2.0: Tue Nov 18 21:07:05 PST 2025; root:xnu-12377.61.12~1/RELEASE_ARM64_T6020 arm64
+0.01	Apple M2 Pro
+0.01	10
+0.01	17179869184
+0.01	System-wide memory free percentage: 76%
+0.02	/dev/disk3s5   460Gi   405Gi    28Gi    94%    4.2M  296M    1%   /System/Volumes/Data
+0.03	0ea5b186f1fa7426dd920c08bb2204ae998f492f
+0.06	?? evidence/TC018-m3/
+0.06	LEAN_NUM_THREADS=4
+0.10	Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.14	Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+0.15	   "name": "mathlib",
+0.15	   "manifestFile": "lake-manifest.json",
+0.15	   "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+# fin_s	0.15
+# codigo_salida	0

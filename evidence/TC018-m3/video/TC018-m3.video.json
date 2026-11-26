@@ -1,0 +1,20 @@
+{
+ "cast": {
+  "ruta": "evidence/TC018-m3/video/TC018-m3.cast",
+  "sha256": "aa2f3950d510c309528748896d5b1c71d031d7c642ce934f2e7524941e797cb7",
+  "version": 2,
+  "ancho": 150,
+  "alto": 42,
+  "titulo": "TC018-m3 en la Mac mini (corrida registrada)"
+ },
+ "duracion_real_s": 1005.1,
+ "eventos": 149,
+ "velocidad": 1.0,
+ "pausa_max_s": 1.5,
+ "ultimo_cuadro_s": 8.0,
+ "aviso": "Velocidad 1×, pausas recortadas a 1.5 s (las esperas del build se ven cortas) y último cuadro fijo 8 s: no muestra el tiempo real.",
+ "agg": "agg 1.9.0",
+ "gif": "f6fdbf1a216eabe498ff3c2d4120d835e99928bd126e8d56915bc0d18c05cf4f",
+ "mp4": "03e3ca965a65fe8e79a6382b03662c0123a89b13d92120eb5ded6c24db7571a2",
+ "duracion_video_s": 22.1
+}

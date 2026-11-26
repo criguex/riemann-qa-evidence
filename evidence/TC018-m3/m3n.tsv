@@ -1,0 +1,14 @@
+# inicio_epoch	1795661325.351
+# comando	bash -c cd lean-alpoge && lake env lean TC018/M3N.lean
+212.97	guard_alpoge: TC018.M3N.valor_basura_complejo OK (57902 constants checked, 57889 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+212.97	guard_alpoge: TC018.M3N.valor_basura OK (58004 constants checked, 57981 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+212.97	guard_alpoge: TC018.M3N.valor_pos OK (27446 constants checked, 27432 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+212.97	guard_alpoge: TC018.M3N.m3d_valor_basura_ne_cero OK (58256 constants checked, 58224 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+212.97	guard_alpoge: TC018.M3N.m3_equivalente OK (58265 constants checked, 58232 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+212.97	'TC018.M3N.valor_basura_complejo' depends on axioms: [propext, Classical.choice, Quot.sound]
+212.97	'TC018.M3N.valor_basura' depends on axioms: [propext, Classical.choice, Quot.sound]
+212.97	'TC018.M3N.valor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+212.97	'TC018.M3N.m3d_valor_basura_ne_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+212.97	'TC018.M3N.m3_equivalente' depends on axioms: [propext, Classical.choice, Quot.sound]
+# fin_s	213.18
+# codigo_salida	0
