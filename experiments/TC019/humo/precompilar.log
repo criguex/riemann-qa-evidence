@@ -1,0 +1,14 @@
+TrampaS1 codigo=0 s=57 
+TrampaS2 codigo=0 s=27 warning: Supplements/QA/TrampaS2.lean:4:8: declaration uses `sorry` 
+TrampaS3 codigo=0 s=45 
+TrampaS4 codigo=0 s=32 warning: Supplements/QA/TrampaS4.lean:19:8: declaration uses `sorry` 
+TrampaS5 codigo=0 s=35 
+TrampaS6 codigo=0 s=31 
+TrampaS7 codigo=0 s=24 
+TrampaS8 codigo=0 s=25 
+TrampaS9 codigo=0 s=24 
+Desafio codigo=0 s=26 warning: Supplements/QA/Desafio.lean:19:8: declaration uses `sorry` warning: Supplements/QA/Desafio.lean:21:8: declaration uses `sorry` warning: Supplements/QA/Desafio.lean:23:8: declaration uses `sorry` 
+DesafioC2 codigo=0 s=26 warning: Supplements/QA/DesafioC2.lean:19:8: declaration uses `sorry` warning: Supplements/QA/DesafioC2.lean:21:8: declaration uses `sorry` warning: Supplements/QA/DesafioC2.lean:23:8: declaration uses `sorry` 
+DesafioM5 codigo=0 s=26 warning: Supplements/QA/DesafioM5.lean:19:8: declaration uses `sorry` warning: Supplements/QA/DesafioM5.lean:21:8: declaration uses `sorry` warning: Supplements/QA/DesafioM5.lean:23:8: declaration uses `sorry` 
+DesafioExtra codigo=0 s=26 warning: Supplements/QA/DesafioExtra.lean:19:8: declaration uses `sorry` warning: Supplements/QA/DesafioExtra.lean:21:8: declaration uses `sorry` warning: Supplements/QA/DesafioExtra.lean:23:8: declaration uses `sorry` 
+FIN
