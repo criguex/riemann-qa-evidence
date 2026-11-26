@@ -76,6 +76,7 @@ La nota hace **25 afirmaciones**. Medimos 4, y las 4 coinciden con lo que dice l
 - **Lo que ya se midió del enunciado:**
   - En Lean, «GRH» son **tres definiciones del autor** sobre funciones L de Dirichlet (`DirichletLNonvanishingRightOfHalf`, `DirichletLZerosOnLine` y `PrimitiveDirichletLZerosOnLine`, en `experiments/TC018/entradas-alpoge/Statements.lean`). Mathlib no tiene una definición de GRH que sirva de referencia ([`docs/CONTEXTO-ALPOGE.md`](../CONTEXTO-ALPOGE.md), §2).
   - TC018 (`evidence/TC018-b/TC018.json`): poner `0 ≤ s.re` en los ceros (M4) da un enunciado falso, que Lean refuta (KILLED); poner `1 / 2 ≤ s.re` en la no anulación (M5) también (KILLED condicional). Quitar `(χ ≠ 1 ∨ s ≠ 1)` (M3) da un enunciado equivalente en matemáticas; en Lean está demostrado para el módulo 1 y respaldado con números para módulos hasta 30, pero sin cerrar para N ≥ 2 (M3d, INDECIDIDO).
+  - **Nota del 2026-11-25 (noche), TC018-m3** (`evidence/TC018-m3/TC018-m3.json`): Lean ya demuestra, con Mathlib `0df444a` y solo los tres axiomas estándar, que `LFunction (1 : DirichletCharacter ℂ N) 1 ≠ 0` para todo N y que M3 es equivalente al original (`m3_equivalente`). La cláusula `(χ ≠ 1 ∨ s ≠ 1)` sobra, demostrado en Lean. Ver [experiments/TC018-m3/RESULTADOS.md](../../experiments/TC018-m3/RESULTADOS.md).
   - No se probó el mutante `0 ≤ s.re` sobre `PrimitiveDirichletLZerosOnLine` (TC018, «Qué NO dice»).
 - **Precisión, no contradicción:** la nota dice «GRH» sin más. Lo que está en Lean es GRH para funciones L de Dirichlet. Ninguno de los cinco teoremas de `Main.lean` habla de otras funciones L.
 - **Estado:** **pendiente de B1, TC017, TC019, TC021 y TC022.**
@@ -224,7 +225,7 @@ Todos son matemática de fondo con una fecha. Ninguno se puede medir con lo que 
 
 **No.** Ninguna afirmación queda contradicha. Hay tres puntos para precisar:
 
-1. **El alcance de «GRH».** La nota dice «la hipótesis de Riemann generalizada». En Lean son tres enunciados del autor sobre funciones L de Dirichlet, que Mathlib no tiene para comparar. Los mutantes de TC018 muestran que dos de sus cláusulas hacen trabajo y que `(χ ≠ 1 ∨ s ≠ 1)` sobra en matemáticas (A5).
+1. **El alcance de «GRH».** La nota dice «la hipótesis de Riemann generalizada». En Lean son tres enunciados del autor sobre funciones L de Dirichlet, que Mathlib no tiene para comparar. Los mutantes de TC018 muestran que dos de sus cláusulas hacen trabajo y que `(χ ≠ 1 ∨ s ≠ 1)` sobra en matemáticas (A5); desde el 25-nov (noche, TC018-m3) eso está demostrado en Lean.
 2. **«Sin suposiciones» todavía no está medido.** La búsqueda de texto da 0 atajos, pero TC015 midió que esa búsqueda deja pasar 3 de 10 trampas. Y `CutCptCopy` crea declaraciones que no están en el texto. Solo `#print axioms` sobre el build lo decide (A7).
 3. **La cronología no va en orden de fecha** y el autor avisa que es aproximada. Las fechas cuadran con el calendario: el domingo del anuncio interno es el 15-nov, y «GRH» el lunes 16 (A14 y A22).
 
@@ -234,7 +235,7 @@ Todos son matemática de fondo con una fecha. Ninguno se puede medir con lo que 
 |---|---|---|
 | 1 | **A4 · Es una prueba:** Lean acepta los 175 187 módulos | B1 (build completo) y, sobre él, TC021 (kernel independiente: nanoda y lean4lean, con un control de export mutado) y TC022 (la caché de Mathlib frente a compilar desde la fuente) |
 | 2 | **A7 · Sin suposiciones** | TC017: `#print axioms` de los 5 teoremas de `Main` y `collectAxioms` sobre todo el entorno, con las declaraciones de `CutCptCopy`, compilando el proyecto desde la fuente. Debe salir solo `propext`, `Classical.choice` y `Quot.sound`. TC020 siembra trampas en el fondo para probar que eso se vería |
-| 3 | **A5 · GRH** | Lo mismo que A4 y A7 para los tres teoremas de Dirichlet, más TC019 (Comparator con `Statements.lean` como desafío), y cerrar en Lean el caso N ≥ 2 de M3 de TC018 |
+| 3 | **A5 · GRH** | Lo mismo que A4 y A7 para los tres teoremas de Dirichlet, más TC019 (Comparator con `Statements.lean` como desafío). El caso N ≥ 2 de M3 de TC018 ya se cerró en Lean (TC018-m3, 25-nov) |
 
 ## Preguntas abiertas para el autor
 
@@ -243,6 +244,7 @@ En inglés, por si Cristian quiere mandarlas. Ninguna supone que algo esté mal.
 1. **License.** Neither `remark.pdf` nor https://alpo.ge/ states a license. Under what terms may the note and the Lean archive be mirrored, redistributed and translated? We published an unofficial Spanish translation with attribution, a link and the SHA-256 of the original, and will take it down if you prefer.
 2. **Scope of "GRH".** In `Statements.lean`, GRH appears as three of your own definitions about Dirichlet L-functions (`DirichletLNonvanishingRightOfHalf`, `DirichletLZerosOnLine`, `PrimitiveDirichletLZerosOnLine`). Does "GRH" in the note mean exactly these, or something broader (Dedekind zeta functions, Hecke L-functions)?
 3. **The clause `(χ ≠ 1 ∨ s ≠ 1)`.** Our mutation test found that dropping it gives a mathematically equivalent statement, because Mathlib's junk value `LFunction 1 1` is nonzero (proved in Lean for N = 1, checked numerically for N ≤ 30). Was it added to guard against that junk value?
+   *Note added 2026-11-25 (TC018-m3):* this is now proved in Lean for every N, with Mathlib `0df444a` and only the standard axioms: `∀ (N : ℕ) [NeZero N], DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) 1 ≠ 0` (the junk value is (φ(N)/N)·[(γ − log 4π)/2 + log N + Σ_{p|N} log p/(p − 1)], negative for N = 1 and positive for N ≥ 2), and hence `M3.DirichletLNonvanishingRightOfHalf ↔ DirichletLNonvanishingRightOfHalf`. So the clause is harmless but not needed. The question stands: was it meant to guard against that junk value?
 4. **"Without assumptions".** Did you run `#print axioms` on the five theorems of `Main.lean`, and on the declarations generated by `cpt_copy_thms` in `CutCptCopy.lean`? Could you publish that output?
 5. **Build.** On what hardware, with what wall-clock time, and with or without the Mathlib cache (`lake exe cache get`) did the full build finish?
 6. **Timeline.** Were the dates in Section 2 taken from version-control history or logs? Could you publish that history, or at least hashes of intermediate states?

@@ -301,7 +301,9 @@
    "M3": "EQUIVALENT matemáticamente; INDECIDIDO en Lean",
    "M4": "KILLED",
    "M5": "KILLED condicional"
-  }
+  },
+  "m3_en_lean": "EQUIVALENT demostrado",
+  "m3_demostrado": true
  },
  "TC023": {
   "estado": "hecha",
@@ -380,6 +382,14 @@
    "sha256": "4a35bb3faa83babfecb1461c9176fa0711eb3f054e751f7e71ee78d629303252"
   },
   {
+   "ruta": "evidence/TC018-m3/TC018-m3.json",
+   "sha256": "5b05a879857c3918dee260a6b1620a1a604a7e69638ef7d1aeb95bb953c9ec8a"
+  },
+  {
+   "ruta": "evidence/TC018-m3/TC018-m3.json",
+   "sha256": "5b05a879857c3918dee260a6b1620a1a604a7e69638ef7d1aeb95bb953c9ec8a"
+  },
+  {
    "ruta": "evidence/TC023/TC023.json",
    "sha256": "6c3d20438a263b4d8c6ae13693e874a8aae5585b81e188c9e3704d9b1ffb7a84"
   },
@@ -393,7 +403,7 @@
   },
   {
    "ruta": "features/README.md",
-   "sha256": "9f8e4b86476f6f20ef9c3c293e511f7972a59007072b02e82bbd0e99fa002f05"
+   "sha256": "bbf452e8a2e4386c031e6f0af554bbd3afb0735a886ed4412a4c276af0b831b4"
   },
   {
    "ruta": "features/alpoge/09-lo-que-afirma-alpoge.feature",
@@ -402,6 +412,6 @@
  ],
  "generador": {
   "script": "site/datos/generar_alpoge.py",
-  "sha256": "cddb5a4009968f35de8358b4f65509b3af85b127494b4edd31c5c6708dad8e9f"
+  "sha256": "74be464f09583294d94a499626a7228c3b6ec2121a2eced53e16f1f5c2e085d7"
  }
 }

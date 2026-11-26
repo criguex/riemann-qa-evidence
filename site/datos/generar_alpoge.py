@@ -86,7 +86,17 @@ def todo_como_se_predijo(ruta):
 def tc018():
     # La corrida TC018 se cayó en el resumen (FINDINGS F10); cuenta su repetición TC018-b.
     p = EV / "TC018-b" / "TC018.json"
-    return todo_como_se_predijo(p) if p.is_file() else {"estado": "pendiente"}
+    if not p.is_file():
+        return {"estado": "pendiente"}
+    out = todo_como_se_predijo(p)
+    # TC018-m3 cerró en Lean el caso N ≥ 2 de M3 (M3d), que TC018-b dejó INDECIDIDO.
+    m = EV / "TC018-m3" / "TC018-m3.json"
+    if m.is_file():
+        d = leer(m)
+        fuentes.append({"ruta": rel(m), "sha256": sha256(m)})
+        out["m3_en_lean"] = d["veredictos"]["M3"]["obs"]
+        out["m3_demostrado"] = d["veredictos"]["M3"]["obs"] == "EQUIVALENT demostrado" and d["todo_como_se_predijo"]
+    return out
 
 
 def tc023():

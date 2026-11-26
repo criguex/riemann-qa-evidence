@@ -1,7 +1,7 @@
 # language: es
-# Registro previo: prereg/TC018-alpoge-mutantes-del-enunciado.md (commit 1cf6e7f)
-# Resultados: experiments/TC018/RESULTADOS.md
-# Evidencia: evidence/TC018-b/ (la buena) y evidence/TC018/ (la que se cayó en el resumen); videos en evidence/TC018/video/
+# Registro previo: prereg/TC018-alpoge-mutantes-del-enunciado.md (commit 1cf6e7f); M3d: prereg/TC018-m3-caso-N-mayor-que-1.md (commit 92bd255)
+# Resultados: experiments/TC018/RESULTADOS.md; M3d: experiments/TC018-m3/RESULTADOS.md
+# Evidencia: evidence/TC018-b/ (la buena) y evidence/TC018/ (la que se cayó en el resumen); videos en evidence/TC018/video/; M3d: evidence/TC018-m3/ (video en evidence/TC018-m3/video/)
 
 @HU-ALP-6 @alpoge @macmini
 Característica: Cada símbolo del enunciado de Alpöge hace trabajo, o se sabe cuál sobra
@@ -60,15 +60,20 @@ Característica: Cada símbolo del enunciado de Alpöge hace trabajo, o se sabe 
       | M1 · RiemannZetaZerosOnLine con s.re = 1 / 3              |
       | M5 · DirichletLNonvanishingRightOfHalf con 1 / 2 ≤ s.re   |
 
-  @CA-ALP6.5 @TC018 @cumple @equivalente
-  Escenario: M3 · Quitar (χ ≠ 1 ∨ s ≠ 1) solo toca un valor basura
+  # Estado al 2026-11-25 (noche): EQUIVALENT demostrado en Lean (TC018-m3, evidence/TC018-m3/TC018-m3.json).
+  # En TC018-b el caso N ≥ 2 había quedado INDECIDIDO en Lean, como se predijo entonces.
+  @CA-ALP6.5 @TC018 @TC018-m3 @cumple @equivalente
+  Escenario: M3 · Quitar (χ ≠ 1 ∨ s ≠ 1) solo toca un valor basura, y ese valor nunca es 0
     Dado el mutante M3 de "DirichletLNonvanishingRightOfHalf" sin "(χ ≠ 1 ∨ s ≠ 1)"
     Cuando le pido a Lean que lo compare con el original
     Entonces Lean demuestra "M3 ↔ (original ∧ ∀ N, LFunction (1 : DirichletCharacter ℂ N) 1 ≠ 0)"
     Y Lean demuestra el caso N = 1, que es ζ(1) ≠ 0
-    Y el caso N ≥ 2 queda INDECIDIDO en Lean, como se predijo
+    Y en TC018-b el caso N ≥ 2 quedó INDECIDIDO en Lean, como se predijo entonces
     Y FLINT, por el límite que define ese valor en Mathlib, lo da distinto de 0 para N = 1 a 30 (agregado sin predicción)
-    Pero que el valor basura nunca sea 0 no lo demuestra una máquina para todo N
+    Y en TC018-m3 Lean calcula el valor basura para todo N y demuestra que es positivo para N ≥ 2, como se predijo
+    Y Lean demuestra "M3 ↔ original" (m3_equivalente) con solo propext, Classical.choice y Quot.sound
+    Y la evidencia está en "evidence/TC018-m3/TC018-m3.run.json", con código 0 y 3 de 3 filas como se predijo
+    Pero el valor depende de la convención x/0 = 0 de Mathlib 0df444a, no de la función L
 
   @CA-ALP6.6 @TC018 @falla
   Escenario: La primera corrida se cayó en el resumen
