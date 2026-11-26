@@ -158,3 +158,27 @@ Pruebas de humo ≈ 6 min. Corridas con recibo: TC024 1786 s, TC024-b 871 s y TC
 - Que los generadores reales eviten M1 a M4: aquí se fabrican a propósito con un generador de pruebas.
 - Que la página esté mal para el visitante: los fallos de H4 son latentes, con entradas que la interfaz no deja escribir.
 - No es una reproducción independiente: gmpy2 y FLINT son herramienta y verificador a la vez, y el mismo autor escribió los ataques, el arnés y los oráculos.
+
+## Nota del 2026-11-25 (más tarde): TC024-d, H4 contra la página corregida
+
+Lo de arriba no cambia: se refiere a la página que probó TC024-c (`b4bfcc8d…7b27`). Esta nota agrega una corrida nueva.
+
+- **Qué cambió:** en la rama `sitio-mejoras` (commit `2a273bc`), `site/candados.html` revisa las entradas de `armar`, `esPrimo`, `raiz` y el espía, y rechaza con un mensaje claro. `esPrimo` usa las 13 primeras bases primas (2 a 41), que son exactas debajo de A014233(13) = 3317044064679887385961981 (F1, A3), y la página no acepta nada desde ese número: «Este número es muy grande para esta página». `raiz` es exacta con enteros. Detalle en el registro previo: [prereg/TC024-d-candado-corregido.md](../../prereg/TC024-d-candado-corregido.md) (commit `2a273bc`, con la página y el arnés).
+- **Cómo:** `experiments/TC024/pagina_d.mjs`, una copia nueva del arnés (los scripts con recibo no se tocaron), con el mismo DOM falso y el mismo oráculo. Recibo: `evidence/TC024-d/TC024-d.run.json`, en guerra (Node v22.23.5), sobre un clon limpio pasado con `git bundle`; 6,9 s, código 0. Antes hubo dos corridas de humo, declaradas en el registro: la primera falló S2 por un error del arnés (no contaba los 16 pares sin letras «flojas»).
+- **Resultado (`evidence/TC024-d/h4.json`): PASS.** 69 de 69 casos con predicción como se predijo, 1 sin predicción; ningún caso «cuelga», «excepción» ni «falso».
+
+| Lo que en TC024-c fallaba | En TC024-d |
+|---|---|
+| `armar` con p = 0, «», «abc», «7.5», «1e2»: se caía | rechaza con aviso («p está vacío: elige un número», «p = «abc» no es un número entero», …) |
+| `armar` con p = 1: se colgaba | rechaza con aviso («es muy chico: elige un primo desde 11») |
+| `armar` con 15 y 21, 2 y 3, −7: resultado falso sin aviso | rechaza con aviso («p = 15 no es primo: 15 = 3 × 5.») |
+| `esPrimo` de 318665857834031151167461: «primo» | dice compuesto, como FLINT |
+| `esPrimo` de 3317044064679887385961981, de 2¹²⁷ − 1 y de números de 1024 y 2048 bits | «muy grande para esta página» (no dice «primo» ni «compuesto») |
+| `raiz` de 160 a 1024 bits: se colgaba; de 2048: se caía | exacta hasta el límite (también en 2 004 cuadrados k², k² ± 1); desde 100 bits, «muy grande» |
+| El espía con n = 101, 0, 1 o −15: «¡Abierto!» con primos falsos | rechaza con aviso («n = 101 es primo: no está hecho con dos primos…») |
+| El espía con 256 o 2048 bits: se colgaba o se caía | «muy grande para esta página» |
+
+- **La interfaz sigue igual.** U1 dio los mismos números que TC024-c: 420 pares ida y vuelta bien, 21 rechazos (p = q), 2 314 de 10 920 letras con mᵉ < n, 404 pares con alguna distinta de la A, 52 letras fijas distintas de la A en 30 pares. U2: en las 1 323 corridas de U1, la página de antes y la nueva dan exactamente lo mismo en las llaves, las cuentas, el estado final y la tabla. Única diferencia, predicha: con p = q, la página de antes dejaba en pantalla las cuentas del candado anterior («n = p × q = 61 × 53») y la nueva las borra (63 de 63).
+- **Lo nuevo de las letras «sin la llave» (S1 y S2):** con 61 y 53 la página muestra «La B es el 2, y 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128… le sale 2: ¡la B, sin la llave!» y «letras: B, C». En los 420 pares, su lista es igual a la del oráculo: 1 894 letras distintas de la A (2 314 − 420); 404 pares con un ejemplo que se abre de verdad y 16 que dicen «ninguna letra».
+- **Sin predicción (E16):** `esPrimo(3317044064679887385961979)` (el límite menos 2) dijo «no primo». Es divisible por 17 (revisado aparte con división por tentativa).
+- **Qué no dice:** que la página sea un candado seguro (sigue siendo RSA de juguete con letras sueltas, y ahora lo explica); que 13 bases alcancen arriba del límite (no alcanzan, por eso el tope); nada sobre la hipótesis de Riemann. El mismo asistente corrigió la página y escribió el arnés: no es una prueba independiente.

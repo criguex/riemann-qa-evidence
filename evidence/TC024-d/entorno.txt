@@ -1,0 +1,8 @@
+fecha_utc 2026-11-26T02:36:48Z
+Linux guerra 6.18.54.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+v22.23.5
+18bb3871a603c222e39c5f52446a57ada09879d4859c09522ef11202079f524d  site/candados.html
+b4bfcc8d4c19e0b616c8991422340e0d8d6727aeae0d56e329f258d890ae7b27  evidence/TC024-d/candados-antes.html
+ede630b7bc035a8daa546f3a66b2e7211ecbd387fcbe57c5c0d4a610a38aa3d3  experiments/TC024/pagina_d.mjs
+bcfa3c8dc11c8b5ede2de1775ed5639511e17e89feb1b4227263edb67b093d6d  experiments/TC024/correr_d.sh
+00ce0301a1f8548a1e5ef588d642216c0646172f38454edbef2ce99fed09c7e4  evidence/TC024/h4_oraculo.json

@@ -95,6 +95,8 @@ Todo salió como se predijo: TC018 tuvo 14 de 14 filas (en TC018-b) y TC023 16 d
 - **Sin ser un error de código:** en 2 314 de las 10 920 letras cerradas en el barrido (21 %), mᵉ < n, así que el número «cerrado» se abre con una raíz entera, sin la llave; pasa con alguna letra distinta de la A en 404 de los 420 pares. La página dice «Sin la llave secreta, son solo números raros» y avisa solo de la A.
 - **Guardián G1 de TC009:** deja pasar M4 (un primo de 20 bits escondido en un candado de 2048 bits), que la tentativa abre en 0,19 s y ρ en 3,3 ms. G1 solo mira \|p − q\|; haría falta un control de tamaño de cada primo.
 
+**Después (25-nov, rama `sitio-mejoras`, TC024-d):** la página se corrigió y H4 se repitió contra ella con una copia nueva del arnés ([TC024, nota del final](experiments/TC024/RESULTADOS.md)). Los fallos latentes de arriba desaparecen: las funciones rechazan con un mensaje claro, `esPrimo` usa 13 bases y no acepta números desde A014233(13) («Este número es muy grande para esta página»), `raiz` es exacta, y el espía no dice «¡Abierto!» con n primo, 0, 1 ni negativos. 69 de 69 casos como se predijo; la interfaz da lo mismo que antes en los 441 pares. La página ahora explica a los niños por qué algunas letras se abren sin la llave (mᵉ < n) y que por eso los candados de verdad le agregan relleno al mensaje. Lo de G1 (M4) no cambia: es de TC009, no de la página.
+
 ## Sin confirmar
 
 - Las fórmulas de C₁ a C₄ y θ de Riemann–Siegel, y la cota de Gabcke (TC003B y TC003D), son de memoria. El piloto y las comparaciones las ponen a prueba, pero no las confirman en la fuente.

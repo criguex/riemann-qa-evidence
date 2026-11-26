@@ -442,7 +442,7 @@
     "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [
-     "[.WebGL-0x1d5c001a8a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+     "[.WebGL-0x313c001a9000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     ],
     "peticiones_fallidas": [],
     "hosts_externos_no_permitidos": [],
@@ -513,7 +513,7 @@
     "captura": "site/capturas/2026-11-25/paisaje-1280.png",
     "interaccion": {
      "ok": true,
-     "detalle": "lienzo 141978 bytes; giro 0.55→-0.53; teclado -0.41; visita zoom 0.3; 6 etiquetas de pozos visibles; se tocan: ninguna"
+     "detalle": "lienzo 141980 bytes; giro 0.55→-0.53; teclado -0.41; visita zoom 0.3; 6 etiquetas de pozos visibles; se tocan: ninguna"
     }
    },
    "suelto-390": {

@@ -1,7 +1,7 @@
 # language: es
-# Registro previo: prereg/TC024-estres-de-candados.md (commit 64459fd); prereg/TC024-b-repeticion-h3-y-h4.md (commit b88e698, escrito después de ver TC024); prereg/TC024-c-raiz-sin-redondeo.md (commit dd8ac36, escrito después de ver TC024-b)
+# Registro previo: prereg/TC024-estres-de-candados.md (commit 64459fd); prereg/TC024-b-repeticion-h3-y-h4.md (commit b88e698, escrito después de ver TC024); prereg/TC024-c-raiz-sin-redondeo.md (commit dd8ac36, escrito después de ver TC024-b); prereg/TC024-d-candado-corregido.md (commit 2a273bc, con la página corregida, después de dos corridas de humo)
 # Resultados: experiments/TC024/RESULTADOS.md
-# Evidencia: evidence/TC024/ (H1, H2, C-VER; corrida con código 1), evidence/TC024-b/ (H3), evidence/TC024-c/ (H4 y veredictos finales)
+# Evidencia: evidence/TC024/ (H1, H2, C-VER; corrida con código 1), evidence/TC024-b/ (H3), evidence/TC024-c/ (H4 y veredictos finales), evidence/TC024-d/ (H4 contra la página corregida)
 # FINDINGS.md (F17, F18): TC024 se cayó en H3 y en H4 por dos errores míos; TC024-b y TC024-c los repitieron con copias de una línea.
 # Fuera del plan externo: pone a prueba la estación 6 del sitio (site/candados.html). Solo semiprimos generados aquí; ninguna llave real.
 
@@ -113,6 +113,7 @@ Característica: Un candado RSA no se abre sin conocer p y q, y uno mal hecho s�
       | fermat   | n primo, 0, 1 o −15                         | dice que abrió con «primos» falsos |
     # Medido (TC024-c): las 27 entradas pasan como se predijo; son fallos latentes de la página, reportados en FINDINGS.md
     # La etiqueta @falla es de la página, no de la predicción: la predicción se cumplió
+    # Corregido después en la página (rama sitio-mejoras): ver @CA-TC024.11
 
   @CA-TC024.10 @cumple
   Escenario: Cada factorización se verifica y el verificador ve los factores falsos
@@ -120,3 +121,30 @@ Característica: Un candado RSA no se abre sin conocer p y q, y uno mal hecho s�
     Entonces no hay ninguna discrepancia
     Y el verificador rechaza f + 2, 1, n, un primo que no divide y un compuesto que divide
     # Medido: 267 factorizaciones verificadas, 0 discrepancias; C-VER 6 de 6
+
+  @CA-TC024.11 @TC024-d @cumple
+  Esquema del escenario: Con la página corregida, las mismas entradas se rechazan con un aviso claro
+    Dado el JavaScript corregido de "site/candados.html" corrido en Node con el mismo DOM falso
+    Cuando llamo "<función>" con "<entrada>"
+    Entonces "<resultado>"
+    Pero la interfaz sigue igual: en los 441 pares de los <select> da lo mismo que la página de antes
+
+    Ejemplos:
+      | función  | entrada                                              | resultado                                           |
+      | armar    | p = 0, 1, −7, 15 y 21, 2 y 3, «abc», «», «7.5», «1e2» | rechaza con aviso («p = 15 no es primo: 15 = 3 × 5.») |
+      | esPrimo  | 318665857834031151167461                             | dice compuesto, como FLINT                          |
+      | esPrimo  | 3317044064679887385961981, 2^127 − 1, 1024 bits      | «Este número es muy grande para esta página»        |
+      | raiz     | n de 40 a 82 bits y 2 004 cuadrados k², k² ± 1       | exacta                                              |
+      | raiz     | n de 100, 160, 1024 y 2048 bits                      | «muy grande para esta página»                       |
+      | fermat   | n primo, 0, 1, −15, 4, 45, 256 y 2048 bits           | rechaza con aviso; no dice «¡Abierto!»              |
+    # Medido (evidence/TC024-d/h4.json): 69 de 69 casos con predicción como se predijo, 1 sin predicción; 0 cuelga, 0 excepción, 0 falso
+    # U2: 1 323 de 1 323 corridas iguales a la página de antes (con p = q, la nueva además borra las cuentas viejas: 63 de 63)
+
+  @CA-TC024.12 @TC024-d @cumple
+  Escenario: La página explica por qué algunas letras se abren sin la llave
+    Dado un candado de la página con n y e
+    Cuando una letra cumple que su número elevado a e es menor que n
+    Entonces la página la nombra y muestra el ejemplo con números calculados por ella
+    Y dice que por eso los candados de verdad le agregan relleno al mensaje
+    # Medido: con 61 y 53, «2 × 2 × 2 × 2 × 2 × 2 × 2 = 128… ¡la B, sin la llave!» y «letras: B, C»
+    # En los 420 pares, la lista de la página es igual al oráculo: 1 894 letras; 404 pares con ejemplo y 16 con «ninguna letra»
