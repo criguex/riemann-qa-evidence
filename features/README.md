@@ -19,6 +19,7 @@ Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisi
 | [08-reproducibilidad.feature](08-reproducibilidad.feature) | HU-05 (REQ-RH-005) · verificar.py da la misma huella en otros intérpretes, entornos y en GitHub | TC012 | 6 | 4 cumple · 1 sobrevive · 1 falla |
 | [09-fuentes.feature](09-fuentes.feature) | HU-F · Lo que salió de memoria se confirma en la fuente original | F1, F2 | 5 | 3 cumple · 1 falla · 1 pendiente |
 | [10-candados-estres.feature](10-candados-estres.feature) | HU-CANDADOS · Un candado RSA no se abre sin conocer p y q, y uno mal hecho sí (estación 6 del sitio) | TC024 (y TC024-b, TC024-c) | 10 | 8 cumple · 1 sobrevive · 1 falla (fallos latentes de la página) |
+| [11-guardian-de-candados.feature](11-guardian-de-candados.feature) | HU-CANDADOS · Un guardián que ve los candados débiles (G3: tamaño, lisura de p − 1, \|p − q\| y mcd(p − 1, e)) | TC025 | 9 | 7 cumple · 2 sobrevive (punto ciego de la cota B y rango de e, predichos) |
 | [alpoge/01-piloto-build.feature](alpoge/01-piloto-build.feature) | HU-B0 · Medir cuánto cuesta compilar la prueba de Alpöge antes de compilarla entera | B0 | 4 | 3 cumple · 1 medición |
 | [alpoge/02-integridad-del-espejo.feature](alpoge/02-integridad-del-espejo.feature) | HU-ALP-1 · Los guardianes del espejo tamnd ven los cambios a la prueba de Alpöge | TC013 | 6 | 4 cumple · 2 sobrevive |
 | [alpoge/03-cifras-y-cierre.feature](alpoge/03-cifras-y-cierre.feature) | HU-ALP-2 · Las cifras publicadas cuadran y todo el archivo está en el camino de Main | TC014 | 4 | 2 cumple · 1 falla · 1 pendiente |
@@ -30,7 +31,7 @@ Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisi
 | [alpoge/09-lo-que-afirma-alpoge.feature](alpoge/09-lo-que-afirma-alpoge.feature) | HU-ALP-NOTA · Lo que afirma Alpöge en su nota se separa en medido, pendiente y no comprobable | Lectura de la nota contra TC013, TC014, TC015, TC016, TC018, TC023 y B0 (pendiente de B1, TC017 y TC019 a TC022) | 25 | 4 cumple · 4 pendiente · 17 no comprobable |
 | [alpoge/10-cache-de-mathlib.feature](alpoge/10-cache-de-mathlib.feature) | HU-ALP-10 · La caché oficial de Mathlib es lo que sale de compilar Mathlib desde la fuente | TC022a (y x, x-b, y) | 10 | 5 cumple · 4 falla · 1 medición |
 
-En total, 188 escenarios: 113 cumple, 15 sobrevive, 20 falla (2 de ellos inválidos), 3 bloqueado, 14 pendiente, 6 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
+En total, 197 escenarios: 120 cumple, 17 sobrevive, 20 falla (2 de ellos inválidos), 3 bloqueado, 14 pendiente, 6 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
 
 ## Cómo leer las etiquetas
 

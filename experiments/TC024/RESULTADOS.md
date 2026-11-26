@@ -158,3 +158,5 @@ Pruebas de humo ≈ 6 min. Corridas con recibo: TC024 1786 s, TC024-b 871 s y TC
 - Que los generadores reales eviten M1 a M4: aquí se fabrican a propósito con un generador de pruebas.
 - Que la página esté mal para el visitante: los fallos de H4 son latentes, con entradas que la interfaz no deja escribir.
 - No es una reproducción independiente: gmpy2 y FLINT son herramienta y verificador a la vez, y el mismo autor escribió los ataques, el arnés y los oráculos.
+
+> **Nota del 2026-11-25 (TC025):** el guardián de candados G3 de [TC025](../TC025/RESULTADOS.md) rechaza M1, M2, M3 y M4 con los mismos candados (regenerados idénticos a `evidence/TC024-b/h3.json`) y acepta el de control; M3 y M4, que G1 dejaba pasar, los atrapan el control de tamaño de FIPS 186-5 (G3a) y el de lisura de p − 1 (G3b).
