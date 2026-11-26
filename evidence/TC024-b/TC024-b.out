@@ -1,0 +1,103 @@
+=== H3 otra vez (00:08:51 UTC)
+H3 CONTROL: bien hecho: p y q de 1024 bits al azar; n de 2048 bits; G1 pasa
+H3 CONTROL A-fermat     terminó     0.4176 s  abrió=no  extra=1048576  
+H3 CONTROL A-pm1        terminó     3.8035 s  abrió=no  extra=0  
+H3 CONTROL A-tentativa  terminó     4.8350 s  abrió=no  extra=8388608  
+H3 CONTROL A-rho        tope       60.0627 s  abrió=no  extra=None  
+H3 CONTROL A-flint      tope      120.1021 s  abrió=no  extra=None  
+H3 M1: p = q; n de 2048 bits; G1 RECHAZA
+H3 M1      A-fermat     terminó     0.0001 s  abrió=SÍ  extra=1  
+H3 M1      A-pm1        terminó     2.7861 s  abrió=no  extra=0  
+H3 M1      A-tentativa  terminó     2.9170 s  abrió=no  extra=8388608  
+H3 M1      A-rho        tope       60.0623 s  abrió=no  extra=None  
+H3 M1      A-flint      terminó     2.3187 s  abrió=SÍ  extra=1  
+H3 M2: q = siguiente primo después de p + 2^500; n de 2048 bits; G1 RECHAZA
+H3 M2      A-fermat     terminó     0.0002 s  abrió=SÍ  extra=1  
+H3 M2      A-pm1        terminó    13.9395 s  abrió=no  extra=0  
+H3 M2      A-tentativa  terminó    14.0543 s  abrió=no  extra=8388608  
+H3 M2      A-rho        tope       60.0626 s  abrió=no  extra=None  
+H3 M2      A-flint      tope      120.1027 s  abrió=no  extra=None  
+H3 M3: p − 1 liso: p − 1 = 2·∏ primos distintos < 2^16; n de 2048 bits; G1 pasa
+H3 M3      A-fermat     terminó     0.3779 s  abrió=no  extra=1048576  
+H3 M3      A-pm1        terminó     4.4316 s  abrió=SÍ  extra=0  
+H3 M3      A-tentativa  terminó    11.5809 s  abrió=no  extra=8388608  
+H3 M3      A-rho        tope       60.0625 s  abrió=no  extra=None  
+H3 M3      A-flint      tope      120.1024 s  abrió=no  extra=None  
+H3 M4: primo chico escondido: p de 20 bits, q de 2028 bits; n de 2048 bits; G1 pasa
+H3 M4      A-fermat     terminó     0.4146 s  abrió=no  extra=1048576  
+H3 M4      A-pm1        terminó     3.3274 s  abrió=SÍ  extra=0  
+H3 M4      A-tentativa  terminó     0.1889 s  abrió=SÍ  extra=442080  
+H3 M4      A-rho        terminó     0.0033 s  abrió=SÍ  extra=1022  
+H3 M4      A-flint      terminó    39.8950 s  abrió=SÍ  extra=2  
+H3: fin
+=== H4 otra vez, con pagina_b.mjs y el oráculo de TC024 (00:21:37 UTC)
+H4 candado   K1 control: 61 y 53, «HOLA»                  predicho=ok                     observado=ok                 ✓  
+H4 candado   K2 p = q = 61                                predicho=rechaza con aviso      observado=rechaza con aviso  ✓  
+H4 candado   K3 p = 0                                     predicho=excepción              observado=excepción          ✓  RangeError: Division by zero
+H4 candado   K4 p = 1                                     predicho=cuelga                 observado=cuelga             ✓  
+H4 candado   K5 p = −7 (negativo)                         predicho=falso                  observado=falso              ✓  
+H4 candado   K6 p = 15, q = 21 (no son primos)            predicho=falso                  observado=falso              ✓  
+H4 candado   K7 p = 2, q = 3 (n = 6 < 26)                 predicho=falso                  observado=falso              ✓  
+H4 candado   K8 p y q primos de 1024 bits                 predicho=ok                     observado=ok                 ✓  
+H4 candado   K9 p = «abc» (texto)                         predicho=excepción              observado=excepción          ✓  SyntaxError: Cannot convert abc to a BigInt
+H4 candado   K10 p = «» (lo que deja un <select> con un valor ajeno) predicho=excepción              observado=excepción          ✓  RangeError: Division by zero
+H4 candado   K11 p = «7.5»                                predicho=excepción              observado=excepción          ✓  SyntaxError: Cannot convert 7.5 to a BigInt
+H4 candado   K12 p = «1e2»                                predicho=excepción              observado=excepción          ✓  SyntaxError: Cannot convert 1e2 to a BigInt
+H4 mensaje   T1 mensaje vacío                             predicho=rechaza con aviso      observado=rechaza con aviso  ✓  
+H4 mensaje   T2 mensaje «ñandú 123 ¡hola!»                predicho=ok                     observado=ok                 ✓  
+H4 mensaje   T3 mensaje de 100 000 letras                 predicho=ok                     observado=ok                 ✓  
+H4 mensaje   T4 mensaje con HTML «<img src=x onerror=alert(1)>» predicho=ok                     observado=ok                 ✓  
+H4 mensaje   T5 mensaje «ﬀ» (ligadura: toUpperCase da «FF») predicho=ok                     observado=ok                 ✓  
+H4 interfaz  U1 los 441 pares de los <select>, las 26 letras predicho=ok                     observado=ok                 ✓  
+H4 esPrimo   E1 561 (Carmichael)                          predicho=ok                     observado=ok                 ✓  
+H4 esPrimo   E2 101 (primo)                               predicho=ok                     observado=ok                 ✓  
+H4 esPrimo   E3 3215031751 (pseudoprimo fuerte bases 2 a 7) predicho=ok                     observado=ok                 ✓  
+H4 esPrimo   E4 3825123056546413051 (pasa bases 2 a 31)   predicho=ok                     observado=ok                 ✓  
+H4 esPrimo   E5 318665857834031151167461 (pasa bases 2 a 37) predicho=falso                  observado=falso              ✓  
+H4 esPrimo   E6 3317044064679887385961981 (pasa bases 2 a 41) predicho=falso                  observado=falso              ✓  
+H4 esPrimo   E7 2^127 − 1 (primo)                         predicho=ok                     observado=ok                 ✓  
+H4 esPrimo   E8 2^521 − 1 (primo)                         predicho=ok                     observado=ok                 ✓  
+H4 esPrimo   E9 primo de 1024 bits                        predicho=ok                     observado=ok                 ✓  
+H4 esPrimo   E10 semiprimo de 2048 bits                   predicho=ok                     observado=ok                 ✓  
+H4 esPrimo   E11 esPrimo(0), esPrimo(1), esPrimo(−5)      predicho=ok                     observado=ok                 ✓  
+H4 esPrimo   E12 esPrimo(7) con un Number en vez de BigInt predicho=excepción              observado=excepción          ✓  TypeError: Cannot mix BigInt and other types, use explicit conversions
+H4 raiz      R raiz de un n de 40 bits                    predicho=ok                     observado=ok                 ✓  
+H4 raiz      R raiz de un n de 60 bits                    predicho=ok                     observado=ok                 ✓  
+H4 raiz      R raiz de un n de 80 bits                    predicho=ok                     observado=ok                 ✓  
+H4 raiz      R raiz de un n de 100 bits                   predicho=ok                     observado=ok                 ✓  
+H4 raiz      R raiz de un n de 110 bits                   predicho=ok                     observado=falso              ✗  
+H4 raiz      R raiz de un n de 120 bits                   predicho=ok                     observado=falso              ✗  
+H4 raiz      R raiz de un n de 130 bits                   predicho=ok                     observado=falso              ✗  
+H4 raiz      R raiz de un n de 140 bits                   predicho=ok                     observado=falso              ✗  
+H4 raiz      R raiz de un n de 150 bits                   predicho=sin predicción         observado=falso              ·  
+H4 raiz      R raiz de un n de 160 bits                   predicho=sin predicción         observado=cuelga             ·  
+H4 raiz      R raiz de un n de 170 bits                   predicho=cuelga                 observado=cuelga             ✓  
+H4 raiz      R raiz de un n de 180 bits                   predicho=cuelga                 observado=cuelga             ✓  
+H4 raiz      R raiz de un n de 200 bits                   predicho=cuelga                 observado=cuelga             ✓  
+H4 raiz      R raiz de un n de 256 bits                   predicho=cuelga                 observado=cuelga             ✓  
+H4 raiz      R raiz de un n de 512 bits                   predicho=cuelga                 observado=cuelga             ✓  
+H4 raiz      R raiz de un n de 1023 bits                  predicho=cuelga                 observado=cuelga             ✓  
+H4 raiz      R raiz de un n de 1024 bits                  predicho=cuelga                 observado=cuelga             ✓  
+H4 raiz      R raiz de un n de 2048 bits                  predicho=excepción              observado=excepción          ✓  RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer
+H4 fermat    F1 control: el candado «cerca» de la página  predicho=abre bien              observado=abre bien          ✓  
+H4 fermat    F2 control: el candado «lejos» de la página  predicho=no abre                observado=no abre            ✓  
+H4 fermat    F3 n = 101 (primo)                           predicho=falso                  observado=falso              ✓  
+H4 fermat    F4 n = 0                                     predicho=falso                  observado=falso              ✓  
+H4 fermat    F5 n = 1                                     predicho=falso                  observado=falso              ✓  
+H4 fermat    F6 n = 10007² (p = q)                        predicho=abre bien              observado=abre bien          ✓  
+H4 fermat    F7 n = −15                                   predicho=falso                  observado=falso              ✓  
+H4 fermat    F8 semiprimo de 256 bits                     predicho=cuelga                 observado=cuelga             ✓  
+H4 fermat    F9 semiprimo de 2048 bits                    predicho=excepción              observado=excepción          ✓  RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer
+H4: 51 como se predijo, 4 no, 2 sin predicción (de 57)
+=== Análisis con H1, H2 y C-VER de TC024 (00:23:07 UTC)
+H1 → True {'max_mediana_s': 3.6881465999999817e-06}
+H2-tentativa → True {'valor': 0.4993896725594971, 'ultimo_tamano_completo': 60}
+H2-rho → True {'valor': 0.24795459160708014, 'ultimo_tamano_completo': 108}
+H2-flint → True {'valor': 0.8431953510233987, 'ultimo_tamano_completo': 250}
+H2-extrapolacion → True {}
+H2-orden → True {'violaciones': []}
+H3 →  {'cumplen': 29, 'no_cumplen': 0}
+C-VER → True {}
+C-CORRECCION → True {}
+H4 →  {}
+=== fin (00:23:22 UTC), fallo=0
