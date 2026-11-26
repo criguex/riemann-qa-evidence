@@ -1,0 +1,59 @@
+{
+ "n_claves": 5000,
+ "G3_rechaza": 0,
+ "G3_rechaza_ic95": [
+  0.0,
+  0.0007375038011081052
+ ],
+ "G3b_rechaza": 0,
+ "G3b_rechaza_ic95": [
+  0.0,
+  0.0007375038011081052
+ ],
+ "por_subchequeo_rechaza": {
+  "G3a_p": 0,
+  "G3a_q": 0,
+  "G3b_p": 0,
+  "G3b_q": 0,
+  "G3c": 0,
+  "G3d_p": 0,
+  "G3d_q": 0
+ },
+ "primos_flint_bpsw_fallan": 0,
+ "G3bP_n": 1000,
+ "G3bP_rechaza": 0,
+ "G3bP_coincide_con_G3b": 1000,
+ "C_G3b_ingenuo_n": 500,
+ "C_G3b_ingenuo_coincide": 500,
+ "MGf_rechaza": 0,
+ "C_G3c_igual_G1": 5000,
+ "G1_rechaza": 0,
+ "min_log2_abs_p_menos_q": 1010.5061260275821,
+ "parte_lisa_bits": {
+  "mediana": 18.811500000000002,
+  "max": 108.328
+ },
+ "cota_teorica_por_primo": {
+  "u": 51.15,
+  "uno_sobre_gamma_u_mas_1": 3.5685194526833953e-67,
+  "nota": "ρ(u) ≤ 1/Γ(u + 1) (Dickman); heurística para p − 1 de un primo, no medida"
+ },
+ "costo_s": {
+  "G3_por_clave": {
+   "mediana": 0.002626756499921612,
+   "p95": 0.004562560000067606,
+   "max": 0.010199656000168034
+  },
+  "G3bP_por_clave": {
+   "mediana": 1.057309496500011,
+   "max": 1.6106445570000005
+  },
+  "ingenuo_por_clave": {
+   "mediana": 0.01991888400004882
+  },
+  "generar_por_clave": {
+   "mediana": 0.04532340500009013,
+   "max": 0.23930610600007185
+  }
+ }
+}

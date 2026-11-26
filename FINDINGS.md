@@ -97,6 +97,16 @@ Todo salió como se predijo: TC018 tuvo 14 de 14 filas (en TC018-b) y TC023 16 d
 
 **Después (25-nov, rama `sitio-mejoras`, TC024-d):** la página se corrigió y H4 se repitió contra ella con una copia nueva del arnés ([TC024, nota del final](experiments/TC024/RESULTADOS.md)). Los fallos latentes de arriba desaparecen: las funciones rechazan con un mensaje claro, `esPrimo` usa 13 bases y no acepta números desde A014233(13) («Este número es muy grande para esta página»), `raiz` es exacta, y el espía no dice «¡Abierto!» con n primo, 0, 1 ni negativos. 69 de 69 casos como se predijo; la interfaz da lo mismo que antes en los 441 pares. La página ahora explica a los niños por qué algunas letras se abren sin la llave (mᵉ < n) y que por eso los candados de verdad le agregan relleno al mensaje. Lo de G1 (M4) no cambia: es de TC009, no de la página.
 
+## Guardián de candados G3 (TC025, 25-nov, guerra)
+
+178 de 178 celdas como se predijo, en una sola corrida: ninguna predicción falló y no hubo errores de proceso. Lo que vale la pena saber, porque son puntos ciegos (predichos) del guardián nuevo. Detalle en [TC025](experiments/TC025/RESULTADOS.md).
+
+- **G3 atrapa lo que G1 dejaba pasar.** M3 (p − 1 liso) y M4 (un primo de 20 bits), los dos candados de TC024 que pasaban a G1, los rechazan el control de tamaño de FIPS 186-5 (G3a: √2·2^1023 ≤ p, q ≤ 2^1024 − 1) y el de lisura (G3b). Con eso queda cubierto lo que pedía el último punto de la estación 6.
+- **G3b va más allá de FIPS** (A.1.3 no pide nada sobre p − 1) y tiene el punto ciego de su cota: un p − 1 «casi liso», con un solo factor de 21 bits por encima de B = 2²⁰ (T1), pasa a G3, y Pollard con B = 2²¹ lo abre en 4,8 s.
+- **G3 no mira el rango de e.** Una clave con e = 3 y mcd(p − 1, 3) = mcd(q − 1, 3) = 1 (T3c) pasa a G3, aunque FIPS 186-5 pide 2¹⁶ < e < 2²⁵⁶ (A.1.1 1(b)). G3 tampoco mira d > 2^(nlen/2) ni que p y q sean primos.
+- **Una cota en coma flotante da falsas alarmas en la frontera.** El mutante MG-float (`math.sqrt(2) * 2.0**1023`, que redondea hacia arriba) rechazó T2c, el menor primo por encima de √2·2^1023. En 5000 claves al azar no se nota: la franja es ≈ 2⁻⁵² del rango. Es el mismo tipo de error que F18.
+- **Costo:** G3 entero cuesta 2,6 ms por clave; preguntarle lo mismo a Pollard, 1,06 s. Falsas alarmas de G3b: 0 de 5000 claves (IC 95 % [0; 0,074 %]).
+
 ## Sin confirmar
 
 - Las fórmulas de C₁ a C₄ y θ de Riemann–Siegel, y la cota de Gabcke (TC003B y TC003D), son de memoria. El piloto y las comparaciones las ponen a prueba, pero no las confirman en la fuente.
