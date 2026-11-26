@@ -130,6 +130,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 .huella-datos .ok { color: var(--verde); font-weight: 700; }
 .huella-datos .mal { color: var(--naranja); font-weight: 700; }
+.grandes { border: 2px dashed var(--borde); border-radius: 14px; padding: 2px 16px; background: var(--ficha); color: var(--tinta-suave); font-size: 0.95rem; min-width: 0; }
+.grandes[open] { padding-bottom: 14px; }
+.grandes > summary { color: var(--tinta); }
+.grandes .lista { overflow-wrap: anywhere; }
 svg text { font-family: var(--f-texto); }
 @media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
@@ -172,7 +176,7 @@ svg text { font-family: var(--f-texto); }
   <section class="heroe">
     <p class="estacion" data-en="For primary school kids, and for curious people of any age">Para niños de primaria, y para curiosos de cualquier edad</p>
     <h1 data-en="The prime number rule that <span class='resaltado'>nobody has proven</span>">La regla de los primos que <span class="resaltado">nadie ha demostrado</span></h1>
-    <p class="entrada" data-en="There is a rule about prime numbers that nobody has been able to prove. Computers have checked it a huge number of times, and it always holds. But checking many times is not proving.">Hay una regla sobre los números primos que nadie ha podido demostrar. Las computadoras la han revisado muchísimas veces y siempre se cumple. Pero revisar muchas veces no es demostrar.</p>
+    <p class="entrada" data-en="There is a rule about prime numbers that nobody has been able to prove. It was written by a mathematician called Riemann, so it is called the Riemann hypothesis. Computers have checked it a huge number of times, and it always holds. But checking many times is not proving.">Hay una regla sobre los números primos que nadie ha podido demostrar. La escribió un matemático llamado Riemann, y por eso se llama la hipótesis de Riemann. Las computadoras la han revisado muchísimas veces y siempre se cumple. Pero revisar muchas veces no es demostrar.</p>
   </section>
 
   <section class="ojo" aria-label="Lo más importante" data-en-aria-label="The most important thing">
@@ -225,6 +229,12 @@ svg text { font-family: var(--f-texto); }
     <h2 id="t-quien" data-en="Who made this?">¿Quién hizo esto?</h2>
     <p data-en="Cristian Guerra, who works in QA in Medellín, Colombia. QA means checking that programs do what they say. His method is called <strong>WAR Paradigm</strong>: test the tester.">Cristian Guerra, que trabaja en QA en Medellín, Colombia. QA quiere decir revisar que los programas hagan lo que dicen. Su método se llama <strong>WAR Paradigm</strong>: probar al que prueba.</p>
   </section>
+
+  <details class="grandes" id="grandes">
+    <summary data-en="For grown-ups: files, programs and quotes">Para grandes: archivos, programas y citas</summary>
+    <ul class="lista" id="grandes-lista">
+    </ul>
+  </details>
 </main>
 <footer class="pie envoltura">
   <nav aria-label="Estaciones">
@@ -302,8 +312,11 @@ async function revisarHuella(nombre, bytes) {
     caja.textContent = "";
     const marca = document.createElement("span");
     if (esperada === medida) {
-      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
-      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
+      marca.className = "ok"; marca.textContent = T("✓ Revisamos que los datos no se dañaron.", "✓ We checked that the data was not damaged.");
+      caja.append(marca);
+      // Si la página revisa varios archivos, la frase para el niño sale una sola vez (el detalle de cada uno sigue en «Para grandes»).
+      if ([...document.querySelectorAll(".huella-datos")].some(o => o !== caja && !o.hidden && o.querySelector(".ok"))) caja.hidden = true;
+      paraGrandes("huella-" + nombre, T("Huella SHA-256 de datos/" + nombre + ": " + medida + ", la misma que dice datos/SHA256SUMS.txt (cómo se hace: estación 5).", "SHA-256 fingerprint of datos/" + nombre + ": " + medida + ", the same one listed in datos/SHA256SUMS.txt (how it works: station 5)."));
     } else {
       marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
       caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
@@ -311,6 +324,16 @@ async function revisarHuella(nombre, bytes) {
   } catch (e) {
     caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
   }
+}
+/* «Para grandes»: rutas, huellas, nombres de programas y citas en inglés van a la lista plegable del final de la página.
+   Cada renglón tiene una clave: si se vuelve a escribir (por ejemplo, al redibujar), se reemplaza en vez de repetirse. */
+function paraGrandes(clave, texto) {
+  const lista = document.getElementById("grandes-lista");
+  if (!lista) return null;
+  let li = lista.querySelector('[data-clave="' + clave + '"]');
+  if (!li) { li = document.createElement("li"); li.dataset.clave = clave; lista.append(li); }
+  li.textContent = texto;
+  return li;
 }
 function avisarError(donde, e) {
   const el = document.getElementById(donde);
@@ -366,7 +389,8 @@ function el(tag, attrs = {}, padre) {
       const tx = el("text", { x: X(t), y: 170, "text-anchor": "middle" }, svg); tx.textContent = fmt(t);
     }
     const tt = el("text", { x: x0 - 8, y: 170, "text-anchor": "end" }, svg); tt.textContent = T("altura t", "height t");
-    pie.textContent = T("Los primeros " + cuantos + " ceros de la tabla de Odlyzko (evidence/A/zeros1.gz). Cada uno es ½ + i·t: está a la altura t, justo sobre la línea σ = ½. Los tres primeros están a la altura ", "The first " + cuantos + " zeros from Odlyzko's table (evidence/A/zeros1.gz). Each one is ½ + i·t: it sits at height t, right on the line σ = ½. The first three are at height ") + datos.gamma.slice(0, 3).map(decimalEs).join("; ") + ".";
+    pie.textContent = T("Los primeros " + cuantos + " ceros de la lista de Andrew Odlyzko, un matemático que publicó listas enormes de ceros calculadas con computadoras. Cada cero tiene dos coordenadas, como en batalla naval: de lado y de alto. De lado, todos están en ½, sobre la cuerda. De alto, los tres primeros están en ", "The first " + cuantos + " zeros from the list of Andrew Odlyzko, a mathematician who published huge lists of zeros computed with computers. Each zero has two coordinates, like in Battleship: across and up. Across, they are all at ½, on the rope. Up, the first three are at ") + datos.gamma.slice(0, 3).map(decimalEs).join("; ") + ".";
+    paraGrandes("ceros", T("Los ceros salen de la tabla de Odlyzko, evidence/A/zeros1.gz, copiados en site/datos/ceros.json por site/datos/generar_ceros.py. Cada cero es ½ + i·t, con t la altura.", "The zeros come from Odlyzko's table, evidence/A/zeros1.gz, copied into site/datos/ceros.json by site/datos/generar_ceros.py. Each zero is ½ + i·t, where t is the height."));
   }
   dibujar();
   let espera;

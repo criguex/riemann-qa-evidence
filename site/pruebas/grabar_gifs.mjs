@@ -41,10 +41,12 @@ const GUIONES = {
     await p.click("#visitas button >> nth=0"); await centrar("#lienzo"); await foto(16);
   },
   async guardianes({ p, foto, centrar }) {
-    await centrar("#t-juego"); await foto(6);
-    for (const id of ["M1", "M3", "M5"]) { await p.click(`#botones-mutantes button[data-id="${id}"]`); await centrar("#resultado-mutante"); await foto(12); }
-    await centrar("#t-malla"); await p.click('#pasos button[aria-label="Paso de 1"]'); await centrar("#lectura-malla"); await foto(10);
+    // Desde la segunda vuelta la malla (qué es un cambio de signo) va antes del juego de los mutantes
+    await centrar("#t-malla", "start"); await foto(8);
+    await p.click('#pasos button[aria-label="Paso de 1"]'); await centrar("#lectura-malla"); await foto(10);
     await p.click('#pasos button[aria-label="Paso de 0,01"]'); await foto(10);
+    await centrar("#t-juego"); await foto(4);
+    for (const id of ["M1", "M3", "M5"]) { await p.click(`#botones-mutantes button[data-id="${id}"]`); await centrar("#resultado-mutante"); await foto(12); }
   },
   async huella({ p, foto, centrar }) {
     await centrar("#texto"); await p.fill("#texto", ""); await foto(4);
@@ -56,6 +58,7 @@ const GUIONES = {
   async candados({ p, foto, centrar }) {
     await centrar("#abrir"); await foto(6);
     await p.click("#abrir"); await centrar("#estado-rsa"); await foto(16);
+    await centrar("#sin-llave"); await foto(20);   // segunda vuelta: letras que se abren sin la llave
     await p.click("#espia-cerca"); await p.waitForFunction(() => /Abierto/.test(document.querySelector("#res-cerca").textContent)).catch(() => {});
     await centrar("#res-cerca"); await foto(20);
   },

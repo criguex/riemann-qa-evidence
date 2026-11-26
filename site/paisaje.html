@@ -131,6 +131,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 .huella-datos .ok { color: var(--verde); font-weight: 700; }
 .huella-datos .mal { color: var(--naranja); font-weight: 700; }
+.grandes { border: 2px dashed var(--borde); border-radius: 14px; padding: 2px 16px; background: var(--ficha); color: var(--tinta-suave); font-size: 0.95rem; min-width: 0; }
+.grandes[open] { padding-bottom: 14px; }
+.grandes > summary { color: var(--tinta); }
+.grandes .lista { overflow-wrap: anywhere; }
 svg text { font-family: var(--f-texto); }
 @media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
@@ -227,14 +231,14 @@ svg text { font-family: var(--f-texto); }
 
   <section aria-labelledby="t-lista">
     <h2 id="t-lista" data-en="The wells in this landscape">Los pozos de este paisaje</h2>
-    <p class="lectura" data-en="The height of each well comes from Odlyzko's table (<span class='num'>evidence/A/zeros1.gz</span>). At each one, FLINT computed |ζ| and got almost zero.">La altura de cada pozo sale de la tabla de Odlyzko (<span class="num">evidence/A/zeros1.gz</span>). En cada uno, FLINT calculó |ζ| y dio casi cero.</p>
+    <p class="lectura" data-en="The height of each well comes from Odlyzko's list. At each one, a computer worked out how big zeta is, and it came out almost zero.">La altura de cada pozo sale de la lista de Odlyzko. En cada uno, una computadora calculó qué tan grande es zeta, y dio casi cero.</p>
     <ul class="lista-ceros" id="lista-ceros"></ul>
   </section>
 
   <section class="lectura" aria-labelledby="t-como">
     <h2 id="t-como" data-en="How was it made?">¿Cómo se hizo?</h2>
-    <p id="como-se-hizo">Cada punto del paisaje lo calculó FLINT con <span class="num">acb.zeta</span>, en el script <span class="num">site/datos/generar_paisaje.py</span>.</p>
-    <p id="stl">También hay una versión para imprimir en 3D en el repositorio: <span class="num">site/descargas/paisaje_zeta.stl</span>.</p>
+    <p id="como-se-hizo">Una computadora calculó cada punto del paisaje, uno por uno.</p>
+    <p id="stl">¡Se puede imprimir en una impresora 3D!</p>
   </section>
 
   <section class="ficha" aria-labelledby="t-plano">
@@ -242,6 +246,12 @@ svg text { font-family: var(--f-texto); }
     <p class="lectura" data-en="If the 3D does not move on your device, this map shows the same thing from above: σ from left to right, t from bottom to top. Dark colors are wells.">Si el 3D no se mueve en tu aparato, este mapa muestra lo mismo desde arriba: σ de izquierda a derecha, t de abajo hacia arriba. Los colores oscuros son pozos.</p>
     <canvas id="plano" class="plano" role="img" aria-label="Mapa desde arriba del paisaje zeta: la línea roja vertical es σ = ½ y los puntos amarillos son los pozos." data-en-aria-label="Map of the zeta landscape seen from above: the vertical red line is σ = ½ and the yellow dots are the wells."></canvas>
   </section>
+
+  <details class="grandes" id="grandes">
+    <summary data-en="For grown-ups: files, programs and quotes">Para grandes: archivos, programas y citas</summary>
+    <ul class="lista" id="grandes-lista">
+    </ul>
+  </details>
 </main>
 <footer class="pie envoltura">
   <nav aria-label="Estaciones">
@@ -320,8 +330,11 @@ async function revisarHuella(nombre, bytes) {
     caja.textContent = "";
     const marca = document.createElement("span");
     if (esperada === medida) {
-      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
-      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
+      marca.className = "ok"; marca.textContent = T("✓ Revisamos que los datos no se dañaron.", "✓ We checked that the data was not damaged.");
+      caja.append(marca);
+      // Si la página revisa varios archivos, la frase para el niño sale una sola vez (el detalle de cada uno sigue en «Para grandes»).
+      if ([...document.querySelectorAll(".huella-datos")].some(o => o !== caja && !o.hidden && o.querySelector(".ok"))) caja.hidden = true;
+      paraGrandes("huella-" + nombre, T("Huella SHA-256 de datos/" + nombre + ": " + medida + ", la misma que dice datos/SHA256SUMS.txt (cómo se hace: estación 5).", "SHA-256 fingerprint of datos/" + nombre + ": " + medida + ", the same one listed in datos/SHA256SUMS.txt (how it works: station 5)."));
     } else {
       marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
       caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
@@ -329,6 +342,16 @@ async function revisarHuella(nombre, bytes) {
   } catch (e) {
     caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
   }
+}
+/* «Para grandes»: rutas, huellas, nombres de programas y citas en inglés van a la lista plegable del final de la página.
+   Cada renglón tiene una clave: si se vuelve a escribir (por ejemplo, al redibujar), se reemplaza en vez de repetirse. */
+function paraGrandes(clave, texto) {
+  const lista = document.getElementById("grandes-lista");
+  if (!lista) return null;
+  let li = lista.querySelector('[data-clave="' + clave + '"]');
+  if (!li) { li = document.createElement("li"); li.dataset.clave = clave; lista.append(li); }
+  li.textContent = texto;
+  return li;
 }
 function avisarError(donde, e) {
   const el = document.getElementById(donde);
@@ -361,7 +384,8 @@ function el(tag, attrs = {}, padre) {
   // ---- Textos que salen de los datos ----
   document.getElementById("cuantos-pozos").textContent = pozos.length;
   const rec = marcador.citas.record_platt_trudgian;
-  document.getElementById("record").textContent = T("Aquí solo ves hasta t = " + fmt(tMax) + ". Las computadoras han ido muchísimo más arriba: Platt y Trudgian revisaron hasta la altura t = " + fmt(rec.altura) + ", y los primeros " + fmt(rec.ceros) + " ceros están todos en la cuerda (fuente: " + rec.fuente + ").", "Here you only see up to t = " + fmt(tMax) + ". Computers have gone much, much higher: Platt and Trudgian checked up to height t = " + fmt(rec.altura) + ", and the first " + fmt(rec.ceros) + " zeros are all on the rope (source: " + rec.fuente + ").");
+  document.getElementById("record").textContent = T("Aquí solo ves hasta t = " + fmt(tMax) + ". Las computadoras han ido muchísimo más arriba. Platt y Trudgian, dos matemáticos que revisaron ceros con computadoras, llegaron hasta la altura t = " + fmt(rec.altura) + ", y los primeros " + fmt(rec.ceros) + " ceros están todos en la cuerda. Son más de " + fmt(Math.floor(rec.ceros / 1e12)) + " billones (un billón es un millón de millones).", "Here you only see up to t = " + fmt(tMax) + ". Computers have gone much, much higher. Platt and Trudgian, two mathematicians who checked zeros with computers, got up to height t = " + fmt(rec.altura) + ", and the first " + fmt(rec.ceros) + " zeros are all on the rope. That is more than " + fmt(Math.floor(rec.ceros / 1e12)) + " trillion (a trillion is a million million).");
+  paraGrandes("record", T("La cifra de Platt y Trudgian sale de ", "The Platt and Trudgian figure comes from ") + rec.fuente + ".");
   const lista = document.getElementById("lista-ceros");
   pozos.forEach(p => {
     const li = document.createElement("li");
@@ -369,11 +393,13 @@ function el(tag, attrs = {}, padre) {
     lista.appendChild(li);
   });
   const paso = (sig[1] - sig[0]);
-  document.getElementById("como-se-hizo").innerHTML = T("Cada punto del paisaje lo calculó FLINT con <span class=\"num\">acb.zeta</span> (script <span class=\"num\">site/datos/generar_paisaje.py</span>). Son " + nS + " × " + nT + " = " + fmt(nS * nT) + " puntos: σ de " + fmt(sig[0]) + " a " + fmt(sig[nS - 1]) + " cada " + fmt(paso, 3) + ", y t de 0 a " + fmt(tMax) + ", con una fila exacta en cada pozo. La altura es log₁₀|ζ|, recortada entre " + fmt(PISO, 1) + " y " + fmt(TECHO, 1) + ": el logaritmo aplasta las montañas para que quepan.",
-    "Every point of the landscape was computed by FLINT with <span class=\"num\">acb.zeta</span> (script <span class=\"num\">site/datos/generar_paisaje.py</span>). There are " + nS + " × " + nT + " = " + fmt(nS * nT) + " points: σ from " + fmt(sig[0]) + " to " + fmt(sig[nS - 1]) + " every " + fmt(paso, 3) + ", and t from 0 to " + fmt(tMax) + ", with an exact row at each well. The height is log₁₀|ζ|, clipped between " + fmt(PISO, 1) + " and " + fmt(TECHO, 1) + ": the logarithm squashes the mountains so they fit.");
+  document.getElementById("como-se-hizo").textContent = T("Una computadora calculó cada punto del paisaje, uno por uno. Son " + nS + " × " + nT + " = " + fmt(nS * nT) + " puntos: σ de " + fmt(sig[0]) + " a " + fmt(sig[nS - 1]) + " cada " + fmt(paso, 3) + ", y t de 0 a " + fmt(tMax) + ", con una fila exacta en cada pozo. La altura es log₁₀|ζ|, recortada entre " + fmt(PISO, 1) + " y " + fmt(TECHO, 1) + ": el logaritmo aplasta las montañas para que quepan.",
+    "A computer worked out every point of the landscape, one by one. There are " + nS + " × " + nT + " = " + fmt(nS * nT) + " points: σ from " + fmt(sig[0]) + " to " + fmt(sig[nS - 1]) + " every " + fmt(paso, 3) + ", and t from 0 to " + fmt(tMax) + ", with an exact row at each well. The height is log₁₀|ζ|, clipped between " + fmt(PISO, 1) + " and " + fmt(TECHO, 1) + ": the logarithm squashes the mountains so they fit.");
   const stl = datos.stl;
-  document.getElementById("stl").innerHTML = T("También hay una versión para imprimir en 3D en el repositorio: <span class=\"num\">" + stl.ruta + "</span>. Mide " + fmt(stl.medidas_mm.ancho_sigma) + " × " + fmt(stl.medidas_mm.largo_t) + " mm y hasta " + fmt(stl.medidas_mm.alto_max, 1) + " mm de alto; tiene " + fmt(stl.triangulos) + " triángulos. Su huella SHA-256 es ",
-    "There is also a version you can 3D-print in the repository: <span class=\"num\">" + stl.ruta + "</span>. It measures " + fmt(stl.medidas_mm.ancho_sigma) + " × " + fmt(stl.medidas_mm.largo_t) + " mm and up to " + fmt(stl.medidas_mm.alto_max, 1) + " mm high; it has " + fmt(stl.triangulos) + " triangles. Its SHA-256 fingerprint is ") + "<span class=\"hash\">" + stl.sha256 + "</span>.";
+  document.getElementById("stl").textContent = T("¡Se puede imprimir en una impresora 3D! Mide " + fmt(stl.medidas_mm.ancho_sigma) + " × " + fmt(stl.medidas_mm.largo_t) + " mm y hasta " + fmt(stl.medidas_mm.alto_max, 1) + " mm de alto.",
+    "You can print it on a 3D printer! It measures " + fmt(stl.medidas_mm.ancho_sigma) + " × " + fmt(stl.medidas_mm.largo_t) + " mm and up to " + fmt(stl.medidas_mm.alto_max, 1) + " mm high.");
+  paraGrandes("como", T("Cada punto lo calculó FLINT con acb.zeta, en el script site/datos/generar_paisaje.py; la altura de cada pozo sale de la tabla de Odlyzko, evidence/A/zeros1.gz, y en cada pozo FLINT calculó |ζ|.", "Every point was computed by FLINT with acb.zeta, in the script site/datos/generar_paisaje.py; the height of each well comes from Odlyzko's table, evidence/A/zeros1.gz, and at each well FLINT computed |ζ|."));
+  paraGrandes("stl", T("El archivo para imprimir es " + stl.ruta + ", con " + fmt(stl.triangulos) + " triángulos. Su huella SHA-256 es " + stl.sha256 + ".", "The printable file is " + stl.ruta + ", with " + fmt(stl.triangulos) + " triangles. Its SHA-256 fingerprint is " + stl.sha256 + "."));
 
   // ---- Colores del terreno: de pozo oscuro a pico claro (nunca rojo: el rojo es la cuerda) ----
   const PARADAS = [[-2, "#0b1a33"], [-1.2, "#1d3f73"], [-0.5, "#2a7f9e"], [0, "#5fb49c"], [0.5, "#c3d68a"], [1.0, "#e6c886"], [1.6, "#fbf3df"]].map(([h, c]) => [h, [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16) / 255)]);
@@ -552,18 +578,19 @@ function el(tag, attrs = {}, padre) {
       const fuera = p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05;
       d.hidden = fuera;
       if (fuera) continue;
-      const x = (p.x + 1) / 2 * w;
+      const medio = (d.offsetWidth || 50) / 2 + 4;
+      const x = Math.min(w - medio, Math.max(medio, (p.x + 1) / 2 * w));   // ya recortada al borde, para comparar donde de verdad queda
       let y = (1 - p.y) / 2 * h;
       if (d.classList.contains("cero")) {
-        // si choca con otra etiqueta de pozo, se sube un poco
-        const an = d.offsetWidth || 50, al = d.offsetHeight || 22;
-        const choca = () => puestas.some(o => Math.abs(o.x - x) < (o.an + an) / 2 + 2 && Math.abs(o.y - y) < al + 2);
-        for (let intento = 0; intento < 2 && choca(); intento++) y -= al + 3;
-        if (choca()) { d.hidden = true; continue; }
+        // si choca con otra etiqueta de pozo (o queda a menos de SEP px), se sube; en teléfonos se tocaban (32,94 y 30,42 a 390 px)
+        const an = d.offsetWidth || 50, al = d.offsetHeight || 22, SEP = 6;
+        y = Math.max(al + 2, y);
+        const choca = () => puestas.some(o => Math.abs(o.x - x) < (o.an + an) / 2 + SEP && Math.abs(o.y - y) < al + SEP);
+        for (let intento = 0; intento < 3 && choca(); intento++) y = Math.min(...puestas.filter(o => Math.abs(o.x - x) < (o.an + an) / 2 + SEP && Math.abs(o.y - y) < al + SEP).map(o => o.y)) - al - SEP;
+        if (choca() || y < al + 2) { d.hidden = true; continue; }
         puestas.push({ x, y, an });
       }
-      const medio = (d.offsetWidth || 50) / 2 + 4;
-      d.style.left = Math.min(w - medio, Math.max(medio, x)).toFixed(1) + "px"; d.style.top = (d.classList.contains("eje") ? Math.min(h - (d.offsetHeight || 20) - 2, y) : Math.max((d.offsetHeight || 22) + 2, y)).toFixed(1) + "px";
+      d.style.left = x.toFixed(1) + "px"; d.style.top = (d.classList.contains("eje") ? Math.min(h - (d.offsetHeight || 20) - 2, y) : Math.max((d.offsetHeight || 22) + 2, y)).toFixed(1) + "px";
     }
     if (girando) pedir();
     window.__listo = true;

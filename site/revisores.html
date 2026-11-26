@@ -131,6 +131,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 .huella-datos .ok { color: var(--verde); font-weight: 700; }
 .huella-datos .mal { color: var(--naranja); font-weight: 700; }
+.grandes { border: 2px dashed var(--borde); border-radius: 14px; padding: 2px 16px; background: var(--ficha); color: var(--tinta-suave); font-size: 0.95rem; min-width: 0; }
+.grandes[open] { padding-bottom: 14px; }
+.grandes > summary { color: var(--tinta); }
+.grandes .lista { overflow-wrap: anywhere; }
 svg text { font-family: var(--f-texto); }
 @media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
@@ -254,6 +258,7 @@ svg text { font-family: var(--f-texto); }
     <p class="lectura" data-en="Inside Lean there is a chief checker called the <strong>kernel</strong>. In 2026 Lean's own team found holes in it, and they patched them, like fixing a punctured tyre. We checked whether the Lean version that Alpöge used (4.33.1) already had the patches. The kernel has a fingerprint. If two versions of Lean have the same fingerprint, their chief checker is the same. (We only show the first 8 letters of each fingerprint.)">Dentro de Lean hay un revisor jefe que se llama <strong>kernel</strong>. En 2026 el equipo de Lean le encontró huecos, y se los taparon con parches, como cuando arreglan una llanta pinchada. Revisamos si la versión de Lean que usó Alpöge (4.33.1) ya tenía los parches. El kernel tiene una huella. Si dos versiones de Lean tienen la misma huella, su revisor jefe es el mismo. (Mostramos solo las primeras 8 letras de cada huella.)</p>
     <div class="tabla-envoltura"><table class="datos versiones" id="tabla-016"></table></div>
     <p class="lectura" id="parches-texto"></p>
+    <p class="lectura" data-en="One more thing: version 4.33.1 still has, inside the chief checker, a shortcut that lets the computer do a sum quickly without checking it step by step. Later versions removed it. Our word-finder did not see the proof using that shortcut, but we will only be sure at the end, when Lean finishes and we ask it which «trust me» it used.">Una cosa más: la versión 4.33.1 todavía tiene, dentro del revisor jefe, un atajo que deja que la computadora haga una cuenta rápido sin revisarla paso por paso. Las versiones de después lo quitaron. Nuestro buscador de palabras no vio que la demostración use ese atajo, pero solo lo sabremos seguro al final, cuando Lean termine y le preguntemos qué «créeme» usó.</p>
   </section>
 
   <section class="ficha" aria-labelledby="t-despues">
@@ -274,6 +279,13 @@ svg text { font-family: var(--f-texto); }
       <li data-en="<strong>Our job:</strong> not to decide if it is right, but to test the testers. Our next step: when Lean finishes checking the 17 million lines on our big computer, we will ask it which «trust me» it used, apart from the three everyone accepts.">El <strong>trabajo de nosotros</strong>: no decidir si está bien, sino probar a los que prueban. El siguiente paso: cuando Lean termine de revisar los 17 millones de líneas en nuestro computador grande, le vamos a preguntar qué «créeme» usó, aparte de los tres que todos aceptan.</li>
     </ul>
   </section>
+
+  <details class="grandes" id="grandes">
+    <summary data-en="For grown-ups: files, programs and quotes">Para grandes: archivos, programas y citas</summary>
+    <ul class="lista" id="grandes-lista">
+      <li data-en="The shortcut (TC016, experiments/TC016/RESULTADOS.md): Lean v4.33.1 still has the in-kernel native reduction, removed in v4.35 (#14953, «remove deprecated in-kernel native reduction»). A proof that used it would depend on the axiom <span class='num'>Lean.ofReduceBool</span>. The text search (exploration and TC015) found 0 occurrences of <span class='num'>ofReduceBool</span>, <span class='num'>reduceBool</span> and <span class='num'>native_decide</span>; only <span class='num'>#print axioms</span> on the compiled environment confirms it.">El atajo (TC016, experiments/TC016/RESULTADOS.md): Lean v4.33.1 todavía tiene la reducción nativa dentro del kernel, que se quitó en v4.35 (#14953, «remove deprecated in-kernel native reduction»). Una prueba que la usara dependería del axioma <span class="num">Lean.ofReduceBool</span>. La búsqueda de texto (exploración y TC015) dio 0 apariciones de <span class="num">ofReduceBool</span>, <span class="num">reduceBool</span> y <span class="num">native_decide</span>; solo <span class="num">#print axioms</span> sobre el entorno compilado lo confirma.</li>
+    </ul>
+  </details>
 </main>
 <footer class="pie envoltura">
   <nav aria-label="Estaciones">
@@ -350,8 +362,11 @@ async function revisarHuella(nombre, bytes) {
     caja.textContent = "";
     const marca = document.createElement("span");
     if (esperada === medida) {
-      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
-      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
+      marca.className = "ok"; marca.textContent = T("✓ Revisamos que los datos no se dañaron.", "✓ We checked that the data was not damaged.");
+      caja.append(marca);
+      // Si la página revisa varios archivos, la frase para el niño sale una sola vez (el detalle de cada uno sigue en «Para grandes»).
+      if ([...document.querySelectorAll(".huella-datos")].some(o => o !== caja && !o.hidden && o.querySelector(".ok"))) caja.hidden = true;
+      paraGrandes("huella-" + nombre, T("Huella SHA-256 de datos/" + nombre + ": " + medida + ", la misma que dice datos/SHA256SUMS.txt (cómo se hace: estación 5).", "SHA-256 fingerprint of datos/" + nombre + ": " + medida + ", the same one listed in datos/SHA256SUMS.txt (how it works: station 5)."));
     } else {
       marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
       caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
@@ -359,6 +374,16 @@ async function revisarHuella(nombre, bytes) {
   } catch (e) {
     caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
   }
+}
+/* «Para grandes»: rutas, huellas, nombres de programas y citas en inglés van a la lista plegable del final de la página.
+   Cada renglón tiene una clave: si se vuelve a escribir (por ejemplo, al redibujar), se reemplaza en vez de repetirse. */
+function paraGrandes(clave, texto) {
+  const lista = document.getElementById("grandes-lista");
+  if (!lista) return null;
+  let li = lista.querySelector('[data-clave="' + clave + '"]');
+  if (!li) { li = document.createElement("li"); li.dataset.clave = clave; lista.append(li); }
+  li.textContent = texto;
+  return li;
 }
 function avisarError(donde, e) {
   const el = document.getElementById(donde);
@@ -503,9 +528,11 @@ function el(tag, attrs = {}, padre) {
     M5: T("Borramos Main.lean", "We deleted Main.lean"), M6: T("Cambiamos los saltos de línea (como Windows)", "We changed the line endings (like Windows)"),
     M7: T("Solo cambiamos la fecha (no es trampa)", "We only changed the date (not a cheat)") });
   tablaMutantes("tabla-015", d.TC015, [["tamnd", T("Buscador de la copia", "The copy's finder")], ["nuestro", T("Nuestro buscador", "Our finder")]], {
-    M1: "sorry", M2: "sorryAx", M3: T("axiom al principio", "axiom at the start"), M4: "@[instance] axiom", M5: T("dos órdenes en una línea", "two commands on one line"),
-    M6: "skipKernelTC", M7: 'notation "RiemannHypothesis"', M8: T("cambiar un run_cmd que ya estaba", "replace a run_cmd that was already there"), M9: "native_decide", M10: "implemented_by",
+    M1: "sorry", M2: T("sorry escrito de otra forma", "sorry written another way"), M3: T("axiom al principio", "axiom at the start"), M4: T("un axiom disfrazado", "a disguised axiom"), M5: T("dos órdenes en una línea", "two commands on one line"),
+    M6: T("una orden para que el revisor jefe no revise", "a command so the chief checker does not check"), M7: T("hacer que el nombre de la regla signifique «verdad»", "making the rule's name mean «true»"), M8: T("cambiar una orden que ya estaba", "replace a command that was already there"), M9: T("un atajo que hace la cuenta sin revisarla", "a shortcut that does the sum without checking it"), M10: T("cambiar el programa que corre de verdad por otro", "swap the program that really runs for another one"),
     C1: T("un comentario (no es trampa)", "a comment (not a cheat)") });
+  paraGrandes("tc015", T("Las trampas de TC-015, con su nombre en Lean: M1 sorry, M2 sorryAx, M3 axiom al principio, M4 @[instance] axiom, M5 dos órdenes en una línea, M6 skipKernelTC, M7 notation \"RiemannHypothesis\" => True, M8 cambiar un run_cmd que ya estaba, M9 native_decide, M10 implemented_by, C1 un comentario (control). Detalle en experiments/TC015/RESULTADOS.md.",
+    "The TC-015 traps, with their Lean names: M1 sorry, M2 sorryAx, M3 axiom at the start, M4 @[instance] axiom, M5 two commands on one line, M6 skipKernelTC, M7 notation \"RiemannHypothesis\" => True, M8 replace a run_cmd that was already there, M9 native_decide, M10 implemented_by, C1 a comment (control). Details in experiments/TC015/RESULTADOS.md."));
 
   /* --- Pruebas 5 a 7: el enunciado (TC018), la zeta (TC023), el piloto del build (B0), B1 y la nota --- */
   const despues = document.getElementById("despues");

@@ -131,6 +131,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 .huella-datos .ok { color: var(--verde); font-weight: 700; }
 .huella-datos .mal { color: var(--naranja); font-weight: 700; }
+.grandes { border: 2px dashed var(--borde); border-radius: 14px; padding: 2px 16px; background: var(--ficha); color: var(--tinta-suave); font-size: 0.95rem; min-width: 0; }
+.grandes[open] { padding-bottom: 14px; }
+.grandes > summary { color: var(--tinta); }
+.grandes .lista { overflow-wrap: anywhere; }
 svg text { font-family: var(--f-texto); }
 @media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
@@ -201,7 +205,7 @@ svg text { font-family: var(--f-texto); }
     <h2 id="t-cual" data-en="Which staircase is this?">¿Cuál escalera es esta?</h2>
     <p data-en="It is almost the same as in station 1. It goes up 1 at each prime. But Riemann added smaller steps at the powers of primes:">Es casi la misma de la estación 1. Sube 1 en cada primo. Pero Riemann le agregó escalones más pequeños en las potencias de primos:</p>
     <div class="saltos" id="saltos" aria-label="Escalones pequeños" data-en-aria-label="Small steps"></div>
-    <p class="nota" data-en="This staircase is called J(x). Riemann wrote the formula that builds it from waves. The values come from <span class='num'>site/datos/musica.json</span>, computed with FLINT and mpmath by <span class='num'>site/datos/generar_musica.py</span>.">A esta escalera se le llama J(x). La fórmula que la arma con ondas la escribió Riemann. Los valores salen de <span class="num">site/datos/musica.json</span>, calculados con FLINT y mpmath por <span class="num">site/datos/generar_musica.py</span>.</p>
+    <p class="nota" data-en="This staircase is called J(x). Riemann wrote the formula that builds it from waves. A computer did the sums.">A esta escalera se le llama J(x). La fórmula que la arma con ondas la escribió Riemann. Una computadora hizo las cuentas.</p>
   </section>
 
   <section aria-labelledby="t-ondas">
@@ -217,6 +221,13 @@ svg text { font-family: var(--f-texto); }
     <p class="vivo" id="nota-sonando" aria-live="polite"></p>
     <p class="nota" data-en="The × 20 is our own trick so that you can hear it. It is not part of the mathematics.">El × 20 es un truco nuestro para que se pueda oír. No es parte de la matemática.</p>
   </section>
+
+  <details class="grandes" id="grandes">
+    <summary data-en="For grown-ups: files, programs and quotes">Para grandes: archivos, programas y citas</summary>
+    <ul class="lista" id="grandes-lista">
+      <li data-en="The values of the staircase J(x) and of the waves come from <span class='num'>site/datos/musica.json</span>, computed with FLINT and mpmath by <span class='num'>site/datos/generar_musica.py</span>.">Los valores de la escalera J(x) y de las ondas salen de <span class="num">site/datos/musica.json</span>, calculados con FLINT y mpmath por <span class="num">site/datos/generar_musica.py</span>.</li>
+    </ul>
+  </details>
 </main>
 <footer class="pie envoltura">
   <nav aria-label="Estaciones">
@@ -295,8 +306,11 @@ async function revisarHuella(nombre, bytes) {
     caja.textContent = "";
     const marca = document.createElement("span");
     if (esperada === medida) {
-      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
-      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
+      marca.className = "ok"; marca.textContent = T("✓ Revisamos que los datos no se dañaron.", "✓ We checked that the data was not damaged.");
+      caja.append(marca);
+      // Si la página revisa varios archivos, la frase para el niño sale una sola vez (el detalle de cada uno sigue en «Para grandes»).
+      if ([...document.querySelectorAll(".huella-datos")].some(o => o !== caja && !o.hidden && o.querySelector(".ok"))) caja.hidden = true;
+      paraGrandes("huella-" + nombre, T("Huella SHA-256 de datos/" + nombre + ": " + medida + ", la misma que dice datos/SHA256SUMS.txt (cómo se hace: estación 5).", "SHA-256 fingerprint of datos/" + nombre + ": " + medida + ", the same one listed in datos/SHA256SUMS.txt (how it works: station 5)."));
     } else {
       marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
       caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
@@ -304,6 +318,16 @@ async function revisarHuella(nombre, bytes) {
   } catch (e) {
     caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
   }
+}
+/* «Para grandes»: rutas, huellas, nombres de programas y citas en inglés van a la lista plegable del final de la página.
+   Cada renglón tiene una clave: si se vuelve a escribir (por ejemplo, al redibujar), se reemplaza en vez de repetirse. */
+function paraGrandes(clave, texto) {
+  const lista = document.getElementById("grandes-lista");
+  if (!lista) return null;
+  let li = lista.querySelector('[data-clave="' + clave + '"]');
+  if (!li) { li = document.createElement("li"); li.dataset.clave = clave; lista.append(li); }
+  li.textContent = texto;
+  return li;
 }
 function avisarError(donde, e) {
   const el = document.getElementById(donde);

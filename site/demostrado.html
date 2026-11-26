@@ -131,6 +131,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 .huella-datos .ok { color: var(--verde); font-weight: 700; }
 .huella-datos .mal { color: var(--naranja); font-weight: 700; }
+.grandes { border: 2px dashed var(--borde); border-radius: 14px; padding: 2px 16px; background: var(--ficha); color: var(--tinta-suave); font-size: 0.95rem; min-width: 0; }
+.grandes[open] { padding-bottom: 14px; }
+.grandes > summary { color: var(--tinta); }
+.grandes .lista { overflow-wrap: anywhere; }
 svg text { font-family: var(--f-texto); }
 @media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
@@ -165,7 +169,7 @@ svg text { font-family: var(--f-texto); }
     <h1 data-en="Is it proven?">¿Está demostrado?</h1>
     <p class="respuesta">No.</p>
     <p class="entrada" id="entrada" data-en="Computers have checked a huge number of zeros, and all of them are on the red tightrope. But that is not a proof.">Las computadoras han revisado muchísimos ceros, y todos están sobre la cuerda roja. Pero eso no es una demostración.</p>
-    <p class="nota lectura" data-en="Careful: this station talks about <strong>our</strong> checks. On 20 November 2026 a mathematician said he had proven it, and published his proof written in Lean. Nobody knows yet whether it is right: we are still checking it. Its story is in <a href='revisores.html'>station 8</a>.">Ojo: esta estación habla de <strong>nuestras</strong> revisiones. El 20 de noviembre de 2026 un matemático dijo que la demostró, y publicó su demostración escrita en Lean. Todavía no se sabe si está bien: la estamos revisando. Su historia está en la <a href="revisores.html">estación 8</a>.</p>
+    <p class="nota lectura" data-en="Careful: this station talks about <strong>our</strong> checks. On 20 November 2026 a mathematician, Levent Alpöge, who works at Anthropic (the company that made Claude), said he had proven it, and published his proof written in Lean. Nobody knows yet whether it is right: we are still checking it. Its story is in <a href='revisores.html'>station 8</a>.">Ojo: esta estación habla de <strong>nuestras</strong> revisiones. El 20 de noviembre de 2026 un matemático, Levent Alpöge, que trabaja en Anthropic (la empresa que hizo a Claude), dijo que la demostró, y publicó su demostración escrita en Lean. Todavía no se sabe si está bien: la estamos revisando. Su historia está en la <a href="revisores.html">estación 8</a>.</p>
   </section>
 
   <section class="ficha" aria-labelledby="t-euler">
@@ -209,6 +213,13 @@ svg text { font-family: var(--f-texto); }
       <li id="pendientes" data-en="The state of the external plan's cases is on the guards page.">El estado de los casos del plan externo está en la página de los guardianes.</li>
     </ul>
   </section>
+
+  <details class="grandes" id="grandes">
+    <summary data-en="For grown-ups: files, programs and quotes">Para grandes: archivos, programas y citas</summary>
+    <ul class="lista" id="grandes-lista">
+      <li data-en="In test A, the «other program» that recomputed Odlyzko's zeros is FLINT.">En la prueba A, el «otro programa» que volvió a calcular los ceros de Odlyzko es FLINT.</li>
+    </ul>
+  </details>
 </main>
 <footer class="pie envoltura">
   <nav aria-label="Estaciones">
@@ -286,8 +297,11 @@ async function revisarHuella(nombre, bytes) {
     caja.textContent = "";
     const marca = document.createElement("span");
     if (esperada === medida) {
-      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
-      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
+      marca.className = "ok"; marca.textContent = T("✓ Revisamos que los datos no se dañaron.", "✓ We checked that the data was not damaged.");
+      caja.append(marca);
+      // Si la página revisa varios archivos, la frase para el niño sale una sola vez (el detalle de cada uno sigue en «Para grandes»).
+      if ([...document.querySelectorAll(".huella-datos")].some(o => o !== caja && !o.hidden && o.querySelector(".ok"))) caja.hidden = true;
+      paraGrandes("huella-" + nombre, T("Huella SHA-256 de datos/" + nombre + ": " + medida + ", la misma que dice datos/SHA256SUMS.txt (cómo se hace: estación 5).", "SHA-256 fingerprint of datos/" + nombre + ": " + medida + ", the same one listed in datos/SHA256SUMS.txt (how it works: station 5)."));
     } else {
       marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
       caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
@@ -295,6 +309,16 @@ async function revisarHuella(nombre, bytes) {
   } catch (e) {
     caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
   }
+}
+/* «Para grandes»: rutas, huellas, nombres de programas y citas en inglés van a la lista plegable del final de la página.
+   Cada renglón tiene una clave: si se vuelve a escribir (por ejemplo, al redibujar), se reemplaza en vez de repetirse. */
+function paraGrandes(clave, texto) {
+  const lista = document.getElementById("grandes-lista");
+  if (!lista) return null;
+  let li = lista.querySelector('[data-clave="' + clave + '"]');
+  if (!li) { li = document.createElement("li"); li.dataset.clave = clave; lista.append(li); }
+  li.textContent = texto;
+  return li;
 }
 function avisarError(donde, e) {
   const el = document.getElementById(donde);
@@ -344,9 +368,10 @@ function el(tag, attrs = {}, padre) {
   const rb = m.citas.robin;
   const ultimo = rb.fallos_entre_2_y_5040[rb.fallos_entre_2_y_5040.length - 1];
   const hasta = rb.tc007 ? Math.max(rb.tc007.hasta, rb.revisado_hasta) : rb.revisado_hasta;
-  $("robin-texto").textContent = T("Robin escribió una regla sobre los divisores de cada número. Falla " + rb.cuantos_fallos + " veces entre 2 y " + ultimo + "; la última es " + ultimo + ", donde se pasa por " + fmt(rb.exceso_en_5040, 2) + ". En nuestra prueba R0 la revisamos de " + (ultimo + 1) + " a " + fmt(rb.revisado_hasta) + " y no falló " + (rb.fallos_entre_5041_y_revisado_hasta.length ? "… salvo en " + rb.fallos_entre_5041_y_revisado_hasta.join(", ") : "ni una vez") + "." + (rb.tc007 ? " Después, en la prueba TC-007, seguimos de " + rb.tc007.desde + " hasta " + fmt(rb.tc007.hasta) + (rb.tc007.hasta === 1e9 ? " (mil millones)" : "") + ": " + (rb.tc007.violaciones ? "falló " + rb.tc007.violaciones + " veces." : "tampoco falló.") : "") + " Lo curioso: si nunca vuelve a fallar después de " + ultimo + ", la hipótesis de Riemann es verdad, y al revés. Por eso revisar hasta " + fmt(hasta) + " no demuestra nada: faltan infinitos números.",
-    "Robin wrote a rule about the divisors of each number. It fails " + rb.cuantos_fallos + " times between 2 and " + ultimo + "; the last one is " + ultimo + ", where it overshoots by " + fmt(rb.exceso_en_5040, 2) + ". In our test R0 we checked it from " + (ultimo + 1) + " to " + fmt(rb.revisado_hasta) + " and it did not fail " + (rb.fallos_entre_5041_y_revisado_hasta.length ? "… except at " + rb.fallos_entre_5041_y_revisado_hasta.join(", ") : "even once") + "." + (rb.tc007 ? " Then, in test TC-007, we went on from " + rb.tc007.desde + " to " + fmt(rb.tc007.hasta) + (rb.tc007.hasta === 1e9 ? " (a thousand million)" : "") + ": " + (rb.tc007.violaciones ? "it failed " + rb.tc007.violaciones + " times." : "it did not fail either.") : "") + " The curious part: if it never fails again after " + ultimo + ", the Riemann hypothesis is true, and the other way round. That is why checking up to " + fmt(hasta) + " proves nothing: infinitely many numbers are left.");
-  $("robin-nota").textContent = T("Los " + rb.cuantos_fallos + " fallos: ", "The " + rb.cuantos_fallos + " failures: ") + rb.fallos_entre_2_y_5040.join(", ") + ". " + T("Fuentes: ", "Sources: ") + rb.fuente + T(" (los fallos y la revisión hasta ", " (the failures and the check up to ") + fmt(rb.revisado_hasta) + ")" + (rb.tc007 ? T(" y " + rb.tc007.fuente + " (de " + rb.tc007.desde + " a " + fmt(rb.tc007.hasta) + ")", " and " + rb.tc007.fuente + " (from " + rb.tc007.desde + " to " + fmt(rb.tc007.hasta) + ")") : "") + "; «" + rb.equivale_a_rh.texto.replace(/\*\*/g, "") + "», " + rb.equivale_a_rh.fuente + ".";
+  $("robin-texto").textContent = T("Robin es un matemático que escribió una regla sobre los divisores de cada número. Falla " + rb.cuantos_fallos + " veces entre 2 y " + ultimo + "; la última es " + ultimo + ", donde se pasa por " + fmt(rb.exceso_en_5040, 2) + ". En nuestra prueba R0 la revisamos de " + (ultimo + 1) + " a " + fmt(rb.revisado_hasta) + " y no falló " + (rb.fallos_entre_5041_y_revisado_hasta.length ? "… salvo en " + rb.fallos_entre_5041_y_revisado_hasta.join(", ") : "ni una vez") + "." + (rb.tc007 ? " Después, en la prueba TC-007, seguimos de " + rb.tc007.desde + " hasta " + fmt(rb.tc007.hasta) + (rb.tc007.hasta === 1e9 ? " (mil millones)" : "") + ": " + (rb.tc007.violaciones ? "falló " + rb.tc007.violaciones + " veces." : "tampoco falló.") : "") + " Lo curioso: si nunca vuelve a fallar después de " + ultimo + ", la hipótesis de Riemann es verdad, y al revés. Por eso revisar hasta " + fmt(hasta) + " no demuestra nada: faltan infinitos números.",
+    "Robin is a mathematician who wrote a rule about the divisors of each number. It fails " + rb.cuantos_fallos + " times between 2 and " + ultimo + "; the last one is " + ultimo + ", where it overshoots by " + fmt(rb.exceso_en_5040, 2) + ". In our test R0 we checked it from " + (ultimo + 1) + " to " + fmt(rb.revisado_hasta) + " and it did not fail " + (rb.fallos_entre_5041_y_revisado_hasta.length ? "… except at " + rb.fallos_entre_5041_y_revisado_hasta.join(", ") : "even once") + "." + (rb.tc007 ? " Then, in test TC-007, we went on from " + rb.tc007.desde + " to " + fmt(rb.tc007.hasta) + (rb.tc007.hasta === 1e9 ? " (a thousand million)" : "") + ": " + (rb.tc007.violaciones ? "it failed " + rb.tc007.violaciones + " times." : "it did not fail either.") : "") + " The curious part: if it never fails again after " + ultimo + ", the Riemann hypothesis is true, and the other way round. That is why checking up to " + fmt(hasta) + " proves nothing: infinitely many numbers are left.");
+  $("robin-nota").textContent = T("Los " + rb.cuantos_fallos + " fallos: ", "The " + rb.cuantos_fallos + " failures: ") + rb.fallos_entre_2_y_5040.join(", ") + ".";
+  paraGrandes("robin", T("Regla de Robin. Fuentes: ", "Robin's rule. Sources: ") + rb.fuente + T(" (los fallos y la revisión hasta ", " (the failures and the check up to ") + fmt(rb.revisado_hasta) + ")" + (rb.tc007 ? T(" y " + rb.tc007.fuente + " (de " + rb.tc007.desde + " a " + fmt(rb.tc007.hasta) + ")", " and " + rb.tc007.fuente + " (from " + rb.tc007.desde + " to " + fmt(rb.tc007.hasta) + ")") : "") + "; «" + rb.equivale_a_rh.texto.replace(/\*\*/g, "") + "», " + rb.equivale_a_rh.fuente + ".");
   const svg = $("robin");
   function dibujar() {
     const ancho = Math.max(280, Math.round(svg.getBoundingClientRect().width || 700)), alto = 120;
@@ -371,7 +396,7 @@ function el(tag, attrs = {}, padre) {
   let espera; new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(dibujar, 120); }).observe(svg);
   // ---- Lo que hicimos ----
   const NINOS = {
-    A: p => T("Revisamos que la tabla de Odlyzko, con " + fmt(p.datos.ceros) + " ceros, diga lo mismo que otro programa (FLINT). Lo dice. Y su guardián atrapó " + p.marcador.atrapadas + " de " + p.marcador.total + " errores sembrados.", "We checked that Odlyzko's table, with " + fmt(p.datos.ceros) + " zeros, says the same as another program (FLINT). It does. And its guard caught " + p.marcador.atrapadas + " of " + p.marcador.total + " seeded errors."),
+    A: p => T("Revisamos que la tabla de Odlyzko, con " + fmt(p.datos.ceros) + " ceros, diga lo mismo que otro programa. Lo dice. Y su guardián atrapó " + p.marcador.atrapadas + " de " + p.marcador.total + " errores sembrados.", "We checked that Odlyzko's table, with " + fmt(p.datos.ceros) + " zeros, says the same as another program. It does. And its guard caught " + p.marcador.atrapadas + " of " + p.marcador.total + " seeded errors."),
     B: p => T("Medimos el error de la tabla, pero nuestro propio control falló. La declaramos inválida y lo publicamos tal cual.", "We measured the table's error, but our own control failed. We declared the test invalid and published it as it was."),
     B2: p => T("La repetimos bien, con decimales exactos. Esta vez el control pasó.", "We redid it properly, with exact decimals. This time the control passed."),
     C: p => T("Hicimos " + p.marcador.total + " copias rotas de un contador de ceros. Los guardianes atraparon " + p.marcador.atrapadas + ". La que se escapó la habíamos predicho antes de correr.", "We made " + p.marcador.total + " broken copies of a zero counter. The guards caught " + p.marcador.atrapadas + ". The one that got away was predicted before running."),
@@ -383,8 +408,8 @@ function el(tag, attrs = {}, padre) {
     const chip = document.createElement("span"); chip.className = "chip " + (p.valida ? "atrapada" : "invalida"); chip.textContent = p.valida ? T("✓ válida", "✓ valid") : T("! inválida", "! invalid");
     fila.append(t, chip);
     const d = document.createElement("p"); d.textContent = NINOS[p.id] ? NINOS[p.id](p) : p.resultado_readme;
-    const f = document.createElement("p"); f.className = "nota num"; f.style.overflowWrap = "anywhere"; f.textContent = T("Fuente: ", "Source: ") + p.fuente[0];
-    li.append(fila, d, f); $("hicimos").append(li);
+    paraGrandes("fuente-" + p.id, T("Prueba ", "Test ") + p.id + T(": sale de ", ": comes from ") + p.fuente.join(", ") + ".");
+    li.append(fila, d); $("hicimos").append(li);
   }
   {
     const li = document.createElement("li"), fila = document.createElement("div"); fila.className = "fila";

@@ -14,10 +14,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 2,
+     "huellas": [
+      {
+       "archivo": "ceros.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/index-390.png",
     "interaccion": {
@@ -36,10 +48,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 2,
+     "huellas": [
+      {
+       "archivo": "ceros.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/index-1280.png",
     "interaccion": {
@@ -58,10 +82,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 2,
+     "huellas": [
+      {
+       "archivo": "ceros.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "suelto-1280": {
@@ -75,10 +111,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 2,
+     "huellas": [
+      {
+       "archivo": "ceros.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "artefacto-390-oscuro": {
@@ -115,6 +163,13 @@
     "huellas_de_datos": [],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 1,
+     "huellas": []
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/primos-390.png",
     "interaccion": {
@@ -135,6 +190,13 @@
     "huellas_de_datos": [],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 1,
+     "huellas": []
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/primos-1280.png",
     "interaccion": {
@@ -155,6 +217,13 @@
     "huellas_de_datos": [],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 1,
+     "huellas": []
+    },
     "ok": true
    },
    "suelto-1280": {
@@ -170,6 +239,13 @@
     "huellas_de_datos": [],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 1,
+     "huellas": []
+    },
     "ok": true
    },
    "artefacto-390-oscuro": {
@@ -204,11 +280,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 3,
+     "huellas": [
+      {
+       "archivo": "musica.json",
+       "ok": true
+      },
+      {
+       "archivo": "ceros.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/musica-390.png",
     "interaccion": {
@@ -227,11 +319,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 3,
+     "huellas": [
+      {
+       "archivo": "musica.json",
+       "ok": true
+      },
+      {
+       "archivo": "ceros.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/musica-1280.png",
     "interaccion": {
@@ -250,11 +358,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 3,
+     "huellas": [
+      {
+       "archivo": "musica.json",
+       "ok": true
+      },
+      {
+       "archivo": "ceros.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "suelto-1280": {
@@ -268,11 +392,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 3,
+     "huellas": [
+      {
+       "archivo": "musica.json",
+       "ok": true
+      },
+      {
+       "archivo": "ceros.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "artefacto-390-oscuro": {
@@ -302,23 +442,39 @@
     "modo_documento": "CSS1Compat",
     "errores_de_consola": [],
     "avisos_de_consola": [
-     "[.WebGL-0x3dc4001a6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+     "[.WebGL-0x1d5c001a8a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     ],
     "peticiones_fallidas": [],
     "hosts_externos_no_permitidos": [],
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 5,
+     "huellas": [
+      {
+       "archivo": "paisaje.json",
+       "ok": true
+      },
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/paisaje-390.png",
     "interaccion": {
      "ok": true,
-     "detalle": "lienzo 87370 bytes; giro 0.22→-0.86; teclado -0.74; visita zoom 0.3; 6 etiquetas de pozos visibles"
+     "detalle": "lienzo 86675 bytes; giro 0.22→-0.86; teclado -0.74; visita zoom 0.3; 6 etiquetas de pozos visibles; se tocan: ninguna"
     }
    },
    "artefacto-1280": {
@@ -332,16 +488,32 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 5,
+     "huellas": [
+      {
+       "archivo": "paisaje.json",
+       "ok": true
+      },
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/paisaje-1280.png",
     "interaccion": {
      "ok": true,
-     "detalle": "lienzo 140195 bytes; giro 0.55→-0.53; teclado -0.41; visita zoom 0.3; 5 etiquetas de pozos visibles"
+     "detalle": "lienzo 141978 bytes; giro 0.55→-0.53; teclado -0.41; visita zoom 0.3; 6 etiquetas de pozos visibles; se tocan: ninguna"
     }
    },
    "suelto-390": {
@@ -355,11 +527,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 5,
+     "huellas": [
+      {
+       "archivo": "paisaje.json",
+       "ok": true
+      },
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "suelto-1280": {
@@ -373,11 +561,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 5,
+     "huellas": [
+      {
+       "archivo": "paisaje.json",
+       "ok": true
+      },
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "artefacto-390-oscuro": {
@@ -412,16 +616,32 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 34,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      },
+      {
+       "archivo": "lehmer.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/guardianes-390.png",
     "interaccion": {
      "ok": true,
-     "detalle": "M1 sin gritos (0); M3 gritan 4; paso 1: «Con pasos de 1, la malla vio 1 cambios de signo. La tabla di…»; paso 0,01: «Con pasos de 0,01, la malla vio 4 cambios de signo…»; casos visto {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11} esperado {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11}"
+     "detalle": "malla antes del juego: true; M1 sin gritos (0); M3 gritan 4; paso 1: «Con pasos de 1, la malla vio 1 cambios de signo. La tabla di…»; paso 0,01: «Con pasos de 0,01, la malla vio 4 cambios de signo…»; casos visto {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11} esperado {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11}"
     }
    },
    "artefacto-1280": {
@@ -435,16 +655,32 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 34,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      },
+      {
+       "archivo": "lehmer.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/guardianes-1280.png",
     "interaccion": {
      "ok": true,
-     "detalle": "M1 sin gritos (0); M3 gritan 4; paso 1: «Con pasos de 1, la malla vio 1 cambios de signo. La tabla di…»; paso 0,01: «Con pasos de 0,01, la malla vio 4 cambios de signo…»; casos visto {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11} esperado {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11}"
+     "detalle": "malla antes del juego: true; M1 sin gritos (0); M3 gritan 4; paso 1: «Con pasos de 1, la malla vio 1 cambios de signo. La tabla di…»; paso 0,01: «Con pasos de 0,01, la malla vio 4 cambios de signo…»; casos visto {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11} esperado {\"pendientes\":0,\"bloqueadas\":1,\"invalidas\":0,\"hechas\":11}"
     }
    },
    "suelto-390": {
@@ -458,11 +694,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 34,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      },
+      {
+       "archivo": "lehmer.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "suelto-1280": {
@@ -476,11 +728,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:",
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron.",
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 34,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      },
+      {
+       "archivo": "lehmer.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "artefacto-390-oscuro": {
@@ -515,10 +783,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 5,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/huella-390.png",
     "interaccion": {
@@ -537,10 +817,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 5,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/huella-1280.png",
     "interaccion": {
@@ -559,10 +851,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 5,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "suelto-1280": {
@@ -576,10 +880,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 5,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "artefacto-390-oscuro": {
@@ -614,10 +930,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 7,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/candados-390.png"
    },
@@ -632,15 +960,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 7,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/candados-1280.png",
     "interaccion": {
      "ok": true,
-     "detalle": "RSA abre igual: true; Fermat cerca: «¡Abierto en 1 paso! a = 100000…», 1000000000039×1000000001051=n: true; lejos: no lo abrió"
+     "detalle": "RSA abre igual: true; Fermat cerca: «¡Abierto en 1 paso! a = 100000…», 1000000000039×1000000001051=n: true; lejos: no lo abrió; sin la llave (61, 53): true; avisos 15/abc/límite: true («p = 15 no es primo: 15 = 3 × 5.»); 11 y 43 sin letras: true; p = q: «Elige dos primos distintos.»; para grandes: true"
     }
    },
    "suelto-390": {
@@ -654,10 +994,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 7,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "suelto-1280": {
@@ -671,10 +1023,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 7,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "artefacto-390-oscuro": {
@@ -709,10 +1073,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 8,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/demostrado-390.png",
     "interaccion": {
@@ -731,10 +1107,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 8,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/demostrado-1280.png",
     "interaccion": {
@@ -753,10 +1141,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 8,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "suelto-1280": {
@@ -770,10 +1170,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 8,
+     "huellas": [
+      {
+       "archivo": "marcador.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "artefacto-390-oscuro": {
@@ -808,15 +1220,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 3,
+     "huellas": [
+      {
+       "archivo": "alpoge.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/revisores-390.png",
     "interaccion": {
      "ok": true,
-     "detalle": "archivos 175187; ½→⅓: lista calla, huella grita; arreglado: «»; trampa escondida: calla; sorry: grita; filas TC013 7, TC015 11; lo nuevo 5 de 5"
+     "detalle": "atajo de 4.33.1 (TC016): true; archivos 175187; ½→⅓: lista calla, huella grita; arreglado: «»; trampa escondida: calla; sorry: grita; filas TC013 7, TC015 11; lo nuevo 5 de 5"
     }
    },
    "artefacto-1280": {
@@ -830,15 +1254,27 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 3,
+     "huellas": [
+      {
+       "archivo": "alpoge.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true,
     "captura": "site/capturas/2026-11-25/revisores-1280.png",
     "interaccion": {
      "ok": true,
-     "detalle": "archivos 175187; ½→⅓: lista calla, huella grita; arreglado: «»; trampa escondida: calla; sorry: grita; filas TC013 7, TC015 11; lo nuevo 5 de 5"
+     "detalle": "atajo de 4.33.1 (TC016): true; archivos 175187; ½→⅓: lista calla, huella grita; arreglado: «»; trampa escondida: calla; sorry: grita; filas TC013 7, TC015 11; lo nuevo 5 de 5"
     }
    },
    "suelto-390": {
@@ -852,10 +1288,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 3,
+     "huellas": [
+      {
+       "archivo": "alpoge.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "suelto-1280": {
@@ -869,10 +1317,22 @@
     "scroll_horizontal_px": 0,
     "pie_ia": true,
     "huellas_de_datos": [
-     "✓ Datos revisados:"
+     "✓ Revisamos que los datos no se dañaron."
     ],
     "controles_sin_nombre": 0,
     "imagenes_sin_texto": 0,
+    "para_grandes": {
+     "bloques": 1,
+     "abierto": false,
+     "al_final": true,
+     "renglones": 3,
+     "huellas": [
+      {
+       "archivo": "alpoge.json",
+       "ok": true
+      }
+     ]
+    },
     "ok": true
    },
    "artefacto-390-oscuro": {
