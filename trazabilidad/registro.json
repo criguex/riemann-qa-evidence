@@ -372,7 +372,12 @@
       "TC018-b"
      ],
      "estado_manual": "con resultados (cuenta TC018-b)",
-     "veredicto": "La corrida TC018 terminó con código 1: el resumen se cayó por un error del script (FINDINGS F10) y se repitió como TC018-b con un script nuevo. TC018-b: 14 de 14 filas como se predijo. M2 y M4 KILLED; M1 y M5 KILLED condicionales (signo de Z certificado por FLINT); M3 EQUIVALENT matemáticamente e INDECIDIDO en Lean (probado para N = 1, números para N ≤ 30); K-EQ EQUIVALENT. Solo axiomas estándar."
+     "veredicto": "La corrida TC018 terminó con código 1: el resumen se cayó por un error del script (FINDINGS F10) y se repitió como TC018-b con un script nuevo. TC018-b: 14 de 14 filas como se predijo. M2 y M4 KILLED; M1 y M5 KILLED condicionales (signo de Z certificado por FLINT); M3 EQUIVALENT matemáticamente e INDECIDIDO en Lean (probado para N = 1, números para N ≤ 30); K-EQ EQUIVALENT. Solo axiomas estándar. M3d se cerró después en TC018-m3: M3 queda EQUIVALENT demostrado."
+    },
+    "TC018-m3": {
+     "titulo": "M3d en Lean: el valor basura `LFunction 1 1` no es 0 para ningún N (cierra M3 de TC018)",
+     "estado_manual": "con resultados",
+     "veredicto": "3 de 3 filas como se predijo. Lean (Mathlib `0df444a`, solo axiomas estándar, guarda `#guard_alpoge` OK) calcula el valor basura de `LFunction (1 : DirichletCharacter ℂ N) 1` para todo N, demuestra que es positivo para N ≥ 2 y, con `m3_iff` y el caso N = 1 de TC018, que M3 ↔ original: M3 EQUIVALENT demostrado."
     },
     "TC023": {
      "titulo": "¿El `riemannZeta` de Mathlib es la zeta de verdad?",

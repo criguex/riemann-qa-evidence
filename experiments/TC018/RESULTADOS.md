@@ -88,3 +88,12 @@ Grabados con asciinema en la Mac mini y convertidos en la MacBook con `tools/vid
 
 - `evidence/TC018/video/TC018-b.gif` y `.mp4`: la corrida buena (478,7 s reales, 27,1 s de video).
 - `evidence/TC018/video/TC018.gif` y `.mp4`: la corrida que se cayó en el resumen (482,9 s reales).
+
+## Nota del 2026-11-25 (noche): M3d cerrado en Lean (TC018-m3)
+
+Lo de arriba no cambia: es lo que dio TC018-b con su registro previo. Después, con un registro previo propio ([prereg/TC018-m3-caso-N-mayor-que-1.md](../../prereg/TC018-m3-caso-N-mayor-que-1.md), commit `92bd255`) y otra corrida registrada en la Mac mini (`evidence/TC018-m3/TC018-m3.run.json`, código 0), Lean demostró con Mathlib `0df444a` y solo `[propext, Classical.choice, Quot.sound]`:
+
+- `TC018.M3N.m3d_valor_basura_ne_cero : ∀ (N : ℕ) [NeZero N], DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) 1 ≠ 0`
+- `TC018.M3N.m3_equivalente : TC018.M3.DirichletLNonvanishingRightOfHalf ↔ DirichletLNonvanishingRightOfHalf`
+
+**M3 pasa de «EQUIVALENT matemáticamente; INDECIDIDO en Lean» a EQUIVALENT demostrado.** Lean también calcula el valor basura para todo N: es la fórmula de la observación de arriba, (φ(N)/N)·[(γ − log 4π)/2 + log N + Σ_{p|N} log p/(p − 1)], escrita con ∏(1 − 1/p) en lugar de φ(N)/N. Así deja de ser solo «mi lectura de la fuente». La estimación de que M3d pedía más de 90 minutos estaba mal: la prueba se escribió en unos 20. Detalle, prueba e ideas en [experiments/TC018-m3/RESULTADOS.md](../TC018-m3/RESULTADOS.md); la prueba está en `lean-alpoge/TC018/M3N.lean`.
