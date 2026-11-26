@@ -2,3 +2,4 @@ recibo	repeticion	motivo
 evidence/TC018/TC018.run.json	evidence/TC018-b/TC018-b.run.json	FINDINGS F10: resumen.py se cayó; los pasos de Lean y FLINT dieron lo mismo que en TC018-b
 evidence/G2/G2.run.json	evidence/G2-c/G2-c.run.json	G2: T5 se cayó porque TC018.out está vacío, y C0 falló porque el manifiesto incluía fuentes ignoradas de F1 y F2
 evidence/G2-b/G2-b.run.json	evidence/G2-c/G2-c.run.json	G2-b: las 7 trampas coincidieron, pero el control C2 contó los archivos de su propia corrida (PROPIO fijo en evidence/G2/)
+evidence/TC024/TC024.run.json	evidence/TC024-b/TC024-b.run.json	TC024: h3() se cayó en M4 (ρ devuelve tres valores) y pagina.mjs se cayó en el barrido U1 (BigInt sobre el match entero); H1, C-VER y H2 de TC024 valen; H3 y H4 cuentan desde TC024-b

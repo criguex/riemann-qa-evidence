@@ -406,6 +406,21 @@
      "veredicto": "F2-b: Schoenfeld 1976 confirmado (Teorema 10, ψ para x ≥ 73,2; corolario 1, π − li para x ≥ 2657), 3 de 3 predicciones; Bach 1990 confirmado con matices (Teorema 2: testigo ≤ 2 log² m bajo ERH; ya leído antes del registro, declarado). F2 corrió solo con Bach, porque faltaba el PDF de Schoenfeld."
     }
    }
+  },
+  {
+   "titulo": "El sitio (fuera del plan externo)",
+   "nota": "Pruebas de estrés de las estaciones de `site/`. No vienen del plan externo y no tienen requisito, historia ni caso del plan. Solo usan números generados aquí con semilla fija.",
+   "pruebas": {
+    "TC024": {
+     "titulo": "¿Qué tan difícil es des-multiplicar? Estrés de los candados (estación 6) y su JavaScript",
+     "evidencia_extra": [
+      "TC024-b",
+      "TC024-c"
+     ],
+     "estado_manual": "con resultados (H1, H2 y C-VER de TC024; H3 de TC024-b; H4 de TC024-c)",
+     "veredicto": "TC024 terminó con código 1 (H3 y H4 se cayeron por errores del arnés, FINDINGS F17) y se repitió como TC024-b y TC024-c (F18). H1 PASS: multiplicar p × q de 1024 bits, 1,03 µs; máximo 3,69 µs. H2 PASS: tentativa b = 0,499 (hasta 60 bits), ρ b = 0,248 (hasta 108), FLINT c = 0,843 en la forma L[1/2] (hasta 250 bits); extrapolado a 2048 bits en un núcleo, de ~10^21 a ~10^293 años (EXTRAPOLACIÓN). H3: 29 de 29 celdas como se predijo; Fermat abre p = q y primos cercanos en < 1 ms, p − 1 abre p − 1 liso en 4,4 s, ρ abre un primo de 20 bits en 3,3 ms; el control de 2048 bits no se abrió; G1 deja pasar M3 y M4. H4: 55 de 55 casos con predicción como se predijo; la interfaz no falla, pero sus funciones se caen, se cuelgan o dan resultados falsos con entradas que la interfaz no permite (FINDINGS, estación 6). 267 factorizaciones verificadas, 0 discrepancias."
+    }
+   }
   }
  ]
 }

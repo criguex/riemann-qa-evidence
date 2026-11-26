@@ -1,0 +1,23 @@
+{
+ "que": "Animación de TC024 grabada cuadro por cuadro (sin tiempo real): window.__pintar(t) para cada cuadro y captura de 1280x720",
+ "fuente_html": "candados.html",
+ "fuente_html_sha256": "1882e0d236b53f02d9a27668618a88de22d7d8347b54fb1c713824c337ac5690",
+ "generado_por": "experiments/TC024/video.py evidence/TC024 evidence/TC024-b/h3.json (H1, H2 y ajustes de TC024; H3 de TC024-b)",
+ "grabado_en": "guerra, Windows, Python 3.12.3 y Playwright 1.62.0 del venv C:\\Users\\criguex\\replica-fosil-metal\\factory\\.venv (reusado, sin cambios), Chromium headless 151.0.7922.34 de ms-playwright",
+ "script": "experiments/TC024/grabar.py",
+ "cuadros": 1350,
+ "fps": 25,
+ "duracion_s": 54,
+ "mp4": {
+  "archivo": "tc024-candados.mp4",
+  "sha256": "ccc23fed373feeb573b32478d18b435ad88f7a7a8c8a44906d3158fce710a8ad",
+  "ffmpeg": "libx264, crf 20, yuv420p, 25 fps"
+ },
+ "gif": {
+  "archivo": "tc024-candados.gif",
+  "sha256": "b8d12313c533b2a9518d941154b12e218b9b1793f5927d70d41e973210e8ce2a",
+  "ffmpeg": "8 fps, 640 px de ancho, paleta de 64 colores"
+ },
+ "armado_en": "MacBook, ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "nota": "La sesión ssh se cortó durante la grabación (la MacBook se suspendió); los 1350 cuadros ya estaban escritos y se comprobó que el HTML grabado en guerra tiene el mismo SHA-256 que candados.html. La salida de grabar.py (tiempo total) se perdió con el corte."
+}

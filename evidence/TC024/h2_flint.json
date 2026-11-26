@@ -1,0 +1,9 @@
+{
+ "metodo": "flint",
+ "tope_s": 300,
+ "presupuesto_s": 2100,
+ "limite_as_bytes": 805306368,
+ "repeticiones": 3,
+ "motivo_fin": "tope de 300 s en 260 bits (1 de 3)",
+ "duracion_s": 1687.3
+}

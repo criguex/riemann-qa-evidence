@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Candados bajo estrés</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TC024: multiplicar es instantáneo, des-multiplicar explota y los candados mal hechos se abren de un golpe. Animación con los datos medidos en guerra.">
+<!--
+  Video de TC024 (registro previo: prereg/TC024-estres-de-candados.md). Sin red: SVG, CSS y JS puro.
+  Cada cifra sale de evidence/TC024/ (ver el comentario de cada campo en DATOS). Lo de 1024 y 2048 bits de la
+  escena 4 es EXTRAPOLACIÓN, no medición. Generado por experiments/TC024/video.py a partir de video_plantilla.html.
+  Reproducción determinista: window.__pintar(t) dibuja el instante t (segundos). Sin __pintar externo, corre en tiempo real.
+-->
+<style>
+:root { --fondo:#11272a; --cuad:#19383c; --ficha:#173236; --borde:#31575b; --tinta:#eef3e8; --suave:#b7c6bf; --amarillo:#ffe07a;
+  --rojo:#ff7487; --verde:#7fd6a6; --gris:#8a9a96; --azul:#7fb2ff; --naranja:#ff9a6b; --aqua:#4fd1a5; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: var(--fondo); color: var(--tinta); font: 22px/1.35 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+#lienzo { position: relative; width: 1280px; height: 720px; margin: 0 auto; overflow: hidden;
+  background-image: linear-gradient(var(--cuad) 1px, transparent 1px), linear-gradient(90deg, var(--cuad) 1px, transparent 1px); background-size: 32px 32px; }
+.escena { position: absolute; inset: 0; padding: 48px 64px; opacity: 0; }
+h1 { font-size: 52px; line-height: 1.1; color: var(--amarillo); }
+h2 { font-size: 34px; color: var(--amarillo); margin-bottom: 18px; }
+.sub { color: var(--suave); font-size: 22px; margin-top: 14px; }
+.num { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.pie { position: absolute; left: 64px; right: 64px; bottom: 26px; font-size: 16px; color: var(--suave); }
+.grande { font-size: 30px; }
+/* escena 1 */
+.fila-num { display: flex; align-items: center; gap: 18px; margin: 10px 0; font-size: 26px; }
+.caja { background: var(--ficha); border: 2px solid var(--borde); border-radius: 14px; padding: 10px 16px; }
+#n1 { border-color: var(--amarillo); }
+#destello { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+/* escena 2 */
+.metodo { display: grid; grid-template-columns: 290px 1fr 300px; align-items: center; gap: 14px; margin: 16px 0; }
+.carril { position: relative; height: 40px; background: var(--ficha); border: 2px solid var(--borde); border-radius: 10px; overflow: hidden; }
+.barra { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px; }
+.regla { position: relative; height: 22px; margin-left: 304px; margin-right: 314px; font-size: 14px; color: var(--suave); }
+.regla span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.rayita { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(238,243,232,.18); }
+#bits { font-size: 64px; color: var(--amarillo); }
+.tope { color: var(--rojo); }
+#v-tentativa, #v-rho, #v-flint { font-size: 19px; white-space: nowrap; }
+/* escena 3 */
+.candados { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 12px; }
+.cand { background: var(--ficha); border: 2px solid var(--borde); border-radius: 16px; padding: 14px; text-align: center; min-height: 360px; }
+.cand svg { width: 120px; height: 164px; }
+.cand .id { font-weight: 700; font-size: 24px; }
+.cand .desc { font-size: 16px; color: var(--suave); min-height: 44px; }
+.cand .res { font-size: 16px; margin-top: 4px; min-height: 92px; line-height: 1.3; }
+.abierto { border-color: var(--rojo); }
+.cerrado { border-color: var(--verde); }
+/* escena 4 */
+.ext { border: 3px dashed var(--gris); border-radius: 16px; padding: 18px 24px; background: rgba(138,154,150,.10); }
+.ext .marca { color: var(--gris); font-weight: 700; letter-spacing: .08em; }
+.linea-ext { display: flex; justify-content: space-between; font-size: 26px; margin: 8px 0; }
+.final { margin-top: 18px; font-size: 22px; color: var(--suave); }
+</style>
+<div id="lienzo">
+  <section class="escena" id="e0">
+    <h1>¿Qué tan difícil es<br>des-multiplicar?</h1>
+    <p class="sub">TC024 · pruebas de estrés de los candados de la estación 6</p>
+    <p class="sub">Medido en guerra, un núcleo por método. Solo candados fabricados aquí con semilla fija: ninguna llave real.</p>
+  </section>
+
+  <section class="escena" id="e1">
+    <h2>1 · Multiplicar: un destello</h2>
+    <div class="fila-num"><span class="caja num" id="p1"></span><span>primo p</span></div>
+    <div class="fila-num"><span class="grande">×</span><span class="caja num" id="q1"></span><span>primo q</span></div>
+    <div class="fila-num"><span class="grande">=</span><span class="caja num" id="n1"></span><span>el candado n</span></div>
+    <p class="grande" id="t1" style="margin-top:22px"></p>
+    <p class="sub" id="t1b"></p>
+    <div id="destello"></div>
+  </section>
+
+  <section class="escena" id="e2">
+    <h2>2 · Des-multiplicar: la barra crece con el candado</h2>
+    <div style="display:flex;align-items:baseline;gap:18px"><span id="bits" class="num"></span><span class="sub">bits de n (p y q de la mitad cada uno)</span></div>
+    <div class="metodo"><span>División por tentativa</span><div class="carril"><div class="barra" id="b-tentativa" style="background:var(--azul)"></div></div><span class="num" id="v-tentativa"></span></div>
+    <div class="metodo"><span>Pollard ρ</span><div class="carril"><div class="barra" id="b-rho" style="background:var(--naranja)"></div></div><span class="num" id="v-rho"></span></div>
+    <div class="metodo"><span>FLINT (criba cuadrática)</span><div class="carril"><div class="barra" id="b-flint" style="background:var(--aqua)"></div></div><span class="num" id="v-flint"></span></div>
+    <div class="regla" id="regla"></div>
+    <p class="sub" id="t2"></p>
+  </section>
+
+  <section class="escena" id="e3">
+    <h2>3 · Los candados mal hechos de 2048 bits se abren de un golpe</h2>
+    <div class="candados" id="candados"></div>
+  </section>
+
+  <section class="escena" id="e4">
+    <h2>4 · ¿Y uno bien hecho de 2048 bits?</h2>
+    <div class="ext">
+      <div class="marca">EXTRAPOLACIÓN · NO MEDIDO</div>
+      <div id="lineas-ext"></div>
+      <p class="sub" id="t4"></p>
+    </div>
+    <p class="final" id="t4b"></p>
+  </section>
+  <p class="pie" id="pie"></p>
+</div>
+<script>
+"use strict";
+const DATOS = /*DATOS*/null;
+
+const ESC = [["e0", 0, 4], ["e1", 4, 12], ["e2", 12, 30], ["e3", 30, 41], ["e4", 41, 54]];
+const DURACION = 54;
+const $ = id => document.getElementById(id);
+const coma = s => String(s).replace(".", ",");
+function tiempo(s) {
+  if (s < 1e-3) return coma((s * 1e6).toPrecision(3)) + " µs";
+  if (s < 1) return coma((s * 1e3).toPrecision(3)) + " ms";
+  if (s < 60) return coma(s.toPrecision(3)) + " s";
+  return coma((s / 60).toPrecision(3)) + " min";
+}
+function corto(txt) { return txt.length <= 26 ? txt : txt.slice(0, 12) + "…" + txt.slice(-8) + " (" + txt.length + " cifras)"; }
+const sube = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const LOG_MIN = -6, LOG_MAX = 3; // la barra va de 1 µs a 1000 s
+const ancho = s => 100 * Math.max(0, Math.min(1, (Math.log10(s) - LOG_MIN) / (LOG_MAX - LOG_MIN)));
+
+function candado(abierto) {
+  return `<svg viewBox="0 -24 120 164" aria-hidden="true"><path d="M30 64 V40 a30 30 0 0 1 60 0 ${abierto ? "V20" : "V64"}" fill="none" stroke="${abierto ? "var(--rojo)" : "var(--verde)"}" stroke-width="10" stroke-linecap="round" transform="${abierto ? "translate(0,-18)" : ""}"/>
+    <rect x="16" y="62" width="88" height="70" rx="12" fill="${abierto ? "var(--rojo)" : "var(--verde)"}"/><circle cx="60" cy="92" r="9" fill="var(--fondo)"/><rect x="56" y="96" width="8" height="20" rx="3" fill="var(--fondo)"/></svg>`;
+}
+
+function montar() {
+  const D = DATOS;
+  $("p1").textContent = corto(D.ejemplo.p); $("q1").textContent = corto(D.ejemplo.q); $("n1").textContent = corto(D.ejemplo.n);
+  $("t1").textContent = "Multiplicar dos primos de 1024 bits: " + tiempo(D.h1.int_1024_s) + " (mediana medida).";
+  $("t1b").textContent = "Con gmpy2: " + tiempo(D.h1.gmpy2_1024_s) + ". Ningún caso de H1 llegó a " + tiempo(D.h1.max_s * 1.0001) + "; el registro previo pedía menos de 1 ms.";
+  const regla = $("regla");
+  for (const [v, txt] of [[-6, "1 µs"], [-3, "1 ms"], [0, "1 s"], [Math.log10(60), "1 min"], [3, "1000 s"]]) {
+    const x = 100 * (v - LOG_MIN) / (LOG_MAX - LOG_MIN);
+    regla.insertAdjacentHTML("beforeend", `<span style="left:${x}%">${txt}</span>`);
+  }
+  const c = $("candados");
+  for (const k of D.h3) {
+    c.insertAdjacentHTML("beforeend", `<div class="cand" id="c-${k.id}"><div class="id">${k.id === "CONTROL" ? "Control" : k.id}</div><div class="desc">${k.desc}</div>
+      <div class="ico">${candado(false)}</div><div class="res" id="r-${k.id}"></div></div>`);
+  }
+  const L = $("lineas-ext");
+  for (const m of D.ext.metodos) L.insertAdjacentHTML("beforeend", `<div class="linea-ext"><span>${m.nombre}</span><span class="num">≈ 10<sup>${m.log10_anios}</sup> años</span></div>`);
+  $("t4").innerHTML = D.ext.texto_universo;
+  $("t4b").innerHTML = D.ext.texto_gnfs + "<br>" + "No dice nada de la hipótesis de Riemann: la seguridad de RSA no depende de ella.";
+}
+
+function pintar(t) {
+  const D = DATOS;
+  for (const [id, a, b] of ESC) {
+    const o = Math.min(sube(t, a, a + 0.5), 1 - sube(t, b - 0.5, b));
+    $(id).style.opacity = o;
+  }
+  $("pie").textContent = "TC024 · datos: evidence/TC024/ · hecho con ayuda de un asistente de IA (Claude) para Cristian Guerra";
+  // escena 1: destello al multiplicar
+  $("n1").style.opacity = t < 6.5 ? 0 : 1;
+  $("destello").style.opacity = t >= 6.5 && t < 6.9 ? 0.85 * (1 - (t - 6.5) / 0.4) : 0;
+  $("t1").style.opacity = sube(t, 7, 7.5); $("t1b").style.opacity = sube(t, 8, 8.5);
+  // escena 2: el candado crece
+  const f = sube(t, 13, 27);
+  const bmax = D.h2.bits_max;
+  const bits = Math.round((20 + f * (bmax - 20)) / 2) * 2;
+  $("bits").textContent = bits + " bits";
+  for (const m of ["tentativa", "rho", "flint"]) {
+    const serie = D.h2.series[m];
+    let ult = null; for (const [b, s] of serie.puntos) if (b <= bits) ult = [b, s];
+    const bar = $("b-" + m), val = $("v-" + m);
+    if (bits > serie.ultimo_completo) {
+      bar.style.width = "100%"; bar.style.opacity = 0.35;
+      val.innerHTML = `<span class="tope">tope de ${serie.tope_s} s en ${serie.bits_tope} bits</span>`;
+    } else if (ult) {
+      bar.style.width = ancho(ult[1]) + "%"; bar.style.opacity = 1; val.textContent = tiempo(ult[1]);
+    } else { bar.style.width = "0"; val.textContent = ""; }
+  }
+  $("t2").textContent = f >= 1 ? D.h2.texto_final : "Mediana de 3 candados por tamaño; cada método se detiene en su tope.";
+  // escena 3: los candados
+  D.h3.forEach((k, i) => {
+    const t0 = 31.5 + i * 1.6;
+    const caja = $("c-" + k.id), res = $("r-" + k.id);
+    const listo = t >= t0;
+    const abre = k.abrio && listo;
+    caja.className = "cand" + (listo ? (abre ? " abierto" : " cerrado") : "");
+    caja.querySelector(".ico").innerHTML = candado(abre);
+    res.innerHTML = listo ? k.texto : "";
+  });
+  // escena 4
+  $("t4").style.opacity = sube(t, 44, 44.6);
+  $("t4b").style.opacity = sube(t, 46, 46.6);
+}
+
+montar();
+window.__pintar = pintar;
+window.__duracion = DURACION;
+if (!/[?&]quieto/.test(location.search)) {
+  const t0 = performance.now();
+  (function cuadro() { pintar(((performance.now() - t0) / 1000) % DURACION); requestAnimationFrame(cuadro); })();
+} else pintar(0);
+</script>
+</html>

@@ -1,0 +1,9 @@
+{
+ "metodo": "rho",
+ "tope_s": 120,
+ "presupuesto_s": 1200,
+ "limite_as_bytes": 536870912,
+ "repeticiones": 3,
+ "motivo_fin": "tope de 120 s en 112 bits (1 de 3)",
+ "duracion_s": 469.0
+}

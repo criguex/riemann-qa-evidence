@@ -1,0 +1,186 @@
+{
+ "filas": [
+  {
+   "k_bits": 16,
+   "n_bits": 32,
+   "impl": "int de Python",
+   "numero": 10000000,
+   "repeticiones": 15,
+   "mediana_s": 2.1897931500006963e-08,
+   "min_s": 1.8221094300020015e-08,
+   "max_s": 2.3771814500014444e-08,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 16,
+   "n_bits": 32,
+   "impl": "gmpy2.mpz",
+   "numero": 10000000,
+   "repeticiones": 15,
+   "mediana_s": 2.8046281299998555e-08,
+   "min_s": 2.536444989998472e-08,
+   "max_s": 3.093566309999005e-08,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 32,
+   "n_bits": 64,
+   "impl": "int de Python",
+   "numero": 10000000,
+   "repeticiones": 15,
+   "mediana_s": 3.332829070000116e-08,
+   "min_s": 3.186606909998773e-08,
+   "max_s": 3.745177409998632e-08,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 32,
+   "n_bits": 64,
+   "impl": "gmpy2.mpz",
+   "numero": 10000000,
+   "repeticiones": 15,
+   "mediana_s": 2.9724153500001194e-08,
+   "min_s": 2.673674550001124e-08,
+   "max_s": 3.2265409299998284e-08,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 64,
+   "n_bits": 128,
+   "impl": "int de Python",
+   "numero": 5000000,
+   "repeticiones": 15,
+   "mediana_s": 3.909413879996464e-08,
+   "min_s": 3.603420240001469e-08,
+   "max_s": 4.771708119997129e-08,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 64,
+   "n_bits": 128,
+   "impl": "gmpy2.mpz",
+   "numero": 10000000,
+   "repeticiones": 15,
+   "mediana_s": 3.0291234199989956e-08,
+   "min_s": 2.8743949999989127e-08,
+   "max_s": 3.239837810001518e-08,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 128,
+   "n_bits": 256,
+   "impl": "int de Python",
+   "numero": 5000000,
+   "repeticiones": 15,
+   "mediana_s": 5.572224279999318e-08,
+   "min_s": 5.260954679997667e-08,
+   "max_s": 6.286673219997283e-08,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 128,
+   "n_bits": 256,
+   "impl": "gmpy2.mpz",
+   "numero": 10000000,
+   "repeticiones": 15,
+   "mediana_s": 3.060404029999973e-08,
+   "min_s": 2.7485502199988332e-08,
+   "max_s": 3.4770400399997924e-08,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 256,
+   "n_bits": 512,
+   "impl": "int de Python",
+   "numero": 2000000,
+   "repeticiones": 15,
+   "mediana_s": 1.131650875000787e-07,
+   "min_s": 9.783672900005058e-08,
+   "max_s": 1.2003666400005387e-07,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 256,
+   "n_bits": 512,
+   "impl": "gmpy2.mpz",
+   "numero": 5000000,
+   "repeticiones": 15,
+   "mediana_s": 4.2083486199999245e-08,
+   "min_s": 3.7224371399997835e-08,
+   "max_s": 4.748314540001957e-08,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 512,
+   "n_bits": 1024,
+   "impl": "int de Python",
+   "numero": 1000000,
+   "repeticiones": 15,
+   "mediana_s": 2.90584932999991e-07,
+   "min_s": 2.7971832499997616e-07,
+   "max_s": 3.244393639999998e-07,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 512,
+   "n_bits": 1024,
+   "impl": "gmpy2.mpz",
+   "numero": 5000000,
+   "repeticiones": 15,
+   "mediana_s": 7.209747699998843e-08,
+   "min_s": 6.690953100001024e-08,
+   "max_s": 7.814714059995822e-08,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 1024,
+   "n_bits": 2048,
+   "impl": "int de Python",
+   "numero": 500000,
+   "repeticiones": 15,
+   "mediana_s": 1.032409505999567e-06,
+   "min_s": 9.006444920000832e-07,
+   "max_s": 1.069708186000298e-06,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 1024,
+   "n_bits": 2048,
+   "impl": "gmpy2.mpz",
+   "numero": 2000000,
+   "repeticiones": 15,
+   "mediana_s": 1.849826515000359e-07,
+   "min_s": 1.6418898450001507e-07,
+   "max_s": 2.1930173800001285e-07,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 2048,
+   "n_bits": 4096,
+   "impl": "int de Python",
+   "numero": 100000,
+   "repeticiones": 15,
+   "mediana_s": 3.6881465999999817e-06,
+   "min_s": 3.4044413400010855e-06,
+   "max_s": 4.20123999999987e-06,
+   "producto_correcto": true
+  },
+  {
+   "k_bits": 2048,
+   "n_bits": 4096,
+   "impl": "gmpy2.mpz",
+   "numero": 500000,
+   "repeticiones": 15,
+   "mediana_s": 5.73265603999971e-07,
+   "min_s": 4.6613618199990014e-07,
+   "max_s": 6.225121519996719e-07,
+   "producto_correcto": true
+  }
+ ],
+ "control_reloj": {
+  "n": 997365427049,
+  "n_bits": 40,
+  "mediana_s": 0.02070981266660965,
+  "factor": 970433
+ }
+}
