@@ -1,0 +1,1269 @@
+{
+ "filas": [
+  {
+   "clave": "CONTROL",
+   "que": "G3a_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "G3b_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "G3",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "G3bP",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "MGf",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "CONTROL",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "G3a_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "G3b_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "G3c",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "G3",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "G1",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "G3bP",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "MGf",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M1",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "G3a_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "G3b_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "G3c",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "G3",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "G1",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "G3bP",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "MGf",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M2",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "G3a_p",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "G3a_q",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "G3b_p",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "G3",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "G3bP",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "MGf",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M3",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "G3a_p",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "G3a_q",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "G3b_p",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "G3",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "G3bP",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "MGf",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "M4",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "G3a_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "G3b_p",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "G3",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "G3bP",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "MGf",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0",
+   "que": "A-pm1-B20",
+   "predicho": "abre en 0.1 a 60 s",
+   "observado": "abre (terminó, 2.397 s)",
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "G3a_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "G3b_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "G3b_q",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "G3",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "G3bP",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "MGf",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T0q",
+   "que": "A-pm1-B20",
+   "predicho": "abre en 0.1 a 60 s",
+   "observado": "abre (terminó, 2.260 s)",
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "G3a_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "G3b_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "G3",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "G3bP",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "MGf",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "A-pm1-B20",
+   "predicho": "no",
+   "observado": "no (terminó, 2.463 s)",
+   "coincide": true
+  },
+  {
+   "clave": "T1",
+   "que": "A-pm1-B21",
+   "predicho": "abre en 0.1 a 120 s",
+   "observado": "abre (terminó, 4.821 s)",
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "G3a_p",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "G3b_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "G3",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "G3bP",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "MGf",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2a",
+   "que": "A-pm1-B20",
+   "predicho": "no",
+   "observado": "no (terminó, 2.468 s)",
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "G3a_p",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "G3b_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "G3",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "G3bP",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "MGf",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2b",
+   "que": "A-pm1-B20",
+   "predicho": "no",
+   "observado": "no (terminó, 2.744 s)",
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "G3a_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "G3b_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "G3",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "G3bP",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "MGf",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "e_rango",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T2c",
+   "que": "A-pm1-B20",
+   "predicho": "no",
+   "observado": "no (terminó, 2.563 s)",
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "G3a_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "G3b_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "G3d_p",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "G3",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "G3bP",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "MGf",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "e_rango",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "d",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T3",
+   "que": "A-pm1-B20",
+   "predicho": "no",
+   "observado": "no (terminó, 2.740 s)",
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "G3a_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "G3a_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "G3b_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "G3b_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "G3c",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "G3d_p",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "G3d_q",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "G3",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "G1",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "G3bP",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "MGf",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "e_rango",
+   "predicho": false,
+   "observado": false,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "d",
+   "predicho": true,
+   "observado": true,
+   "coincide": true
+  },
+  {
+   "clave": "T3c",
+   "que": "A-pm1-B20",
+   "predicho": "no",
+   "observado": "no (terminó, 2.678 s)",
+   "coincide": true
+  }
+ ],
+ "coinciden": 178,
+ "total": 178,
+ "no_coinciden": [],
+ "controles": {
+  "C-REPRO (candados = h3.json)": true,
+  "C-PRIMOS (FLINT: p y q primos en candados y trampas)": true,
+  "C-PRIMOS-BUENAS (BPSW de FLINT)": true,
+  "C-G3b (mcd repetido = división ingenua)": true,
+  "C-G3c (G3c = G1 con nlen = 2048)": true
+ },
+ "buenas": {
+  "H-BUENAS: G3 acepta las N": true,
+  "H-FA: G3b, 0 falsas alarmas": true,
+  "H-COSTO-G3: mediana entre 0,5 y 20 ms por clave": true,
+  "H-COSTO-G3bP: mediana entre 0,5 y 5 s por clave": true,
+  "H-G3bP: coincide con G3b en las claves buenas": true,
+  "H-MGf: el mutante en coma flotante acepta las N": true
+ },
+ "duracion_s": 1447.3
+}

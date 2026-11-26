@@ -1,0 +1,252 @@
+# inicio_epoch	1795659701.408
+# comando	bash experiments/TC025/correr.sh evidence/TC025
+0.16	=== TC025 (02:21:41 UTC)
+0.39	# python 3.12.3  python-flint 0.9.0 (FLINT 3.6.0)  gmpy2 2.3.2  base TC025  candados TC024  N 5000  N_pollard 1000  B 2^20
+0.39	# primos ≤ B: 82025; ∏ primos ≤ B: 1510928 bits; exponente de Pollard: 1512566 bits
+0.39	=== Candados de TC024
+0.80	C-REPRO CONTROL: igual a evidence/TC024-b/h3.json
+5.40	G3 CONTROL ACEPTA   G3a_p=pasa G3a_q=pasa G3b_p=pasa G3b_q=pasa G3c=pasa G3d_p=pasa G3d_q=pasa  cof_bits=(1006,984)  G3bP=pasa  MGf=pasa  e_rango=True  d=True  G1=pasa  t_G3=1.86 ms  t_G3bP=1.03 s
+5.40	C-REPRO M1: igual a evidence/TC024-b/h3.json
+9.90	G3 M1      RECHAZA  G3a_p=pasa G3a_q=pasa G3b_p=pasa G3b_q=pasa G3c=RECHAZA G3d_p=pasa G3d_q=pasa  cof_bits=(1004,1004)  G3bP=pasa  MGf=pasa  e_rango=True  d=True  G1=RECHAZA  t_G3=3.50 ms  t_G3bP=1.05 s
+9.90	C-REPRO M2: igual a evidence/TC024-b/h3.json
+14.54	G3 M2      RECHAZA  G3a_p=pasa G3a_q=pasa G3b_p=pasa G3b_q=pasa G3c=RECHAZA G3d_p=pasa G3d_q=pasa  cof_bits=(1014,990)  G3bP=pasa  MGf=pasa  e_rango=True  d=True  G1=RECHAZA  t_G3=1.68 ms  t_G3bP=1.04 s
+14.54	C-REPRO M3: igual a evidence/TC024-b/h3.json
+17.50	G3 M3      RECHAZA  G3a_p=RECHAZA G3a_q=RECHAZA G3b_p=RECHAZA G3b_q=pasa G3c=pasa G3d_p=pasa G3d_q=pasa  cof_bits=(1,994)  G3bP=RECHAZA  MGf=RECHAZA  e_rango=True  d=True  G1=pasa  t_G3=1.63 ms  t_G3bP=1.06 s
+17.50	C-REPRO M4: igual a evidence/TC024-b/h3.json
+19.12	G3 M4      RECHAZA  G3a_p=RECHAZA G3a_q=RECHAZA G3b_p=RECHAZA G3b_q=pasa G3c=pasa G3d_p=pasa G3d_q=pasa  cof_bits=(1,2026)  G3bP=RECHAZA  MGf=RECHAZA  e_rango=True  d=True  G1=pasa  t_G3=1.84 ms  t_G3bP=1.59 s
+19.12	=== Trampas
+26.32	G3 T0      RECHAZA  G3a_p=pasa G3a_q=pasa G3b_p=RECHAZA G3b_q=pasa G3c=pasa G3d_p=pasa G3d_q=pasa  cof_bits=(1,974)  G3bP=RECHAZA  MGf=pasa  e_rango=True  d=True  G1=pasa  t_G3=2.31 ms  t_G3bP=1.01 s
+26.32	   ataque A-pm1-B20  terminó     2.397 s  abrió=SÍ
+33.00	G3 T0q     RECHAZA  G3a_p=pasa G3a_q=pasa G3b_p=pasa G3b_q=RECHAZA G3c=pasa G3d_p=pasa G3d_q=pasa  cof_bits=(1009,1)  G3bP=RECHAZA  MGf=pasa  e_rango=True  d=True  G1=pasa  t_G3=2.01 ms  t_G3bP=0.92 s
+33.00	   ataque A-pm1-B20  terminó     2.260 s  abrió=SÍ
+44.73	G3 T1      ACEPTA   G3a_p=pasa G3a_q=pasa G3b_p=pasa G3b_q=pasa G3c=pasa G3d_p=pasa G3d_q=pasa  cof_bits=(21,1006)  G3bP=pasa  MGf=pasa  e_rango=True  d=True  G1=pasa  t_G3=1.90 ms  t_G3bP=1.03 s
+44.73	   ataque A-pm1-B20  terminó     2.463 s  abrió=no
+44.73	   ataque A-pm1-B21  terminó     4.821 s  abrió=SÍ
+51.88	G3 T2a     RECHAZA  G3a_p=RECHAZA G3a_q=pasa G3b_p=pasa G3b_q=pasa G3c=pasa G3d_p=pasa G3d_q=pasa  cof_bits=(1007,986)  G3bP=pasa  MGf=RECHAZA  e_rango=True  d=True  G1=pasa  t_G3=3.84 ms  t_G3bP=1.01 s
+51.88	   ataque A-pm1-B20  terminó     2.468 s  abrió=no
+59.32	G3 T2b     RECHAZA  G3a_p=RECHAZA G3a_q=pasa G3b_p=pasa G3b_q=pasa G3c=pasa G3d_p=pasa G3d_q=pasa  cof_bits=(1018,1009)  G3bP=pasa  MGf=RECHAZA  e_rango=True  d=True  G1=pasa  t_G3=2.35 ms  t_G3bP=0.93 s
+59.32	   ataque A-pm1-B20  terminó     2.744 s  abrió=no
+66.65	G3 T2c     ACEPTA   G3a_p=pasa G3a_q=pasa G3b_p=pasa G3b_q=pasa G3c=pasa G3d_p=pasa G3d_q=pasa  cof_bits=(969,1010)  G3bP=pasa  MGf=RECHAZA  e_rango=True  d=True  G1=pasa  t_G3=2.64 ms  t_G3bP=1.01 s
+66.65	   ataque A-pm1-B20  terminó     2.563 s  abrió=no
+74.36	G3 T3      RECHAZA  G3a_p=pasa G3a_q=pasa G3b_p=pasa G3b_q=pasa G3c=pasa G3d_p=RECHAZA G3d_q=pasa  cof_bits=(1017,990)  G3bP=pasa  MGf=pasa  e_rango=False  d=False  G1=pasa  t_G3=3.70 ms  t_G3bP=1.03 s
+74.36	   ataque A-pm1-B20  terminó     2.740 s  abrió=no
+81.64	G3 T3c     ACEPTA   G3a_p=pasa G3a_q=pasa G3b_p=pasa G3b_q=pasa G3c=pasa G3d_p=pasa G3d_q=pasa  cof_bits=(998,1007)  G3bP=pasa  MGf=pasa  e_rango=False  d=True  G1=pasa  t_G3=2.06 ms  t_G3bP=0.96 s
+81.64	   ataque A-pm1-B20  terminó     2.678 s  abrió=no
+81.64	=== 5000 claves buenas (A.1.3, e = 65537)
+82.62	BUENA    0: G3 acepta  t_gen 0.026 s  t_G3 3.94 ms  t_G3bP 0.93 s
+360.09	BUENA  250: G3 acepta  t_gen 0.069 s  t_G3 2.75 ms  t_G3bP 1.02 s
+641.65	BUENA  500: G3 acepta  t_gen 0.010 s  t_G3 2.47 ms  t_G3bP 1.23 s
+927.83	BUENA  750: G3 acepta  t_gen 0.034 s  t_G3 2.33 ms  t_G3bP 1.10 s
+1214.03	BUENA 1000: G3 acepta  t_gen 0.023 s  t_G3 1.97 ms
+1229.52	BUENA 1250: G3 acepta  t_gen 0.103 s  t_G3 3.92 ms
+1246.37	BUENA 1500: G3 acepta  t_gen 0.014 s  t_G3 2.28 ms
+1259.66	BUENA 1750: G3 acepta  t_gen 0.058 s  t_G3 3.34 ms
+1273.19	BUENA 2000: G3 acepta  t_gen 0.047 s  t_G3 3.37 ms
+1287.45	BUENA 2250: G3 acepta  t_gen 0.017 s  t_G3 2.16 ms
+1302.15	BUENA 2500: G3 acepta  t_gen 0.066 s  t_G3 2.76 ms
+1317.37	BUENA 2750: G3 acepta  t_gen 0.123 s  t_G3 3.09 ms
+1331.67	BUENA 3000: G3 acepta  t_gen 0.020 s  t_G3 2.59 ms
+1346.07	BUENA 3250: G3 acepta  t_gen 0.061 s  t_G3 1.95 ms
+1360.71	BUENA 3500: G3 acepta  t_gen 0.085 s  t_G3 3.11 ms
+1375.01	BUENA 3750: G3 acepta  t_gen 0.014 s  t_G3 2.87 ms
+1390.31	BUENA 4000: G3 acepta  t_gen 0.098 s  t_G3 2.04 ms
+1404.41	BUENA 4250: G3 acepta  t_gen 0.022 s  t_G3 2.11 ms
+1418.86	BUENA 4500: G3 acepta  t_gen 0.025 s  t_G3 3.10 ms
+1433.05	BUENA 4750: G3 acepta  t_gen 0.047 s  t_G3 2.53 ms
+1447.67	=== Veredictos
+1447.67	✓ CONTROL G3a_p      predicho=True  observado=True
+1447.67	✓ CONTROL G3a_q      predicho=True  observado=True
+1447.67	✓ CONTROL G3b_p      predicho=True  observado=True
+1447.67	✓ CONTROL G3b_q      predicho=True  observado=True
+1447.67	✓ CONTROL G3c        predicho=True  observado=True
+1447.67	✓ CONTROL G3d_p      predicho=True  observado=True
+1447.67	✓ CONTROL G3d_q      predicho=True  observado=True
+1447.67	✓ CONTROL G3         predicho=True  observado=True
+1447.67	✓ CONTROL G1         predicho=True  observado=True
+1447.67	✓ CONTROL G3bP       predicho=True  observado=True
+1447.67	✓ CONTROL MGf        predicho=True  observado=True
+1447.67	✓ CONTROL e_rango    predicho=True  observado=True
+1447.67	✓ CONTROL d          predicho=True  observado=True
+1447.67	✓ M1      G3a_p      predicho=True  observado=True
+1447.67	✓ M1      G3a_q      predicho=True  observado=True
+1447.67	✓ M1      G3b_p      predicho=True  observado=True
+1447.67	✓ M1      G3b_q      predicho=True  observado=True
+1447.67	✓ M1      G3c        predicho=False  observado=False
+1447.67	✓ M1      G3d_p      predicho=True  observado=True
+1447.67	✓ M1      G3d_q      predicho=True  observado=True
+1447.67	✓ M1      G3         predicho=False  observado=False
+1447.67	✓ M1      G1         predicho=False  observado=False
+1447.67	✓ M1      G3bP       predicho=True  observado=True
+1447.67	✓ M1      MGf        predicho=True  observado=True
+1447.67	✓ M1      e_rango    predicho=True  observado=True
+1447.67	✓ M1      d          predicho=True  observado=True
+1447.67	✓ M2      G3a_p      predicho=True  observado=True
+1447.67	✓ M2      G3a_q      predicho=True  observado=True
+1447.67	✓ M2      G3b_p      predicho=True  observado=True
+1447.67	✓ M2      G3b_q      predicho=True  observado=True
+1447.67	✓ M2      G3c        predicho=False  observado=False
+1447.67	✓ M2      G3d_p      predicho=True  observado=True
+1447.67	✓ M2      G3d_q      predicho=True  observado=True
+1447.67	✓ M2      G3         predicho=False  observado=False
+1447.67	✓ M2      G1         predicho=False  observado=False
+1447.67	✓ M2      G3bP       predicho=True  observado=True
+1447.67	✓ M2      MGf        predicho=True  observado=True
+1447.67	✓ M2      e_rango    predicho=True  observado=True
+1447.67	✓ M2      d          predicho=True  observado=True
+1447.67	✓ M3      G3a_p      predicho=False  observado=False
+1447.67	✓ M3      G3a_q      predicho=False  observado=False
+1447.67	✓ M3      G3b_p      predicho=False  observado=False
+1447.67	✓ M3      G3b_q      predicho=True  observado=True
+1447.67	✓ M3      G3c        predicho=True  observado=True
+1447.67	✓ M3      G3d_p      predicho=True  observado=True
+1447.67	✓ M3      G3d_q      predicho=True  observado=True
+1447.67	✓ M3      G3         predicho=False  observado=False
+1447.67	✓ M3      G1         predicho=True  observado=True
+1447.67	✓ M3      G3bP       predicho=False  observado=False
+1447.67	✓ M3      MGf        predicho=False  observado=False
+1447.67	✓ M3      e_rango    predicho=True  observado=True
+1447.67	✓ M3      d          predicho=True  observado=True
+1447.67	✓ M4      G3a_p      predicho=False  observado=False
+1447.67	✓ M4      G3a_q      predicho=False  observado=False
+1447.67	✓ M4      G3b_p      predicho=False  observado=False
+1447.67	✓ M4      G3b_q      predicho=True  observado=True
+1447.67	✓ M4      G3c        predicho=True  observado=True
+1447.67	✓ M4      G3d_p      predicho=True  observado=True
+1447.67	✓ M4      G3d_q      predicho=True  observado=True
+1447.67	✓ M4      G3         predicho=False  observado=False
+1447.67	✓ M4      G1         predicho=True  observado=True
+1447.67	✓ M4      G3bP       predicho=False  observado=False
+1447.67	✓ M4      MGf        predicho=False  observado=False
+1447.67	✓ M4      e_rango    predicho=True  observado=True
+1447.67	✓ M4      d          predicho=True  observado=True
+1447.67	✓ T0      G3a_p      predicho=True  observado=True
+1447.67	✓ T0      G3a_q      predicho=True  observado=True
+1447.67	✓ T0      G3b_p      predicho=False  observado=False
+1447.67	✓ T0      G3b_q      predicho=True  observado=True
+1447.67	✓ T0      G3c        predicho=True  observado=True
+1447.67	✓ T0      G3d_p      predicho=True  observado=True
+1447.67	✓ T0      G3d_q      predicho=True  observado=True
+1447.67	✓ T0      G3         predicho=False  observado=False
+1447.67	✓ T0      G1         predicho=True  observado=True
+1447.67	✓ T0      G3bP       predicho=False  observado=False
+1447.67	✓ T0      MGf        predicho=True  observado=True
+1447.67	✓ T0      e_rango    predicho=True  observado=True
+1447.67	✓ T0      d          predicho=True  observado=True
+1447.67	✓ T0      A-pm1-B20  predicho=abre en 0.1 a 60 s  observado=abre (terminó, 2.397 s)
+1447.67	✓ T0q     G3a_p      predicho=True  observado=True
+1447.67	✓ T0q     G3a_q      predicho=True  observado=True
+1447.67	✓ T0q     G3b_p      predicho=True  observado=True
+1447.67	✓ T0q     G3b_q      predicho=False  observado=False
+1447.67	✓ T0q     G3c        predicho=True  observado=True
+1447.67	✓ T0q     G3d_p      predicho=True  observado=True
+1447.67	✓ T0q     G3d_q      predicho=True  observado=True
+1447.67	✓ T0q     G3         predicho=False  observado=False
+1447.67	✓ T0q     G1         predicho=True  observado=True
+1447.67	✓ T0q     G3bP       predicho=False  observado=False
+1447.67	✓ T0q     MGf        predicho=True  observado=True
+1447.67	✓ T0q     e_rango    predicho=True  observado=True
+1447.67	✓ T0q     d          predicho=True  observado=True
+1447.67	✓ T0q     A-pm1-B20  predicho=abre en 0.1 a 60 s  observado=abre (terminó, 2.260 s)
+1447.67	✓ T1      G3a_p      predicho=True  observado=True
+1447.67	✓ T1      G3a_q      predicho=True  observado=True
+1447.67	✓ T1      G3b_p      predicho=True  observado=True
+1447.67	✓ T1      G3b_q      predicho=True  observado=True
+1447.67	✓ T1      G3c        predicho=True  observado=True
+1447.67	✓ T1      G3d_p      predicho=True  observado=True
+1447.67	✓ T1      G3d_q      predicho=True  observado=True
+1447.67	✓ T1      G3         predicho=True  observado=True
+1447.67	✓ T1      G1         predicho=True  observado=True
+1447.67	✓ T1      G3bP       predicho=True  observado=True
+1447.67	✓ T1      MGf        predicho=True  observado=True
+1447.67	✓ T1      e_rango    predicho=True  observado=True
+1447.67	✓ T1      d          predicho=True  observado=True
+1447.67	✓ T1      A-pm1-B20  predicho=no  observado=no (terminó, 2.463 s)
+1447.67	✓ T1      A-pm1-B21  predicho=abre en 0.1 a 120 s  observado=abre (terminó, 4.821 s)
+1447.67	✓ T2a     G3a_p      predicho=False  observado=False
+1447.67	✓ T2a     G3a_q      predicho=True  observado=True
+1447.67	✓ T2a     G3b_p      predicho=True  observado=True
+1447.67	✓ T2a     G3b_q      predicho=True  observado=True
+1447.67	✓ T2a     G3c        predicho=True  observado=True
+1447.67	✓ T2a     G3d_p      predicho=True  observado=True
+1447.67	✓ T2a     G3d_q      predicho=True  observado=True
+1447.67	✓ T2a     G3         predicho=False  observado=False
+1447.67	✓ T2a     G1         predicho=True  observado=True
+1447.67	✓ T2a     G3bP       predicho=True  observado=True
+1447.67	✓ T2a     MGf        predicho=False  observado=False
+1447.67	✓ T2a     e_rango    predicho=True  observado=True
+1447.67	✓ T2a     d          predicho=True  observado=True
+1447.67	✓ T2a     A-pm1-B20  predicho=no  observado=no (terminó, 2.468 s)
+1447.67	✓ T2b     G3a_p      predicho=False  observado=False
+1447.67	✓ T2b     G3a_q      predicho=True  observado=True
+1447.67	✓ T2b     G3b_p      predicho=True  observado=True
+1447.67	✓ T2b     G3b_q      predicho=True  observado=True
+1447.67	✓ T2b     G3c        predicho=True  observado=True
+1447.67	✓ T2b     G3d_p      predicho=True  observado=True
+1447.67	✓ T2b     G3d_q      predicho=True  observado=True
+1447.67	✓ T2b     G3         predicho=False  observado=False
+1447.67	✓ T2b     G1         predicho=True  observado=True
+1447.67	✓ T2b     G3bP       predicho=True  observado=True
+1447.67	✓ T2b     MGf        predicho=False  observado=False
+1447.67	✓ T2b     e_rango    predicho=True  observado=True
+1447.67	✓ T2b     d          predicho=True  observado=True
+1447.67	✓ T2b     A-pm1-B20  predicho=no  observado=no (terminó, 2.744 s)
+1447.67	✓ T2c     G3a_p      predicho=True  observado=True
+1447.67	✓ T2c     G3a_q      predicho=True  observado=True
+1447.67	✓ T2c     G3b_p      predicho=True  observado=True
+1447.67	✓ T2c     G3b_q      predicho=True  observado=True
+1447.67	✓ T2c     G3c        predicho=True  observado=True
+1447.67	✓ T2c     G3d_p      predicho=True  observado=True
+1447.67	✓ T2c     G3d_q      predicho=True  observado=True
+1447.67	✓ T2c     G3         predicho=True  observado=True
+1447.67	✓ T2c     G1         predicho=True  observado=True
+1447.67	✓ T2c     G3bP       predicho=True  observado=True
+1447.67	✓ T2c     MGf        predicho=False  observado=False
+1447.67	✓ T2c     e_rango    predicho=True  observado=True
+1447.67	✓ T2c     d          predicho=True  observado=True
+1447.67	✓ T2c     A-pm1-B20  predicho=no  observado=no (terminó, 2.563 s)
+1447.67	✓ T3      G3a_p      predicho=True  observado=True
+1447.67	✓ T3      G3a_q      predicho=True  observado=True
+1447.67	✓ T3      G3b_p      predicho=True  observado=True
+1447.67	✓ T3      G3b_q      predicho=True  observado=True
+1447.67	✓ T3      G3c        predicho=True  observado=True
+1447.67	✓ T3      G3d_p      predicho=False  observado=False
+1447.67	✓ T3      G3d_q      predicho=True  observado=True
+1447.67	✓ T3      G3         predicho=False  observado=False
+1447.67	✓ T3      G1         predicho=True  observado=True
+1447.67	✓ T3      G3bP       predicho=True  observado=True
+1447.67	✓ T3      MGf        predicho=True  observado=True
+1447.67	✓ T3      e_rango    predicho=False  observado=False
+1447.67	✓ T3      d          predicho=False  observado=False
+1447.67	✓ T3      A-pm1-B20  predicho=no  observado=no (terminó, 2.740 s)
+1447.67	✓ T3c     G3a_p      predicho=True  observado=True
+1447.67	✓ T3c     G3a_q      predicho=True  observado=True
+1447.67	✓ T3c     G3b_p      predicho=True  observado=True
+1447.67	✓ T3c     G3b_q      predicho=True  observado=True
+1447.67	✓ T3c     G3c        predicho=True  observado=True
+1447.67	✓ T3c     G3d_p      predicho=True  observado=True
+1447.67	✓ T3c     G3d_q      predicho=True  observado=True
+1447.67	✓ T3c     G3         predicho=True  observado=True
+1447.67	✓ T3c     G1         predicho=True  observado=True
+1447.67	✓ T3c     G3bP       predicho=True  observado=True
+1447.67	✓ T3c     MGf        predicho=True  observado=True
+1447.67	✓ T3c     e_rango    predicho=False  observado=False
+1447.67	✓ T3c     d          predicho=True  observado=True
+1447.67	✓ T3c     A-pm1-B20  predicho=no  observado=no (terminó, 2.678 s)
+1447.67	✓ C-REPRO (candados = h3.json)
+1447.67	✓ C-PRIMOS (FLINT: p y q primos en candados y trampas)
+1447.67	✓ C-PRIMOS-BUENAS (BPSW de FLINT)
+1447.67	✓ C-G3b (mcd repetido = división ingenua)
+1447.67	✓ C-G3c (G3c = G1 con nlen = 2048)
+1447.67	✓ H-BUENAS: G3 acepta las N
+1447.67	✓ H-FA: G3b, 0 falsas alarmas
+1447.67	✓ H-COSTO-G3: mediana entre 0,5 y 20 ms por clave
+1447.67	✓ H-COSTO-G3bP: mediana entre 0,5 y 5 s por clave
+1447.67	✓ H-G3bP: coincide con G3b en las claves buenas
+1447.67	✓ H-MGf: el mutante en coma flotante acepta las N
+1447.67	Claves buenas: 5000; G3 rechaza 0 (IC 95 % (0.0, 0.0007375038011081052)); G3b rechaza 0 (IC 95 % (0.0, 0.0007375038011081052))
+1447.67	Costo por clave: G3 mediana 2.63 ms; G3bP mediana 1.057309496500011 s
+1447.67	Celdas: 178 de 178 como se predijo; duración 1447.3 s
+1447.67	=== fin: todo como se predijo
+1456.06	=== fin (02:45:57 UTC), fallo=0
+# fin_s	1456.06
+# codigo_salida	0

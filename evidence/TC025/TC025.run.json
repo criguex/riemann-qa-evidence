@@ -1,0 +1,52 @@
+{
+ "id": "TC025",
+ "prereg": {
+  "ruta": "prereg/TC025-guardian-de-candados.md",
+  "commit": "5d3a1b810fd778beb33cbb12f4d9bbb18f544e87"
+ },
+ "repo": {
+  "commit": "5d3a1b810fd778beb33cbb12f4d9bbb18f544e87",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "python3",
+  "-u",
+  "experiments/B0/sellar.py",
+  "evidence/TC025/TC025.log.tsv",
+  "--",
+  "bash",
+  "experiments/TC025/correr.sh",
+  "evidence/TC025"
+ ],
+ "entradas": {
+  "experiments/TC025/tc025.py": "2990d155bac91a81a558496462e3982470fe161db30bb43cad0e598a16fea952",
+  "experiments/TC025/correr.sh": "cb66be63974b6b1f389511f88d9575b07bb09d51e8db5464deae49222d9e7c31",
+  "experiments/TC025/lanzar_guerra.sh": "8bd499f36f851eed2ac99f99b9dfc8cfc64ec4d5fd82fc3260445874d43bbaf0",
+  "experiments/TC024/tc024.py": "d712eaeb3dc337b7ed30ad3825f05092bb089d0699cd66e332fa612dbb26e2b7",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f",
+  "evidence/TC024-b/h3.json": "037cffa7c91f12e2cd4306936517225383b34e4dadf0780cf4d9cbe026f0689b"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "guerra"
+ },
+ "inicio_utc": "2026-11-26T02:21:41+00:00",
+ "duracion_s": 1456.09,
+ "fin_utc": "2026-11-26T02:45:57+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC025.out": "28ed88b9520878ee1caffba05395d983ef3215f36ed548385b416fa206bff5c7",
+  "TC025.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC025/entorno.txt": "f79af40af98e4916fc5ba3702a33720b6614e378195c15ef6a126e7e56d06d90",
+  "evidence/TC025/recursos.csv": "48a52ef19cd4aaa4152bfa37c53b543baaac5a0cacc394efe5d3627bb27e1b2f",
+  "evidence/TC025/TC025.log.tsv": "1b51a4c3a7978518f4c744294c03cb815a632f202d1bae1de57e2fd5b6799065",
+  "evidence/TC025/g3.json": "f53c7c43a5d2edbfdbaf76a647edcfe7fefaf540c75c5e9a79b3c46ca3497254",
+  "evidence/TC025/buenas.tsv": "2880140bb83ba71613566b3bb5ed8c8f0780aa7f28ede352e16310b998f4d535",
+  "evidence/TC025/costos.json": "d80eb7989c278fcc25314af25ec0ef368df21a0b8235aa94e9aaa85e124fbea0",
+  "evidence/TC025/veredictos.json": "6dffb7ecd167239e72abf8aa58b005e5a14e9c8a305160497f29020b6a7a4507"
+ },
+ "resultados_faltantes": []
+}

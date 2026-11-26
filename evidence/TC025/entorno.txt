@@ -1,0 +1,16 @@
+fecha_utc 2026-11-26T02:21:41Z
+Linux guerra 6.18.54.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+16
+CPU(s):                                  16
+Model name:                              12th Gen Intel(R) Core(TM) i7-12650H
+               total        used        free      shared  buff/cache   available
+Mem:            7793         580        5461           4        1919        7213
+Swap:           2048           0        2048
+python 3.12.3
+python-flint 0.9.0 FLINT 3.6.0 hilos 1
+gmpy2 2.3.2 GMP 6.3.0
+cb66be63974b6b1f389511f88d9575b07bb09d51e8db5464deae49222d9e7c31  experiments/TC025/correr.sh
+8bd499f36f851eed2ac99f99b9dfc8cfc64ec4d5fd82fc3260445874d43bbaf0  experiments/TC025/lanzar_guerra.sh
+2990d155bac91a81a558496462e3982470fe161db30bb43cad0e598a16fea952  experiments/TC025/tc025.py
+d712eaeb3dc337b7ed30ad3825f05092bb089d0699cd66e332fa612dbb26e2b7  experiments/TC024/tc024.py
+037cffa7c91f12e2cd4306936517225383b34e4dadf0780cf4d9cbe026f0689b  evidence/TC024-b/h3.json
