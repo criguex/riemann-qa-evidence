@@ -1,0 +1,460 @@
+{
+ "H1": {
+  "prediccion": "toda mediana < 1 ms (y < 10 µs); control del reloj > 1 ms; todos los productos correctos",
+  "max_mediana_s": 3.6881465999999817e-06,
+  "control_reloj_s": 0.02070981266660965,
+  "cumple": true,
+  "cumple_10us": true
+ },
+ "H2-tentativa": {
+  "prediccion": "pendiente b en [0.4, 0.6]; último tamaño completo en [56, 64] bits",
+  "valor": 0.4993896725594971,
+  "ultimo_tamano_completo": 60,
+  "cumple": true,
+  "cumple_forma": true
+ },
+ "H2-rho": {
+  "prediccion": "pendiente b en [0.2, 0.33]; último tamaño completo en [100, 124] bits",
+  "valor": 0.24795459160708014,
+  "ultimo_tamano_completo": 108,
+  "cumple": true,
+  "cumple_forma": true
+ },
+ "H2-flint": {
+  "prediccion": "c en [0.6, 1.4]; último tamaño completo en [230, 290] bits",
+  "valor": 0.8431953510233987,
+  "ultimo_tamano_completo": 250,
+  "cumple": true,
+  "cumple_forma": true
+ },
+ "H2-extrapolacion": {
+  "prediccion": "a 2048 bits, cada método medido (un núcleo) da más que la edad del universo; a 1024, más de 10^6 años",
+  "cumple": true
+ },
+ "H2-orden": {
+  "prediccion": "desde 56 bits: flint < rho < tentativa",
+  "violaciones": [],
+  "cumple": true
+ },
+ "H3": {
+  "filas": [
+   {
+    "candado": "CONTROL",
+    "fila": "G1",
+    "prediccion": "pasa",
+    "observado": "pasa",
+    "cumple": true
+   },
+   {
+    "candado": "CONTROL",
+    "fila": "A-fermat",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 0.418 s)",
+    "cumple": true
+   },
+   {
+    "candado": "CONTROL",
+    "fila": "A-pm1",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 3.8 s)",
+    "cumple": true
+   },
+   {
+    "candado": "CONTROL",
+    "fila": "A-tentativa",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 4.84 s)",
+    "cumple": true
+   },
+   {
+    "candado": "CONTROL",
+    "fila": "A-rho",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 60.1 s)",
+    "cumple": true
+   },
+   {
+    "candado": "CONTROL",
+    "fila": "A-flint",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 120 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "G1",
+    "prediccion": "rechaza",
+    "observado": "rechaza",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "A-fermat",
+    "prediccion": "abre en [1e-06, 0.01] s",
+    "observado": "abre en 0.000128 s",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "A-pm1",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 2.79 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "A-tentativa",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 2.92 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "A-rho",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 60.1 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "A-flint",
+    "prediccion": "abre en [0.01, 120] s",
+    "observado": "abre en 2.32 s",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "G1",
+    "prediccion": "rechaza",
+    "observado": "rechaza",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "A-fermat",
+    "prediccion": "abre en [1e-06, 0.01] s",
+    "observado": "abre en 0.000197 s",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "A-pm1",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 13.9 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "A-tentativa",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 14.1 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "A-rho",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 60.1 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "A-flint",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 120 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "G1",
+    "prediccion": "pasa",
+    "observado": "pasa",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "A-fermat",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 0.378 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "A-pm1",
+    "prediccion": "abre en [0.1, 30] s",
+    "observado": "abre en 4.43 s",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "A-tentativa",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 11.6 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "A-rho",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 60.1 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "A-flint",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 120 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M4",
+    "fila": "G1",
+    "prediccion": "pasa",
+    "observado": "pasa",
+    "cumple": true
+   },
+   {
+    "candado": "M4",
+    "fila": "A-fermat",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 0.415 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M4",
+    "fila": "A-pm1",
+    "prediccion": "abre en [0.1, 30] s",
+    "observado": "abre en 3.33 s",
+    "cumple": true
+   },
+   {
+    "candado": "M4",
+    "fila": "A-tentativa",
+    "prediccion": "abre en [0.001, 1] s",
+    "observado": "abre en 0.189 s",
+    "cumple": true
+   },
+   {
+    "candado": "M4",
+    "fila": "A-rho",
+    "prediccion": "abre en [0.0001, 0.1] s",
+    "observado": "abre en 0.00334 s",
+    "cumple": true
+   },
+   {
+    "candado": "M4",
+    "fila": "A-flint",
+    "prediccion": "sin predicción",
+    "observado": "abre en 39.9 s",
+    "cumple": null
+   }
+  ],
+  "cumplen": 29,
+  "no_cumplen": 0,
+  "sin_prediccion": 1,
+  "control_no_abre": true
+ },
+ "C-VER": {
+  "prediccion": "el verificador acepta el factor bueno y rechaza los 5 falsos",
+  "cumple": true
+ },
+ "C-CORRECCION": {
+  "prediccion": "0 factorizaciones que no se verifican; 0 primos generados que fallan el test independiente",
+  "factorizaciones_verificadas": 267,
+  "discrepancias": 0,
+  "candados_H3_generados_bien": true,
+  "cumple": true
+ },
+ "H4": {
+  "resumen": {
+   "pagina": {
+    "ruta": "site/candados.html",
+    "sha256": "b4bfcc8d4c19e0b616c8991422340e0d8d6727aeae0d56e329f258d890ae7b27",
+    "script_base_sha256": "0732be203bd5feaba2ba988a11b91e2582c78aeac54a0ad50bce8629dd682ad3",
+    "script_estacion_sha256": "453de379f1e897d0d3e5e10972f88618b15d473b8078bde8d93a845fbfbce19c",
+    "script_estacion_modificado_sha256": "2250af3d9338172712f85dddd848f9e8d860361794efc460e019ce12e3119ba6",
+    "linea_agregada": "window.__exp = { mcd, potMod, inverso, armar, letras, esPrimo, siguientePrimo, raiz, fermat, cerca, lejos, TOPE }; "
+   },
+   "node": "v22.23.5",
+   "casos": 57,
+   "como_se_predijo": 55,
+   "no_como_se_predijo": 0,
+   "sin_prediccion": 2,
+   "por_clase": {
+    "ok": 25,
+    "rechaza con aviso": 2,
+    "excepción": 8,
+    "cuelga": 10,
+    "falso": 9,
+    "abre bien": 2,
+    "no abre": 1
+   }
+  },
+  "alcanzables_ok": true,
+  "fallos": [
+   {
+    "caso": "K3 p = 0",
+    "observado": "excepción",
+    "error": "RangeError: Division by zero",
+    "alcanzable": false
+   },
+   {
+    "caso": "K4 p = 1",
+    "observado": "cuelga",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "K5 p = −7 (negativo)",
+    "observado": "falso",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "K6 p = 15, q = 21 (no son primos)",
+    "observado": "falso",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "K7 p = 2, q = 3 (n = 6 < 26)",
+    "observado": "falso",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "K9 p = «abc» (texto)",
+    "observado": "excepción",
+    "error": "SyntaxError: Cannot convert abc to a BigInt",
+    "alcanzable": false
+   },
+   {
+    "caso": "K10 p = «» (lo que deja un <select> con un valor ajeno)",
+    "observado": "excepción",
+    "error": "RangeError: Division by zero",
+    "alcanzable": false
+   },
+   {
+    "caso": "K11 p = «7.5»",
+    "observado": "excepción",
+    "error": "SyntaxError: Cannot convert 7.5 to a BigInt",
+    "alcanzable": false
+   },
+   {
+    "caso": "K12 p = «1e2»",
+    "observado": "excepción",
+    "error": "SyntaxError: Cannot convert 1e2 to a BigInt",
+    "alcanzable": false
+   },
+   {
+    "caso": "E5 318665857834031151167461 (pasa bases 2 a 37)",
+    "observado": "falso",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "E6 3317044064679887385961981 (pasa bases 2 a 41)",
+    "observado": "falso",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "E12 esPrimo(7) con un Number en vez de BigInt",
+    "observado": "excepción",
+    "error": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
+    "alcanzable": false
+   },
+   {
+    "caso": "R raiz de un n de 160 bits",
+    "observado": "cuelga",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "R raiz de un n de 170 bits",
+    "observado": "cuelga",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "R raiz de un n de 180 bits",
+    "observado": "cuelga",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "R raiz de un n de 200 bits",
+    "observado": "cuelga",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "R raiz de un n de 256 bits",
+    "observado": "cuelga",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "R raiz de un n de 512 bits",
+    "observado": "cuelga",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "R raiz de un n de 1023 bits",
+    "observado": "cuelga",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "R raiz de un n de 1024 bits",
+    "observado": "cuelga",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "R raiz de un n de 2048 bits",
+    "observado": "excepción",
+    "error": "RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer",
+    "alcanzable": false
+   },
+   {
+    "caso": "F3 n = 101 (primo)",
+    "observado": "falso",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "F4 n = 0",
+    "observado": "falso",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "F5 n = 1",
+    "observado": "falso",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "F7 n = −15",
+    "observado": "falso",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "F8 semiprimo de 256 bits",
+    "observado": "cuelga",
+    "error": null,
+    "alcanzable": false
+   },
+   {
+    "caso": "F9 semiprimo de 2048 bits",
+    "observado": "excepción",
+    "error": "RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer",
+    "alcanzable": false
+   }
+  ],
+  "no_como_se_predijo": []
+ }
+}
