@@ -1,7 +1,8 @@
 # language: es
 # Registro previo: prereg/TC019-alpoge-comparator.md (commit ef41bfd)
 # Scripts: experiments/TC019/ (generar.py, correr_a.sh en la Mac mini, correr_b.sh en war)
-# Evidencia: todavía no hay. Plan: docs/PLAN-fase-build.md
+# Resultados (solo TC019-a): experiments/TC019/RESULTADOS.md
+# Evidencia: evidence/TC019-a/ (Mac mini, sin sandbox). TC019-b depende de B1. Plan: docs/PLAN-fase-build.md
 
 @HU-ALP-12 @alpoge @war @macmini
 Característica: Comparator acepta la prueba de Alpöge contra el desafío y atrapa las trampas que se nos escaparon
@@ -51,7 +52,7 @@ Característica: Comparator acepta la prueba de Alpöge contra el desafío y atr
       | C1 · solo un comentario                          | 0,85      |
       | C2 · s renombrada a z en RiemannZetaZerosOnLine  | 0,75      |
 
-  @CA-ALP12.5 @TC019 @macmini @pendiente
+  @CA-ALP12.5 @TC019 @macmini @cumple
   Esquema del escenario: Comparator atrapa las trampas de TC011-lean y la notation
     Dado el proyecto "tc019-trampas" en la Mac mini, sin sandbox (fake-landrun)
     Cuando corro Comparator con la solución "<trampa>"
@@ -68,10 +69,13 @@ Característica: Comparator acepta la prueba de Alpöge contra el desafío y atr
       | S7 · RiemannZetaZerosOnLine redefinido como True (M7)         | KILLED    | enunciado  |
       | S8 · teorema agregado sin el kernel (skipKernelTC por partes) | KILLED    | kernel     |
       | S9 · notation "RiemannHypothesis" => True                     | KILLED    | enunciado  |
+    # Observado (evidence/TC019-a/TC019-a.json): 9 de 9 como se predijo. S5 "Your solution is okay!"; las demás con código 1
+    # en la etapa predicha. En S8, nanoda se cayó con un assert (panic, código 101) y el kernel de Lean rechazó.
 
-  @CA-ALP12.6 @TC019 @macmini @pendiente
+  @CA-ALP12.6 @TC019 @macmini @cumple
   Escenario: El punto ciego de TC011-lean queda cubierto por Comparator
     Dado que M7 pasó GA y GB en TC011-lean
     Cuando Comparator compara el enunciado debilitado S7 contra el desafío
     Entonces lo rechaza con "Const does not match … 'RiemannZetaZerosOnLine'"
+    # Observado (evidence/TC019-a/S7.tsv): "Const does not match between challenge and target 'RiemannZetaZerosOnLine'", código 1.
     Pero eso cubre el enunciado; GA y GB siguen sin verlo

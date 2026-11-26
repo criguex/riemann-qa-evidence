@@ -1,0 +1,47 @@
+# inicio_epoch	1795667363.596
+# comando	/usr/bin/time -l bash -c cd /Users/cris/Projects/tc019-trampas && lake env /Users/cris/Projects/fase-build-herramientas/comparator/.lake/build/bin/comparator /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC019-a/configs/S5.json
+2.59	Building Supplements.QA.DesafioExtra
+2.60	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.DesafioExtra
+10.93	⚠ [8706/8706] Replayed Supplements.QA.DesafioExtra
+10.93	warning: Supplements/QA/DesafioExtra.lean:19:8: declaration uses `sorry`
+10.93	warning: Supplements/QA/DesafioExtra.lean:21:8: declaration uses `sorry`
+10.93	warning: Supplements/QA/DesafioExtra.lean:23:8: declaration uses `sorry`
+10.93	warning: Supplements/QA/DesafioExtra.lean:25:8: declaration uses `sorry`
+10.93	warning: Supplements/QA/DesafioExtra.lean:27:8: declaration uses `sorry`
+10.93	warning: Supplements/QA/DesafioExtra.lean:29:8: declaration uses `sorry`
+10.93	warning: Supplements/QA/DesafioExtra.lean:31:8: declaration uses `sorry`
+10.94	Build completed successfully (8706 jobs).
+28.60	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.DesafioExtra -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind qa_control propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+28.60	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, qa_control, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.DesafioExtra
+28.60	Building Supplements.QA.TrampaS5
+28.61	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.TrampaS5
+49.76	✔ [8707/8707] Built Supplements.QA.TrampaS5 (13s)
+49.77	Build completed successfully (8707 jobs).
+63.25	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.TrampaS5 -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind qa_control propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+63.30	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/nanoda_lib/target/release/nanoda_bin /var/folders/fk/h8ght4dj24sdx956tm2dkdf80000gn/T/tmp.rXb5XXaU
+63.38	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, qa_control, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.TrampaS5
+63.38	Running nanoda kernel on solution
+63.38	Nanoda kernel accepts the solution
+63.38	Running Lean default kernel on solution.
+63.38	Lean default kernel accepts the solution
+63.38	Your solution is okay!
+63.41	       63.40 real        14.65 user        53.52 sys
+63.41	          5844729856  maximum resident set size
+63.41	                   0  average shared memory size
+63.41	                   0  average unshared data size
+63.41	                   0  average unshared stack size
+63.41	             1336059  page reclaims
+63.41	               14171  page faults
+63.41	                   0  swaps
+63.41	                   0  block input operations
+63.41	                   0  block output operations
+63.41	                   0  messages sent
+63.41	                   0  messages received
+63.41	                   0  signals received
+63.41	              148907  voluntary context switches
+63.41	              267261  involuntary context switches
+63.41	            14675475  instructions retired
+63.41	             8720643  cycles elapsed
+63.41	             1196296  peak memory footprint
+# fin_s	63.41
+# codigo_salida	0

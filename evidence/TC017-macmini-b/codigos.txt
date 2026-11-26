@@ -1,0 +1,7 @@
+entorno 0
+h6_cache 0
+h6_fuente 0
+h6_comm 0
+control_preparar 0
+control_k1k2 0
+resumen 0

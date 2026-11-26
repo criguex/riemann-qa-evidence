@@ -1,0 +1,28 @@
+# inicio_epoch	1795664814.102
+# comando	/usr/bin/time -l bash -c cd /Users/cris/Projects/riemann-qa-evidence-tc018/lean-alpoge && lake env /Users/cris/Projects/fase-build-herramientas/axiomas-entorno/.lake/build/bin/axiomas-entorno Statements /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini-b/h6_cache.json --extra HomologicalComplex.mapBifunctorMapHomotopy.comm₁ --extra MvPolynomial.coeff_killCompl --extra Nat.Partrec.Code.evaln_mono._f --extra MonomialOrder.sPolynomial_decomposition --volcar /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini-b/h6_cache_volcado.tsv
+20.60	importado Statements: 10499 módulos en 17 s
+20.84	771134 constantes
+55.69	29650262 aristas; 15 axiomas en el entorno
+720.05	grafo y axiomas recalculados en 699 s
+721.18	listas guardadas: 644289 comparadas en 1 s; 1594 distintas
+926.26	listo en 922 s → /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini-b/h6_cache.json
+926.49	      926.48 real       879.10 user        19.22 sys
+926.49	          7444791296  maximum resident set size
+926.49	                   0  average shared memory size
+926.49	                   0  average unshared data size
+926.49	                   0  average unshared stack size
+926.49	              546875  page reclaims
+926.49	               66428  page faults
+926.49	                   0  swaps
+926.49	                   0  block input operations
+926.49	                   0  block output operations
+926.49	                   0  messages sent
+926.49	                   0  messages received
+926.49	                   0  signals received
+926.49	               32628  voluntary context switches
+926.49	              813831  involuntary context switches
+926.49	            15211483  instructions retired
+926.49	             8245961  cycles elapsed
+926.49	             1229064  peak memory footprint
+# fin_s	926.49
+# codigo_salida	0

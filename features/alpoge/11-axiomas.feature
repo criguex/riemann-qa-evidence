@@ -1,7 +1,8 @@
 # language: es
-# Registro previo: prereg/TC017-alpoge-axiomas.md (commit ef41bfd)
-# Scripts: experiments/TC017/ (correr.sh en war, correr_macmini.sh en la Mac mini)
-# Evidencia: todavía no hay; depende de B1. Plan: docs/PLAN-fase-build.md
+# Registro previo: prereg/TC017-alpoge-axiomas.md (commit ef41bfd); repetición de la Mac mini: prereg/TC017-b-macmini-nombres-de-archivo.md (commit 9e255c2)
+# Scripts: experiments/TC017/ (correr.sh en war; correr_macmini.sh y correr_macmini_b.sh en la Mac mini)
+# Resultados (parcial: falta war sobre B1): experiments/TC017/RESULTADOS.md
+# Evidencia de la Mac mini: evidence/TC017-macmini-b/ (la corrida evidence/TC017-macmini/ se paró, sin recibo). Lo de war depende de B1. Plan: docs/PLAN-fase-build.md
 
 @HU-ALP-11 @alpoge @war @macmini
 Característica: La prueba de Alpöge usa solo los tres axiomas estándar, y nada del proyecto depende de otro
@@ -49,11 +50,16 @@ Característica: La prueba de Alpöge usa solo los tres axiomas estándar, y nad
     Y todas usan solo los tres axiomas (0,9)
     Y alguna está en el cierre de los 5 teoremas (0,85)
 
-  @CA-ALP11.6 @TC017 @macmini @pendiente
+  @CA-ALP11.6 @TC017 @macmini @falla
   Escenario: La caché de Mathlib y el build propio dan los mismos axiomas recalculados
     Dado la copia de TC018 (caché) y la de TC022a (fuente), con "import Statements"
     Cuando recalculo los axiomas de cada constante en las dos
     Entonces coinciden en todas las constantes comunes, también en las 4 declaraciones de TC022a con otra prueba (0,9)
+    # Observado (evidence/TC017-macmini-b/TC017-macmini.json): FALLA por la regla. De 771 134 constantes comunes, una tiene
+    # otros axiomas: el lema auxiliar privado "MonomialOrder.sPolynomial_decomposition._simp_1_2" (caché con Classical.choice,
+    # fuente sin él). Es otro lema con el mismo nombre: la numeración de los auxiliares cambia entre builds. Las 4 declaraciones
+    # públicas tienen los tres axiomas en las dos, y los 15 axiomas del entorno son los mismos.
+    Pero comparar por nombre los lemas auxiliares privados de dos builds no dice si son el mismo lema
 
   @CA-ALP11.7 @TC017 @pendiente
   Escenario: El guardián de TC011 sobre Main, MainTheorems y CutMainCpt
@@ -61,13 +67,20 @@ Característica: La prueba de Alpöge usa solo los tres axiomas estándar, y nad
     Entonces GA solo marca "GUARDIAN_RHTIPO riemannHypothesis", que aquí es lo esperado, y GB pasa en los tres (0,75)
     Y "guardian.py" sale con 2 porque su control de línea base exige que no haya marcas, como se predijo
 
-  @CA-ALP11.8 @TC017 @pendiente
+  @CA-ALP11.8 @TC017 @macmini @cumple
   Escenario: Los controles de la herramienta responden
     Dado un módulo de juguete con "axiom trampa : False", "@[instance] axiom trampaInst : Fact False" y un run_cmd que agrega "trampaTC : False" sin el kernel
     Cuando corro "axiomas-entorno" sobre él
     Entonces ve "trampa" y "trampaInst" como axiomas del proyecto, y "usaTransitivo" depende de "trampa"
     Y "trampaTC" sale sin axiomas: eso no lo ve esta herramienta, lo ve el kernel
-    Y en Main no hay referencias a constantes que no existan
+    # Observado (evidence/TC017-macmini-b/control.json): K1 y K2 responden. "trampa" con 2 dependientes y "trampaInst" con 0,
+    # origen proyecto; "usaTransitivo" da ["trampa"] recalculado y por collectAxioms; "trampaTC" da [] en los dos.
+
+  @CA-ALP11.8b @TC017 @pendiente
+  Escenario: En Main no hay referencias a constantes que no existan
+    Cuando corro "axiomas-entorno" sobre Main en war
+    Entonces cada constante que se nombra en un cuerpo existe en el entorno (K3)
+    # En la Mac mini, sobre "import Statements", dio 0 en caché y en fuente; en Main depende de B1.
 
   @CA-ALP11.9 @TC017 @pendiente
   Escenario: Se mide el tamaño del entorno y del cierre

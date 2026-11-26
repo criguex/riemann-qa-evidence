@@ -1,0 +1,158 @@
+# inicio_epoch	1795666773.503
+# comando	/usr/bin/time -l python3 -I /Users/cris/Projects/riemann-qa-evidence-macmini/experiments/TC017/resumen.py /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini-b --macmini
+0.04	{
+0.04	 "codigos": {
+0.04	  "entorno": 0,
+0.04	  "h6_cache": 0,
+0.04	  "h6_fuente": 0,
+0.04	  "h6_comm": 0,
+0.04	  "control_preparar": 0,
+0.04	  "control_k1k2": 0
+0.04	 },
+0.04	 "H6": {
+0.04	  "lineas_distintas": 12,
+0.04	  "constantes_con_axiomas_distintos": [
+0.04	   "_private.Mathlib.RingTheory.MvPolynomial.MonomialOrder.0.MonomialOrder.sPolynomial_decomposition._simp_1_2"
+0.04	  ],
+0.04	  "solo_en_cache": [
+0.04	   "_private.Mathlib.Algebra.Homology.BifunctorHomotopy.0.HomologicalComplex.mapBifunctorMapHomotopy.comm₁._abel_1_3",
+0.04	   "_private.Mathlib.RingTheory.MvPolynomial.MonomialOrder.0.MonomialOrder.sPolynomial_decomposition._simp_1_3"
+0.04	  ],
+0.04	  "solo_en_fuente": [
+0.04	   "_private.Mathlib.Algebra.Homology.BifunctorHomotopy.0.HomologicalComplex.mapBifunctorMapHomotopy.comm₁._abel_1_4",
+0.04	   "_private.Mathlib.Algebra.Homology.BifunctorHomotopy.0.HomologicalComplex.mapBifunctorMapHomotopy.comm₁._simp_1_3",
+0.04	   "_private.Mathlib.Algebra.MvPolynomial.Rename.0.MvPolynomial.coeff_killCompl._simp_1_1",
+0.04	   "_private.Mathlib.Computability.PartrecCode.0.Nat.Partrec.Code.evaln_mono._simp_1_18",
+0.04	   "_private.Mathlib.Computability.PartrecCode.0.Nat.Partrec.Code.evaln_mono._simp_1_19",
+0.04	   "_private.Mathlib.RingTheory.MvPolynomial.MonomialOrder.0.MonomialOrder.sPolynomial_decomposition._simp_1_1",
+0.04	   "_private.Mathlib.RingTheory.MvPolynomial.MonomialOrder.0.MonomialOrder.sPolynomial_decomposition._simp_1_4",
+0.04	   "_private.Mathlib.RingTheory.MvPolynomial.MonomialOrder.0.MonomialOrder.sPolynomial_decomposition._simp_1_5"
+0.04	  ],
+0.04	  "veredicto": "FAIL",
+0.04	  "extras_cache": [
+0.04	   {
+0.04	    "constante": "HomologicalComplex.mapBifunctorMapHomotopy.comm₁",
+0.04	    "axiomas_recalculados": [
+0.04	     "propext",
+0.04	     "Classical.choice",
+0.04	     "Quot.sound"
+0.04	    ]
+0.04	   },
+0.04	   {
+0.04	    "constante": "MvPolynomial.coeff_killCompl",
+0.04	    "axiomas_recalculados": [
+0.04	     "propext",
+0.04	     "Classical.choice",
+0.04	     "Quot.sound"
+0.04	    ]
+0.04	   },
+0.04	   {
+0.04	    "constante": "Nat.Partrec.Code.evaln_mono._f",
+0.04	    "axiomas_recalculados": [
+0.04	     "propext",
+0.04	     "Classical.choice",
+0.04	     "Quot.sound"
+0.04	    ]
+0.04	   },
+0.04	   {
+0.04	    "constante": "MonomialOrder.sPolynomial_decomposition",
+0.04	    "axiomas_recalculados": [
+0.04	     "propext",
+0.04	     "Classical.choice",
+0.04	     "Quot.sound"
+0.04	    ]
+0.04	   }
+0.04	  ],
+0.04	  "extras_fuente": [
+0.04	   {
+0.04	    "constante": "HomologicalComplex.mapBifunctorMapHomotopy.comm₁",
+0.04	    "axiomas_recalculados": [
+0.04	     "propext",
+0.04	     "Classical.choice",
+0.04	     "Quot.sound"
+0.04	    ]
+0.04	   },
+0.04	   {
+0.04	    "constante": "MvPolynomial.coeff_killCompl",
+0.04	    "axiomas_recalculados": [
+0.04	     "propext",
+0.04	     "Classical.choice",
+0.04	     "Quot.sound"
+0.04	    ]
+0.04	   },
+0.04	   {
+0.04	    "constante": "Nat.Partrec.Code.evaln_mono._f",
+0.04	    "axiomas_recalculados": [
+0.04	     "propext",
+0.04	     "Classical.choice",
+0.04	     "Quot.sound"
+0.04	    ]
+0.04	   },
+0.04	   {
+0.04	    "constante": "MonomialOrder.sPolynomial_decomposition",
+0.04	    "axiomas_recalculados": [
+0.04	     "propext",
+0.04	     "Classical.choice",
+0.04	     "Quot.sound"
+0.04	    ]
+0.04	   }
+0.04	  ],
+0.04	  "axiomas_del_entorno_cache": [
+0.04	   "Classical.choice",
+0.04	   "Lean.ofReduceBool",
+0.04	   "Lean.ofReduceNat",
+0.04	   "Lean.trustCompiler",
+0.04	   "Quot.lcInv",
+0.04	   "Quot.sound",
+0.04	   "isScalarObj",
+0.04	   "lcAny",
+0.04	   "lcCast",
+0.04	   "lcErased",
+0.04	   "lcProof",
+0.04	   "lcUnreachable",
+0.04	   "lcVoid",
+0.04	   "propext",
+0.04	   "sorryAx"
+0.04	  ],
+0.04	  "axiomas_del_entorno_fuente": [
+0.04	   "Classical.choice",
+0.04	   "Lean.ofReduceBool",
+0.04	   "Lean.ofReduceNat",
+0.04	   "Lean.trustCompiler",
+0.04	   "Quot.lcInv",
+0.04	   "Quot.sound",
+0.04	   "isScalarObj",
+0.04	   "lcAny",
+0.04	   "lcCast",
+0.04	   "lcErased",
+0.04	   "lcProof",
+0.04	   "lcUnreachable",
+0.04	   "lcVoid",
+0.04	   "propext",
+0.04	   "sorryAx"
+0.04	  ]
+0.04	 },
+0.04	 "K1": "responde",
+0.04	 "K2": "responde",
+0.04	 "corrida_valida": true
+0.04	}
+0.05	        0.04 real         0.02 user         0.00 sys
+0.05	            17924096  maximum resident set size
+0.05	                   0  average shared memory size
+0.05	                   0  average unshared data size
+0.05	                   0  average unshared stack size
+0.05	                1770  page reclaims
+0.05	                  45  page faults
+0.05	                   0  swaps
+0.05	                   0  block input operations
+0.05	                   0  block output operations
+0.05	                   0  messages sent
+0.05	                   0  messages received
+0.05	                   0  signals received
+0.05	                  22  voluntary context switches
+0.05	                 146  involuntary context switches
+0.05	           213348236  instructions retired
+0.05	           102301305  cycles elapsed
+0.05	             9519536  peak memory footprint
+# fin_s	0.05
+# codigo_salida	0

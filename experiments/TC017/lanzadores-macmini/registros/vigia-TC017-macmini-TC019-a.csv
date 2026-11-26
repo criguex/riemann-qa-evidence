@@ -1,0 +1,9 @@
+utc,ram_libre_gb,swap_usado_mb,rss_herramientas_mb,rss_max_mb,proceso_max
+2026-11-26T03:44:04Z,8.92,2713.00,0,0,-
+2026-11-26T03:44:15Z,8.05,2713.00,997,665,lake
+2026-11-26T03:44:25Z,7.61,2713.00,1522,857,axiomas-entorno
+2026-11-26T03:44:35Z,7.15,2713.00,2471,1806,axiomas-entorno
+2026-11-26T03:44:45Z,6.41,2713.00,4688,4022,axiomas-entorno
+2026-11-26T03:44:55Z,6.31,2713.00,6093,5448,axiomas-entorno
+2026-11-26T03:45:05Z,6.11,2713.00,6814,6168,axiomas-entorno
+2026-11-26T03:45:15Z,5.97,2713.00,7183,6538,axiomas-entorno

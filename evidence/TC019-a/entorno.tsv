@@ -1,0 +1,39 @@
+# inicio_epoch	1795666773.912
+# comando	/usr/bin/time -l bash -c date -u; uname -a; df -h ~; cd /Users/cris/Projects/riemann-qa-evidence-tc018/lean-alpoge && lean --version; cat /Users/cris/Projects/fase-build-herramientas/comparator/scripts/fake-landrun.sh | head -5; for r in comparator lean4export nanoda_lib; do echo $r $(git -C /Users/cris/Projects/fase-build-herramientas/$r rev-parse HEAD); done; shasum -a 256 /Users/cris/Projects/fase-build-herramientas/comparator/.lake/build/bin/comparator $COMPARATOR_LEAN4EXPORT $COMPARATOR_NANODA /Users/cris/Projects/riemann-qa-evidence-macmini/experiments/TC019/generar.py
+0.01	Thu Nov 26 04:19:33 UTC 2026
+0.01	Darwin Mac-mini-de-CRIS.local 25.2.0 Darwin Kernel Version 25.2.0: Tue Nov 18 21:07:05 PST 2025; root:xnu-12377.61.12~1/RELEASE_ARM64_T6020 arm64
+0.02	Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+0.02	/dev/disk3s5   460Gi   410Gi    24Gi    95%    4.4M  250M    2%   /System/Volumes/Data
+0.06	Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.06	#!/usr/bin/env bash
+0.06	# insecure and vibesick landrun shim that doesn't sandbox
+0.06	# don't use if you want any security obviously, intended for development on 
+0.06	# systems that don't support landrun (i.e. OSX)
+0.06	
+0.08	comparator 3927ad383f208ae977c340a91c48ac9b497d2097
+0.10	lean4export 15f6055e299ad5b89345e533cc2192f4cc00f659
+0.12	nanoda_lib 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
+0.50	ba4b7f1ca0a6cb10bd0f73e1110f954209cd4377ef477ed6715f6072cfc80daf  /Users/cris/Projects/fase-build-herramientas/comparator/.lake/build/bin/comparator
+1.08	e775ccfbe86c08fa9fea1ec1fe45c46ed168cf48236ff8ba429aa28b05c0623e  /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export
+1.08	375119be0391bc0b50c86f81941abe7eb731fc53ecf0bd782cf9b38980dd96bf  /Users/cris/Projects/fase-build-herramientas/nanoda_lib/target/release/nanoda_bin
+1.08	6d948f5088229412892957ccffadf9dd2fcb7b87617e48ff90523fd328d24d45  /Users/cris/Projects/riemann-qa-evidence-macmini/experiments/TC019/generar.py
+1.08	        1.08 real         0.90 user         0.11 sys
+1.08	            50610176  maximum resident set size
+1.09	                   0  average shared memory size
+1.09	                   0  average unshared data size
+1.09	                   0  average unshared stack size
+1.09	               10108  page reclaims
+1.09	                 165  page faults
+1.09	                   0  swaps
+1.09	                   0  block input operations
+1.09	                   0  block output operations
+1.09	                   0  messages sent
+1.09	                   0  messages received
+1.09	                   2  signals received
+1.09	                 141  voluntary context switches
+1.09	                1378  involuntary context switches
+1.09	            27340094  instructions retired
+1.09	            22005681  cycles elapsed
+1.09	             1245448  peak memory footprint
+# fin_s	1.09
+# codigo_salida	0

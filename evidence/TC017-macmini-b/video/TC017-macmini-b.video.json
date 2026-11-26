@@ -1,0 +1,20 @@
+{
+ "cast": {
+  "ruta": "evidence/TC017-macmini-b/video/TC017-macmini-b.cast",
+  "sha256": "ced9cbcd79843321cda3a96638cbefae11a81d9567a31a2314a9dd3c9780a25f",
+  "version": 2,
+  "ancho": 150,
+  "alto": 42,
+  "titulo": "TC017-macmini-b en la Mac mini (repetición registrada)"
+ },
+ "duracion_real_s": 1960.2,
+ "eventos": 150,
+ "velocidad": 1.0,
+ "pausa_max_s": 1.5,
+ "ultimo_cuadro_s": 8.0,
+ "aviso": "Velocidad 1×, pausas recortadas a 1.5 s (las esperas del build se ven cortas) y último cuadro fijo 8 s: no muestra el tiempo real.",
+ "agg": "agg 1.9.0",
+ "gif": "66ca8186eb6c8fca36ac360eb10f0da927c08f95ae5c87e2a262a6fb25bc52b5",
+ "mp4": "f569b7b3786330b53b0bc4c76ed789d3537eeba7a43a833fdb7a4f00707da247",
+ "duracion_video_s": 35.4
+}

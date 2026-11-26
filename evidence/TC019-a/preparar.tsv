@@ -1,0 +1,23 @@
+# inicio_epoch	1795666775.048
+# comando	/usr/bin/time -l bash -c [ ! -e /Users/cris/Projects/tc019-trampas ] && cp -cR /Users/cris/Projects/riemann-qa-evidence-tc018/lean-alpoge /Users/cris/Projects/tc019-trampas && cd /Users/cris/Projects/tc019-trampas && python3 -I /Users/cris/Projects/riemann-qa-evidence-macmini/experiments/TC019/generar.py --statements Statements.lean --src . --configs /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC019-a/configs && printf '\n[[lean_lib]]\nname = "QA"\nglobs = ["Supplements.QA.+"]\n' >> lakefile.toml
+39.20	{"archivos": 18, "configuraciones": 17}
+39.20	       39.19 real         0.30 user        32.46 sys
+39.20	            21495808  maximum resident set size
+39.20	                   0  average shared memory size
+39.20	                   0  average unshared data size
+39.20	                   0  average unshared stack size
+39.20	                2787  page reclaims
+39.20	                  50  page faults
+39.20	                   0  swaps
+39.20	                   0  block input operations
+39.20	                   0  block output operations
+39.20	                   0  messages sent
+39.20	                   0  messages received
+39.20	                   0  signals received
+39.20	               42354  voluntary context switches
+39.20	               52095  involuntary context switches
+39.20	            18375752  instructions retired
+39.20	            12084632  cycles elapsed
+39.20	             1261832  peak memory footprint
+# fin_s	39.20
+# codigo_salida	0

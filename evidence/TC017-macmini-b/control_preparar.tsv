@@ -1,0 +1,27 @@
+# inicio_epoch	1795666706.362
+# comando	/usr/bin/time -l bash -c [ ! -e /Users/cris/Projects/tc017-control ] && cp -cR /Users/cris/Projects/riemann-qa-evidence-tc018/lean-alpoge /Users/cris/Projects/tc017-control && cp /Users/cris/Projects/riemann-qa-evidence-macmini/experiments/TC017/control/*.lean /Users/cris/Projects/tc017-control/ && printf '\n[[lean_lib]]\nname = "TC017Control"\nroots = ["TrampaAxioma", "TrampaInstancia", "TrampaRunCmd", "TrampaUsa"]\n' >> /Users/cris/Projects/tc017-control/lakefile.toml && cd /Users/cris/Projects/tc017-control && lake build TrampaUsa
+44.96	✔ [75/78] Built TrampaRunCmd (927ms)
+45.72	✔ [76/78] Built TrampaAxioma (1.5s)
+45.72	✔ [77/78] Built TrampaInstancia (1.5s)
+46.44	✔ [78/78] Built TrampaUsa (742ms)
+46.44	Build completed successfully (78 jobs).
+46.46	       46.45 real         2.38 user        36.34 sys
+46.46	           772898816  maximum resident set size
+46.46	                   0  average shared memory size
+46.46	                   0  average unshared data size
+46.46	                   0  average unshared stack size
+46.46	              248593  page reclaims
+46.46	               58698  page faults
+46.46	                   0  swaps
+46.46	                   0  block input operations
+46.46	                   0  block output operations
+46.46	                   0  messages sent
+46.46	                   0  messages received
+46.46	                   0  signals received
+46.46	               36958  voluntary context switches
+46.46	              102817  involuntary context switches
+46.46	            19446381  instructions retired
+46.46	            11960725  cycles elapsed
+46.46	             1327392  peak memory footprint
+# fin_s	46.46
+# codigo_salida	0

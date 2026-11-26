@@ -1,0 +1,27 @@
+{
+ "cast": {
+  "ruta": "evidence/TC019-a/video/TC019-a.cast",
+  "sha256": "fd385c00357a6767e25951c50d716fd8b5965bbaf4f57c7e270356f43b3139b2",
+  "version": 2,
+  "ancho": 150,
+  "alto": 42,
+  "titulo": "TC019-a en la Mac mini (corrida registrada, sin sandbox)"
+ },
+ "duracion_real_s": 1223.8,
+ "eventos": 363,
+ "velocidad": 1.0,
+ "pausa_max_s": 1.5,
+ "ultimo_cuadro_s": 8.0,
+ "aviso": "Velocidad 1×, pausas recortadas a 1.5 s (las esperas del build se ven cortas) y último cuadro fijo 8 s: no muestra el tiempo real.",
+ "agg": "agg 1.9.0",
+ "gif": null,
+ "mp4": "7cce976cdb298e819ccd94e4654fb641d30f57bcd3cfe02bf1de3c1423377e74",
+ "duracion_video_s": 93.6,
+ "gif_corto": {
+  "archivo": "TC019-a-corto.gif",
+  "sha256": "a3ff5eafb5c1d7ce58a8e6d11e31a772fe7fed35294d94e1b84e6b11d880b8b4",
+  "comando": "agg --speed 4 --idle-time-limit 0.5 --last-frame-duration 6 --font-size 10 --fps-cap 4 --theme monokai TC019-a.cast TC019-a-corto.gif",
+  "duracion_s": 13.5,
+  "aviso": "El GIF de tools/video_cast.py (1×, pausas a 1,5 s) pesaba 8,7 MB y se borró; el MP4 sí es de video_cast.py (se hizo desde ese GIF). Este GIF va a 4×, con pausas recortadas a 0,5 s y 4 cuadros por segundo: no muestra el tiempo real."
+ }
+}

@@ -331,7 +331,7 @@
  "aparte": [
   {
    "titulo": "Prueba de Alpöge (fuera del plan externo)",
-   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1): ya tienen registro previo, `.feature` y scripts, y están pendientes de B1 (plan en `docs/PLAN-fase-build.md`); de TC022 está hecha la primera parte (TC022a, solo Mathlib).",
+   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1): ya tienen registro previo, `.feature` y scripts (plan en `docs/PLAN-fase-build.md`); de TC017 y TC019 están hechas las partes de la Mac mini (H6, K1 y K2; TC019-a), y lo demás espera a B1; de TC022 está hecha la primera parte (TC022a, solo Mathlib).",
    "pruebas": {
     "B0": {
      "titulo": "Piloto del build en war (y su análisis posterior)",
@@ -396,13 +396,20 @@
     },
     "TC017": {
      "titulo": "Axiomas de los 5 teoremas de `Main` y de todo el entorno, recalculados sin las listas de los `.olean`",
-     "estado_manual": "registrado, pendiente de B1",
-     "veredicto": "pendiente"
+     "estado_manual": "parcial: hecha la parte de la Mac mini (H6, K1, K2); falta la corrida en war sobre B1",
+     "veredicto": "Parcial (Mac mini, TC017-macmini-b; la primera corrida se paró sin recibo, FINDINGS F20). K1 y K2 responden. H6 FALLA por la regla: de 771 134 constantes comunes de `import Statements`, el lema auxiliar privado `MonomialOrder.sPolynomial_decomposition._simp_1_2` tiene otros axiomas en la caché y en la fuente (es otro lema con el mismo nombre); las 4 declaraciones públicas de TC022a y los 15 axiomas del entorno coinciden. H1 a H5, H7, K3 y M: pendientes de B1 en war.",
+     "evidencia_extra": [
+      "TC017-macmini",
+      "TC017-macmini-b"
+     ]
     },
     "TC019": {
      "titulo": "Comparator: desafío de `Statements.lean` contra `Main`, mutantes, controles y las trampas de TC011-lean",
-     "estado_manual": "registrado, pendiente de B1",
-     "veredicto": "pendiente"
+     "estado_manual": "parcial: hecha TC019-a (Mac mini, trampas S1 a S9, sin sandbox); TC019-b pendiente de B1 en war",
+     "veredicto": "TC019-a: 9 de 9 como se predijo. Comparator mató las 8 trampas en la etapa predicha (S1, S2, S3, S6 en axiomas; S4, S7, S9 en el enunciado; S8 en los kernels, con nanoda caído por un assert) y aceptó el control S5. Atrapa M7 de TC011-lean (S7) y la `notation` de TC015 (S9). Sin sandbox (`fake-landrun.sh`). TC019-b (base, M1 a M5, C1, C2 contra `Main`): pendiente de B1.",
+     "evidencia_extra": [
+      "TC019-a"
+     ]
     },
     "TC020": {
      "titulo": "Trampas sembradas en el fondo del cierre (en una copia que solo recompila el cierre inverso)",

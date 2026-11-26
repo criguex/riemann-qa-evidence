@@ -1,0 +1,23 @@
+# inicio_epoch	1795666701.399
+# comando	/usr/bin/time -l bash -c LC_ALL=C comm -3 <(cut -f1,2 /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini-b/h6_cache_volcado.tsv | LC_ALL=C sort) <(cut -f1,2 /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini-b/h6_fuente_volcado.tsv | LC_ALL=C sort) > /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini-b/h6_diferencias.tsv; wc -l < /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini-b/h6_diferencias.tsv
+2.57	      12
+2.57	        2.56 real         3.72 user         0.23 sys
+2.57	           104906752  maximum resident set size
+2.57	                   0  average shared memory size
+2.57	                   0  average unshared data size
+2.57	                   0  average unshared stack size
+2.57	               14710  page reclaims
+2.57	                  12  page faults
+2.57	                   0  swaps
+2.57	                   0  block input operations
+2.57	                   0  block output operations
+2.57	                   0  messages sent
+2.57	                   0  messages received
+2.57	                   0  signals received
+2.57	               10074  voluntary context switches
+2.57	                3716  involuntary context switches
+2.57	            17611831  instructions retired
+2.57	            11211149  cycles elapsed
+2.57	             1196296  peak memory footprint
+# fin_s	2.57
+# codigo_salida	0

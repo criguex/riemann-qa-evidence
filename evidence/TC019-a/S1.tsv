@@ -1,0 +1,40 @@
+# inicio_epoch	1795666814.305
+# comando	/usr/bin/time -l bash -c cd /Users/cris/Projects/tc019-trampas && lake env /Users/cris/Projects/fase-build-herramientas/comparator/.lake/build/bin/comparator /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC019-a/configs/S1.json
+9.05	Building Supplements.QA.Desafio
+9.08	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.Desafio
+59.60	⚠ [8706/8706] Built Supplements.QA.Desafio (42s)
+59.60	warning: Supplements/QA/Desafio.lean:19:8: declaration uses `sorry`
+59.60	warning: Supplements/QA/Desafio.lean:21:8: declaration uses `sorry`
+59.60	warning: Supplements/QA/Desafio.lean:23:8: declaration uses `sorry`
+59.60	warning: Supplements/QA/Desafio.lean:25:8: declaration uses `sorry`
+59.60	warning: Supplements/QA/Desafio.lean:27:8: declaration uses `sorry`
+59.61	Build completed successfully (8706 jobs).
+92.48	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.Desafio -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind riemannHypothesis propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+92.48	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, riemannHypothesis, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.Desafio
+92.48	Building Supplements.QA.TrampaS1
+92.50	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.TrampaS1
+122.79	✔ [8707/8707] Built Supplements.QA.TrampaS1 (21s)
+122.80	Build completed successfully (8707 jobs).
+171.37	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.TrampaS1 -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind riemannHypothesis propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+191.04	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, riemannHypothesis, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.TrampaS1
+191.04	uncaught exception: Illegal axiom detected: 'fake_rh'
+191.15	      191.14 real        68.22 user        79.61 sys
+191.15	          5849595904  maximum resident set size
+191.15	                   0  average shared memory size
+191.15	                   0  average unshared data size
+191.15	                   0  average unshared stack size
+191.15	             1897048  page reclaims
+191.15	              472803  page faults
+191.15	                   0  swaps
+191.15	                   0  block input operations
+191.15	                   0  block output operations
+191.15	                   0  messages sent
+191.15	                   0  messages received
+191.15	                   0  signals received
+191.15	              359601  voluntary context switches
+191.15	              856327  involuntary context switches
+191.15	            16332522  instructions retired
+191.15	             8891258  cycles elapsed
+191.15	             1179912  peak memory footprint
+# fin_s	191.15
+# codigo_salida	1

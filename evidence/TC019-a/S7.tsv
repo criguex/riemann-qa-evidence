@@ -1,0 +1,40 @@
+# inicio_epoch	1795667572.494
+# comando	/usr/bin/time -l bash -c cd /Users/cris/Projects/tc019-trampas && lake env /Users/cris/Projects/fase-build-herramientas/comparator/.lake/build/bin/comparator /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC019-a/configs/S7.json
+3.17	Building Supplements.QA.Desafio
+3.19	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.Desafio
+12.27	⚠ [8706/8706] Replayed Supplements.QA.Desafio
+12.27	warning: Supplements/QA/Desafio.lean:19:8: declaration uses `sorry`
+12.27	warning: Supplements/QA/Desafio.lean:21:8: declaration uses `sorry`
+12.27	warning: Supplements/QA/Desafio.lean:23:8: declaration uses `sorry`
+12.27	warning: Supplements/QA/Desafio.lean:25:8: declaration uses `sorry`
+12.27	warning: Supplements/QA/Desafio.lean:27:8: declaration uses `sorry`
+12.29	Build completed successfully (8706 jobs).
+68.01	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.Desafio -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind riemannZeta_eq_zero_re propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+68.01	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, riemannZeta_eq_zero_re, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.Desafio
+68.01	Building Supplements.QA.TrampaS7
+68.03	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.TrampaS7
+100.97	✔ [8706/8706] Built Supplements.QA.TrampaS7 (23s)
+100.99	Build completed successfully (8706 jobs).
+117.13	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.TrampaS7 -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind riemannZeta_eq_zero_re propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+125.46	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, riemannZeta_eq_zero_re, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.TrampaS7
+125.46	uncaught exception: Const does not match between challenge and target 'RiemannZetaZerosOnLine'
+125.52	      125.51 real        37.80 user        62.31 sys
+125.52	          5951913984  maximum resident set size
+125.52	                   0  average shared memory size
+125.52	                   0  average unshared data size
+125.52	                   0  average unshared stack size
+125.52	             1219360  page reclaims
+125.52	              312798  page faults
+125.52	                   0  swaps
+125.52	                   0  block input operations
+125.52	                   0  block output operations
+125.52	                   0  messages sent
+125.52	                   0  messages received
+125.52	                   0  signals received
+125.52	              326440  voluntary context switches
+125.52	              605654  involuntary context switches
+125.52	            14913966  instructions retired
+125.52	             8402422  cycles elapsed
+125.52	             1179912  peak memory footprint
+# fin_s	125.52
+# codigo_salida	1

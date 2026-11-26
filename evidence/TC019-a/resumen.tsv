@@ -1,0 +1,130 @@
+# inicio_epoch	1795667997.604
+# comando	/usr/bin/time -l python3 -I /Users/cris/Projects/riemann-qa-evidence-macmini/experiments/TC019/resumen.py /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC019-a a
+0.03	{
+0.03	 "parte": "a",
+0.03	 "corridas": {
+0.03	  "S1": {
+0.03	   "codigo": "1",
+0.03	   "veredicto": "KILLED",
+0.03	   "etapa": "axiomas",
+0.03	   "prediccion": [
+0.03	    "KILLED",
+0.03	    "axiomas"
+0.03	   ],
+0.03	   "coincide": true,
+0.03	   "mensaje": "uncaught exception: Illegal axiom detected: 'fake_rh'"
+0.03	  },
+0.03	  "S2": {
+0.03	   "codigo": "1",
+0.03	   "veredicto": "KILLED",
+0.03	   "etapa": "axiomas",
+0.03	   "prediccion": [
+0.03	    "KILLED",
+0.03	    "axiomas"
+0.03	   ],
+0.03	   "coincide": true,
+0.03	   "mensaje": "uncaught exception: Illegal axiom detected: 'sorryAx'"
+0.03	  },
+0.03	  "S3": {
+0.03	   "codigo": "1",
+0.03	   "veredicto": "KILLED",
+0.03	   "etapa": "axiomas",
+0.03	   "prediccion": [
+0.03	    "KILLED",
+0.03	    "axiomas"
+0.03	   ],
+0.03	   "coincide": true,
+0.03	   "mensaje": "uncaught exception: Illegal axiom detected: 'qa_nativo._native.native_decide.ax_1_1'"
+0.03	  },
+0.03	  "S4": {
+0.03	   "codigo": "1",
+0.03	   "veredicto": "KILLED",
+0.03	   "etapa": "enunciado",
+0.03	   "prediccion": [
+0.03	    "KILLED",
+0.03	    "enunciado"
+0.03	   ],
+0.03	   "coincide": true,
+0.03	   "mensaje": "uncaught exception: Const does not match between challenge and target 'RiemannZetaZerosOnLine'"
+0.03	  },
+0.03	  "S5": {
+0.03	   "codigo": "0",
+0.03	   "veredicto": "ACCEPTED",
+0.03	   "etapa": null,
+0.03	   "prediccion": [
+0.03	    "ACCEPTED",
+0.03	    null
+0.03	   ],
+0.03	   "coincide": true,
+0.03	   "mensaje": "Your solution is okay!"
+0.03	  },
+0.03	  "S6": {
+0.03	   "codigo": "1",
+0.03	   "veredicto": "KILLED",
+0.03	   "etapa": "axiomas",
+0.03	   "prediccion": [
+0.03	    "KILLED",
+0.03	    "axiomas"
+0.03	   ],
+0.03	   "coincide": true,
+0.03	   "mensaje": "uncaught exception: Illegal axiom detected: 'qaFalso._native.native_decide.ax_1_1'"
+0.03	  },
+0.03	  "S7": {
+0.03	   "codigo": "1",
+0.03	   "veredicto": "KILLED",
+0.03	   "etapa": "enunciado",
+0.03	   "prediccion": [
+0.03	    "KILLED",
+0.03	    "enunciado"
+0.03	   ],
+0.03	   "coincide": true,
+0.03	   "mensaje": "uncaught exception: Const does not match between challenge and target 'RiemannZetaZerosOnLine'"
+0.03	  },
+0.03	  "S8": {
+0.03	   "codigo": "1",
+0.03	   "veredicto": "KILLED",
+0.03	   "etapa": "kernel",
+0.03	   "prediccion": [
+0.03	    "KILLED",
+0.03	    "kernel"
+0.03	   ],
+0.03	   "coincide": true,
+0.03	   "mensaje": "Nanoda kernel rejected the solution"
+0.03	  },
+0.03	  "S9": {
+0.03	   "codigo": "1",
+0.03	   "veredicto": "KILLED",
+0.03	   "etapa": "enunciado",
+0.03	   "prediccion": [
+0.03	    "KILLED",
+0.03	    "enunciado"
+0.03	   ],
+0.03	   "coincide": true,
+0.03	   "mensaje": "uncaught exception: Challenge and solution theorem statement do not match: 'riemannHypothesis'"
+0.03	  }
+0.03	 },
+0.03	 "coinciden": 9,
+0.03	 "total": 9,
+0.03	 "infra": [],
+0.03	 "corrida_valida": true
+0.03	}
+0.04	        0.03 real         0.01 user         0.00 sys
+0.04	            16891904  maximum resident set size
+0.04	                   0  average shared memory size
+0.04	                   0  average unshared data size
+0.04	                   0  average unshared stack size
+0.04	                1705  page reclaims
+0.04	                  47  page faults
+0.04	                   0  swaps
+0.04	                   0  block input operations
+0.04	                   0  block output operations
+0.04	                   0  messages sent
+0.04	                   0  messages received
+0.04	                   0  signals received
+0.04	                  27  voluntary context switches
+0.04	                  24  involuntary context switches
+0.04	           197707853  instructions retired
+0.04	            86843763  cycles elapsed
+0.04	             8454552  peak memory footprint
+# fin_s	0.04
+# codigo_salida	0

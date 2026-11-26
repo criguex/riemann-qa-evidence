@@ -1,0 +1,6 @@
+=== TC017-macmini-b 2026-11-26T03:46:53Z commit 9e255c2 RAM libre 6.35 GB total = 4096.00M  used = 2713.00M  free = 1383.00M  (encrypted)
+/dev/disk3s5   482797652 428956356  25541704    95% 4293435 255417040    2%   /System/Volumes/Data
+{"id": "TC017-macmini-b", "codigo_salida": 0, "duracion_s": 1960.25}
+=== TC017-macmini-b exit 0 2026-11-26T04:19:33Z RAM libre 8.84 GB total = 4096.00M  used = 2697.00M  free = 1399.00M  (encrypted)
+/dev/disk3s5   482797652 429493176  25004884    95% 4435356 250048840    2%   /System/Volumes/Data
+FIN

@@ -1,0 +1,6 @@
+=== TC017-macmini 2026-11-26T03:44:04Z commit 7e81258 RAM libre 8.93 GB total = 4096.00M  used = 2713.00M  free = 1383.00M  (encrypted)
+/dev/disk3s5   482797652 428563680  25934380    95% 4293356 259343800    2%   /System/Volumes/Data
+/Users/cris/Projects/riemann-qa-evidence-macmini/experiments/TC017/lanzadores-macmini/tc017-macmini-lanzar.sh: line 18: 93446 Terminated: 15          python3 tools/evidencia.py --id $C --salida evidence/$C --prereg prereg/TC017-alpoge-axiomas.md --entrada experiments/TC017/correr_macmini.sh --entrada experiments/TC017/resumen.py --entrada experiments/TC017/axiomas-entorno/AxiomasEntorno.lean --entrada experiments/B0/sellar.py --resultado evidence/$C/TC017-macmini.json --resultado evidence/$C/video/$C.cast -- asciinema rec -q -f asciicast-v2 --headless --window-size 150x42 --return -t "$C en la Mac mini (corrida registrada)" -c "bash experiments/TC017/correr_macmini.sh evidence/$C $H" evidence/$C/video/$C.cast
+=== TC017-macmini exit 143 2026-11-26T03:45:22Z RAM libre 5.96 GB total = 4096.00M  used = 2713.00M  free = 1383.00M  (encrypted)
+/dev/disk3s5   482797652 428911936  25586124    95% 4293365 255861240    2%   /System/Volumes/Data
+FIN

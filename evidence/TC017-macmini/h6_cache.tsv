@@ -1,0 +1,4 @@
+# inicio_epoch	1795664646.662
+# comando	/usr/bin/time -l bash -c cd /Users/cris/Projects/riemann-qa-evidence-tc018/lean-alpoge && lake env /Users/cris/Projects/fase-build-herramientas/axiomas-entorno/.lake/build/bin/axiomas-entorno Statements /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini/h6_cache.json --extra HomologicalComplex.mapBifunctorMapHomotopy.comm₁ --extra MvPolynomial.coeff_killCompl --extra Nat.Partrec.Code.evaln_mono._f --extra MonomialOrder.sPolynomial_decomposition --volcar /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini/h6_cache.tsv
+43.22	importado Statements: 10499 módulos en 37 s
+43.46	771134 constantes
