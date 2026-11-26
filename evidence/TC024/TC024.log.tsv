@@ -1,0 +1,391 @@
+# inicio_epoch	1795649772.392
+# comando	bash experiments/TC024/correr.sh evidence/TC024
+0.26	=== H1 y C-VER (23:36:12 UTC)
+0.34	# python 3.12.3  python-flint 0.9.0 (FLINT 3.6.0)  gmpy2 2.3.2  hilos FLINT 1  semilla TC024
+3.95	H1 int de Python  p,q de   16 bits  mediana      21.9 ns  (min 18.2, max 23.8)
+8.73	H1 gmpy2.mpz      p,q de   16 bits  mediana      28.0 ns  (min 25.4, max 30.9)
+14.40	H1 int de Python  p,q de   32 bits  mediana      33.3 ns  (min 31.9, max 37.5)
+19.43	H1 gmpy2.mpz      p,q de   32 bits  mediana      29.7 ns  (min 26.7, max 32.3)
+22.79	H1 int de Python  p,q de   64 bits  mediana      39.1 ns  (min 36.0, max 47.7)
+27.89	H1 gmpy2.mpz      p,q de   64 bits  mediana      30.3 ns  (min 28.7, max 32.4)
+32.64	H1 int de Python  p,q de  128 bits  mediana      55.7 ns  (min 52.6, max 62.9)
+37.80	H1 gmpy2.mpz      p,q de  128 bits  mediana      30.6 ns  (min 27.5, max 34.8)
+41.55	H1 int de Python  p,q de  256 bits  mediana     113.2 ns  (min 97.8, max 120.0)
+45.17	H1 gmpy2.mpz      p,q de  256 bits  mediana      42.1 ns  (min 37.2, max 47.5)
+50.23	H1 int de Python  p,q de  512 bits  mediana     290.6 ns  (min 279.7, max 324.4)
+56.30	H1 gmpy2.mpz      p,q de  512 bits  mediana      72.1 ns  (min 66.9, max 78.1)
+64.82	H1 int de Python  p,q de 1024 bits  mediana    1032.4 ns  (min 900.6, max 1069.7)
+71.13	H1 gmpy2.mpz      p,q de 1024 bits  mediana     185.0 ns  (min 164.2, max 219.3)
+78.56	H1 int de Python  p,q de 2048 bits  mediana    3688.1 ns  (min 3404.4, max 4201.2)
+83.32	H1 gmpy2.mpz      p,q de 2048 bits  mediana     573.3 ns  (min 466.1, max 622.5)
+83.65	H1 control: tentativa sobre un semiprimo de 40 bits, mediana 20.71 ms
+83.75	# python 3.12.3  python-flint 0.9.0 (FLINT 3.6.0)  gmpy2 2.3.2  hilos FLINT 1  semilla TC024
+83.75	C-VER bueno                                         ok=True  esperado=True  ✓
+83.75	C-VER f + 2                                         ok=False  esperado=False  ✓
+83.75	C-VER 1                                             ok=False  esperado=False  ✓
+83.75	C-VER n                                             ok=False  esperado=False  ✓
+83.75	C-VER primo que no divide                           ok=False  esperado=False  ✓
+83.75	C-VER compuesto que divide (n = p·q·r, f = p·q)     ok=False  esperado=False  ✓
+83.76	=== H2 (tres métodos) y H3 en paralelo (23:37:36 UTC)
+83.85	# python 3.12.3  python-flint 0.9.0 (FLINT 3.6.0)  gmpy2 2.3.2  hilos FLINT 1  semilla TC024
+83.85	# python 3.12.3  python-flint 0.9.0 (FLINT 3.6.0)  gmpy2 2.3.2  hilos FLINT 1  semilla TC024
+83.85	# python 3.12.3  python-flint 0.9.0 (FLINT 3.6.0)  gmpy2 2.3.2  hilos FLINT 1  semilla TC024
+83.85	# python 3.12.3  python-flint 0.9.0 (FLINT 3.6.0)  gmpy2 2.3.2  hilos FLINT 1  semilla TC024
+83.86	H2 flint       20 bits rep 0: terminó     0.0001 s  pasos=None  verificado=síH2 rho         20 bits rep 0: terminó     0.0002 s  pasos=62  verificado=sí
+83.86	
+83.86	H2 tentativa   20 bits rep 0: terminó     0.0001 s  pasos=496  verificado=sí
+83.86	H2 tentativa   20 bits rep 1: terminó     0.0000 s  pasos=427  verificado=sí
+83.86	H2 flint       20 bits rep 1: terminó     0.0001 s  pasos=None  verificado=sí
+83.86	H2 rho         20 bits rep 1: terminó     0.0001 s  pasos=30  verificado=sí
+83.87	H2 tentativa   20 bits rep 2: terminó     0.0000 s  pasos=411  verificado=sí
+83.87	H2 flint       20 bits rep 2: terminó     0.0001 s  pasos=None  verificado=sí
+83.87	H2 rho         20 bits rep 2: terminó     0.0001 s  pasos=14  verificado=sí
+83.87	H2 tentativa   24 bits rep 0: terminó     0.0001 s  pasos=1560  verificado=sí
+83.87	H2 flint       24 bits rep 0: terminó     0.0001 s  pasos=None  verificado=sí
+83.87	H2 rho         24 bits rep 0: terminó     0.0001 s  pasos=62  verificado=sí
+83.87	H2 tentativa   24 bits rep 1: terminó     0.0001 s  pasos=1657  verificado=sí
+83.87	H2 flint       24 bits rep 1: terminó     0.0001 s  pasos=None  verificado=sí
+83.87	H2 rho         24 bits rep 1: terminó     0.0001 s  pasos=254  verificado=sí
+83.87	H2 tentativa   24 bits rep 2: terminó     0.0001 s  pasos=1680  verificado=sí
+83.87	H2 flint       24 bits rep 2: terminó     0.0001 s  pasos=None  verificado=sí
+83.87	H2 rho         24 bits rep 2: terminó     0.0002 s  pasos=126  verificado=sí
+83.88	H2 tentativa   28 bits rep 0: terminó     0.0003 s  pasos=7015  verificado=sí
+83.88	H2 flint       28 bits rep 0: terminó     0.0001 s  pasos=None  verificado=sí
+83.88	H2 rho         28 bits rep 0: terminó     0.0002 s  pasos=255  verificado=sí
+83.88	H2 tentativa   28 bits rep 1: terminó     0.0003 s  pasos=6211  verificado=sí
+83.88	H2 flint       28 bits rep 1: terminó     0.0001 s  pasos=None  verificado=sí
+83.88	H2 rho         28 bits rep 1: terminó     0.0002 s  pasos=270  verificado=sí
+83.88	H2 tentativa   28 bits rep 2: terminó     0.0003 s  pasos=6709  verificado=sí
+83.88	H2 flint       28 bits rep 2: terminó     0.0001 s  pasos=None  verificado=sí
+83.88	H2 rho         28 bits rep 2: terminó     0.0001 s  pasos=256  verificado=sí
+83.88	H2 flint       32 bits rep 0: terminó     0.0001 s  pasos=None  verificado=sí
+83.88	H2 rho         32 bits rep 0: terminó     0.0002 s  pasos=511  verificado=sí
+83.88	H2 tentativa   32 bits rep 0: terminó     0.0012 s  pasos=28521  verificado=sí
+83.88	H2 flint       32 bits rep 1: terminó     0.0001 s  pasos=None  verificado=sí
+83.89	H2 rho         32 bits rep 1: terminó     0.0002 s  pasos=510  verificado=sí
+83.89	H2 tentativa   32 bits rep 1: terminó     0.0011 s  pasos=25137  verificado=sí
+83.89	H2 flint       32 bits rep 2: terminó     0.0001 s  pasos=None  verificado=sí
+83.89	H2 rho         32 bits rep 2: terminó     0.0002 s  pasos=512  verificado=sí
+83.89	H2 flint       36 bits rep 0: terminó     0.0001 s  pasos=None  verificado=sí
+83.89	H2 tentativa   32 bits rep 2: terminó     0.0012 s  pasos=27334  verificado=sí
+83.89	H2 rho         36 bits rep 0: terminó     0.0002 s  pasos=894  verificado=sí
+83.89	H2 flint       36 bits rep 1: terminó     0.0001 s  pasos=None  verificado=sí
+83.89	H2 rho         36 bits rep 1: terminó     0.0004 s  pasos=1022  verificado=sí
+83.89	H2 flint       36 bits rep 2: terminó     0.0001 s  pasos=None  verificado=sí
+83.90	H2 rho         36 bits rep 2: terminó     0.0002 s  pasos=510  verificado=sí
+83.90	H2 flint       40 bits rep 0: terminó     0.0002 s  pasos=None  verificado=sí
+83.90	H2 tentativa   36 bits rep 0: terminó     0.0058 s  pasos=115645  verificado=sí
+83.90	H2 rho         40 bits rep 0: terminó     0.0005 s  pasos=1790  verificado=sí
+83.90	H2 flint       40 bits rep 1: terminó     0.0002 s  pasos=None  verificado=sí
+83.90	H2 rho         40 bits rep 1: terminó     0.0003 s  pasos=894  verificado=sí
+83.90	H2 flint       40 bits rep 2: terminó     0.0002 s  pasos=None  verificado=sí
+83.91	H2 rho         40 bits rep 2: terminó     0.0003 s  pasos=894  verificado=sí
+83.91	H2 flint       44 bits rep 0: terminó     0.0002 s  pasos=None  verificado=sí
+83.91	H2 tentativa   36 bits rep 1: terminó     0.0061 s  pasos=105360  verificado=sí
+83.91	H2 rho         44 bits rep 0: terminó     0.0004 s  pasos=1022  verificado=sí
+83.91	H2 flint       44 bits rep 1: terminó     0.0003 s  pasos=None  verificado=sí
+83.91	H2 rho         44 bits rep 1: terminó     0.0004 s  pasos=894  verificado=sí
+83.91	H2 flint       44 bits rep 2: terminó     0.0002 s  pasos=None  verificado=sí
+83.92	H2 rho         44 bits rep 2: terminó     0.0005 s  pasos=1662  verificado=sí
+83.92	H2 flint       48 bits rep 0: terminó     0.0002 s  pasos=None  verificado=sí
+83.92	H2 tentativa   36 bits rep 2: terminó     0.0058 s  pasos=103647  verificado=sí
+83.92	H2 flint       48 bits rep 1: terminó     0.0002 s  pasos=None  verificado=sí
+83.92	H2 rho         48 bits rep 0: terminó     0.0011 s  pasos=4094  verificado=sí
+83.92	H2 flint       48 bits rep 2: terminó     0.0002 s  pasos=None  verificado=sí
+83.92	H2 rho         48 bits rep 1: terminó     0.0013 s  pasos=6526  verificado=sí
+83.93	H2 flint       52 bits rep 0: terminó     0.0002 s  pasos=None  verificado=sí
+83.93	H2 rho         48 bits rep 2: terminó     0.0015 s  pasos=7550  verificado=sí
+83.93	H2 flint       52 bits rep 1: terminó     0.0002 s  pasos=None  verificado=sí
+83.93	H2 flint       52 bits rep 2: terminó     0.0002 s  pasos=None  verificado=sí
+83.93	H2 rho         52 bits rep 0: terminó     0.0014 s  pasos=7038  verificado=sí
+83.93	H2 flint       56 bits rep 0: terminó     0.0003 s  pasos=None  verificado=sí
+83.94	H2 flint       56 bits rep 1: terminó     0.0002 s  pasos=None  verificado=sí
+83.94	H2 rho         52 bits rep 1: terminó     0.0028 s  pasos=14846  verificado=sí
+83.94	H2 flint       56 bits rep 2: terminó     0.0003 s  pasos=None  verificado=sí
+83.94	H2 rho         52 bits rep 2: terminó     0.0015 s  pasos=7678  verificado=sí
+83.94	H2 tentativa   40 bits rep 0: terminó     0.0232 s  pasos=443914  verificado=sí
+83.94	H2 flint       60 bits rep 0: terminó     0.0007 s  pasos=None  verificado=sí
+83.95	H2 flint       60 bits rep 1: terminó     0.0006 s  pasos=None  verificado=sí
+83.95	H2 rho         56 bits rep 0: terminó     0.0060 s  pasos=32126  verificado=sí
+83.95	H2 flint       60 bits rep 2: terminó     0.0004 s  pasos=None  verificado=sí
+83.96	H2 flint       64 bits rep 0: terminó     0.0015 s  pasos=None  verificado=sí
+83.96	H2 rho         56 bits rep 1: terminó     0.0025 s  pasos=13694  verificado=sí
+83.96	H2 flint       64 bits rep 1: terminó     0.0021 s  pasos=None  verificado=sí
+83.96	H2 rho         56 bits rep 2: terminó     0.0044 s  pasos=25342  verificado=sí
+83.96	H2 flint       64 bits rep 2: terminó     0.0010 s  pasos=None  verificado=sí
+83.97	H2 tentativa   40 bits rep 1: terminó     0.0204 s  pasos=407235  verificado=sí
+83.97	H2 flint       68 bits rep 0: terminó     0.0056 s  pasos=None  verificado=sí
+83.98	H2 flint       68 bits rep 1: terminó     0.0029 s  pasos=None  verificado=sí
+83.99	H2 rho         60 bits rep 0: terminó     0.0200 s  pasos=110462  verificado=sí
+83.99	H2 flint       68 bits rep 2: terminó     0.0052 s  pasos=None  verificado=sí
+83.99	H2 tentativa   40 bits rep 2: terminó     0.0219 s  pasos=406351  verificado=sí
+83.99	H2 flint       72 bits rep 0: terminó     0.0023 s  pasos=None  verificado=sí
+84.00	H2 flint       72 bits rep 1: terminó     0.0020 s  pasos=None  verificado=sí
+84.00	H2 rho         60 bits rep 1: terminó     0.0107 s  pasos=58238  verificado=sí
+84.00	H2 flint       72 bits rep 2: terminó     0.0038 s  pasos=None  verificado=sí
+84.01	H2 rho         60 bits rep 2: terminó     0.0051 s  pasos=29054  verificado=sí
+84.01	H2 flint       76 bits rep 0: terminó     0.0071 s  pasos=None  verificado=sí
+84.02	H2 rho         64 bits rep 0: terminó     0.0080 s  pasos=50558  verificado=sí
+84.02	H2 flint       76 bits rep 1: terminó     0.0067 s  pasos=None  verificado=sí
+84.03	H2 rho         64 bits rep 1: terminó     0.0095 s  pasos=54654  verificado=sí
+84.05	H2 rho         64 bits rep 2: terminó     0.0137 s  pasos=64766  verificado=sí
+84.07	H2 flint       76 bits rep 2: terminó     0.0474 s  pasos=None  verificado=sí
+84.08	H2 rho         68 bits rep 0: terminó     0.0305 s  pasos=129278  verificado=sí
+84.08	H2 flint       80 bits rep 0: terminó     0.0079 s  pasos=None  verificado=sí
+84.09	H2 tentativa   44 bits rep 0: terminó     0.0949 s  pasos=1772562  verificado=sí
+84.10	H2 flint       80 bits rep 1: terminó     0.0078 s  pasos=None  verificado=sí
+84.11	H2 flint       80 bits rep 2: terminó     0.0130 s  pasos=None  verificado=sí
+84.12	H2 flint       84 bits rep 0: terminó     0.0093 s  pasos=None  verificado=sí
+84.13	H2 rho         68 bits rep 1: terminó     0.0439 s  pasos=209662  verificado=sí
+84.13	H2 flint       84 bits rep 1: terminó     0.0060 s  pasos=None  verificado=sí
+84.14	H2 rho         68 bits rep 2: terminó     0.0104 s  pasos=50814  verificado=sí
+84.15	H2 flint       84 bits rep 2: terminó     0.0141 s  pasos=None  verificado=sí
+84.16	H2 flint       88 bits rep 0: terminó     0.0056 s  pasos=None  verificado=sí
+84.17	H2 flint       88 bits rep 1: terminó     0.0058 s  pasos=None  verificado=sí
+84.18	H2 flint       88 bits rep 2: terminó     0.0058 s  pasos=None  verificado=sí
+84.19	H2 flint       92 bits rep 0: terminó     0.0072 s  pasos=None  verificado=sí
+84.20	H2 flint       92 bits rep 1: terminó     0.0056 s  pasos=None  verificado=sí
+84.20	H2 tentativa   44 bits rep 1: terminó     0.1074 s  pasos=1936839  verificado=sí
+84.21	H2 flint       92 bits rep 2: terminó     0.0080 s  pasos=None  verificado=sí
+84.22	H2 rho         72 bits rep 0: terminó     0.0750 s  pasos=404222  verificado=sí
+84.22	H2 flint       96 bits rep 0: terminó     0.0108 s  pasos=None  verificado=sí
+84.23	H2 flint       96 bits rep 1: terminó     0.0075 s  pasos=None  verificado=sí
+84.24	H2 flint       96 bits rep 2: terminó     0.0076 s  pasos=None  verificado=sí
+84.26	H2 flint      100 bits rep 0: terminó     0.0100 s  pasos=None  verificado=sí
+84.27	H2 rho         72 bits rep 1: terminó     0.0401 s  pasos=217086  verificado=sí
+84.27	H2 flint      100 bits rep 1: terminó     0.0093 s  pasos=None  verificado=sí
+84.28	H2 flint      100 bits rep 2: terminó     0.0097 s  pasos=None  verificado=sí
+84.30	H2 flint      104 bits rep 0: terminó     0.0124 s  pasos=None  verificado=sí
+84.31	H2 tentativa   44 bits rep 2: terminó     0.1052 s  pasos=2028312  verificado=sí
+84.31	H2 flint      104 bits rep 1: terminó     0.0130 s  pasos=None  verificado=sí
+84.33	H2 flint      104 bits rep 2: terminó     0.0107 s  pasos=None  verificado=sí
+84.35	H2 flint      108 bits rep 0: terminó     0.0140 s  pasos=None  verificado=sí
+84.35	H2 rho         72 bits rep 2: terminó     0.0862 s  pasos=422270  verificado=sí
+84.36	H2 flint      108 bits rep 1: terminó     0.0118 s  pasos=None  verificado=sí
+84.38	H2 flint      108 bits rep 2: terminó     0.0138 s  pasos=None  verificado=sí
+84.40	H2 flint      112 bits rep 0: terminó     0.0181 s  pasos=None  verificado=sí
+84.42	H2 flint      112 bits rep 1: terminó     0.0181 s  pasos=None  verificado=sí
+84.44	H2 flint      112 bits rep 2: terminó     0.0181 s  pasos=None  verificado=sí
+84.47	H2 flint      116 bits rep 0: terminó     0.0200 s  pasos=None  verificado=sí
+84.49	H2 flint      116 bits rep 1: terminó     0.0226 s  pasos=None  verificado=sí
+84.52	H2 flint      116 bits rep 2: terminó     0.0242 s  pasos=None  verificado=sí
+84.52	H2 rho         76 bits rep 0: terminó     0.1663 s  pasos=857854  verificado=sí
+84.55	H2 flint      120 bits rep 0: terminó     0.0281 s  pasos=None  verificado=sí
+84.61	H2 flint      120 bits rep 1: terminó     0.0520 s  pasos=None  verificado=sí
+84.64	H2 flint      120 bits rep 2: terminó     0.0314 s  pasos=None  verificado=sí
+84.67	H2 tentativa   48 bits rep 0: terminó     0.3592 s  pasos=6687754  verificado=sí
+84.68	H2 flint      124 bits rep 0: terminó     0.0344 s  pasos=None  verificado=sí
+84.72	H2 flint      124 bits rep 1: terminó     0.0344 s  pasos=None  verificado=sí
+84.73	H2 rho         76 bits rep 1: terminó     0.2036 s  pasos=971518  verificado=sí
+84.75	H2 flint      124 bits rep 2: terminó     0.0265 s  pasos=None  verificado=sí
+84.78	H2 rho         76 bits rep 2: terminó     0.0453 s  pasos=227454  verificado=sí
+84.81	H2 flint      128 bits rep 0: terminó     0.0552 s  pasos=None  verificado=sí
+84.86	H2 flint      128 bits rep 1: terminó     0.0473 s  pasos=None  verificado=sí
+84.91	H2 flint      128 bits rep 2: terminó     0.0506 s  pasos=None  verificado=sí
+84.97	H2 flint      132 bits rep 0: terminó     0.0493 s  pasos=None  verificado=sí
+85.03	H2 flint      132 bits rep 1: terminó     0.0557 s  pasos=None  verificado=sí
+85.03	H2 tentativa   48 bits rep 1: terminó     0.3599 s  pasos=6587244  verificado=sí
+85.08	H2 flint      132 bits rep 2: terminó     0.0485 s  pasos=None  verificado=sí
+85.11	H2 rho         80 bits rep 0: terminó     0.3304 s  pasos=1650814  verificado=sí
+85.15	H2 flint      136 bits rep 0: terminó     0.0653 s  pasos=None  verificado=sí
+85.21	H2 flint      136 bits rep 1: terminó     0.0580 s  pasos=None  verificado=sí
+85.26	H2 flint      136 bits rep 2: terminó     0.0544 s  pasos=None  verificado=sí
+85.31	H2 rho         80 bits rep 1: terminó     0.1937 s  pasos=974846  verificado=sí
+85.37	H2 flint      140 bits rep 0: terminó     0.1011 s  pasos=None  verificado=sí
+85.44	H2 tentativa   48 bits rep 2: terminó     0.4056 s  pasos=7652995  verificado=sí
+85.45	H2 flint      140 bits rep 1: terminó     0.0791 s  pasos=None  verificado=sí
+85.52	H2 flint      140 bits rep 2: terminó     0.0671 s  pasos=None  verificado=sí
+85.64	H2 flint      144 bits rep 0: terminó     0.1089 s  pasos=None  verificado=sí
+85.65	H2 rho         80 bits rep 2: terminó     0.3363 s  pasos=1693822  verificado=sí
+85.77	H2 flint      144 bits rep 1: terminó     0.1291 s  pasos=None  verificado=sí
+85.88	H2 flint      144 bits rep 2: terminó     0.1068 s  pasos=None  verificado=sí
+85.98	H2 flint      148 bits rep 0: terminó     0.1003 s  pasos=None  verificado=sí
+86.11	H2 flint      148 bits rep 1: terminó     0.1212 s  pasos=None  verificado=sí
+86.25	H2 flint      148 bits rep 2: terminó     0.1380 s  pasos=None  verificado=sí
+86.33	H2 rho         84 bits rep 0: terminó     0.6795 s  pasos=3451006  verificado=sí
+86.45	H2 flint      152 bits rep 0: terminó     0.1941 s  pasos=None  verificado=sí
+86.60	H2 flint      152 bits rep 1: terminó     0.1490 s  pasos=None  verificado=sí
+86.75	H2 flint      152 bits rep 2: terminó     0.1507 s  pasos=None  verificado=sí
+86.83	H2 tentativa   52 bits rep 0: terminó     1.3783 s  pasos=25322487  verificado=sí
+86.97	H2 rho         84 bits rep 1: terminó     0.6315 s  pasos=3309566  verificado=sí
+86.99	H2 flint      156 bits rep 0: terminó     0.2341 s  pasos=None  verificado=sí
+87.21	H2 flint      156 bits rep 1: terminó     0.2153 s  pasos=None  verificado=sí
+87.40	H2 rho         84 bits rep 2: terminó     0.4253 s  pasos=2012414  verificado=sí
+87.55	H2 flint      156 bits rep 2: terminó     0.3373 s  pasos=None  verificado=sí
+88.06	H2 flint      160 bits rep 0: terminó     0.5074 s  pasos=None  verificado=sí
+88.32	H2 tentativa   52 bits rep 1: terminó     1.4898 s  pasos=27098641  verificado=sí
+88.67	H2 rho         88 bits rep 0: terminó     1.2733 s  pasos=6507902  verificado=sí
+88.83	H2 flint      160 bits rep 1: terminó     0.7624 s  pasos=None  verificado=sí
+89.56	H3 CONTROL: bien hecho: p y q de 1024 bits al azar; n de 2048 bits; G1 pasa
+89.57	H2 flint      160 bits rep 2: terminó     0.7349 s  pasos=None  verificado=sí
+89.98	H3 CONTROL A-fermat     terminó     0.4168 s  abrió=no  extra=1048576  
+90.00	H2 tentativa   52 bits rep 2: terminó     1.6738 s  pasos=29949517  verificado=sí
+90.11	H2 flint      164 bits rep 0: terminó     0.5380 s  pasos=None  verificado=sí
+90.61	H2 flint      164 bits rep 1: terminó     0.4878 s  pasos=None  verificado=sí
+91.10	H2 rho         88 bits rep 1: terminó     2.4215 s  pasos=12616318  verificado=sí
+91.13	H2 flint      164 bits rep 2: terminó     0.5159 s  pasos=None  verificado=sí
+91.78	H2 rho         88 bits rep 2: terminó     0.6732 s  pasos=3378686  verificado=sí
+91.91	H2 flint      168 bits rep 0: terminó     0.7760 s  pasos=None  verificado=sí
+92.78	H2 flint      168 bits rep 1: terminó     0.8569 s  pasos=None  verificado=sí
+93.44	H2 flint      168 bits rep 2: terminó     0.6624 s  pasos=None  verificado=sí
+93.64	H3 CONTROL A-pm1        terminó     3.6533 s  abrió=no  extra=0  
+94.16	H2 rho         92 bits rep 0: terminó     2.3780 s  pasos=12587006  verificado=sí
+94.49	H2 flint      172 bits rep 0: terminó     1.0332 s  pasos=None  verificado=sí
+94.84	H2 rho         92 bits rep 1: terminó     0.6749 s  pasos=3423358  verificado=sí
+95.36	H2 flint      172 bits rep 1: terminó     0.8680 s  pasos=None  verificado=sí
+95.51	H2 tentativa   56 bits rep 0: terminó     5.5055 s  pasos=100877239  verificado=sí
+96.08	H2 rho         92 bits rep 2: terminó     1.2404 s  pasos=6787710  verificado=sí
+96.40	H2 flint      172 bits rep 2: terminó     1.0270 s  pasos=None  verificado=sí
+97.34	H2 rho         96 bits rep 0: terminó     1.2627 s  pasos=6675966  verificado=sí
+97.53	H2 flint      176 bits rep 0: terminó     1.1150 s  pasos=None  verificado=sí
+98.61	H3 CONTROL A-tentativa  terminó     4.9639 s  abrió=no  extra=8388608  
+98.78	H2 flint      176 bits rep 1: terminó     1.2486 s  pasos=None  verificado=sí
+100.59	H2 flint      176 bits rep 2: terminó     1.7974 s  pasos=None  verificado=sí
+101.33	H2 tentativa   56 bits rep 1: terminó     5.8174 s  pasos=107754964  verificado=sí
+102.33	H2 flint      180 bits rep 0: terminó     1.7314 s  pasos=None  verificado=sí
+102.39	H2 rho         96 bits rep 1: terminó     5.0431 s  pasos=25945470  verificado=sí
+103.91	H2 flint      180 bits rep 1: terminó     1.5725 s  pasos=None  verificado=sí
+105.75	H2 flint      180 bits rep 2: terminó     1.8301 s  pasos=None  verificado=sí
+107.41	H2 tentativa   56 bits rep 2: terminó     6.0786 s  pasos=103960365  verificado=sí
+107.74	H2 flint      184 bits rep 0: terminó     1.9808 s  pasos=None  verificado=sí
+107.94	H2 rho         96 bits rep 2: terminó     5.5480 s  pasos=26451454  verificado=sí
+109.75	H2 flint      184 bits rep 1: terminó     2.0003 s  pasos=None  verificado=sí
+111.68	H2 flint      184 bits rep 2: terminó     1.9212 s  pasos=None  verificado=sí
+113.38	H2 rho        100 bits rep 0: terminó     5.4276 s  pasos=25248638  verificado=sí
+114.17	H2 flint      188 bits rep 0: terminó     2.4844 s  pasos=None  verificado=sí
+116.72	H2 flint      188 bits rep 1: terminó     2.5406 s  pasos=None  verificado=sí
+119.31	H2 flint      188 bits rep 2: terminó     2.5840 s  pasos=None  verificado=sí
+123.95	H2 flint      192 bits rep 0: terminó     4.6311 s  pasos=None  verificado=sí
+129.00	H2 rho        100 bits rep 1: terminó    15.6207 s  pasos=66766590  verificado=sí
+129.43	H2 flint      192 bits rep 1: terminó     5.4713 s  pasos=None  verificado=sí
+131.46	H2 tentativa   60 bits rep 0: terminó    24.0442 s  pasos=409322982  verificado=sí
+132.76	H2 flint      192 bits rep 2: terminó     3.3083 s  pasos=None  verificado=sí
+138.26	H2 flint      196 bits rep 0: terminó     5.4950 s  pasos=None  verificado=sí
+142.22	H2 rho        100 bits rep 2: terminó    13.2140 s  pasos=61460990  verificado=sí
+145.18	H2 flint      196 bits rep 1: terminó     6.9063 s  pasos=None  verificado=sí
+151.21	H2 flint      196 bits rep 2: terminó     6.0188 s  pasos=None  verificado=sí
+151.99	H2 rho        104 bits rep 0: terminó     9.7674 s  pasos=50420222  verificado=sí
+156.56	H2 flint      200 bits rep 0: terminó     5.3370 s  pasos=None  verificado=sí
+157.96	H2 tentativa   60 bits rep 1: terminó    26.5005 s  pasos=468973914  verificado=sí
+158.67	H3 CONTROL A-rho        tope       60.0628 s  abrió=no  extra=None  
+162.12	H2 flint      200 bits rep 1: terminó     5.5506 s  pasos=None  verificado=sí
+165.23	H2 rho        104 bits rep 1: terminó    13.2368 s  pasos=61381630  verificado=sí
+168.75	H2 flint      200 bits rep 2: terminó     6.6210 s  pasos=None  verificado=sí
+179.05	H2 rho        104 bits rep 2: terminó    13.8120 s  pasos=59705342  verificado=sí
+181.86	H2 tentativa   60 bits rep 2: terminó    23.8947 s  pasos=404326572  verificado=sí
+182.91	H2 flint      210 bits rep 0: terminó    14.1533 s  pasos=None  verificado=sí
+194.62	H2 flint      210 bits rep 1: terminó    11.6983 s  pasos=None  verificado=sí
+209.90	H2 flint      210 bits rep 2: terminó    15.2596 s  pasos=None  verificado=sí
+223.98	H2 rho        108 bits rep 0: terminó    44.9293 s  pasos=201832190  verificado=sí
+231.11	H2 flint      220 bits rep 0: terminó    21.2021 s  pasos=None  verificado=sí
+241.92	H2 tentativa   64 bits rep 0: tope       60.0622 s  pasos=None  verificado=
+253.76	H2 flint      220 bits rep 1: terminó    22.6286 s  pasos=None  verificado=sí
+257.46	H2 rho        108 bits rep 1: terminó    33.4788 s  pasos=131285502  verificado=sí
+278.77	H3 CONTROL A-flint      tope      120.1038 s  abrió=no  extra=None  
+280.74	H2 flint      220 bits rep 2: terminó    26.9703 s  pasos=None  verificado=sí
+285.03	H3 M1: p = q; n de 2048 bits; G1 RECHAZA
+291.32	H3 M1      A-fermat     terminó     0.0004 s  abrió=SÍ  extra=1  
+295.34	H3 M1      A-pm1        terminó     4.0199 s  abrió=no  extra=0  
+300.83	H3 M1      A-tentativa  terminó     5.4857 s  abrió=no  extra=8388608  
+301.93	H2 tentativa   64 bits rep 1: tope       60.0107 s  pasos=None  verificado=
+305.97	H2 rho        108 bits rep 2: terminó    48.5060 s  pasos=216809214  verificado=sí
+325.10	H2 flint      230 bits rep 0: terminó    44.3437 s  pasos=None  verificado=sí
+360.90	H3 M1      A-rho        tope       60.0625 s  abrió=no  extra=None  
+362.00	H2 tentativa   64 bits rep 2: tope       60.0624 s  pasos=None  verificado=
+362.00	H2 tentativa: fin (tope de 60 s en 64 bits (3 de 3)), 278.1 s
+368.90	H3 M1      A-flint      terminó     2.6689 s  abrió=SÍ  extra=1  
+371.67	H2 flint      230 bits rep 1: terminó    46.5433 s  pasos=None  verificado=sí
+374.20	H3 M2: q = siguiente primo después de p + 2^500; n de 2048 bits; G1 RECHAZA
+379.78	H3 M2      A-fermat     terminó     0.0002 s  abrió=SÍ  extra=1  
+383.46	H3 M2      A-pm1        terminó     3.6752 s  abrió=no  extra=0  
+388.55	H3 M2      A-tentativa  terminó     5.0864 s  abrió=no  extra=8388608  
+389.64	H2 rho        112 bits rep 0: terminó    83.6648 s  pasos=409183998  verificado=sí
+419.30	H2 flint      230 bits rep 2: terminó    47.6220 s  pasos=None  verificado=sí
+448.61	H3 M2      A-rho        tope       60.0622 s  abrió=no  extra=None  
+509.73	H2 rho        112 bits rep 1: tope      120.0833 s  pasos=None  verificado=
+510.32	H2 flint      240 bits rep 0: terminó    90.9986 s  pasos=None  verificado=sí
+552.85	H2 rho        112 bits rep 2: terminó    43.1234 s  pasos=211927678  verificado=sí
+552.85	H2 rho: fin (tope de 120 s en 112 bits (1 de 3)), 469.0 s
+568.72	H3 M2      A-flint      tope      120.1031 s  abrió=no  extra=None  
+571.66	H3 M3: p − 1 liso: p − 1 = 2·∏ primos distintos < 2^16; n de 2048 bits; G1 pasa
+572.05	H3 M3      A-fermat     terminó     0.3883 s  abrió=no  extra=1048576  
+579.04	H3 M3      A-pm1        terminó     3.8061 s  abrió=SÍ  extra=0  
+583.58	H2 flint      240 bits rep 1: terminó    73.2445 s  pasos=None  verificado=sí
+583.81	H3 M3      A-tentativa  terminó     4.7677 s  abrió=no  extra=8388608  
+643.87	H3 M3      A-rho        tope       60.0625 s  abrió=no  extra=None  
+645.87	H2 flint      240 bits rep 2: terminó    62.2744 s  pasos=None  verificado=sí
+763.98	H3 M3      A-flint      tope      120.1025 s  abrió=no  extra=None  
+763.99	H3 M4: primo chico escondido: p de 20 bits, q de 2028 bits; n de 2048 bits; G1 pasa
+764.35	H3 M4      A-fermat     terminó     0.3601 s  abrió=no  extra=1048576  
+767.39	H3 M4      A-pm1        terminó     2.9969 s  abrió=SÍ  extra=0  
+767.62	H3 M4      A-tentativa  terminó     0.1932 s  abrió=SÍ  extra=442080  
+767.63	Traceback (most recent call last):
+767.63	  File "/home/cris/tc024/repo/experiments/TC024/tc024.py", line 454, in <module>
+767.63	    main()
+767.63	  File "/home/cris/tc024/repo/experiments/TC024/tc024.py", line 448, in main
+767.63	    h3(salida, a.semilla_base)
+767.63	  File "/home/cris/tc024/repo/experiments/TC024/tc024.py", line 400, in h3
+767.63	    factor, extra = r["res"]
+767.63	    ^^^^^^^^^^^^^
+767.63	ValueError: too many values to unpack (expected 2)
+797.69	H2 flint      250 bits rep 0: terminó   151.8103 s  pasos=None  verificado=sí
+919.82	H2 flint      250 bits rep 1: terminó   122.1217 s  pasos=None  verificado=sí
+1061.13	H2 flint      250 bits rep 2: terminó   141.2963 s  pasos=None  verificado=sí
+1361.24	H2 flint      260 bits rep 0: tope      300.1054 s  pasos=None  verificado=
+1558.09	H2 flint      260 bits rep 1: terminó   196.8288 s  pasos=None  verificado=sí
+1771.13	H2 flint      260 bits rep 2: terminó   213.0294 s  pasos=None  verificado=sí
+1771.13	H2 flint: fin (tope de 300 s en 260 bits (1 de 3)), 1687.3 s
+1771.15	=== H4: la página en Node (00:05:43 UTC)
+1771.28	psi4_3215031751 32 compuesto
+1771.28	psi11_3825123056546413051 62 compuesto
+1771.29	psi12_318665857834031151167461 79 compuesto
+1771.29	psi13_3317044064679887385961981 82 compuesto
+1771.29	carmichael_561 10 compuesto
+1771.29	primo_101 7 primo
+1771.29	M127 127 primo
+1771.30	M521 521 primo
+1773.20	P1_1024 1024 primo
+1775.07	P2_1024 1024 primo
+1775.07	N256 256 compuesto
+1775.08	N2048 2048 compuesto
+1775.13	H4 candado   K1 control: 61 y 53, «HOLA»                  predicho=ok                     observado=ok                 ✓  
+1775.13	H4 candado   K2 p = q = 61                                predicho=rechaza con aviso      observado=rechaza con aviso  ✓  
+1775.13	H4 candado   K3 p = 0                                     predicho=excepción              observado=excepción          ✓  RangeError: Division by zero
+1780.14	H4 candado   K4 p = 1                                     predicho=cuelga                 observado=cuelga             ✓  
+1780.14	H4 candado   K5 p = −7 (negativo)                         predicho=falso                  observado=falso              ✓  
+1780.15	H4 candado   K6 p = 15, q = 21 (no son primos)            predicho=falso                  observado=falso              ✓  
+1780.15	H4 candado   K7 p = 2, q = 3 (n = 6 < 26)                 predicho=falso                  observado=falso              ✓  
+1780.20	H4 candado   K8 p y q primos de 1024 bits                 predicho=ok                     observado=ok                 ✓  
+1780.20	H4 candado   K9 p = «abc» (texto)                         predicho=excepción              observado=excepción          ✓  SyntaxError: Cannot convert abc to a BigInt
+1780.20	H4 candado   K10 p = «» (lo que deja un <select> con un valor ajeno) predicho=excepción              observado=excepción          ✓  RangeError: Division by zero
+1780.21	H4 candado   K11 p = «7.5»                                predicho=excepción              observado=excepción          ✓  SyntaxError: Cannot convert 7.5 to a BigInt
+1780.21	H4 candado   K12 p = «1e2»                                predicho=excepción              observado=excepción          ✓  SyntaxError: Cannot convert 1e2 to a BigInt
+1780.21	H4 mensaje   T1 mensaje vacío                             predicho=rechaza con aviso      observado=rechaza con aviso  ✓  
+1780.21	H4 mensaje   T2 mensaje «ñandú 123 ¡hola!»                predicho=ok                     observado=ok                 ✓  
+1780.21	H4 mensaje   T3 mensaje de 100 000 letras                 predicho=ok                     observado=ok                 ✓  
+1780.22	H4 mensaje   T4 mensaje con HTML «<img src=x onerror=alert(1)>» predicho=ok                     observado=ok                 ✓  
+1780.22	H4 mensaje   T5 mensaje «ﬀ» (ligadura: toUpperCase da «FF») predicho=ok                     observado=ok                 ✓  
+1780.22	file:///home/cris/tc024/repo/experiments/TC024/pagina.mjs:179
+1780.22	    const [, n, e] = /^n = (\d+), e = (\d+)$/.exec(res.r.publica).map(BigInt);
+1780.22	                                                                  ^
+1780.22	
+1780.22	SyntaxError: Cannot convert n = 143, e = 7 to a BigInt
+1780.22	    at BigInt (<anonymous>)
+1780.22	    at Array.map (<anonymous>)
+1780.22	    at file:///home/cris/tc024/repo/experiments/TC024/pagina.mjs:179:67
+1780.22	    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+1780.22	
+1780.22	Node.js v22.23.5
+1780.23	=== Análisis (00:05:52 UTC)
+1780.25	H1 → True {'max_mediana_s': 3.6881465999999817e-06}
+1780.25	H2-tentativa → True {'valor': 0.4993896725594971, 'ultimo_tamano_completo': 60}
+1780.25	H2-rho → True {'valor': 0.24795459160708014, 'ultimo_tamano_completo': 108}
+1780.25	H2-flint → True {'valor': 0.8431953510233987, 'ultimo_tamano_completo': 250}
+1780.25	H2-extrapolacion → True {}
+1780.25	H2-orden → True {'violaciones': []}
+1780.25	H3 →  {'cumplen': 24, 'no_cumplen': 0}
+1780.25	C-VER → True {}
+1780.25	C-CORRECCION → True {}
+1786.43	=== fin (00:05:58 UTC), fallo=1
+# fin_s	1786.43
+# codigo_salida	1

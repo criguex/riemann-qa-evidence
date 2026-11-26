@@ -1,0 +1,38 @@
+[
+ {
+  "caso": "bueno",
+  "esperado_ok": true,
+  "ok": true,
+  "responde": true
+ },
+ {
+  "caso": "f + 2",
+  "esperado_ok": false,
+  "ok": false,
+  "responde": true
+ },
+ {
+  "caso": "1",
+  "esperado_ok": false,
+  "ok": false,
+  "responde": true
+ },
+ {
+  "caso": "n",
+  "esperado_ok": false,
+  "ok": false,
+  "responde": true
+ },
+ {
+  "caso": "primo que no divide",
+  "esperado_ok": false,
+  "ok": false,
+  "responde": true
+ },
+ {
+  "caso": "compuesto que divide (n = p·q·r, f = p·q)",
+  "esperado_ok": false,
+  "ok": false,
+  "responde": true
+ }
+]

@@ -1,0 +1,64 @@
+{
+ "id": "TC024",
+ "prereg": {
+  "ruta": "prereg/TC024-estres-de-candados.md",
+  "commit": "64459fd2621007d05a2297af15b23239bb199438"
+ },
+ "repo": {
+  "commit": "64459fd2621007d05a2297af15b23239bb199438",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "python3",
+  "-u",
+  "experiments/B0/sellar.py",
+  "evidence/TC024/TC024.log.tsv",
+  "--",
+  "bash",
+  "experiments/TC024/correr.sh",
+  "evidence/TC024"
+ ],
+ "entradas": {
+  "experiments/TC024/tc024.py": "d712eaeb3dc337b7ed30ad3825f05092bb089d0699cd66e332fa612dbb26e2b7",
+  "experiments/TC024/oraculo_h4.py": "3587e2053a80dabb1f1b01435dc93f6b5e132657b00cdae685211908ada3c8e5",
+  "experiments/TC024/pagina.mjs": "f3e4cc9202fdd674fc05f9e27351412af8fe573fafb84c05a9b7b264ddd93a07",
+  "experiments/TC024/analizar.py": "3491d18dff126b03693b4362070368af96fb8b497f379b3966ab80cb6803628f",
+  "experiments/TC024/correr.sh": "4ad89ebf056f09cdae0854d53e9d3d2c5183b91f6c1c21571c696626a8deb194",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f",
+  "site/candados.html": "b4bfcc8d4c19e0b616c8991422340e0d8d6727aeae0d56e329f258d890ae7b27"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "guerra"
+ },
+ "inicio_utc": "2026-11-25T23:36:12+00:00",
+ "duracion_s": 1786.46,
+ "fin_utc": "2026-11-26T00:05:58+00:00",
+ "codigo_salida": 1,
+ "salidas": {
+  "TC024.out": "d2af23eb6b98d586bff083739c22f197a3bb30652076f289d90f14c1368cfc52",
+  "TC024.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC024/entorno.txt": "f806acbcc9c1e0390446f80663f87aaed7361f9f26df3965800396f5b552b75f",
+  "evidence/TC024/recursos.csv": "9fb7df6fb5530234aaf5760e7cb9bdf9d2df500dd3b0b69c73e16f4a3165c686",
+  "evidence/TC024/TC024.log.tsv": "37543a296d6bf49d698d67fd8a0e57cb4a76ef66fa265f9be51bbf62fd530499",
+  "evidence/TC024/h1.json": "df3b4d17c1fb9a10c9b1243b64bbf99b988113302727e4798f02c3283798723a",
+  "evidence/TC024/cver.json": "3c3df9e4ca3934ee7f53c225b3821196d8738e239200e5669a287f5661d2c69a",
+  "evidence/TC024/h2_tentativa.tsv": "b7cd5ae475d20006a233c98359a3e82a18b728200aa36ae5190aae253f820c1b",
+  "evidence/TC024/h2_tentativa.json": "f02c5b87cc89bd15cbd3f4a7fcff4400b0f5cb8d328d552485af01bdddd98e94",
+  "evidence/TC024/h2_rho.tsv": "be63938010ec50101015e626df0ec4329bc459be9014a73cf118ad87669cbe14",
+  "evidence/TC024/h2_rho.json": "a690bba5cb40557120a98f0c14f0ef1f570a8222304f4fe8d727f723d873edd4",
+  "evidence/TC024/h2_flint.tsv": "11c57e82a2dd0ff619820593b34d00fee5ab6c064d61043f3bd57e59a257834b",
+  "evidence/TC024/h2_flint.json": "8807b4225a83dab5d68605390853e16a7d656a328411f8c109703b113202bbe9",
+  "evidence/TC024/h3.json": "65f89766c2086e9c4daa12591abc94e38e9172aeb60f4c4c5e190c66517f4be3",
+  "evidence/TC024/h4_oraculo.json": "00ce0301a1f8548a1e5ef588d642216c0646172f38454edbef2ce99fed09c7e4",
+  "evidence/TC024/medianas.tsv": "a1d08816e582262f7190081ee076b489b76091dc9973f75fda5e5f6fcabbbed4",
+  "evidence/TC024/ajustes.json": "005043aa2ae8b232938d364582c0a99452e6c7d1f61bc089840ada562c18dc0e",
+  "evidence/TC024/veredictos.json": "68d17ce1d890593bbd5172507f6db9815a13618a3d8dcc9cbb5b95989e53df0b"
+ },
+ "resultados_faltantes": [
+  "evidence/TC024/h4.json"
+ ]
+}
