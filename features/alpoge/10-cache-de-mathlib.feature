@@ -1,10 +1,11 @@
 # language: es
 # Registro previo: prereg/TC022a-cache-de-mathlib-contra-fuente.md (commit 0734965)
 # Exploratorias, registradas después de ver TC022a: prereg/TC022a-x-reelaborar-modulos.md y prereg/TC022a-y-hilos.md
-# Resultados: experiments/TC022a/RESULTADOS.md
-# Evidencia: evidence/TC022a/, evidence/TC022a-x/, evidence/TC022a-x-b/ y evidence/TC022a-y/
+# Registro previo: prereg/TC022a-L-linux.md (TC022a-L: los mismos módulos elaborados en Linux x86_64, en guerra)
+# Resultados: experiments/TC022a/RESULTADOS.md y experiments/TC022a-L/RESULTADOS.md
+# Evidencia: evidence/TC022a/, evidence/TC022a-x/, evidence/TC022a-x-b/, evidence/TC022a-y/ y evidence/TC022a-L/
 
-@HU-ALP-10 @alpoge @macmini
+@HU-ALP-10 @alpoge @macmini @guerra
 Característica: La caché oficial de Mathlib es lo que sale de compilar Mathlib desde la fuente
   Como revisor de la prueba de Alpöge
   Quiero comparar los .olean que baja "lake exe cache get" con los que salen de compilar Mathlib en mi máquina
@@ -92,3 +93,36 @@ Característica: La caché oficial de Mathlib es lo que sale de compilar Mathlib
     Cuando el paso "entorno" corre "lean --version" fuera de un proyecto con "lean-toolchain"
     Entonces elan falla con «no default toolchain configured» y el recibo queda con código 1
     Y la corrida se repite como "TC022a-x-b" con un script nuevo, sin tocar la primera, y da lo mismo
+
+  # TC022a-L (guerra, Linux x86_64). Los Antecedentes de arriba son de la Mac mini; en estos escenarios la máquina es
+  # guerra (WSL Ubuntu 24.04, i7-12650H) y no hay copia B: se baja la caché de los 12 módulos y sus imports, y cada
+  # módulo se vuelve a elaborar con "lake build -v" sobre la caché, 2 veces, con LEAN_NUM_THREADS=2.
+
+  @CA-ALP10.11 @TC022a-L @pendiente
+  Escenario: En Linux la caché es la misma y el método compila solo el módulo
+    Dado la caché oficial de los 12 módulos bajada en guerra con "lake exe cache get"
+    Cuando la comparo con la que bajó la Mac mini y vuelvo a elaborar cada módulo 2 veces
+    Entonces las 6 extensiones de los 12 módulos son las mismas que bajó la Mac mini (se predijo con 0,95)
+    Y cada una de las 24 repeticiones sale con 0, compila solo su módulo, no baja nada y la caché queda restaurada (0,9)
+    Y el control "Algebra/Homology/Bifunctor" sale igual a la caché y a la Mac mini (0,9)
+
+  @CA-ALP10.12 @TC022a-L @pendiente
+  Escenario: Lo que era igual sigue igual, y Linux es determinista
+    Cuando comparo las 2 repeticiones de cada módulo entre sí, con la caché y con la Mac mini
+    Entonces .olean, .olean.server, .c e .ir (y el .olean.private de "NormNum/Ineq") salen iguales a las dos (0,9)
+    Y las 2 repeticiones de cada módulo dan lo mismo (0,85)
+    Y el depHash de la traza de Lake es el de la caché en los 12 (0,85)
+
+  @CA-ALP10.13 @TC022a-L @pendiente
+  Escenario: Los 11 módulos elaborados en Linux, ¿caché o Mac mini?
+    Dado los 10 .olean.private y los 11 .ilean que en TC022a difieren entre la caché y la Mac mini
+    Cuando los vuelvo a elaborar en Linux x86_64
+    Entonces se predijo que los 11 saldrían iguales a la caché (0,55), iguales a la Mac mini (0,25) u otra cosa (0,20)
+    Y si salen iguales a la caché, la diferencia es de plataforma; si salen iguales a la Mac mini, es otra cosa del CI
+    Pero no dice qué parte de la plataforma decide, ni que el CI de Mathlib haya usado esta configuración
+
+  @CA-ALP10.14 @TC022a-L @medición
+  Escenario: Cuánto cuesta en guerra
+    Cuando corro TC022a-L como tarea programada de Windows
+    Entonces se registran el tiempo, el disco libre de C: y la memoria
+    Y se predijo que C: no bajaría de 8 GB libres (0,8) y que tardaría menos de 60 minutos (0,85)
