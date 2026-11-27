@@ -6,6 +6,8 @@ Auditoría de QA, con rigor científico, de la evidencia que existe sobre la **h
 
 Por **Cristian Guerra**, QA Automation, Medellín, Colombia. Mismo método que [scientific-qa-evidence](https://github.com/criguex/scientific-qa-evidence): hipótesis registradas antes de correr, controles, intentos de refutación, reproducibilidad completa y errores propios publicados.
 
+> **¿Cómo vamos?** Los hallazgos nuevos, qué significan y qué no, en lenguaje claro: [docs/HALLAZGOS.md](docs/HALLAZGOS.md). Se actualiza con cada resultado.
+
 ## Explicado para un niño de 8 años
 
 Hay una regla sobre unos números especiales que nadie ha podido demostrar todavía. Las computadoras ya revisaron billones de casos y en todos se cumple, pero revisar muchos casos no es demostrarla. Nosotros no intentamos demostrarla: revisamos a los revisores. ¿La regla que la computadora revisó es la misma que escribió el Instituto Clay? ¿Si rompemos a propósito el programa que cuenta los ceros, se da cuenta?
