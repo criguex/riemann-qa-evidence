@@ -113,3 +113,8 @@ Antes de TC020, rehacer la estimación de R con los tiempos reales: `python3 -I 
 ## Decisión del 27-nov: caché de Mathlib
 
 TC017 en war usa la **caché oficial de Mathlib**, igual que B1. Lo decidió Cristian después de ver H6 de TC017-macmini-b: una sola diferencia de axiomas, en un lema auxiliar privado (`…sPolynomial_decomposition._simp_1_2`), y ninguna en las constantes públicas. Si TC017 encuentra un axioma inesperado en un auxiliar de Mathlib, se repite esa constante contra `~/Projects/tc022a-lean/B` en la Mac mini antes de concluir. Ver FINDINGS, «Decisiones de Cristian», y la nota final de `experiments/TC017/RESULTADOS.md`.
+
+## Infraestructura de war, 27-nov (aprobado por Cristian)
+
+- **Windows Update en pausa hasta el 2026-12-04** (`HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings`, claves `Pause*`; antes no había ninguna pausa). Así un reinicio automático no corta B1 ni la fase final. Al terminar la fase se puede quitar la pausa desde Configuración.
+- **Memoria de WSL: 48 GB** (`C:\Users\criguex\.wslconfig`, `[wsl2] memory=48GB`; antes no había archivo y WSL usaba la mitad, unos 30 GB). Hace falta para TC019-b, porque Comparator guarda el export entero en memoria. **Se aplica al reiniciar WSL**: se hace con `wsl --shutdown` solo cuando B1 haya terminado y su evidencia esté a salvo, nunca antes.
