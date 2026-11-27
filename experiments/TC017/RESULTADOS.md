@@ -88,3 +88,5 @@ El plan estimaba de 15 a 30 min: tardó un poco más. El pico de RSS (7,4 GB) pa
 - Nada sobre la prueba de Alpöge: eso es la parte de war (H1 a H5, H7, K3, M), que sigue pendiente de B1.
 - Que la caché y la fuente tengan las mismas pruebas: tienen los mismos axiomas en las constantes públicas, no los mismos cuerpos. Eso es del kernel (TC021) y de TC022.
 - Lo corrió una IA: no es una reproducción independiente.
+
+> **Nota del 2026-11-27 (decisión de Cristian):** por la diferencia de H6, el registro previo pedía preguntarle a Cristian antes de compilar un Mathlib propio en war. Decidió seguir con la caché oficial de Mathlib para la corrida de war sobre B1 («sí, me parece bien, documéntalo igual»). Si TC017 en war encuentra un axioma inesperado en un auxiliar de Mathlib, se repite esa constante contra el build propio de la Mac mini antes de concluir. Detalle en FINDINGS, «Decisiones de Cristian».

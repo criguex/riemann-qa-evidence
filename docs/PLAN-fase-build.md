@@ -109,3 +109,7 @@ Antes de TC020, rehacer la estimación de R con los tiempos reales: `python3 -I 
 - **con-leche y con-ron** (Lean FRO, octubre de 2026) no están en este plan: vienen con versiones de Lean posteriores a v4.33.1 y no comprobé si leen el export de v4.33.0 (formato 3.1.0). Sería TC021-c.
 - **Comparator sin sandbox en la Mac mini** (TC019-a): declarado. En war, `landrun` no se probó (es de Linux; se compiló cruzado y no se ejecutó).
 - **El export de todo el entorno de `Main`** (lo que haría falta para comparar con «1 484 729 declaraciones») no está en el plan: el de todo Mathlib ya puso a la Mac mini a usar swap.
+
+## Decisión del 27-nov: caché de Mathlib
+
+TC017 en war usa la **caché oficial de Mathlib**, igual que B1. Lo decidió Cristian después de ver H6 de TC017-macmini-b: una sola diferencia de axiomas, en un lema auxiliar privado (`…sPolynomial_decomposition._simp_1_2`), y ninguna en las constantes públicas. Si TC017 encuentra un axioma inesperado en un auxiliar de Mathlib, se repite esa constante contra `~/Projects/tc022a-lean/B` en la Mac mini antes de concluir. Ver FINDINGS, «Decisiones de Cristian», y la nota final de `experiments/TC017/RESULTADOS.md`.
