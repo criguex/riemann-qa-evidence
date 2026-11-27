@@ -331,7 +331,7 @@
  "aparte": [
   {
    "titulo": "Prueba de Alpöge (fuera del plan externo)",
-   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1): ya tienen registro previo, `.feature` y scripts (plan en `docs/PLAN-fase-build.md`); de TC017 y TC019 están hechas las partes de la Mac mini (H6, K1 y K2; TC019-a), y lo demás espera a B1; de TC022 está hecha la primera parte (TC022a, solo Mathlib).",
+   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1): ya tienen registro previo, `.feature` y scripts (plan en `docs/PLAN-fase-build.md`); de TC017 y TC019 están hechas las partes de la Mac mini (H6, K1 y K2; TC019-a), y lo demás espera a B1; de TC022 está hecha la primera parte (TC022a, solo Mathlib, y TC022a-L, los mismos módulos en Linux).",
    "pruebas": {
     "B0": {
      "titulo": "Piloto del build en war (y su análisis posterior)",
@@ -393,6 +393,11 @@
      ],
      "estado_manual": "con resultados",
      "veredicto": "Los 8 691 `.olean` públicos de la caché son idénticos byte a byte a los compilados en la Mac mini y `#print axioms` da lo mismo en los 12 nombres (solo los 3 axiomas estándar). Fallaron H3a, H3b y H5: difieren 10 `.olean.private` y 11 `.ilean`, y B tiene 6 constantes privadas auxiliares más. Las exploratorias x (6 repeticiones) e y (1 a 64 hilos) muestran que el build local es determinista: la diferencia viene del lado de la caché. Controles K0 y K1 PASS."
+    },
+    "TC022a-L": {
+     "titulo": "Los 11 módulos de TC022a elaborados en Linux x86_64 (guerra): ¿iguales a la caché o a la Mac mini?",
+     "estado_manual": "con resultados",
+     "veredicto": "8 de 9 como se predijo; falló L1. Controles C0 (la caché bajada en Linux es la de la Mac mini), V (24 repeticiones válidas, solo se compila el módulo) y K (`Algebra/Homology/Bifunctor`) PASS; P, D y T como se predijo (públicos iguales, determinista en Linux, `depHash` de Lake igual al de la caché en los 12). L1 FALLA: se predijo «iguales a la caché» (0,55) y los 11 salen iguales a la Mac mini (42 de 42 comparaciones), distintos de la caché. Por la regla del registro, la diferencia no es de plataforma. 524,8 s; C: mínimo 9,63 GB libres."
     },
     "TC017": {
      "titulo": "Axiomas de los 5 teoremas de `Main` y de todo el entorno, recalculados sin las listas de los `.olean`",

@@ -1,0 +1,22 @@
+# inicio_epoch	1795799806.331
+# comando	python3 -I /home/cris/tc022al/repo-TC022a-L/experiments/TC022a-L/comparar_l.py /home/cris/tc022al/repo-TC022a-L/evidence/TC022a-L/reelaborar.json evidence/TC022a-x-b/distintos.json evidence/TC022a-x-b/controles.json --control Mathlib/Algebra/Homology/Bifunctor --json /home/cris/tc022al/repo-TC022a-L/evidence/TC022a-L/veredictos.json --tsv /home/cris/tc022al/repo-TC022a-L/evidence/TC022a-L/tabla.tsv
+0.04	Mathlib/Algebra/Homology/BifunctorHomotopy: = Mac mini  olean.private = Mac mini/= Mac mini  ilean = Mac mini/= Mac mini  ([115.5, 11.4] s)
+0.04	Mathlib/Algebra/MvPolynomial/Rename: = Mac mini  olean.private = Mac mini/= Mac mini  ilean = Mac mini/= Mac mini  ([6.4, 3.1] s)
+0.04	Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno: = Mac mini  olean.private = Mac mini/= Mac mini  ilean = Mac mini/= Mac mini  ([15.6, 12.9] s)
+0.04	Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno: = Mac mini  olean.private = Mac mini/= Mac mini  ilean = Mac mini/= Mac mini  ([3.5, 3.2] s)
+0.04	Mathlib/Analysis/Normed/Module/Alternating/Basic: = Mac mini  olean.private = Mac mini/= Mac mini  ilean = Mac mini/= Mac mini  ([8.8, 8.9] s)
+0.04	Mathlib/CategoryTheory/GuitartExact/VerticalComposition: = Mac mini  olean.private = Mac mini/= Mac mini  ilean = Mac mini/= Mac mini  ([2.5, 2.5] s)
+0.04	Mathlib/Computability/PartrecCode: = Mac mini  olean.private = Mac mini/= Mac mini  ilean = Mac mini/= Mac mini  ([6.3, 6.2] s)
+0.04	Mathlib/Data/WSeq/Basic: = Mac mini  olean.private = Mac mini/= Mac mini  ilean = Mac mini/= Mac mini  ([2.9, 3.0] s)
+0.04	Mathlib/Data/WSeq/Relation: = Mac mini  olean.private = Mac mini/= Mac mini  ilean = Mac mini/= Mac mini  ([2.7, 2.7] s)
+0.04	Mathlib/RingTheory/MvPolynomial/MonomialOrder: = Mac mini  olean.private = Mac mini/= Mac mini  ilean = Mac mini/= Mac mini  ([5.9, 6.0] s)
+0.04	Mathlib/Tactic/NormNum/Ineq: = Mac mini  ilean = Mac mini/= Mac mini  ([3.5, 3.4] s)
+0.04	Mathlib/Algebra/Homology/Bifunctor: control    ([4.5, 4.5] s)
+0.04	C0_cache_igual_a_la_de_la_Mac: True
+0.04	K_control: True
+0.04	P_publicos_iguales: True
+0.04	D_determinista_en_Linux: True
+0.04	T_depHash_igual_a_la_cache: True
+0.04	L1: = Mac mini: no es la plataforma, es otra cosa (versiones, opciones, cómo arma el CI)
+# fin_s	0.04
+# codigo_salida	0

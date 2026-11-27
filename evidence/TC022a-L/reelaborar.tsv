@@ -1,0 +1,65 @@
+# inicio_epoch	1795799559.746
+# comando	python3 -I /home/cris/tc022al/repo-TC022a-L/experiments/TC022a-L/reelaborar_l.py /home/cris/tc022al/w/proy /home/cris/tc022al/w/copias --json /home/cris/tc022al/repo-TC022a-L/evidence/TC022a-L/reelaborar.json --logs /home/cris/tc022al/repo-TC022a-L/evidence/TC022a-L/builds --reps 2 --modulo Mathlib/Algebra/Homology/BifunctorHomotopy --modulo Mathlib/Algebra/MvPolynomial/Rename --modulo Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno --modulo Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno --modulo Mathlib/Analysis/Normed/Module/Alternating/Basic --modulo Mathlib/CategoryTheory/GuitartExact/VerticalComposition --modulo Mathlib/Computability/PartrecCode --modulo Mathlib/Data/WSeq/Basic --modulo Mathlib/Data/WSeq/Relation --modulo Mathlib/RingTheory/MvPolynomial/MonomialOrder --modulo Mathlib/Tactic/NormNum/Ineq --modulo Mathlib/Algebra/Homology/Bifunctor
+0.09	entorno de lake: HOME=/home/cris LAKE_ARTIFACT_CACHE=false LANG=C.UTF-8 LEAN_NUM_THREADS=2 PATH=/home/cris/.elan/bin:/usr/local/bin:/usr/bin:/bin USER=cris XDG_CACHE_HOME=/home/cris/tc022al/w/xdg
+115.63	Mathlib/Algebra/Homology/BifunctorHomotopy r1: código 0, 115.5 s, Built ['Mathlib.Algebra.Homology.BifunctorHomotopy'], Replayed 1418, válida True
+115.63	   olean==caché olean.server==caché olean.private=93f3683a72a1 ilean=89f1620bdfa1 c==caché ir==caché depHash =caché
+126.99	Mathlib/Algebra/Homology/BifunctorHomotopy r2: código 0, 11.4 s, Built ['Mathlib.Algebra.Homology.BifunctorHomotopy'], Replayed 1418, válida True
+126.99	   olean==caché olean.server==caché olean.private=93f3683a72a1 ilean=89f1620bdfa1 c==caché ir==caché depHash =caché
+127.07	Mathlib/Algebra/Homology/BifunctorHomotopy: caché restaurada True
+133.50	Mathlib/Algebra/MvPolynomial/Rename r1: código 0, 6.4 s, Built ['Mathlib.Algebra.MvPolynomial.Rename'], Replayed 1255, válida True
+133.50	   olean==caché olean.server==caché olean.private=dfea7ec24c5f ilean=f9eb8c46c369 c==caché ir==caché depHash =caché
+136.61	Mathlib/Algebra/MvPolynomial/Rename r2: código 0, 3.1 s, Built ['Mathlib.Algebra.MvPolynomial.Rename'], Replayed 1255, válida True
+136.61	   olean==caché olean.server==caché olean.private=dfea7ec24c5f ilean=f9eb8c46c369 c==caché ir==caché depHash =caché
+136.61	Mathlib/Algebra/MvPolynomial/Rename: caché restaurada True
+152.26	Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno r1: código 0, 15.6 s, Built ['Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno'], Replayed 1969, válida True
+152.26	   olean==caché olean.server==caché olean.private=e46e4bd4327b ilean=fd62916a0098 c==caché ir==caché depHash =caché
+165.15	Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno r2: código 0, 12.9 s, Built ['Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno'], Replayed 1969, válida True
+165.15	   olean==caché olean.server==caché olean.private=e46e4bd4327b ilean=fd62916a0098 c==caché ir==caché depHash =caché
+165.16	Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno: caché restaurada True
+168.67	Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno r1: código 0, 3.5 s, Built ['Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno'], Replayed 1978, válida True
+168.67	   olean==caché olean.server==caché olean.private=523e770d7a52 ilean=29becad153e6 c==caché ir==caché depHash =caché
+171.91	Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno r2: código 0, 3.2 s, Built ['Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno'], Replayed 1978, válida True
+171.91	   olean==caché olean.server==caché olean.private=523e770d7a52 ilean=29becad153e6 c==caché ir==caché depHash =caché
+171.92	Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno: caché restaurada True
+180.78	Mathlib/Analysis/Normed/Module/Alternating/Basic r1: código 0, 8.8 s, Built ['Mathlib.Analysis.Normed.Module.Alternating.Basic'], Replayed 1858, válida True
+180.78	   olean==caché olean.server==caché olean.private=c5c1f18c1299 ilean=db1d2b08161a c==caché ir==caché depHash =caché
+189.70	Mathlib/Analysis/Normed/Module/Alternating/Basic r2: código 0, 8.9 s, Built ['Mathlib.Analysis.Normed.Module.Alternating.Basic'], Replayed 1858, válida True
+189.70	   olean==caché olean.server==caché olean.private=c5c1f18c1299 ilean=db1d2b08161a c==caché ir==caché depHash =caché
+189.71	Mathlib/Analysis/Normed/Module/Alternating/Basic: caché restaurada True
+192.22	Mathlib/CategoryTheory/GuitartExact/VerticalComposition r1: código 0, 2.5 s, Built ['Mathlib.CategoryTheory.GuitartExact.VerticalComposition'], Replayed 821, válida True
+192.22	   olean==caché olean.server==caché olean.private=62ca460f91df ilean=43e6567ae87b c==caché ir==caché depHash =caché
+194.75	Mathlib/CategoryTheory/GuitartExact/VerticalComposition r2: código 0, 2.5 s, Built ['Mathlib.CategoryTheory.GuitartExact.VerticalComposition'], Replayed 821, válida True
+194.75	   olean==caché olean.server==caché olean.private=62ca460f91df ilean=43e6567ae87b c==caché ir==caché depHash =caché
+194.75	Mathlib/CategoryTheory/GuitartExact/VerticalComposition: caché restaurada True
+201.13	Mathlib/Computability/PartrecCode r1: código 0, 6.3 s, Built ['Mathlib.Computability.PartrecCode'], Replayed 804, válida True
+201.13	   olean==caché olean.server==caché olean.private=1a1f4740233b ilean=1ada98e8f2ef c==caché ir==caché depHash =caché
+207.30	Mathlib/Computability/PartrecCode r2: código 0, 6.2 s, Built ['Mathlib.Computability.PartrecCode'], Replayed 804, válida True
+207.30	   olean==caché olean.server==caché olean.private=1a1f4740233b ilean=1ada98e8f2ef c==caché ir==caché depHash =caché
+207.30	Mathlib/Computability/PartrecCode: caché restaurada True
+210.19	Mathlib/Data/WSeq/Basic r1: código 0, 2.9 s, Built ['Mathlib.Data.WSeq.Basic'], Replayed 731, válida True
+210.19	   olean==caché olean.server==caché olean.private=c9e41e9bd7fb ilean=c24f06ad3b5d c==caché ir==caché depHash =caché
+213.19	Mathlib/Data/WSeq/Basic r2: código 0, 3.0 s, Built ['Mathlib.Data.WSeq.Basic'], Replayed 731, válida True
+213.19	   olean==caché olean.server==caché olean.private=c9e41e9bd7fb ilean=c24f06ad3b5d c==caché ir==caché depHash =caché
+213.19	Mathlib/Data/WSeq/Basic: caché restaurada True
+215.93	Mathlib/Data/WSeq/Relation r1: código 0, 2.7 s, Built ['Mathlib.Data.WSeq.Relation'], Replayed 732, válida True
+215.93	   olean==caché olean.server==caché olean.private=5d930dcb8975 ilean=3b27e33271fc c==caché ir==caché depHash =caché
+218.62	Mathlib/Data/WSeq/Relation r2: código 0, 2.7 s, Built ['Mathlib.Data.WSeq.Relation'], Replayed 732, válida True
+218.62	   olean==caché olean.server==caché olean.private=5d930dcb8975 ilean=3b27e33271fc c==caché ir==caché depHash =caché
+218.62	Mathlib/Data/WSeq/Relation: caché restaurada True
+224.55	Mathlib/RingTheory/MvPolynomial/MonomialOrder r1: código 0, 5.9 s, Built ['Mathlib.RingTheory.MvPolynomial.MonomialOrder'], Replayed 1578, válida True
+224.55	   olean==caché olean.server==caché olean.private=cc1aa82b6025 ilean=0733ef090559 c==caché ir==caché depHash =caché
+230.53	Mathlib/RingTheory/MvPolynomial/MonomialOrder r2: código 0, 6.0 s, Built ['Mathlib.RingTheory.MvPolynomial.MonomialOrder'], Replayed 1578, válida True
+230.53	   olean==caché olean.server==caché olean.private=cc1aa82b6025 ilean=0733ef090559 c==caché ir==caché depHash =caché
+230.54	Mathlib/RingTheory/MvPolynomial/MonomialOrder: caché restaurada True
+234.02	Mathlib/Tactic/NormNum/Ineq r1: código 0, 3.5 s, Built ['Mathlib.Tactic.NormNum.Ineq'], Replayed 709, válida True
+234.02	   olean==caché olean.server==caché olean.private==caché ilean=040f88d61796 c==caché ir==caché depHash =caché
+237.45	Mathlib/Tactic/NormNum/Ineq r2: código 0, 3.4 s, Built ['Mathlib.Tactic.NormNum.Ineq'], Replayed 709, válida True
+237.45	   olean==caché olean.server==caché olean.private==caché ilean=040f88d61796 c==caché ir==caché depHash =caché
+237.46	Mathlib/Tactic/NormNum/Ineq: caché restaurada True
+242.01	Mathlib/Algebra/Homology/Bifunctor r1: código 0, 4.5 s, Built ['Mathlib.Algebra.Homology.Bifunctor'], Replayed 1313, válida True
+242.01	   olean==caché olean.server==caché olean.private==caché ilean==caché c==caché ir==caché depHash =caché
+246.53	Mathlib/Algebra/Homology/Bifunctor r2: código 0, 4.5 s, Built ['Mathlib.Algebra.Homology.Bifunctor'], Replayed 1313, válida True
+246.53	   olean==caché olean.server==caché olean.private==caché ilean==caché c==caché ir==caché depHash =caché
+246.53	Mathlib/Algebra/Homology/Bifunctor: caché restaurada True
+# fin_s	246.54
+# codigo_salida	0

@@ -1,0 +1,18 @@
+# inicio_epoch	1795799558.900
+# comando	bash -c df -k / /mnt/c; du -sk /home/cris/tc022al/w/xdg /home/cris/tc022al/w/proy/.lake/packages/*/.lake /home/cris/tc022al/w/proy/.lake/packages/mathlib/.git 2>/dev/null; find /home/cris/tc022al/w/proy/.lake/packages/mathlib/.lake/build -name '*.olean' | wc -l
+0.00	Filesystem      1K-blocks      Used Available Use% Mounted on
+0.00	/dev/sdd       1055762868  16044588 986014808   2% /
+0.00	C:\             498942972 488706764  10236208  98% /mnt/c
+0.01	158028	/home/cris/tc022al/w/xdg
+0.01	5036	/home/cris/tc022al/w/proy/.lake/packages/LeanSearchClient/.lake
+0.01	21208	/home/cris/tc022al/w/proy/.lake/packages/Qq/.lake
+0.02	136116	/home/cris/tc022al/w/proy/.lake/packages/aesop/.lake
+0.02	81024	/home/cris/tc022al/w/proy/.lake/packages/batteries/.lake
+0.02	5656	/home/cris/tc022al/w/proy/.lake/packages/importGraph/.lake
+0.16	2106868	/home/cris/tc022al/w/proy/.lake/packages/mathlib/.lake
+0.16	13440	/home/cris/tc022al/w/proy/.lake/packages/plausible/.lake
+0.16	9532	/home/cris/tc022al/w/proy/.lake/packages/proofwidgets/.lake
+0.16	28668	/home/cris/tc022al/w/proy/.lake/packages/mathlib/.git
+0.19	2129
+# fin_s	0.19
+# codigo_salida	0

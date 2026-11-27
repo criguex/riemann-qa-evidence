@@ -29,13 +29,13 @@ Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisi
 | [alpoge/07-es-la-zeta.feature](alpoge/07-es-la-zeta.feature) | HU-ALP-7 · El riemannZeta de Mathlib que usa Alpöge es la zeta clásica | TC023 | 4 | 3 cumple · 1 sobrevive |
 | [alpoge/08-build-completo.feature](alpoge/08-build-completo.feature) | HU-B1 · La prueba de Alpöge compila entera en war | B1 (en curso) | 6 | 5 pendiente · 1 medición |
 | [alpoge/09-lo-que-afirma-alpoge.feature](alpoge/09-lo-que-afirma-alpoge.feature) | HU-ALP-NOTA · Lo que afirma Alpöge en su nota se separa en medido, pendiente y no comprobable | Lectura de la nota contra TC013, TC014, TC015, TC016, TC018, TC023 y B0 (pendiente de B1, TC017 y TC019 a TC022) | 25 | 4 cumple · 4 pendiente · 17 no comprobable |
-| [alpoge/10-cache-de-mathlib.feature](alpoge/10-cache-de-mathlib.feature) | HU-ALP-10 · La caché oficial de Mathlib es lo que sale de compilar Mathlib desde la fuente | TC022a (y x, x-b, y) | 10 | 5 cumple · 4 falla · 1 medición |
+| [alpoge/10-cache-de-mathlib.feature](alpoge/10-cache-de-mathlib.feature) | HU-ALP-10 · La caché oficial de Mathlib es lo que sale de compilar Mathlib desde la fuente | TC022a (y x, x-b, y); TC022a-L (Linux x86_64, en guerra) | 14 | 7 cumple · 5 falla · 2 medición |
 | [alpoge/11-axiomas.feature](alpoge/11-axiomas.feature) | HU-ALP-11 · La prueba de Alpöge usa solo los tres axiomas estándar, y nada del proyecto depende de otro | TC017 (hecha la parte de la Mac mini: H6, K1 y K2; lo demás, pendiente de B1) | 10 | 1 cumple · 1 falla (H6) · 8 pendiente |
 | [alpoge/12-comparator.feature](alpoge/12-comparator.feature) | HU-ALP-12 · Comparator acepta la prueba de Alpöge contra el desafío y atrapa las trampas que se nos escaparon | TC019 (hecha TC019-a en la Mac mini; la parte b, pendiente de B1) | 6 | 2 cumple · 4 pendiente |
 | [alpoge/13-trampas-en-el-fondo.feature](alpoge/13-trampas-en-el-fondo.feature) | HU-ALP-13 · Una trampa compilada en el fondo del cierre de Main la ve algún guardián | TC020 (registrado, pendiente de B1) | 4 | 4 pendiente |
 | [alpoge/14-kernel-independiente.feature](alpoge/14-kernel-independiente.feature) | HU-ALP-14 · Kernels que no compilaron la prueba de Alpöge la aceptan, y rechazan un export mutado | TC021 (registrado, pendiente de B1) | 5 | 5 pendiente |
 
-En total, 224 escenarios: 125 cumple, 17 sobrevive, 21 falla (2 de ellos inválidos), 3 bloqueado, 35 pendiente, 6 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
+En total, 228 escenarios: 127 cumple, 17 sobrevive, 22 falla (2 de ellos inválidos), 3 bloqueado, 35 pendiente, 7 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
 
 ## Cómo leer las etiquetas
 

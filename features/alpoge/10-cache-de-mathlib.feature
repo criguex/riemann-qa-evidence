@@ -98,31 +98,33 @@ Característica: La caché oficial de Mathlib es lo que sale de compilar Mathlib
   # guerra (WSL Ubuntu 24.04, i7-12650H) y no hay copia B: se baja la caché de los 12 módulos y sus imports, y cada
   # módulo se vuelve a elaborar con "lake build -v" sobre la caché, 2 veces, con LEAN_NUM_THREADS=2.
 
-  @CA-ALP10.11 @TC022a-L @pendiente
+  @CA-ALP10.11 @TC022a-L @cumple
   Escenario: En Linux la caché es la misma y el método compila solo el módulo
-    Dado la caché oficial de los 12 módulos bajada en guerra con "lake exe cache get"
+    Dado la caché oficial de los 12 módulos bajada en guerra con "lake exe cache get" (2 376 archivos)
     Cuando la comparo con la que bajó la Mac mini y vuelvo a elaborar cada módulo 2 veces
-    Entonces las 6 extensiones de los 12 módulos son las mismas que bajó la Mac mini (se predijo con 0,95)
+    Entonces las 6 extensiones de los 12 módulos son las mismas que bajó la Mac mini, como se predijo (0,95)
     Y cada una de las 24 repeticiones sale con 0, compila solo su módulo, no baja nada y la caché queda restaurada (0,9)
-    Y el control "Algebra/Homology/Bifunctor" sale igual a la caché y a la Mac mini (0,9)
+    Y el control "Algebra/Homology/Bifunctor" sale igual a la caché y a la Mac mini, 2 de 2 veces (0,9)
 
-  @CA-ALP10.12 @TC022a-L @pendiente
+  @CA-ALP10.12 @TC022a-L @cumple
   Escenario: Lo que era igual sigue igual, y Linux es determinista
     Cuando comparo las 2 repeticiones de cada módulo entre sí, con la caché y con la Mac mini
-    Entonces .olean, .olean.server, .c e .ir (y el .olean.private de "NormNum/Ineq") salen iguales a las dos (0,9)
-    Y las 2 repeticiones de cada módulo dan lo mismo (0,85)
-    Y el depHash de la traza de Lake es el de la caché en los 12 (0,85)
+    Entonces .olean, .olean.server, .c e .ir (y el .olean.private de "NormNum/Ineq") salen iguales a las dos, como se predijo (0,9)
+    Y las 2 repeticiones de cada módulo dan lo mismo en las 6 extensiones (0,85)
+    Y el depHash de la traza de Lake es el de la caché en los 12 (0,85): Lake ve las mismas entradas que donde se armó la caché
 
-  @CA-ALP10.13 @TC022a-L @pendiente
-  Escenario: Los 11 módulos elaborados en Linux, ¿caché o Mac mini?
+  @CA-ALP10.13 @TC022a-L @falla
+  Escenario: Los 11 módulos elaborados en Linux salen iguales a la Mac mini, no a la caché
     Dado los 10 .olean.private y los 11 .ilean que en TC022a difieren entre la caché y la Mac mini
     Cuando los vuelvo a elaborar en Linux x86_64
-    Entonces se predijo que los 11 saldrían iguales a la caché (0,55), iguales a la Mac mini (0,25) u otra cosa (0,20)
-    Y si salen iguales a la caché, la diferencia es de plataforma; si salen iguales a la Mac mini, es otra cosa del CI
-    Pero no dice qué parte de la plataforma decide, ni que el CI de Mathlib haya usado esta configuración
+    Entonces se predijo que los 11 saldrían iguales a la caché con confianza 0,55
+    Pero los 11 salen iguales a la Mac mini, en 42 de 42 comparaciones (21 extensiones × 2 repeticiones), y distintos de la caché
+    Y por la regla del registro, la diferencia no es de plataforma: es algo de cómo se armó la caché, que no entra en la traza de Lake
+    Pero no dice qué hace distinto el CI de Mathlib, ni si la caché está bien o mal
 
   @CA-ALP10.14 @TC022a-L @medición
   Escenario: Cuánto cuesta en guerra
     Cuando corro TC022a-L como tarea programada de Windows
-    Entonces se registran el tiempo, el disco libre de C: y la memoria
-    Y se predijo que C: no bajaría de 8 GB libres (0,8) y que tardaría menos de 60 minutos (0,85)
+    Entonces tarda 524,8 s: 243 s en bajar la caché parcial y 247 s en las 24 elaboraciones
+    Y C: no baja de 9,63 GB libres (se predijo no bajar de 8 GB, con 0,8), y la memoria disponible no baja de 6,5 GB
+    Pero el disco de WSL no se encoge: C: quedó con 10,27 GB libres, 5 GB menos que antes del trabajo

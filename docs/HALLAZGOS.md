@@ -46,8 +46,9 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar: lo 
   - Los 8 691 `.olean` públicos son idénticos a un build propio.
   - Los axiomas coinciden en todas las constantes públicas.
   - Difieren 10 `.olean.private` y 11 `.ilean`. Son lemas auxiliares privados que cada build numera distinto, y por eso uno solo (`…sPolynomial_decomposition._simp_1_2`) tiene otra lista de axiomas.
-- **Qué implica:** confiar en la caché no cambia ningún teorema público. Pero el build **no es reproducible byte a byte**, así que la caché no se puede verificar comparando hashes: hay que recalcular. Cristian decidió seguir con la caché para TC017, y está documentado.
+- **Qué implica:** confiar en la caché no cambia ningún teorema público. Pero la caché **no se reproduce byte a byte** con un build propio (aunque nuestros builds sí coinciden entre ellos, hallazgo 7), así que no se puede verificar comparando hashes: hay que recalcular. Cristian decidió seguir con la caché para TC017, y está documentado.
 - **Evidencia:** `experiments/TC022a/RESULTADOS.md`, `experiments/TC017/RESULTADOS.md` y FINDINGS («Decisiones de Cristian»).
+- **Actualización (27-nov):** la diferencia no es de Mac contra Linux; ver el hallazgo 7.
 
 ## 5. Una cláusula del GRH de Alpöge sobra: demostrado en Lean (25-nov)
 
@@ -61,17 +62,24 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar: lo 
 - **Qué implica:** todo es consistente con la nota hasta ahora.
 - **Qué NO implica:** que la prueba esté bien. En este mismo repo, `sorry` y teoremas de tipo `False` compilaron con exit 0 (FINDINGS). Lo que decide son TC017, TC019, TC020 y TC021.
 
+## 7. La caché de Mathlib no se explica por la plataforma: Linux da lo mismo que la Mac (TC022a-L, 27-nov)
+
+- **Qué encontramos:** elaboramos en Linux x86_64 (guerra, la máquina Windows con WSL) los 11 módulos de Mathlib en los que la caché oficial y nuestra Mac mini no coinciden. Los 11 salen **byte a byte iguales a la Mac mini** y distintos de la caché, 2 de 2 veces. Habíamos predicho lo contrario (que saldrían iguales a la caché, con 0,55). Además, Lake ve en Linux exactamente las mismas entradas que se registraron al armar la caché (el `depHash` de su traza coincide en los 12 módulos).
+- **Qué implica:** el CI de Mathlib compila en Linux, así que la explicación obvia («Mac y Linux numeran distinto los lemas auxiliares») queda descartada. Dos máquinas distintas, con sistemas y procesadores distintos, dan el mismo resultado; la caché es la que se aparta. Lo que la produjo está en cómo se armó la caché y fuera de lo que Lake anota (por ejemplo, un `lean` compilado distinto con la misma versión, opciones o variables que no entran en la traza, o artefactos subidos desde otra corrida). Para nosotros sigue igual lo práctico: lo privado de la caché no se puede verificar comparando hashes con un build propio; hay que recalcular (como hace TC017) o compilar desde la fuente.
+- **Qué NO implica:** que la caché esté mal. Los tipos públicos son los mismos y no se corrió el kernel: son pruebas distintas de los mismos enunciados. Tampoco sabemos todavía qué hace distinto el CI; eso pediría mirar cómo construye y sube la caché. Nada de esto toca la prueba de Alpöge.
+- **Evidencia:** `experiments/TC022a-L/RESULTADOS.md`, `evidence/TC022a-L/` (tabla en `tabla.tsv`) y el video `evidence/TC022a-L/video/TC022a-L.mp4`.
+
 ---
 
 ## Aparte de Alpöge: los candados RSA (estación 6)
 
-### 7. RSA bien hecho no se rompe; los candados mal hechos sí (TC024, 25-nov)
+### 8. RSA bien hecho no se rompe; los candados mal hechos sí (TC024, 25-nov)
 - Multiplicar dos primos de 1024 bits tarda un microsegundo. Des-multiplicar crece de forma explosiva: extrapolado a 2048 bits, más que la edad del universo con nuestros métodos en un núcleo.
 - Cuatro candados mal hechos (p = q, p y q cercanos, p − 1 liso y un primo chico) se abren en milisegundos o segundos aunque sean de 2048 bits.
 - **Qué implica:** el peligro práctico de RSA no es la matemática, sino generar o usar mal las llaves.
 - **Evidencia:** `experiments/TC024/RESULTADOS.md` y el video `evidence/TC024/video/tc024-candados.mp4`.
 
-### 8. El guardián viejo dejaba pasar dos candados débiles; el nuevo los atrapa (TC025, 25-nov)
+### 9. El guardián viejo dejaba pasar dos candados débiles; el nuevo los atrapa (TC025, 25-nov)
 - G1 (la distancia entre p y q, de FIPS) dejaba pasar «p − 1 liso» y «un primo chico». G3 los rechaza, revisa una clave en 2,6 ms y no dio falsas alarmas en 5 000 claves buenas.
 - **Lo que G3 todavía deja pasar, como se predijo:** un p − 1 «casi liso» y una llave pública demasiado chica (e = 3).
 - **Evidencia:** `experiments/TC025/RESULTADOS.md`.

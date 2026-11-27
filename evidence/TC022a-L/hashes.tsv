@@ -1,0 +1,6 @@
+# inicio_epoch	1795799806.396
+# comando	bash -c cd /home/cris/tc022al/w/copias && find . -type f | LC_ALL=C sort | xargs sha256sum > /home/cris/tc022al/repo-TC022a-L/evidence/TC022a-L/hashes_copias.sha256; wc -l < /home/cris/tc022al/repo-TC022a-L/evidence/TC022a-L/hashes_copias.sha256; du -sk /home/cris/tc022al/w/copias
+0.08	564
+0.08	80772	/home/cris/tc022al/w/copias
+# fin_s	0.08
+# codigo_salida	0

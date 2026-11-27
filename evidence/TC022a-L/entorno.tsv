@@ -1,0 +1,24 @@
+# inicio_epoch	1795799296.182
+# comando	bash -c date -u; uname -a; head -2 /etc/os-release; lscpu | grep -E 'Model name|^CPU\(s\)|Architecture'; getconf PAGESIZE; ldd --version | head -1; free -k; df -k / /mnt/c; git rev-parse HEAD; git status --porcelain | head; cd lean-tc022a && lean --version && lake --version && elan --version
+0.00	Fri Nov 27 17:08:16 UTC 2026
+0.00	Linux guerra 6.18.54.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+0.00	PRETTY_NAME="Ubuntu 24.04.5 LTS"
+0.00	NAME="Ubuntu"
+0.01	Architecture:                            x86_64
+0.01	CPU(s):                                  16
+0.01	Model name:                              12th Gen Intel(R) Core(TM) i7-12650H
+0.01	4096
+0.01	ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+0.01	               total        used        free      shared  buff/cache   available
+0.01	Mem:         7980960      648388     5665344        4156     1831684     7332572
+0.01	Swap:        2097152           0     2097152
+0.01	Filesystem      1K-blocks      Used Available Use% Mounted on
+0.01	/dev/sdd       1055762868  13333288 988726108   2% /
+0.01	C:\             498942972 485760520  13182452  98% /mnt/c
+0.01	c76a0603c13e78025b440281160c1b6aac1f7a00
+0.02	?? evidence/TC022a-L/
+0.23	Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.29	Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+0.29	elan 4.4.0 (3cc76985a 2026-11-18)
+# fin_s	0.29
+# codigo_salida	0

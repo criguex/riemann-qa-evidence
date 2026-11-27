@@ -1,0 +1,83 @@
+{
+ "Mathlib/Algebra/Homology/BifunctorHomotopy": {
+  "cierre_mathlib": 1159,
+  "distintos_en_el_cierre": [],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/Algebra/MvPolynomial/Rename": {
+  "cierre_mathlib": 996,
+  "distintos_en_el_cierre": [],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno": {
+  "cierre_mathlib": 1710,
+  "distintos_en_el_cierre": [
+   "Mathlib.Analysis.Normed.Module.Alternating.Basic"
+  ],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno": {
+  "cierre_mathlib": 1719,
+  "distintos_en_el_cierre": [
+   "Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno",
+   "Mathlib.Analysis.Normed.Module.Alternating.Basic"
+  ],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/Analysis/Normed/Module/Alternating/Basic": {
+  "cierre_mathlib": 1599,
+  "distintos_en_el_cierre": [],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/CategoryTheory/GuitartExact/VerticalComposition": {
+  "cierre_mathlib": 563,
+  "distintos_en_el_cierre": [],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/Computability/PartrecCode": {
+  "cierre_mathlib": 546,
+  "distintos_en_el_cierre": [],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/Data/WSeq/Basic": {
+  "cierre_mathlib": 479,
+  "distintos_en_el_cierre": [],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/Data/WSeq/Relation": {
+  "cierre_mathlib": 480,
+  "distintos_en_el_cierre": [
+   "Mathlib.Data.WSeq.Basic"
+  ],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/RingTheory/MvPolynomial/MonomialOrder": {
+  "cierre_mathlib": 1319,
+  "distintos_en_el_cierre": [
+   "Mathlib.Algebra.MvPolynomial.Rename"
+  ],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/Tactic/NormNum/Ineq": {
+  "cierre_mathlib": 457,
+  "distintos_en_el_cierre": [],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ },
+ "Mathlib/Algebra/Homology/Bifunctor": {
+  "cierre_mathlib": 1054,
+  "distintos_en_el_cierre": [],
+  "distintos_con_import_all": [],
+  "sin_archivo": []
+ }
+}
