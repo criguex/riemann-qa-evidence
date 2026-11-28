@@ -50,3 +50,20 @@ Característica: La prueba de Alpöge compila entera en war
     Cuando termina el build
     Entonces publico la duración, el ritmo por hora, la RAM máxima, el mínimo de C: libre y los bytes que borró el barrendero en "evidence/B1/resumen.json"
     Y comparo con la estimación de B0: de 42 a 47 h y unos 160 GB
+
+  # B1-b · Registro previo: prereg/B1-b-build-completo-con-48gb.md · Evidencia: evidence/B1/B1-b/
+  # B1 se cortó el 28-nov: WSL llegó a su tope de 30,8 GB y dejó de responder (142 401 .olean y 0 errores en la última lectura).
+  @CA-B1b.1 @B1-b @pendiente
+  Escenario: El build retomado con 48 GB termina sin errores
+    Dado los .olean que B1 alcanzó a escribir
+    Y WSL con 48 GB de memoria y LEAN_NUM_THREADS en 6
+    Cuando corro "lake build" otra vez
+    Entonces termina con código de salida 0 y sin líneas "error:"
+    Y hay 175 187 .olean del proyecto
+
+  @CA-B1b.2 @B1-b @pendiente
+  Escenario: La memoria alcanza al final del build
+    Cuando se compilan los módulos que importan casi todo el árbol
+    Entonces la memoria disponible nunca baja de 2 GB
+    Y "oom_kill" no cambia
+    Pero si baja, queda anotado en "memoria.txt" y no se corta nada
