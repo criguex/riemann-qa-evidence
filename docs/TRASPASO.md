@@ -40,4 +40,4 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
 - Registro previo commiteado antes de correr; recibo con `tools/evidencia.py`; si una corrida sale mal, se repite con otro id y se anota en `experiments/G2/corridas-repetidas.tsv`. Nunca se mueven archivos de un recibo (F9).
 - Lo que no se versiona va fuera de `evidence/`, `experiments/`, `prereg/` y `plan-externo/` (F14).
 - Ninguna cifra de memoria. Todo lo hace una IA: no es una revisión independiente.
-- **Correo de los commits:** el `~/.gitconfig` global de la MacBook firma con el correo de EVERTEC. Cristian todavía no decidió qué correo personal poner en este repo (`criguex@gmail.com` o `criguex3@gmail.com`).
+- **Correo de los commits:** desde el 29-nov, este repo firma con `criguex@gmail.com` (`git config --local`; decisión de Cristian). Los commits anteriores quedaron con el correo de EVERTEC del `~/.gitconfig` global: no se reescribe el historial porque los recibos y Merkle citan sus SHA.
