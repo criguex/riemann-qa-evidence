@@ -1,0 +1,39 @@
+
+Verificación de riemann-qa-evidence
+Versión de los datos: 65cbfe5883b7   Sistema: Linux x86_64   Python 3.13.18
+Carpetas con recibo: B, B2, C, R0, TC011-datos, TC012
+
+  1/6  [OK]  Sumas SHA-256 existentes (SHA256SUMS y .sha256)  (0.0 s)
+            4 listas,11 archivos
+  2/6  [OK]  Recibos *.run.json de evidence/ (salidas, entradas, resultados)  (0.0 s)
+            15 recibos,11 con cambios_sin_commit
+  3/6  [OK]  Manifiesto y raíz de Merkle publicados  (0.0 s)
+            118 archivos, raíz 65cbfe5883b799bc…
+  4/6  [OK]  σ(5040) = 19344  (0.0 s)
+            σ(5040) = 19344
+  5/6  [OK]  27 fallos de Robin entre 2 y 5040, con margen  (0.4 s)
+            27 fallos entre 2 y 5040, igual a la lista de MathWorld; σ(5040) supera la cota por 106.9384683; menor distancia a la frontera 0.197 (n = 14)
+  6/6  [OK]  Separación del par de Lehmer desde zeros1.gz  (0.0 s)
+            γ6710 - γ6709 = 0.037698499 (tabla de Odlyzko); FLINT dio 0.037698497726; diferencia 1.3e-09
+
+Avisos (19, no cuentan como falla):
+  - evidence/B/C1-perfecta.run.json: se corrió con cambios sin commit (cambios_sin_commit = true)
+  - evidence/B/real.run.json: se corrió con cambios sin commit (cambios_sin_commit = true)
+  - evidence/B/real.run.json: falta /tmp/claude-501/zeros1.txt
+  - evidence/B2/C1-perfecta.run.json: se corrió con cambios sin commit (cambios_sin_commit = true)
+  - evidence/B2/real.run.json: se corrió con cambios sin commit (cambios_sin_commit = true)
+  - evidence/B2/real.run.json: falta /tmp/claude-501/zeros1.txt
+  - evidence/C/M1.run.json: se corrió con cambios sin commit (cambios_sin_commit = true)
+  - evidence/C/M1.run.json: falta /tmp/claude-501/zeros1.txt
+  - evidence/C/M2.run.json: se corrió con cambios sin commit (cambios_sin_commit = true)
+  - evidence/C/M2.run.json: falta /tmp/claude-501/zeros1.txt
+  - evidence/C/M3.run.json: se corrió con cambios sin commit (cambios_sin_commit = true)
+  - evidence/C/M3.run.json: falta /tmp/claude-501/zeros1.txt
+  - evidence/C/M4.run.json: se corrió con cambios sin commit (cambios_sin_commit = true)
+  - evidence/C/M4.run.json: falta /tmp/claude-501/zeros1.txt
+  - evidence/C/M5.run.json: se corrió con cambios sin commit (cambios_sin_commit = true)
+  ... y 4 más
+
+Resultado: las 6 comprobaciones salieron OK.
+Huella: 4FFD-F4E5-0F59
+Si otra persona con la misma versión de los datos obtiene la misma huella, a las dos les dio exactamente lo mismo.

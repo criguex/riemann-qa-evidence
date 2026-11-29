@@ -1,0 +1,38 @@
+{
+ "id": "TC003B-build",
+ "prereg": {
+  "ruta": "prereg/TC003B-motor-riemann-siegel.md",
+  "commit": "22853f8981015dc3073b7f7aaebf4e4076f8324e"
+ },
+ "repo": {
+  "commit": "2b245cdaf34e1e91f08a5c7b4436e8037547dc83",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "bash",
+  "-c",
+  "export PATH=/root/.cargo/bin:$PATH; rustc -vV; cargo -V; uname -m; cargo build --release --locked -j 2 --manifest-path experiments/TC003B/Cargo.toml"
+ ],
+ "entradas": {
+  "experiments/TC003B/Cargo.toml": "c90cccd02118a82a5ec6416cf636ec11082d9a764c8ebfef89241003fa9df71e",
+  "experiments/TC003B/Cargo.lock": "784f711be9b6b687337af243532cc5dca09d355065a54a0732b7b8195a57afd7",
+  "experiments/TC003B/src/main.rs": "13287606d6180f3eadd083d84c79b701b7af169a51d0b94e985b8db0ada902ae"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:31:11+00:00",
+ "duracion_s": 0.79,
+ "fin_utc": "2026-11-25T07:31:11+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003B-build.out": "958cb3499c94924d3fcd745363b33900a7a2574886b61d8d6c0225c996b0b049",
+  "TC003B-build.err": "d71f739efa4de2de0543cc22b08d97c5b507a855e34ba9297b6312ee7f9a00b4"
+ },
+ "resultados": {
+  "experiments/TC003B/target/release/tc003b-motor": "9e4714bf858e3e3de081d7d61aff3726746a68a19bbe212491041357198d5916"
+ },
+ "resultados_faltantes": []
+}

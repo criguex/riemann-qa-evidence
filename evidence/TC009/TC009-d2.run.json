@@ -1,0 +1,39 @@
+{
+ "id": "TC009-d2",
+ "prereg": {
+  "ruta": "prereg/TC009-d2-modelo-sin-rejilla-chica.md",
+  "commit": "0e96c550fc07b46e0927e13b39da7cecadc165d4"
+ },
+ "repo": {
+  "commit": "9653e76eef5f1a4b490ac36025f13a5f0410af49",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC009/tc009.py",
+  "d2",
+  "evidence/TC009"
+ ],
+ "entradas": {
+  "experiments/TC009/tc009.py": "ffbde8685743bef183ea9ebc76446c5eb137752418edafe9ce6c230b76e332ad",
+  "evidence/A/zeros1.gz": "0d17d50f8b2a8bd128219ea03c8bce55d7d947ec8f27d7f56f30973c2e91bad0"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:27:23+00:00",
+ "duracion_s": 14.07,
+ "fin_utc": "2026-11-25T07:27:38+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC009-d2.out": "4892b96d242b93c34ad57d4e0a2f570434af635a8de7ebe696053a3d0d83817d",
+  "TC009-d2.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC009/TC009-d2.json": "b2134f542ce7d5b2e86cf27f1dc7f2f668914cd2719096c132c44396c1beb7f2"
+ },
+ "resultados_faltantes": []
+}

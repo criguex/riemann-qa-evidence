@@ -1,0 +1,50 @@
+{
+ "rotulo": "MODELO; los primos reales no cambian",
+ "C_d1": {
+  "pi_criba": 78498,
+  "pi_sympy": 78498,
+  "ok": true
+ },
+ "H5": {
+  "E_K": {
+   "10": 0.13946281930692161,
+   "100": 0.0807862915041209,
+   "1000": 0.03357547764668504,
+   "10000": 0.012654856872679683,
+   "100000": 0.003954042673786746
+  },
+  "decreciente_estricto": true,
+  "E100000_menor_E10_sobre_10": true
+ },
+ "H6": {
+  "cociente_max_izquierdo": 0.8039332054416134,
+  "n_izq": 96,
+  "cociente_max_derecho": 0.9180937375575274,
+  "n_der": 96,
+  "cociente_en_73_2": 0.3020276383956676,
+  "violaciones": 0
+ },
+ "H7_sano": {
+  "max_R": 0.7693489515526791,
+  "x_max_R": 100.5774510788515,
+  "n_alertas": 0,
+  "primer_x_alerta": null,
+  "alerta": false
+ },
+ "M6_par_falso_beta_0_75": {
+  "max_R": 4.506785713228584,
+  "x_max_R": 831725458269.4504,
+  "n_alertas": 1056,
+  "primer_x_alerta": 100.0,
+  "alerta": true
+ },
+ "C_d2_par_en_la_recta": {
+  "max_R": 1.000609970606182,
+  "x_max_R": 100.5774510788515,
+  "n_alertas": 1,
+  "primer_x_alerta": 100.5774510788515,
+  "alerta": true
+ },
+ "amplitud_par_falso_sobre_cota_en_1e12": 4.0502933021309655,
+ "duracion_s": 17.6
+}

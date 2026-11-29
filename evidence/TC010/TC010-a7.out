@@ -1,0 +1,9 @@
+limite=10000000 (impares 3 <= n < limite)
+primos_impares=664578
+compuestos_impares=4335421
+max_menor_testigo=5 primer_n=1373653
+max_cociente_a_sobre_2ln2n=0.207134 n=9 a=2
+violaciones_cota_de_bach=0 primera=0
+hist a=2 n=4335259
+hist a=3 n=155
+hist a=5 n=7

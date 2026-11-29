@@ -1,0 +1,23 @@
+{
+ "1024": {
+  "K": 317,
+  "E": 281.89823287470205,
+  "sigma": 16.76614346460813,
+  "z": 2.093610089845332,
+  "H_z_menor_3": true,
+  "duplicados": 0,
+  "discrepancias_bpsw_vs_flint": 0,
+  "primos_que_fallan_mr25": 0
+ },
+ "2048": {
+  "K": 74,
+  "E": 70.4593858202193,
+  "sigma": 8.388092471908331,
+  "z": 0.42210004141444535,
+  "H_z_menor_3": true,
+  "duplicados": 0,
+  "discrepancias_bpsw_vs_flint": 0,
+  "primos_que_fallan_mr25": 0
+ },
+ "duracion_s": 164.6
+}

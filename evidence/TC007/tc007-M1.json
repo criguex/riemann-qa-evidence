@@ -1,0 +1,126 @@
+{
+ "id": "TC007",
+ "mutante": "M1",
+ "N": 10000000,
+ "epsilon": 1e-09,
+ "versiones": {
+  "python": "3.13.18",
+  "python-flint": "0.9.0",
+  "sympy": "1.14.0"
+ },
+ "e_gamma_bola": "[1.70000000000000000000000000000 +/- 1e-34]",
+ "segundos": {
+  "rust": 0.29,
+  "total": 3.7
+ },
+ "H1": {
+  "n_violaciones_f64": 29,
+  "primeras_violaciones": [
+   [
+    7560,
+    28800
+   ],
+   [
+    10080,
+    39312
+   ],
+   [
+    12600,
+    48360
+   ],
+   [
+    15120,
+    59520
+   ],
+   [
+    20160,
+    79248
+   ],
+   [
+    25200,
+    99944
+   ],
+   [
+    27720,
+    112320
+   ],
+   [
+    30240,
+    120960
+   ],
+   [
+    32760,
+    131040
+   ],
+   [
+    55440,
+    232128
+   ]
+  ],
+  "violaciones_no_confirmadas_por_bolas": [],
+  "dudosos": 0,
+  "dudosos_redecididos": {
+   "viola": 0,
+   "cumple": 0,
+   "indeterminado": 0
+  },
+  "veredicto": "FAIL"
+ },
+ "H2": {
+  "max_n": 10080,
+  "max_ratio_f64": 1.7558143389252967,
+  "veredicto": "PASS"
+ },
+ "H3": {
+  "n_comparados": 109903,
+  "de_los_cuales_en_muestra": 10000,
+  "discrepancias": [],
+  "n_discrepancias": 0,
+  "veredicto": "PASS",
+  "segundos": 3.38
+ },
+ "H4": {
+  "suma_rust": "82246711794796",
+  "suma_exacta": "82246711794796",
+  "veredicto": "PASS"
+ },
+ "C2": {
+  "violaciones_encontradas": 54,
+  "faltan_de_mathworld": [],
+  "de_mas": [
+   7,
+   14,
+   40,
+   42,
+   90,
+   96,
+   144,
+   168,
+   420,
+   480,
+   1080,
+   1260,
+   1440,
+   1680,
+   3360,
+   7560,
+   10080,
+   12600,
+   15120,
+   20160,
+   25200,
+   27720,
+   30240,
+   32760,
+   55440,
+   65520,
+   83160
+  ],
+  "dudosos": 0,
+  "responde": false
+ },
+ "guardianes_que_fallan": [
+  "H1",
+  "C2"
+ ]
+}

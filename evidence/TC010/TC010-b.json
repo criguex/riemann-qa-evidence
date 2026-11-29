@@ -1,0 +1,86 @@
+{
+ "a_2e32": {
+  "hist": {
+   "2": 1944201113,
+   "3": 2210,
+   "5": 98,
+   "7": 5,
+   "11": 1
+  },
+  "primos_impares": 203280220,
+  "compuestos_impares": 1944203427,
+  "max_w": 11,
+  "max_w_n": 3215031751,
+  "max_ratio": 0.207134,
+  "max_ratio_n": 9,
+  "max_ratio_a": 2,
+  "viol": 0,
+  "primera_viol": 0
+ },
+ "H1_viol_cero": true,
+ "H2_max_11_en_3215031751": true,
+ "H2_max_ratio_n9": true,
+ "H3_primos_2e32": [
+  203280220,
+  true
+ ],
+ "a_2e32_hist": {
+  "2": 1944201113,
+  "3": 2210,
+  "5": 98,
+  "7": 5,
+  "11": 1
+ },
+ "a_2e32_n_ge3": 2314,
+ "python_1e7": {
+  "primos_impares": 664578,
+  "compuestos_impares": 4335421,
+  "hist": {
+   "2": 4335259,
+   "3": 155,
+   "5": 7
+  },
+  "viol_bach": 0,
+  "viol_tight_0_05": 178,
+  "primera_tight_0_05": 9,
+  "n_ge3": 162
+ },
+ "rust_1e7": {
+  "hist": {
+   "2": 4335259,
+   "3": 155,
+   "5": 7
+  },
+  "primos_impares": 664578,
+  "compuestos_impares": 4335421,
+  "max_w": 5,
+  "max_w_n": 1373653,
+  "max_ratio": 0.207134,
+  "max_ratio_n": 9,
+  "max_ratio_a": 2,
+  "viol": 0,
+  "primera_viol": 0
+ },
+ "H3_primos_1e7": {
+  "rust": 664578,
+  "python": 664578,
+  "sympy_primepi_menos_1": 664578
+ },
+ "H4_difs_lista_ge3": [],
+ "H4_hist_igual": true,
+ "H4_conteos_iguales": true,
+ "H1_python_viol_bach_1e7": 0,
+ "C1": {
+  "indice": 2,
+  "n_alterado": 4033,
+  "difs": [
+   4033
+  ]
+ },
+ "C2": {
+  "viol_con_0_05": 178,
+  "primera": 9
+ },
+ "C3_difs_criba_vs_flint_1e5": [],
+ "duracion_s": 2.3
+}

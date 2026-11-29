@@ -1,0 +1,325 @@
+{
+ "version": 1,
+ "nota": "Registro de trazabilidad: REQ-RH -> US -> AC -> TC -> pruebas del repo. Lo que dependa de git o de archivos lo calcula tools/trazabilidad.py; aquí solo van las relaciones y lo que decide una persona (estado_manual, veredicto). El orquestador completa estado_manual y veredicto al integrar. Fuente de las relaciones: plan-externo/v1.0/riemann_hypothesis_test_suite.md, tablas de US, TC y trazabilidad; estado del plan: plan-externo/v1.0/REVISION.md.",
+ "requisitos": [
+  {
+   "id": "REQ-RH-001",
+   "us": "US-01",
+   "titulo": "Enunciado de la hipótesis de Riemann en Lean 4 / Mathlib",
+   "ac": [
+    "AC-01-POS",
+    "AC-01-NEG"
+   ],
+   "tc": [
+    "TC-001",
+    "TC-002"
+   ]
+  },
+  {
+   "id": "REQ-RH-002",
+   "us": "US-02",
+   "titulo": "Ceros certificados con aritmética de intervalos",
+   "ac": [
+    "AC-02-POS",
+    "AC-02-NEG"
+   ],
+   "tc": [
+    "TC-003",
+    "TC-004",
+    "TC-005"
+   ]
+  },
+  {
+   "id": "REQ-RH-003",
+   "us": "US-03",
+   "titulo": "Consecuencias conocidas (von Koch, Mertens, Robin)",
+   "ac": [
+    "AC-03-POS",
+    "AC-03-NEG"
+   ],
+   "tc": [
+    "TC-006",
+    "TC-007",
+    "TC-008"
+   ]
+  },
+  {
+   "id": "REQ-RH-004",
+   "us": "US-04",
+   "titulo": "Simulación criptográfica y huecos entre primos",
+   "ac": [
+    "AC-04-POS",
+    "AC-04-NEG"
+   ],
+   "tc": [
+    "TC-009",
+    "TC-010"
+   ]
+  },
+  {
+   "id": "REQ-RH-005",
+   "us": "US-05",
+   "titulo": "Reproducibilidad, trazabilidad e inyección de fallos",
+   "ac": [
+    "AC-05-POS",
+    "AC-05-NEG"
+   ],
+   "tc": [
+    "TC-011",
+    "TC-012"
+   ]
+  }
+ ],
+ "casos": [
+  {
+   "tc": "TC-001",
+   "titulo": "RiemannHypothesis compila; auditoría de axiomas",
+   "revision": "Con corrección",
+   "defectos": [
+    "DEF-01"
+   ],
+   "pruebas": [
+    "TC001"
+   ]
+  },
+  {
+   "tc": "TC-002",
+   "titulo": "Ceros triviales, ζ(0), polo en 1, sin ceros en Re s ≥ 1",
+   "revision": "Tal cual",
+   "defectos": [],
+   "pruebas": [
+    "TC002"
+   ]
+  },
+  {
+   "tc": "TC-003",
+   "titulo": "Primer millón de ceros contra tablas y motor independiente",
+   "revision": "Con corrección",
+   "defectos": [
+    "DEF-03",
+    "DEF-08",
+    "DEF-09"
+   ],
+   "pruebas": [
+    "TC003",
+    "TC003B"
+   ]
+  },
+  {
+   "tc": "TC-004",
+   "titulo": "Par de Lehmer 6709-6710 y malla gruesa",
+   "revision": "Con corrección",
+   "defectos": [
+    "DEF-05"
+   ],
+   "pruebas": [
+    "TC004"
+   ]
+  },
+  {
+   "tc": "TC-005",
+   "titulo": "Validador de certificados; cero falso 0,500001 + 14,134725i",
+   "revision": "Tal cual",
+   "defectos": [],
+   "pruebas": [
+    "TC005"
+   ]
+  },
+  {
+   "tc": "TC-006",
+   "titulo": "π(x) exacto contra li(x) y la cota de Schoenfeld (parte formal bloqueada)",
+   "revision": "Parte numérica tal cual; parte formal bloqueada",
+   "defectos": [
+    "DEF-02"
+   ],
+   "pruebas": [
+    "TC006"
+   ]
+  },
+  {
+   "tc": "TC-007",
+   "titulo": "Desigualdad de Robin hasta una cota; σ(5040) = 19344",
+   "revision": "Con corrección",
+   "defectos": [
+    "DEF-02",
+    "DEF-11"
+   ],
+   "pruebas": [
+    "TC007"
+   ]
+  },
+  {
+   "tc": "TC-008",
+   "titulo": "Tabla de |π(x) − li(x)|/x^0,49 como dato (bloqueado)",
+   "revision": "Bloqueado",
+   "defectos": [
+    "DEF-12"
+   ],
+   "pruebas": [
+    "TC008"
+   ]
+  },
+  {
+   "tc": "TC-009",
+   "titulo": "Densidad real de primos de 1024 y 2048 bits; monitor mutado",
+   "revision": "Reformulado",
+   "defectos": [
+    "DEF-06",
+    "DEF-07",
+    "DEF-10"
+   ],
+   "pruebas": [
+    "TC009"
+   ]
+  },
+  {
+   "tc": "TC-010",
+   "titulo": "Menor testigo de Miller-Rabin; pseudoprimos fuertes",
+   "revision": "Con corrección",
+   "defectos": [
+    "DEF-14"
+   ],
+   "pruebas": [
+    "TC010"
+   ]
+  },
+  {
+   "tc": "TC-011",
+   "titulo": "Integridad: manifiesto y raíz de Merkle (datos) y mutantes de Lean",
+   "revision": "Con corrección",
+   "defectos": [
+    "DEF-15"
+   ],
+   "pruebas": [
+    "TC011-datos",
+    "TC011-lean",
+    "G1"
+   ]
+  },
+  {
+   "tc": "TC-012",
+   "titulo": "Misma huella en varios intérpretes, entornos y CI",
+   "revision": "Con corrección",
+   "defectos": [
+    "DEF-13"
+   ],
+   "pruebas": [
+    "TC012"
+   ]
+  }
+ ],
+ "pruebas": {
+  "TC001": {
+   "titulo": "Equivalencia con RiemannHypothesis de Mathlib y mutantes del guardián",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. En Lean (Mathlib v4.36.0, solo axiomas estándar): la fórmula del plan y la frase 5 de Clay equivalen a RiemannHypothesis; quitar «no trivial» da un enunciado falso (ζ(−2) = 0); la recta movida (c ≠ ½) queda refutada por un cambio de signo de Z certificado por FLINT a 128 bits (Z(14) < 0 < Z(15)). Esa premisa la revisa FLINT, no el núcleo de Lean (frontera de confianza declarada). 17 declaraciones auditadas; leanchecker PASS. Mutantes del enunciado: 3 KILLED y 1 SURVIVED equivalente (quitar s ≠ 1), como se predijo."
+  },
+  "TC002": {
+   "titulo": "Ceros triviales y polo",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Probados en Lean: ζ(−2) = ζ(−4) = ζ(−6) = 0, ζ(0) = −½, residuo 1 en s = 1, ζ(1) ≠ 0, ζ ≠ 0 en Re s ≥ 1 y en el borde σ = 0 (para todo t); σ(5040) = 19 344 sin native_decide. 3 de 3 mutantes KILLED; uno muestra un defecto de frontera del plan: «ζ(−2n) = 0» es falso con n = 0."
+  },
+  "TC003": {
+   "titulo": "Ceros con FLINT contra la tabla de Odlyzko",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida, con alcance parcial registrado antes de correr: 314 000 de los 10⁶ ceros (n = 1…300 000 y 7 ventanas de 2000, incluida la del cero 10⁶) contra zeros6 de Odlyzko (SHA-256 coincide): 0 fallos, diferencia máxima 3,03·10⁻⁹; N(600 269,678) = 10⁶ y N(600 269,677) = 999 999, lo que confirma DEF-09; parte real ½ exacta en todas; 4 de 4 controles."
+  },
+  "TC003B": {
+   "titulo": "Motor propio en Rust, sin FLINT",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Motor propio de Riemann–Siegel (Rust, solo std, C₀–C₄, doble-doble): 99 351 de 99 351 ceros en [1000, 74 921]; con Odlyzko a ≤ 4·10⁻⁹ y con FLINT a ≤ 6,4·10⁻¹¹; 6 de 6 controles; 5 de 5 mutantes KILLED (sin C₁ solo lo ve la tabla: punto ciego del conteo, predicho). Fórmulas y cota de Gabcke de memoria: sin confirmar en la fuente."
+  },
+  "TC004": {
+   "titulo": "Par de Lehmer y malla",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. El par 6709–6710 se pierde exactamente en los desfases predichos (51 de 100); con el paso 0,05 del plan, en 5 de 20. El guardián de conteo detecta las 51 pérdidas sin falsas alarmas. Mutantes: 4 KILLED y 2 SURVIVED equivalentes, como se predijo."
+  },
+  "TC005": {
+   "titulo": "Validador de certificados",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Certificado de 1000 ceros reproducible (mismo SHA-256 en dos generaciones). 9 de 9 mutantes KILLED, incluido el cero falso 0,500001 + 14,134725i del plan."
+  },
+  "TC006": {
+   "titulo": "π(x) y la cota de Schoenfeld",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. 6 de 6 hipótesis PASS: criba (hasta 10¹¹) y Lucy (hasta 10¹²) coinciden en 89 puntos; la cota de Schoenfeld se cumple en 69 puntos ≥ 2657 y en todo entero de 2657 a 10⁶; 4 de 4 controles; 4 de 4 mutantes muertos. La tabla de π(10^k) es de memoria del asistente: sin confirmar."
+  },
+  "TC007": {
+   "titulo": "Robin y σ(5040)",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. 0 violaciones de Robin en [5041, 10⁹]; máximo de σ(n)/(n·ln ln n) = 1,7558143389 en n = 10080 (visto antes en una prueba de humo, declarado); sympy coincide en 110 000 valores; 2 de 2 controles; 4 de 4 mutantes muertos."
+  },
+  "TC008": {
+   "titulo": "Cocientes con x^0,49 (dato)",
+   "estado_manual": "bloqueado (formal); datos publicados",
+   "veredicto": "Bloqueado en lo formal (DEF-12). Solo una tabla de |π − li|/x^0,49 en 92 puntos, sin hipótesis; su control coincide con mpmath y su mutante murió."
+  },
+  "TC009": {
+   "titulo": "Densidad de primos y monitor",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida, con una parte repetida. (a) Densidad real: 1024 bits, 317 primos contra 281,9 esperados (z = +2,09); 2048 bits, 74 contra 70,5 (z = +0,42): dentro de 3σ. (b) M1 y M3 KILLED; con candidatos cribados, el monitor ingenuo da falsa alarma (z = +38,5) y el ajustado no. (c) M4 (p y q cercanos) KILLED; Fermat los recupera en 1 iteración. M5 (p−1 liso) SURVIVED: punto ciego del guardián, por diseño. (d) MODELO: el control C-d2 falló en TC009-d y M6 quedó inválido; se repitió como TC009-d2 con la rejilla desde 10⁴, declarada: el control responde y M6b (β = 0,75) KILLED. Fuentes (FIPS 186-5, Schoenfeld) sin confirmar."
+  },
+  "TC010": {
+   "titulo": "Testigos de Miller-Rabin",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Cota de Bach comprobada en los 1 944 203 427 impares compuestos menores que 2³²: 0 violaciones; menor testigo máximo 11, en 3 215 031 751. Python y Rust coinciden hasta 10⁷. 5 pseudoprimos fuertes verificados por cálculo (OEIS sin confirmar). 6 de 6 mutantes fatales KILLED; 3 SURVIVED, clasificados como punto ciego del conjunto de prueba."
+  },
+  "TC011-lean": {
+   "titulo": "Mutantes de Lean (axioma falso, sorry, .olean)",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Guardianes: lista blanca de axiomas (GA) y leanchecker (GB). 6 de 7 mutantes KILLED; M7 (enunciado debilitado con el mismo nombre) SURVIVED: punto ciego predicho, que cubriría un comparador de enunciados como Comparator. Dos predicciones sobre GB fallaron: leanchecker deja pasar native_decide e implemented_by, que GA sí atrapa. leanchecker RH terminó con SIGSEGV (causa sin confirmar); leanchecker --fresh RH pasó (501 208 constantes)."
+  },
+  "TC011-datos": {
+   "titulo": "Manifiesto y raíz de Merkle; 11 mutantes",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Línea base PASS, 4 de 4 controles responden, 10 de 10 mutantes con cambio real muertos, M6 sin falsa alarma; predicción de guardianes de M7 incompleta."
+  },
+  "TC012": {
+   "titulo": "Misma huella entre intérpretes y entornos",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. H1 y H2 REPRODUCIBLE (3.13, 3.12, 3.9 y 9 entornos, huella F6D7-A505-EE09 en el commit e83723a); H3 (GitHub Actions) REPRODUCIBLE: misma huella que la local con 3.9, 3.12 y 3.13 en e6a5acd (3.9 en ubuntu-24.04, desviación declarada); 4 de 5 mutantes muertos, M5 sobrevive como punto ciego (solo Linux); la predicción de M3 con semilla fija falló."
+  },
+  "R0": {
+   "titulo": "Revisión de las cifras del plan externo",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. 3 de 4 cifras del plan están mal o mal planteadas; 17 defectos (plan-externo/v1.0/REVISION.md)."
+  },
+  "TC003D": {
+   "titulo": "Motor propio de Riemann–Siegel hasta el cero 10⁶ contra zeros6",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. El motor propio (Rust, sin FLINT) halló los 999 351 ceros entre t = 1000 y el cero 10⁶; coinciden con el conteo exacto de FLINT en 101 de 101 bloques; 0 fallos contra zeros6 a 5·10⁻⁹ (peor 3,061·10⁻⁹, en el cero 991 045); contra FLINT en vivo, 199 ceros a ≤ 1,14·10⁻¹⁰. 7 de 7 controles. M6 (constante de C₄ mal escrita) KILLED contra la predicción, que decía SURVIVED (publicado); M7 (fase en f64) KILLED. Fórmulas de memoria, sin confirmar en la fuente."
+  },
+  "TC003C": {
+   "titulo": "FLINT: los 687 000 ceros que faltaban del millón contra zeros6",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. FLINT contra zeros6 en los 687 000 ceros que faltaban; junto con TC003 cubre n = 1…10⁶ sin solaparse. 0 fallos; diferencia máxima 3,0194·10⁻⁹ (n = 969 646) con tolerancia 4·10⁻⁹ + radio; parte real ½ exacta en todas; N exacto en los 14 extremos; 4 de 4 controles."
+  },
+  "G1": {
+   "titulo": "Guardián de recibos: lo no versionado por diseño da aviso; scripts con su versión en git",
+   "estado_manual": "con resultados",
+   "veredicto": "Válida. Cambio del chequeo 2 de verificar.py decidido por Cristian (opción A). 9 de 9 casos coinciden con lo registrado: C0 (con git) 6 de 6 OK; C1 (sin git) FALLA solo en los 4 recibos de TC009; M1, M2, M3, M5, M6 y M7 KILLED; M4 (script cambiado con su versión en git) SURVIVED en el chequeo 2 por diseño y KILLED en el total por Merkle. C2 árbol real intacto; C3 el lector de .gitignore coincide con git check-ignore en 324 rutas."
+  }
+ },
+ "previas": {
+  "A": {
+   "titulo": "100 000 ceros de Odlyzko contra FLINT",
+   "relacion": "TC-003 (parcial)",
+   "veredicto": "Coinciden a ≤ 3·10⁻⁹; los 3 controles fallaron como debían (README, estado 25-nov)."
+  },
+  "B": {
+   "titulo": "Error de la tabla, coma flotante",
+   "relacion": "apoya TC-003",
+   "veredicto": "Inválida: falló su control, error de diseño nuestro (README)."
+  },
+  "B2": {
+   "titulo": "Error de la tabla, decimales exactos",
+   "relacion": "apoya TC-003",
+   "veredicto": "Válida: sin sesgo; en el 23 % de los ceros el error supera al redondeo (README)."
+  },
+  "C": {
+   "titulo": "Mutar el contador de ceros",
+   "relacion": "parecido a TC-005",
+   "veredicto": "4 de 5 mutantes muertos; el sobreviviente es equivalente, como se predijo (README)."
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "G1",
+ "prereg": {
+  "ruta": "prereg/G1-guardian-recibos.md",
+  "commit": "e30d5ac8097cbf3356aa3282cb42adc5c877354a"
+ },
+ "repo": {
+  "commit": "e30d5ac8097cbf3356aa3282cb42adc5c877354a",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/G1/trampas.py",
+  "--json",
+  "evidence/G1/G1.json"
+ ],
+ "entradas": {
+  "verificar.py": "bebb03440216c8a0ced50f5fa7d0f69cba8ca519f62f4447cf1da7f00bbe7a3d",
+  "tools/merkle.py": "fe69340b0e49928939db5dfe360772d18c28291446585b5d9f472d0a1f3b69f5",
+  "experiments/G1/trampas.py": "10447eed7fdbfd4be8e4995272310a191335e22957345bb86e3ff7cd15c4ee26"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T13:06:20+00:00",
+ "duracion_s": 18.44,
+ "fin_utc": "2026-11-25T13:06:38+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "G1.out": "b3921a02d0e127cd06a47dd37b54371bc539e91e96d7eeee2bebf9f0f5bf39e8",
+  "G1.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/G1/G1.json": "ef35b3778924100a4b7f7e42ff7f81fa87f3b2c27df87936502ffff28ea26f75"
+ },
+ "resultados_faltantes": []
+}

@@ -1,0 +1,16 @@
+{
+ "H1 separacion": "[0.03769849772614018837664839 +/- 6.76e-28]",
+ "H1 dato del plan": "defecto del plan",
+ "H1 prediccion": true,
+ "H2 gamma 10^6": "[600269.6770124449555212339 +/- 1.43e-20]",
+ "H2 N(600269.677)": 999999,
+ "H2 prediccion": true,
+ "H3 prediccion": true,
+ "H4 prediccion": true,
+ "controles": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true
+ }
+}

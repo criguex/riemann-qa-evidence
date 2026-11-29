@@ -1,0 +1,54 @@
+{
+ "id": "TC007",
+ "mutante": null,
+ "N": 1000000000,
+ "epsilon": 1e-09,
+ "versiones": {
+  "python": "3.13.18",
+  "python-flint": "0.9.0",
+  "sympy": "1.14.0"
+ },
+ "e_gamma_bola": "[1.78107241799019798523650410311 +/- 2.83e-30]",
+ "segundos": {
+  "rust": 37.52,
+  "total": 41.57
+ },
+ "H1": {
+  "n_violaciones_f64": 0,
+  "primeras_violaciones": [],
+  "violaciones_no_confirmadas_por_bolas": [],
+  "dudosos": 0,
+  "dudosos_redecididos": {
+   "viola": 0,
+   "cumple": 0,
+   "indeterminado": 0
+  },
+  "veredicto": "PASS"
+ },
+ "H2": {
+  "max_n": 10080,
+  "max_ratio_f64": 1.7558143389252967,
+  "veredicto": "PASS"
+ },
+ "H3": {
+  "n_comparados": 110000,
+  "de_los_cuales_en_muestra": 10000,
+  "discrepancias": [],
+  "n_discrepancias": 0,
+  "veredicto": "PASS",
+  "segundos": 4.02
+ },
+ "H4": {
+  "suma_rust": "822467034112360628",
+  "suma_exacta": "822467034112360628",
+  "veredicto": "PASS"
+ },
+ "C2": {
+  "violaciones_encontradas": 27,
+  "faltan_de_mathworld": [],
+  "de_mas": [],
+  "dudosos": 0,
+  "responde": true
+ },
+ "guardianes_que_fallan": []
+}

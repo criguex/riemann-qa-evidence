@@ -1,0 +1,61 @@
+{
+ "rotulo": "MODELO; los primos reales no cambian",
+ "H7b_sano": {
+  "max_R": 0.15081915353607067,
+  "x_max_R": 11803.695690957562,
+  "n_alertas": 0,
+  "primer_x_alerta": null,
+  "alerta": false
+ },
+ "C_d2b_par_en_la_recta": {
+  "max_R": 0.2180145661078318,
+  "x_max_R": 19412.077566953634,
+  "n_alertas": 0,
+  "primer_x_alerta": null,
+  "alerta": false
+ },
+ "M6b_par_falso_beta_0_75": {
+  "max_R": 4.506785713228584,
+  "x_max_R": 831725458269.4504,
+  "n_alertas": 1306,
+  "primer_x_alerta": 72271112.68904212,
+  "alerta": true
+ },
+ "barrido_beta": {
+  "0.55": {
+   "max_R": 0.22691427196512245,
+   "x_max_R": 19412.077566953634,
+   "n_alertas": 0,
+   "primer_x_alerta": null,
+   "alerta": false
+  },
+  "0.6": {
+   "max_R": 0.25583118818213485,
+   "x_max_R": 19412.077566953634,
+   "n_alertas": 0,
+   "primer_x_alerta": null,
+   "alerta": false
+  },
+  "0.75": {
+   "max_R": 4.506785713228584,
+   "x_max_R": 831725458269.4504,
+   "n_alertas": 1306,
+   "primer_x_alerta": 72271112.68904212,
+   "alerta": true
+  },
+  "0.9": {
+   "max_R": 276.0162282153291,
+   "x_max_R": 831725458269.4504,
+   "n_alertas": 3642,
+   "primer_x_alerta": 10000.0,
+   "alerta": true
+  }
+ },
+ "cociente_amplitud_par_sobre_cota_en_1e12": {
+  "0.55": 0.017821643848064783,
+  "0.6": 0.06631431079711081,
+  "0.75": 4.050715041205308,
+  "0.9": 256.28780905756423
+ },
+ "duracion_s": 13.7
+}

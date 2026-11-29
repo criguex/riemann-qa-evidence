@@ -1,0 +1,57 @@
+{
+ "id": "TC003D-real",
+ "prereg": {
+  "ruta": "prereg/TC003D-motor-hasta-el-cero-un-millon.md",
+  "commit": "257496d7b880faccfc4adc593cb7a6e13e12b0de"
+ },
+ "repo": {
+  "commit": "66191fa4cec5999a75a1b8e71d17639064248add",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC003D/correr_d.py",
+  "--modo",
+  "real",
+  "--mutante",
+  "ninguno",
+  "--motor",
+  "experiments/TC003D/target/release/tc003d-motor",
+  "--oraculo",
+  "evidence/TC003D/oraculo.json",
+  "--oraculo-b",
+  "evidence/TC003B/oraculo.json",
+  "--tabla",
+  "experiments/TC003D/datos/zeros6.gz",
+  "--json",
+  "evidence/TC003D/real.json",
+  "--salida",
+  "experiments/TC003D/salidas/real.ceros.gz"
+ ],
+ "entradas": {
+  "experiments/TC003D/correr_d.py": "eb857cf528a8327fb02f736d006dfa1f764190848167ad231765fb1f14ba444b",
+  "experiments/TC003D/target/release/tc003d-motor": "b15581fb0adcce531ea0963c77d055d89ba719fab75de335e38f9e50a3cb6511",
+  "evidence/TC003D/oraculo.json": "37eb3bf6c120591b239f7559f3dc23c4f8ae33903d49e2e681614d8f386a6b70",
+  "evidence/TC003B/oraculo.json": "77fd3d430e6ab73aa9f8047ee1a9ad29a467b3c4b4b258ece95cbbcf2a5d519d",
+  "experiments/TC003D/datos/zeros6.gz": "6acacb4707c429bf368f32823a8eef0e0737b6318d3e144c78975a4986d155da"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:50:09+00:00",
+ "duracion_s": 160.14,
+ "fin_utc": "2026-11-25T07:52:50+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003D-real.out": "ffd97e594d6461985fad7a9c71a0af0cd0effb0c5418bb988d87d7d4e55964de",
+  "TC003D-real.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC003D/real.json": "ae01a18e7a28a5f1bc1fd1ae97abd4eb7809e7b1339419cb89a4604432b7ece4",
+  "experiments/TC003D/salidas/real.ceros.gz": "c20e34edbfd8a545fa8ccdee9452b21e698766389f01989297dcbbc5fd8ba0e2"
+ },
+ "resultados_faltantes": []
+}

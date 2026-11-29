@@ -1,0 +1,78 @@
+"""TC003D: valores de referencia de FLINT. Aquí FLINT es solo ORÁCULO; el motor no lo usa.
+
+Registro previo: prereg/TC003D-motor-hasta-el-cero-un-millon.md.
+Uso:  python -I experiments/TC003D/oraculo_d.py --json evidence/TC003D/oraculo.json
+
+Calcula, en bolas de 128 bits:
+- N(t) exacto en las 102 fronteras de bloque: 1000, 6000, 12 000, …, 600 000 y 600 270;
+- Z(t) = Re(e^{iθ} ζ(1/2 + it)), θ = Im ln Γ(1/4 + it/2) − (t/2) ln π, en t = 6000k − 3000, k = 1…100 (H0);
+- los ceros del subconjunto S de H3: {10⁴·k : k = 1…100} ∪ {999 901…1 000 000}.
+Cada número se guarda como texto decimal (punto medio con 30 cifras) más el radio de la bola.
+"""
+import argparse
+import json
+import sys
+import time
+
+import flint
+from flint import acb, arb, ctx
+
+PREC = 128
+FRONTERAS = ["1000"] + [str(6000 * k) for k in range(1, 101)] + ["600270"]
+H0_T = [6000 * k - 3000 for k in range(1, 101)]
+S = sorted({10**4 * k for k in range(1, 101)} | set(range(999901, 1000001)))
+
+
+def texto(x, cifras=30):
+    return [x.mid().str(cifras, radius=False), x.rad().str(5, radius=False)]
+
+
+def z_flint(t):
+    t = arb(str(t))
+    th = acb(arb("0.25"), t / 2).lgamma().imag - t / 2 * arb.pi().log()
+    return (acb(0, th).exp() * acb(arb("0.5"), t).zeta()).real
+
+
+def n_exacto(t):
+    n = arb(t).zeta_nzeros()
+    if not n.is_exact():
+        raise SystemExit(f"N({t}) no salió exacto: {n}")
+    return int(n.unique_fmpz())
+
+
+def tramos(indices):
+    out = []
+    for n in indices:
+        if out and out[-1][0] + out[-1][1] == n:
+            out[-1][1] += 1
+        else:
+            out.append([n, 1])
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--json", required=True)
+    a = ap.parse_args()
+    ctx.prec = PREC
+    t_ini = time.time()
+    res = {"python_flint": flint.__version__, "flint": flint.__FLINT_VERSION__, "prec_bits": PREC}
+    res["N"] = {t: n_exacto(t) for t in FRONTERAS}
+    res["segundos_N"] = round(time.time() - t_ini, 2)
+    res["Z_H0"] = {str(t): texto(z_flint(t)) for t in H0_T}
+    res["ceros_S"] = {}
+    for ini, largo in tramos(S):
+        for k, z in enumerate(acb.zeta_zeros(ini, largo)):
+            if z.real.rad() != 0 or z.real.mid() != arb("0.5"):
+                raise SystemExit(f"cero {ini + k} con parte real distinta de 1/2 exacto")
+            res["ceros_S"][str(ini + k)] = texto(z.imag)
+    res["segundos"] = round(time.time() - t_ini, 2)
+    with open(a.json, "w", encoding="utf-8") as f:
+        json.dump(res, f, indent=1)
+    print(json.dumps({"N_1000": res["N"]["1000"], "N_600270": res["N"]["600270"], "ceros_S": len(res["ceros_S"]),
+                      "segundos": res["segundos"]}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

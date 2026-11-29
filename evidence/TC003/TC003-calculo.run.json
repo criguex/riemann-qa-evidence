@@ -1,0 +1,38 @@
+{
+ "id": "TC003-calculo",
+ "prereg": {
+  "ruta": "prereg/TC003-millon-de-ceros-odlyzko.md",
+  "commit": "7b47a148f1660d4e51090b9a535bfc09d3bca647"
+ },
+ "repo": {
+  "commit": "1f43383ab8b61e44d827d72574eb1a3ceccd17aa",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC003/calcular.py",
+  "--salida",
+  "evidence/TC003/cache/flint.tsv"
+ ],
+ "entradas": {
+  "experiments/TC003/calcular.py": "3aee705926028e14ef1ba8c5264e836642c9684aedfc142dd767e38de01baa19"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:15:23+00:00",
+ "duracion_s": 1116.9,
+ "fin_utc": "2026-11-25T07:34:00+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003-calculo.out": "68f2dc946778dd0958c80596f58e391fb511f8e19bf1c210e4e1a85abcb9e0aa",
+  "TC003-calculo.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC003/cache/flint.tsv": "5f0fc1b9e7fc35fdb17cefdeb93594ebf0864c57dd3d45b30d7083915a49ca65"
+ },
+ "resultados_faltantes": []
+}

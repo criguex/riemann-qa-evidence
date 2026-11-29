@@ -1,0 +1,46 @@
+{
+ "id": "R0",
+ "prereg": {
+  "ruta": "prereg/R0-revision-plan-externo.md",
+  "commit": "1873f7f96fdf9c98bdd32135aff1263bca7731a5"
+ },
+ "repo": {
+  "commit": "1153c6a2e2048e0a4d1eaeb77b236c449a4c26d5",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/R0/verificar_afirmaciones.py",
+  "--tabla",
+  "evidence/A/zeros1.gz",
+  "--salida-plan",
+  "plan-externo/v1.0/generar_plan.salida.txt",
+  "--plan",
+  "plan-externo/v1.0/riemann_hypothesis_test_suite.md",
+  "--json",
+  "evidence/R0/R0.json"
+ ],
+ "entradas": {
+  "evidence/A/zeros1.gz": "0d17d50f8b2a8bd128219ea03c8bce55d7d947ec8f27d7f56f30973c2e91bad0",
+  "plan-externo/v1.0/riemann_hypothesis_test_suite.md": "77622e2c1ce9badedcc7b67b183ab86e01942443eff4e68e8efef61e822c395c",
+  "experiments/R0/verificar_afirmaciones.py": "1e1c4caf98a4403a4f47596ce09b2663a123d30d0d2fe8c090681b5d4f301b9b"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T06:46:13+00:00",
+ "duracion_s": 3.07,
+ "fin_utc": "2026-11-25T06:46:16+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "R0.out": "f6385a4bfaf206e337b56e69c74d1bd71d936863b1f64c2554c63aaab53514f7",
+  "R0.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/R0/R0.json": "18d643d51eb6dd1ee8bfaff3c1969d85bc441a42fd385919f2ad8fe09bc092ab"
+ },
+ "resultados_faltantes": []
+}

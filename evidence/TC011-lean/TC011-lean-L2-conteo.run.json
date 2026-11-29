@@ -1,0 +1,37 @@
+{
+ "id": "TC011-lean-L2-conteo",
+ "prereg": {
+  "ruta": "prereg/TC011-lean-guardian-axiomas.md",
+  "commit": "909827aab0361ffabf02ec06ac2f6a81f81fde81"
+ },
+ "repo": {
+  "commit": "f7a139c6d41d8a8ce7428efb269ae12075a77f7e",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "nice",
+  "-n",
+  "10",
+  "bash",
+  "-c",
+  "printf \"import RH\\nopen Lean in\\n#eval show CoreM Unit from do\\n  let env ← getEnv\\n  IO.println s!\\\"constantes importadas por RH (map1): {env.constants.map₁.size}\\\"\\n  IO.println s!\\\"modulos importados: {env.header.moduleNames.size}\\\"\\n\" | lake -d lean env lean --stdin"
+ ],
+ "entradas": {
+  "lean/RH.lean": "7cbe57138cdf2f8de5ec6fd33cd54792c6470590b27a46f8b2c345bc62405aac"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:47:00+00:00",
+ "duracion_s": 2.71,
+ "fin_utc": "2026-11-25T07:47:02+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC011-lean-L2-conteo.out": "bae0162339e136859e075b615b67543a79ccd690aa3b11db91091e7e60b9a8f7",
+  "TC011-lean-L2-conteo.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {},
+ "resultados_faltantes": []
+}

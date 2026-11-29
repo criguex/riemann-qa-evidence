@@ -1,0 +1,63 @@
+name: verificar
+
+# Solo Linux: el repo es privado y los minutos de macOS cuestan 10 veces (Windows, 2).
+# Cristian pidió no gastar plata. Los equipos macOS y Windows del autor quedan para más adelante.
+# Python 3.9 corre en ubuntu-24.04: ubuntu-latest es Ubuntu 26.04 y actions/setup-python ya no
+# trae 3.9 para esa versión. Lo decidió Cristian el 25-nov (opción A); el chequeo es el mismo.
+# fetch-depth: 0 trae el historial: el chequeo 2 busca en git la versión de un script que cambió
+# después de correr (cambio G1). Sin historial, esos recibos darían FALLA.
+# Qué se espera (prueba TC012, hipótesis H3): la misma huella en las tres versiones de Python,
+# e igual a la que da `python verificar.py` en local para el mismo commit.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: verificar (${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.9"
+            os: ubuntu-24.04
+          - python: "3.12"
+            os: ubuntu-latest
+          - python: "3.13"
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verificar (un comando)
+        run: python verificar.py --informe informe-${{ matrix.python }}.txt
+      - name: Guardar el informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-${{ matrix.python }}
+          path: informe-${{ matrix.python }}.txt
+
+  misma-huella:
+    needs: verificar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: informe-*
+          merge-multiple: true
+      - name: Las huellas de las tres versiones de Python son iguales
+        run: |
+          grep -h '^huella:' informe-*.txt
+          n=$(grep -h '^huella:' informe-*.txt | sort -u | wc -l)
+          if [ "$n" -ne 1 ]; then echo "FALLA: hay $n huellas distintas"; exit 1; fi
+          echo "OK: una sola huella en las tres versiones"

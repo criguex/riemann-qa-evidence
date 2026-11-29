@@ -1,0 +1,40 @@
+{
+ "id": "TC005-generar2",
+ "prereg": {
+  "ruta": "prereg/TC005-certificados-y-cero-falso.md",
+  "commit": "48fec23dad5ecd3ad7da38695036544fe0f243ef"
+ },
+ "repo": {
+  "commit": "b8774c934a4f9d3cbe9c6d7076c741c462eb5d6e",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC005/generar.py",
+  "--K",
+  "1000",
+  "--salida",
+  "evidence/TC005/certificado2.json"
+ ],
+ "entradas": {
+  "experiments/TC005/generar.py": "a2fa79b3d51819d6808c361570c4f37dc98d1f1e2cabd8af42c2731a560967eb"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:35:11+00:00",
+ "duracion_s": 2.77,
+ "fin_utc": "2026-11-25T07:35:13+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC005-generar2.out": "2779d5d630f6d3580d11bc186ce98e54930f03f446af158680535064cc569abe",
+  "TC005-generar2.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC005/certificado2.json": "97a7151f07f913ec0e2657eef502615b6f6be08a991bc5a4c277407683ea7b39"
+ },
+ "resultados_faltantes": []
+}

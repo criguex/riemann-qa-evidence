@@ -1,0 +1,185 @@
+{
+ "id": "TC007",
+ "mutante": "M2",
+ "N": 10000000,
+ "epsilon": 1e-09,
+ "versiones": {
+  "python": "3.13.18",
+  "python-flint": "0.9.0",
+  "sympy": "1.14.0"
+ },
+ "e_gamma_bola": "[1.78107241799019798523650410311 +/- 2.83e-30]",
+ "segundos": {
+  "rust": 0.27,
+  "total": 3.69
+ },
+ "H1": {
+  "n_violaciones_f64": 0,
+  "primeras_violaciones": [],
+  "violaciones_no_confirmadas_por_bolas": [],
+  "dudosos": 0,
+  "dudosos_redecididos": {
+   "viola": 0,
+   "cumple": 0,
+   "indeterminado": 0
+  },
+  "veredicto": "PASS"
+ },
+ "H2": {
+  "max_n": 4324320,
+  "max_ratio_f64": 1.356780034326968,
+  "veredicto": "FAIL"
+ },
+ "H3": {
+  "n_comparados": 109903,
+  "de_los_cuales_en_muestra": 10000,
+  "discrepancias": [
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    2,
+    1,
+    3
+   ],
+   [
+    3,
+    1,
+    4
+   ],
+   [
+    4,
+    3,
+    7
+   ],
+   [
+    5,
+    1,
+    6
+   ],
+   [
+    6,
+    6,
+    12
+   ],
+   [
+    7,
+    1,
+    8
+   ],
+   [
+    8,
+    7,
+    15
+   ],
+   [
+    9,
+    4,
+    13
+   ],
+   [
+    10,
+    8,
+    18
+   ],
+   [
+    11,
+    1,
+    12
+   ],
+   [
+    12,
+    16,
+    28
+   ],
+   [
+    13,
+    1,
+    14
+   ],
+   [
+    14,
+    10,
+    24
+   ],
+   [
+    15,
+    9,
+    24
+   ],
+   [
+    16,
+    15,
+    31
+   ],
+   [
+    17,
+    1,
+    18
+   ],
+   [
+    18,
+    21,
+    39
+   ],
+   [
+    19,
+    1,
+    20
+   ],
+   [
+    20,
+    22,
+    42
+   ]
+  ],
+  "n_discrepancias": 109903,
+  "veredicto": "FAIL",
+  "segundos": 3.39
+ },
+ "H4": {
+  "suma_rust": "32246706794796",
+  "suma_exacta": "82246711794796",
+  "veredicto": "FAIL"
+ },
+ "C2": {
+  "violaciones_encontradas": 3,
+  "faltan_de_mathworld": [
+   5,
+   6,
+   8,
+   9,
+   10,
+   12,
+   16,
+   18,
+   20,
+   24,
+   30,
+   36,
+   48,
+   60,
+   72,
+   84,
+   120,
+   180,
+   240,
+   360,
+   720,
+   840,
+   2520,
+   5040
+  ],
+  "de_mas": [],
+  "dudosos": 0,
+  "responde": false
+ },
+ "guardianes_que_fallan": [
+  "H2",
+  "H3",
+  "H4",
+  "C2"
+ ]
+}

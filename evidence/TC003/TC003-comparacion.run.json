@@ -1,0 +1,45 @@
+{
+ "id": "TC003-comparacion",
+ "prereg": {
+  "ruta": "prereg/TC003-millon-de-ceros-odlyzko.md",
+  "commit": "7b47a148f1660d4e51090b9a535bfc09d3bca647"
+ },
+ "repo": {
+  "commit": "2137f75288aad29e4897ea8a508816f4ed05f45e",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "/home/user/venv-rh/bin/python",
+  "-I",
+  "experiments/TC003/comparar.py",
+  "evidence/TC003/zeros6.gz",
+  "evidence/TC003/cache/flint.tsv",
+  "--salida",
+  "evidence/TC003/resumen.json",
+  "--difs",
+  "evidence/TC003/cache/difs.tsv"
+ ],
+ "entradas": {
+  "evidence/TC003/zeros6.gz": "6acacb4707c429bf368f32823a8eef0e0737b6318d3e144c78975a4986d155da",
+  "evidence/TC003/cache/flint.tsv": "5f0fc1b9e7fc35fdb17cefdeb93594ebf0864c57dd3d45b30d7083915a49ca65",
+  "experiments/TC003/comparar.py": "088d0bc36f7d1bc59d7c3ff8af32206c1b58e5288f496406363b12340749b6fb"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:34:08+00:00",
+ "duracion_s": 6.28,
+ "fin_utc": "2026-11-25T07:34:14+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC003-comparacion.out": "04c09a2ef590eed12b88b5e84bdb242d1b7fa0a0ae935597cd6fedf3e909352c",
+  "TC003-comparacion.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC003/resumen.json": "94009fb44ea7e8df97160dac90afbf0b32fd7b37fddf17278daef933cdff755c",
+  "evidence/TC003/cache/difs.tsv": "d28830c6d16ca55b939f9ef3f99d4cc6171a6053a151efe6207b25cc5d001f14"
+ },
+ "resultados_faltantes": []
+}

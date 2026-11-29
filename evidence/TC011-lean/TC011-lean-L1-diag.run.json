@@ -1,0 +1,37 @@
+{
+ "id": "TC011-lean-L1-diag",
+ "prereg": {
+  "ruta": "prereg/TC011-lean-guardian-axiomas.md",
+  "commit": "909827aab0361ffabf02ec06ac2f6a81f81fde81"
+ },
+ "repo": {
+  "commit": "f96878f027aa65ec20be5725a23019d86b74b59c",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "nice",
+  "-n",
+  "10",
+  "bash",
+  "-c",
+  "echo \"ulimit -s: $(ulimit -s)\"; for m in RH RH RH.Defs.ZetaCriticalLine RH.Defs.Fronteras RH.Equiv.VonKoch_Robin; do lake -d lean env leanchecker -v $m 2>&1; echo \"modulo=$m codigo=$?\"; done"
+ ],
+ "entradas": {
+  "lean/RH.lean": "7cbe57138cdf2f8de5ec6fd33cd54792c6470590b27a46f8b2c345bc62405aac"
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "maquina": "vm"
+ },
+ "inicio_utc": "2026-11-25T07:35:08+00:00",
+ "duracion_s": 16.19,
+ "fin_utc": "2026-11-25T07:35:24+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC011-lean-L1-diag.out": "5bb5aadc178619657343fd202ff449a0fb28464e6de20f0dbf960bb562201257",
+  "TC011-lean-L1-diag.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {},
+ "resultados_faltantes": []
+}

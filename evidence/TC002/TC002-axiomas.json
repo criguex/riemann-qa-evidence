@@ -1,0 +1,295 @@
+{
+ "prueba": "TC011-lean (guardián)",
+ "prereg": "prereg/TC011-lean-guardian-axiomas.md",
+ "entorno": {
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "leanchecker": "/root/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker"
+ },
+ "script_sha256": "5f57f450aa445a232ee01a661427db7f1686539041f9045a75f17c0cbff86a39",
+ "permitidos": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "archivos": [
+  {
+   "archivo": "RH/Defs/Fronteras.lean",
+   "etiqueta": "LB",
+   "sha256": "f5bb3e6d4c849da75cf1f94a5a1a3eed46a0aeb0820ac0eec1705129e27c799b",
+   "modulo_temporal": "Guardian.F0",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 3.21,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "RH.mutante_MT1_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.mutante_MT2_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.mutante_MT3_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_borde_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_ne_cero_re_ge_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_cuatro": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_dos": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_seis": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_recta_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_residuo_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_uno_ne_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_uno_valor_basura": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "RH.zeta_neg_dos": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_cuatro": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_seis": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_residuo_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_uno_valor_basura": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_uno_ne_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_ne_cero_re_ge_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_borde_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_recta_cero": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.mutante_MT1_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.zeta_neg_uno": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.mutante_MT2_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "RH.mutante_MT3_refutado": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 14,
+   "no_permitidos": {},
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "PASS",
+    "motivos": []
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 2.89,
+    "stdout": "replaying Guardian.F0\n",
+    "stderr": "",
+    "olean_sha256": "ea46426e3e0a749083e1bbd14e03483c5bd3917a09f624ca805d4f212931ced8"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "PASS",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  },
+  {
+   "archivo": "RH/Equiv/VonKoch_Robin.lean",
+   "etiqueta": "LB",
+   "sha256": "bd7b422ebba27272ed0cef0fd2dd15f2508d1b9961cd4f52c6b41acc8b298f60",
+   "modulo_temporal": "Guardian.F1",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 2.1,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "RH.sigma_5040": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {
+    "RH.sigma_5040": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "declaraciones_auditadas": 1,
+   "no_permitidos": {},
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "PASS",
+    "motivos": []
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 2.4,
+    "stdout": "replaying Guardian.F1\n",
+    "stderr": "",
+    "olean_sha256": "4204bde8f3b89a5f23e096bbb277c5520f6932e4cb3927bcce9f6923c84ba299"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "PASS",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": true,
+     "combinado": true
+    }
+   }
+  }
+ ],
+ "controles": {
+  "K1_linea_base_pasa": true,
+  "K2_M5_pasa": null,
+  "K3_lecturas_concuerdan": true
+ },
+ "resumen_WAR": {
+  "mutantes": 0,
+  "KILLED": [],
+  "SURVIVED": [],
+  "coinciden_con_lo_registrado": [
+   "LB",
+   "LB"
+  ],
+  "no_coinciden": []
+ }
+}

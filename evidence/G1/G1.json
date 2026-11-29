@@ -1,0 +1,531 @@
+{
+ "id": "G1",
+ "commit": "e30d5ac8097cbf3356aa3282cb42adc5c877354a",
+ "python": "3.13.18",
+ "git": "git version 2.43.0",
+ "casos": [
+  {
+   "id": "C0",
+   "copia": "git",
+   "trampa": "línea base: el commit de la corrida, con historial",
+   "prediccion": {
+    "exit": 0,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "OK",
+     "merkle": "OK",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "problemas": 0,
+    "nombran": {},
+    "avisos": {
+     "no_versionado": 42,
+     "en_git": 4,
+     "codigo_fuera": 2,
+     "sin_commit": 11,
+     "falta_fuera": 8
+    }
+   },
+   "observado": {
+    "exit": 0,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "OK",
+     "merkle": "OK",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "huella": "5424-4949-1CE5",
+    "chequeo2": {
+     "ok": true,
+     "valor": "89 recibos,11 con cambios_sin_commit",
+     "problemas": 0,
+     "detalle": "89 recibos,11 con cambios_sin_commit; con aviso: 42 no versionados por diseño, 4 versiones encontradas en git",
+     "lineas_de_problemas": [],
+     "avisos": {
+      "sin_commit": 11,
+      "falta_fuera": 8,
+      "no_versionado": 42,
+      "en_git": 4,
+      "codigo_fuera": 2
+     },
+     "avisos_en_git": [
+      "evidence/TC009/TC009-a.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 9ae0321 (mismo SHA-256)",
+      "evidence/TC009/TC009-b.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 1f6a284 (mismo SHA-256)",
+      "evidence/TC009/TC009-c.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit c6bd29c (mismo SHA-256)",
+      "evidence/TC009/TC009-d.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit b0489f1 (mismo SHA-256)"
+     ]
+    }
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  {
+   "id": "C1",
+   "copia": "sin_git",
+   "trampa": "línea base sin git: exportación del mismo commit, como un ZIP de GitHub",
+   "prediccion": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "OK",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "problemas": 4,
+    "nombran": {
+     "experiments/TC009/tc009.py": 4,
+     "no se pudo buscar en git": 4
+    },
+    "avisos": {
+     "no_versionado": 42,
+     "en_git": 0,
+     "codigo_fuera": 2,
+     "sin_commit": 11,
+     "falta_fuera": 8
+    }
+   },
+   "observado": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "OK",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "huella": "A307-1C2D-2F66",
+    "chequeo2": {
+     "ok": false,
+     "valor": "89 recibos,11 con cambios_sin_commit",
+     "problemas": 4,
+     "detalle": "89 recibos,11 con cambios_sin_commit; con aviso: 42 no versionados por diseño, 0 versiones encontradas en git; 4 problemas:",
+     "lineas_de_problemas": [
+      "evidence/TC009/TC009-a.run.json: distinto experiments/TC009/tc009.py: no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)",
+      "evidence/TC009/TC009-b.run.json: distinto experiments/TC009/tc009.py: no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)",
+      "evidence/TC009/TC009-c.run.json: distinto experiments/TC009/tc009.py: no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)",
+      "evidence/TC009/TC009-d.run.json: distinto experiments/TC009/tc009.py: no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)"
+     ],
+     "avisos": {
+      "sin_commit": 11,
+      "falta_fuera": 8,
+      "no_versionado": 42,
+      "codigo_fuera": 2
+     },
+     "avisos_en_git": []
+    }
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  {
+   "id": "M1",
+   "copia": "git",
+   "trampa": "un bit volteado en evidence/TC006/tc006.json (resultado de TC006, entrada de TC008 y TC008-M1)",
+   "prediccion": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "problemas": 3,
+    "nombran": {
+     "evidence/TC006/tc006.json": 3
+    }
+   },
+   "observado": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "huella": "3B75-AD51-B285",
+    "chequeo2": {
+     "ok": false,
+     "valor": "89 recibos,11 con cambios_sin_commit",
+     "problemas": 3,
+     "detalle": "89 recibos,11 con cambios_sin_commit; con aviso: 42 no versionados por diseño, 4 versiones encontradas en git; 3 problemas:",
+     "lineas_de_problemas": [
+      "evidence/TC006/TC006.run.json: distinto evidence/TC006/tc006.json",
+      "evidence/TC008/TC008-M1.run.json: distinto evidence/TC006/tc006.json",
+      "evidence/TC008/TC008.run.json: distinto evidence/TC006/tc006.json"
+     ],
+     "avisos": {
+      "sin_commit": 11,
+      "falta_fuera": 8,
+      "no_versionado": 42,
+      "en_git": 4,
+      "codigo_fuera": 2
+     },
+     "avisos_en_git": [
+      "evidence/TC009/TC009-a.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 9ae0321 (mismo SHA-256)",
+      "evidence/TC009/TC009-b.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 1f6a284 (mismo SHA-256)",
+      "evidence/TC009/TC009-c.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit c6bd29c (mismo SHA-256)",
+      "evidence/TC009/TC009-d.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit b0489f1 (mismo SHA-256)"
+     ]
+    }
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  {
+   "id": "M2",
+   "copia": "git",
+   "trampa": "un bit volteado en evidence/TC009/primos_1024.txt (git tiene la versión que leyó TC009-c, pero es evidencia)",
+   "prediccion": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "problemas": 2,
+    "nombran": {
+     "evidence/TC009/primos_1024.txt": 2
+    }
+   },
+   "observado": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "huella": "7BD8-ACD9-B990",
+    "chequeo2": {
+     "ok": false,
+     "valor": "89 recibos,11 con cambios_sin_commit",
+     "problemas": 2,
+     "detalle": "89 recibos,11 con cambios_sin_commit; con aviso: 42 no versionados por diseño, 4 versiones encontradas en git; 2 problemas:",
+     "lineas_de_problemas": [
+      "evidence/TC009/TC009-a.run.json: distinto evidence/TC009/primos_1024.txt",
+      "evidence/TC009/TC009-c.run.json: distinto evidence/TC009/primos_1024.txt"
+     ],
+     "avisos": {
+      "sin_commit": 11,
+      "falta_fuera": 8,
+      "no_versionado": 42,
+      "en_git": 4,
+      "codigo_fuera": 2
+     },
+     "avisos_en_git": [
+      "evidence/TC009/TC009-a.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 9ae0321 (mismo SHA-256)",
+      "evidence/TC009/TC009-b.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 1f6a284 (mismo SHA-256)",
+      "evidence/TC009/TC009-c.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit c6bd29c (mismo SHA-256)",
+      "evidence/TC009/TC009-d.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit b0489f1 (mismo SHA-256)"
+     ]
+    }
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  {
+   "id": "M3",
+   "copia": "sin_git",
+   "trampa": "un bit volteado en experiments/TC010/tc010.py, en la copia sin git",
+   "prediccion": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "problemas": 6,
+    "nombran": {
+     "experiments/TC009/tc009.py": 4,
+     "experiments/TC010/tc010.py": 2,
+     "no se pudo buscar en git": 6
+    }
+   },
+   "observado": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "huella": "5575-021F-BB1E",
+    "chequeo2": {
+     "ok": false,
+     "valor": "89 recibos,11 con cambios_sin_commit",
+     "problemas": 6,
+     "detalle": "89 recibos,11 con cambios_sin_commit; con aviso: 42 no versionados por diseño, 0 versiones encontradas en git; 6 problemas:",
+     "lineas_de_problemas": [
+      "evidence/TC009/TC009-a.run.json: distinto experiments/TC009/tc009.py: no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)",
+      "evidence/TC009/TC009-b.run.json: distinto experiments/TC009/tc009.py: no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)",
+      "evidence/TC009/TC009-c.run.json: distinto experiments/TC009/tc009.py: no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)",
+      "evidence/TC009/TC009-d.run.json: distinto experiments/TC009/tc009.py: no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)",
+      "evidence/TC010/TC010-b.run.json: distinto experiments/TC010/tc010.py: no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)",
+      "evidence/TC010/TC010-c.run.json: distinto experiments/TC010/tc010.py: no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)"
+     ],
+     "avisos": {
+      "sin_commit": 11,
+      "falta_fuera": 8,
+      "no_versionado": 42,
+      "codigo_fuera": 2
+     },
+     "avisos_en_git": []
+    }
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  {
+   "id": "M4",
+   "copia": "git",
+   "trampa": "el mismo bit volteado en experiments/TC010/tc010.py, en la copia con git",
+   "prediccion": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "OK",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "problemas": 0,
+    "nombran": {},
+    "avisos": {
+     "no_versionado": 42,
+     "en_git": 6,
+     "codigo_fuera": 2,
+     "sin_commit": 11,
+     "falta_fuera": 8
+    }
+   },
+   "observado": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "OK",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "huella": "8090-B09D-50C1",
+    "chequeo2": {
+     "ok": true,
+     "valor": "89 recibos,11 con cambios_sin_commit",
+     "problemas": 0,
+     "detalle": "89 recibos,11 con cambios_sin_commit; con aviso: 42 no versionados por diseño, 6 versiones encontradas en git",
+     "lineas_de_problemas": [],
+     "avisos": {
+      "sin_commit": 11,
+      "falta_fuera": 8,
+      "no_versionado": 42,
+      "en_git": 6,
+      "codigo_fuera": 2
+     },
+     "avisos_en_git": [
+      "evidence/TC009/TC009-a.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 9ae0321 (mismo SHA-256)",
+      "evidence/TC009/TC009-b.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 1f6a284 (mismo SHA-256)",
+      "evidence/TC009/TC009-c.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit c6bd29c (mismo SHA-256)",
+      "evidence/TC009/TC009-d.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit b0489f1 (mismo SHA-256)",
+      "evidence/TC010/TC010-b.run.json: experiments/TC010/tc010.py cambió después de la corrida; la versión que corrió está en git, commit 971d684 (mismo SHA-256)",
+      "evidence/TC010/TC010-c.run.json: experiments/TC010/tc010.py cambió después de la corrida; la versión que corrió está en git, commit 6b6b580 (mismo SHA-256)"
+     ]
+    }
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  {
+   "id": "M5",
+   "copia": "git",
+   "trampa": "se borra la regla «datos/» de experiments/TC003D/.gitignore",
+   "prediccion": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "problemas": 3,
+    "nombran": {
+     "falta experiments/TC003D/datos/zeros6.gz": 3
+    },
+    "avisos": {
+     "no_versionado": 39,
+     "en_git": 4,
+     "codigo_fuera": 2,
+     "sin_commit": 11,
+     "falta_fuera": 8
+    }
+   },
+   "observado": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "huella": "A889-E007-ED21",
+    "chequeo2": {
+     "ok": false,
+     "valor": "89 recibos,11 con cambios_sin_commit",
+     "problemas": 3,
+     "detalle": "89 recibos,11 con cambios_sin_commit; con aviso: 39 no versionados por diseño, 4 versiones encontradas en git; 3 problemas:",
+     "lineas_de_problemas": [
+      "evidence/TC003D/TC003D-M6.run.json: falta experiments/TC003D/datos/zeros6.gz",
+      "evidence/TC003D/TC003D-M7.run.json: falta experiments/TC003D/datos/zeros6.gz",
+      "evidence/TC003D/TC003D-real.run.json: falta experiments/TC003D/datos/zeros6.gz"
+     ],
+     "avisos": {
+      "sin_commit": 11,
+      "falta_fuera": 8,
+      "no_versionado": 39,
+      "en_git": 4,
+      "codigo_fuera": 2
+     },
+     "avisos_en_git": [
+      "evidence/TC009/TC009-a.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 9ae0321 (mismo SHA-256)",
+      "evidence/TC009/TC009-b.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 1f6a284 (mismo SHA-256)",
+      "evidence/TC009/TC009-c.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit c6bd29c (mismo SHA-256)",
+      "evidence/TC009/TC009-d.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit b0489f1 (mismo SHA-256)"
+     ]
+    }
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  {
+   "id": "M6",
+   "copia": "git",
+   "trampa": "se agrega «!zeros6.gz» (negación, que verificar.py no lee) a evidence/TC003/.gitignore",
+   "prediccion": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "error": "no sabe leer esta regla de .gitignore"
+   },
+   "observado": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "huella": "C4E7-6B01-E986",
+    "chequeo2": {
+     "ok": false,
+     "error": "ValueError: evidence/TC003/.gitignore:3: verificar.py no sabe leer esta regla de .gitignore: '!zeros6.gz'"
+    }
+   },
+   "coincide": true,
+   "diferencias": []
+  },
+  {
+   "id": "M7",
+   "copia": "git",
+   "trampa": "se borra experiments/TC010/tc010.py (código versionado; git sí lo tiene)",
+   "prediccion": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "problemas": 2,
+    "nombran": {
+     "falta experiments/TC010/tc010.py": 2
+    }
+   },
+   "observado": {
+    "exit": 1,
+    "chequeos": {
+     "sumas": "OK",
+     "recibos": "FALLA",
+     "merkle": "FALLA",
+     "sigma": "OK",
+     "robin": "OK",
+     "lehmer": "OK"
+    },
+    "huella": "B660-D421-942F",
+    "chequeo2": {
+     "ok": false,
+     "valor": "89 recibos,11 con cambios_sin_commit",
+     "problemas": 2,
+     "detalle": "89 recibos,11 con cambios_sin_commit; con aviso: 42 no versionados por diseño, 4 versiones encontradas en git; 2 problemas:",
+     "lineas_de_problemas": [
+      "evidence/TC010/TC010-b.run.json: falta experiments/TC010/tc010.py",
+      "evidence/TC010/TC010-c.run.json: falta experiments/TC010/tc010.py"
+     ],
+     "avisos": {
+      "sin_commit": 11,
+      "falta_fuera": 8,
+      "no_versionado": 42,
+      "en_git": 4,
+      "codigo_fuera": 2
+     },
+     "avisos_en_git": [
+      "evidence/TC009/TC009-a.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 9ae0321 (mismo SHA-256)",
+      "evidence/TC009/TC009-b.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit 1f6a284 (mismo SHA-256)",
+      "evidence/TC009/TC009-c.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit c6bd29c (mismo SHA-256)",
+      "evidence/TC009/TC009-d.run.json: experiments/TC009/tc009.py cambió después de la corrida; la versión que corrió está en git, commit b0489f1 (mismo SHA-256)"
+     ]
+    }
+   },
+   "coincide": true,
+   "diferencias": []
+  }
+ ],
+ "controles": {
+  "C2_arbol_real_intacto": {
+   "raiz_antes": "70c11d6111c6424101f1a69b9dd576750d462c73b5eb4cd81cf1b87a79aa9c89",
+   "raiz_despues": "70c11d6111c6424101f1a69b9dd576750d462c73b5eb4cd81cf1b87a79aa9c89",
+   "responde": true
+  },
+  "C3_lector_gitignore_contra_git": {
+   "rutas": 324,
+   "ignoradas_segun_git": 17,
+   "diferencias": [],
+   "responde": true
+  }
+ }
+}
