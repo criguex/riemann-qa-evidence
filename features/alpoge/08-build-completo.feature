@@ -67,3 +67,13 @@ Característica: La prueba de Alpöge compila entera en war
     Entonces la memoria disponible nunca baja de 2 GB
     Y "oom_kill" no cambia
     Pero si baja, queda anotado en "memoria.txt" y no se corta nada
+
+  # B1-c · Registro previo: prereg/B1-c-build-con-40gb-y-9-hilos.md · Evidencia: evidence/B1/B1-c/
+  # B1-b iba en 164 376 .olean y 0 errores, a 8 por minuto, y dejaba a Windows con 4,3 GB libres (el ssh cortaba conexiones).
+  @CA-B1c.1 @B1-c @pendiente
+  Escenario: El build termina con 40 GB y 9 hilos sin ahogar a Windows
+    Dado WSL con 40 GB que devuelve su caché a Windows
+    Cuando corro "lake build" con LEAN_NUM_THREADS en 9
+    Entonces termina con código de salida 0, sin líneas "error:" y con 175 187 .olean
+    Y va más rápido que los 8 módulos por minuto de B1-b
+    Y Windows no baja de 8 GB libres
