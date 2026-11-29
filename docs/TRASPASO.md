@@ -15,7 +15,7 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
 
 ## Lo que falta, en orden (una sola cosa pesada a la vez en war)
 
-1. **Subir B1 y B1-b al repo.**
+1. **Subir B1 y B1-b al repo.** Hecho el 29-nov: `evidence/B1/B1/`, `evidence/B1/B1-b/` y `experiments/B1/RESULTADOS.md`. Falta traer `evidence/B1/B1-c/` cuando Cristian lo decida.
    - Traer `evidence/B1/B1` y `evidence/B1/B1-b` desde war por tar. B1 tiene `build.tsv` (182 MB) y `build.typescript` (164 MB) sin comprimir: comprimirlos con gzip antes del commit (B1 no tiene recibo).
    - Escribir `experiments/B1/RESULTADOS.md` (B1 cortado y declarado, B1-b PASS, B1-c confirmación), con los estados en `features/alpoge/08-build-completo.feature`.
    - Actualizar `docs/HALLAZGOS.md` («¿Compila entera?» → sí), la estación 8 (`site/datos/generar_alpoge.py` se detiene adrede si existe `evidence/B1`: enseñarle a leer B1-b) y `trazabilidad/registro.json`.

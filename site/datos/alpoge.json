@@ -1,5 +1,5 @@
 {
- "que_es": "Resultados de TC013 a TC016, TC018, TC023 y B0 sobre la prueba en Lean de Alpöge (20-nov-2026), estado de B1 y revisión de su nota",
+ "que_es": "Resultados de TC013 a TC016, TC018, TC023, B0 y B1 (terminado en B1-b) sobre la prueba en Lean de Alpöge (20-nov-2026) y revisión de su nota",
  "archivo_original": {
   "url": "https://alpo.ge/lean.tar.gz.part01 … part14",
   "sha256": "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc"
@@ -342,11 +342,24 @@
   "ram_max_gb": 10.2
  },
  "B1": {
-  "estado": "en_curso",
-  "cita": {
-   "texto": "B1 (en curso)",
-   "fuente": "features/README.md"
-  }
+  "estado": "hecha",
+  "corrida": "B1-b",
+  "compilo_entera": true,
+  "veredictos": {
+   "H1": "PASS",
+   "H2": "PASS",
+   "H3": "PASS",
+   "H4": "PASS",
+   "H5": "PASS"
+  },
+  "codigo_salida": 0,
+  "lineas_error": 0,
+  "modulos": 175187,
+  "modulos_esperados": 175187,
+  "horas_b1b": 10.8,
+  "ram_max_gb": 10.8,
+  "b1_cortada_en": 160830,
+  "axiomas": "pendiente (TC017)"
  },
  "nota": {
   "afirmaciones": 25,
@@ -402,8 +415,16 @@
    "sha256": "809ebfb09ead681db98e76b15a2f92cd8c1ff3ce75aba6068dc81c45af60cfcf"
   },
   {
-   "ruta": "features/README.md",
-   "sha256": "bbf452e8a2e4386c031e6f0af554bbd3afb0735a886ed4412a4c276af0b831b4"
+   "ruta": "evidence/B1/B1-b/B1-b.run.json",
+   "sha256": "2c4211529c41171ccffc60719e3d274bc64dc26b1e4932649ef612560b747664"
+  },
+  {
+   "ruta": "evidence/B1/B1-b/resumen.json",
+   "sha256": "b1c7cbcbbc69fb35d3ea725cf5ac2800f54c3a2268fdb3010e51d7c0635e121f"
+  },
+  {
+   "ruta": "evidence/B1/B1/recursos.csv",
+   "sha256": "382590501fa1d6cd5777e80f4a9711464b45b83b477041e5c73c6c214e7f92d2"
   },
   {
    "ruta": "features/alpoge/09-lo-que-afirma-alpoge.feature",
@@ -412,6 +433,6 @@
  ],
  "generador": {
   "script": "site/datos/generar_alpoge.py",
-  "sha256": "74be464f09583294d94a499626a7228c3b6ec2121a2eced53e16f1f5c2e085d7"
+  "sha256": "135ce678c1c652f281b182ccbdd0314df5f43a6f7a0b3d963ae9c939cd92f66a"
  }
 }

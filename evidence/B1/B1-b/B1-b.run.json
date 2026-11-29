@@ -1,0 +1,50 @@
+{
+ "id": "B1-b",
+ "prereg": {
+  "ruta": "prereg/B1-b-build-completo-con-48gb.md",
+  "commit": "fb1c59cef714f27489ef380cafa9bcd117f6f79b"
+ },
+ "repo": {
+  "commit": "476f1f0bd99d9e096eebfa143fe5ee7d250deca1",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "bash",
+  "experiments/B1/build_b.sh",
+  "/home/nse/alpoge_build/lean",
+  "evidence/B1/B1-b",
+  "30"
+ ],
+ "entradas": {
+  "experiments/B1/build_b.sh": "53669aa7e01cf3dcda3eb5c6feb1829642b196c212fe3f7c9cb9e5b8e24dc13f",
+  "experiments/B1/barrendero.py": "2c0f78803891508648a9b05ebd8e7fcc1838b4caca0975a12a297d3c338c24b6",
+  "experiments/B1/resumen.py": "4259e67bc326244a5f1c89329133a8bd7efb8dfbdd4b063b483889d2d2855012",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-11-28T20:15:32+00:00",
+ "duracion_s": 38717.08,
+ "fin_utc": "2026-11-29T07:00:49+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "B1-b.out": "5b7d5aadd52ea93db766a0d90665575e64f77188fcfc7d39cd25a4f69b33f9c4",
+  "B1-b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/B1/B1-b/resumen.json": "b1c7cbcbbc69fb35d3ea725cf5ac2800f54c3a2268fdb3010e51d7c0635e121f",
+  "evidence/B1/B1-b/recursos.csv": "114e00ba04e12fcac06c13fec53cb94fdb4b7955fcee8e01885c6b127086687a",
+  "evidence/B1/B1-b/barrendero.csv": "ecc7f69cfe2ed72dd6155ff053d584fc0b50d6c9c8986f239f524fdd351e9497",
+  "evidence/B1/B1-b/entorno.txt": "8ba6ef3427ff8779c96de601d32223352ba2f881472befb9aed5d7146fa7be61",
+  "evidence/B1/B1-b/oom.txt": "52f96c26a39ed25108a6db43d6e11c6051eba8a498a5baab1891adfa7ac7c262",
+  "evidence/B1/B1-b/oleans_final.txt": "edd5aeaec93a6fc8cd91d0ea8a3610893e69116d51afe90b74c4d1489e86b830",
+  "evidence/B1/B1-b/lake_du.txt": "2270e8ac9f916350439fad1d8cb155b75b355ffecfe63bfa0c23b20c2bdf459e",
+  "evidence/B1/B1-b/build.tsv.gz": "c47121359a48e1341c884231285eaf403588b0c77a2b6f22dc90f2161f8befaa",
+  "evidence/B1/B1-b/build.typescript.gz": "12140eb458b7c3253257b5ecf71e705e5869587e27e65533d10e731375a1d7e7",
+  "evidence/B1/B1-b/build.timing.gz": "ded281a7f6da9991ef43175858d2208c0ffff0d68e9e8b03f3915502f5920d5f"
+ },
+ "resultados_faltantes": []
+}

@@ -262,7 +262,7 @@ svg text { font-family: var(--f-texto); }
   </section>
 
   <section class="ficha" aria-labelledby="t-despues">
-    <p class="estacion" data-en="Tests 5 to 7 · What we did next">Pruebas 5 a 7 · Lo que hicimos después</p>
+    <p class="estacion" data-en="Tests 5 to 8 · What we did next">Pruebas 5 a 8 · Lo que hicimos después</p>
     <h2 id="t-despues" data-en="Does the rule say what it should?">¿La regla dice lo que tiene que decir?</h2>
     <p class="lectura" data-en="Before each test we write down what we think will happen. Then we run it and compare. These are the newest ones:">Antes de cada prueba escribimos qué creemos que va a pasar. Después la corremos y comparamos. Estas son las más nuevas:</p>
     <ul class="lista lectura" id="despues" aria-live="polite"></ul>
@@ -294,7 +294,7 @@ svg text { font-family: var(--f-texto); }
 </nav>
   <p class="huella-datos" data-huella="alpoge.json" data-en="Checking the fingerprint of datos/alpoge.json…">Revisando la huella de datos/alpoge.json…</p>
   <p data-en="<span class='ia'>Made with the help of an AI assistant (Claude), under the direction of Cristian Guerra.</span> We do not say whether Alpöge's proof is right or wrong: we check the checkers. Claude, an AI from Anthropic, also helped the author make the proof, and an AI (Claude Code) did this review. That is why it is not an independent review: people are needed."><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No decimos si la demostración de Alpöge está bien o mal: revisamos a los revisores. Claude, una IA de Anthropic, también ayudó al autor a hacer la demostración, y una IA (Claude Code) hizo esta revisión. Por eso no es una revisión independiente: hacen falta personas.</p>
-  <p class="nota" data-en="Part of <em>riemann-qa-evidence</em>, a QA audit. The numbers come from <span class='num'>site/datos/alpoge.json</span>, which is generated from the evidence of tests TC-013 to TC-016, TC-018, TC-023 and B0, and from the review of Alpöge's note; the examples are computed right here.">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA. Los números salen de <span class="num">site/datos/alpoge.json</span>, que se genera con la evidencia de las pruebas TC-013 a TC-016, TC-018, TC-023 y B0, y con la revisión de la nota de Alpöge; los ejemplos se calculan aquí mismo.</p>
+  <p class="nota" data-en="Part of <em>riemann-qa-evidence</em>, a QA audit. The numbers come from <span class='num'>site/datos/alpoge.json</span>, which is generated from the evidence of tests TC-013 to TC-016, TC-018, TC-023, B0 and B1, and from the review of Alpöge's note; the examples are computed right here.">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA. Los números salen de <span class="num">site/datos/alpoge.json</span>, que se genera con la evidencia de las pruebas TC-013 a TC-016, TC-018, TC-023, B0 y B1, y con la revisión de la nota de Alpöge; los ejemplos se calculan aquí mismo.</p>
 </footer>
 <script>
 /* ===== Base común: igual en todas las páginas de site/ ===== */
@@ -534,7 +534,7 @@ function el(tag, attrs = {}, padre) {
   paraGrandes("tc015", T("Las trampas de TC-015, con su nombre en Lean: M1 sorry, M2 sorryAx, M3 axiom al principio, M4 @[instance] axiom, M5 dos órdenes en una línea, M6 skipKernelTC, M7 notation \"RiemannHypothesis\" => True, M8 cambiar un run_cmd que ya estaba, M9 native_decide, M10 implemented_by, C1 un comentario (control). Detalle en experiments/TC015/RESULTADOS.md.",
     "The TC-015 traps, with their Lean names: M1 sorry, M2 sorryAx, M3 axiom at the start, M4 @[instance] axiom, M5 two commands on one line, M6 skipKernelTC, M7 notation \"RiemannHypothesis\" => True, M8 replace a run_cmd that was already there, M9 native_decide, M10 implemented_by, C1 a comment (control). Details in experiments/TC015/RESULTADOS.md."));
 
-  /* --- Pruebas 5 a 7: el enunciado (TC018), la zeta (TC023), el piloto del build (B0), B1 y la nota --- */
+  /* --- Pruebas 5 a 8: el enunciado (TC018), la zeta (TC023), el piloto del build (B0), el build completo (B1) y la nota --- */
   const despues = document.getElementById("despues");
   function punto(estado, texto) {
     const li = document.createElement("li");
@@ -554,6 +554,9 @@ function el(tag, attrs = {}, padre) {
   if (d.B1 && d.B1.estado === "en_curso") punto("pendiente", T(
     "Las demás piezas se están revisando ahora en un computador grande (prueba B1). Debería tardar casi dos días. Cuando termine, aparece aquí.",
     "The other pieces are being checked right now on a big computer (test B1). It should take almost two days. When it finishes, it shows up here."));
+  if (d.B1 && d.B1.estado === "hecha") punto(d.B1.compilo_entera ? "PASS" : "OJO", T(
+    "Prueba 8 (B1): después pusimos a Lean a revisar todas las piezas en un computador grande. La primera vez se quedó sin memoria cuando iba en " + fmt(d.B1.b1_cortada_en) + " piezas; le dimos más memoria y siguió desde ahí. " + (d.B1.compilo_entera ? "Revisó las " + fmt(d.B1.modulos) + " piezas y ninguna dio error: la demostración compila entera. Pero que compile no quiere decir que esté demostrada: todavía falta revisar si usa «créeme» escondidos." : "Esta vez no salió todo bien: mira los detalles en el repo."),
+    "Test 8 (B1): then we had Lean check every piece on a big computer. The first time it ran out of memory after " + fmt(d.B1.b1_cortada_en) + " pieces; we gave it more memory and it went on from there. " + (d.B1.compilo_entera ? "It checked all " + fmt(d.B1.modulos) + " pieces and none of them gave an error: the whole proof compiles. But compiling does not mean it is proven: we still have to check whether it uses hidden «trust me»s." : "This time not everything went well: see the details in the repo.")));
   if (d.nota) punto(d.nota.contradichas === 0 ? "PASS" : "OJO", T(
     "También leímos la nota que escribió Alpöge y la tradujimos al español. Dice " + d.nota.afirmaciones + " cosas. " + d.nota.medidas_y_coinciden + " ya las medimos, y coinciden. " + d.nota.pendientes + " esperan a que termine la revisión completa. Y " + d.nota.no_comprobables + " no las podemos comprobar nosotros, como las opiniones. Eso no quiere decir que estén mal.",
     "We also read the note Alpöge wrote and translated it into Spanish. It says " + d.nota.afirmaciones + " things. We already measured " + d.nota.medidas_y_coinciden + ", and they match. " + d.nota.pendientes + " are waiting for the full check to finish. And " + d.nota.no_comprobables + " we cannot check ourselves, like opinions. That does not mean they are wrong."));

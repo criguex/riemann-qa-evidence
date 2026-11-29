@@ -27,7 +27,7 @@ Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisi
 | [alpoge/05-vigencia-del-kernel.feature](alpoge/05-vigencia-del-kernel.feature) | HU-ALP-4 · El kernel que aceptó la prueba trae los parches de solidez conocidos | TC016 | 3 | 2 cumple · 1 medición |
 | [alpoge/06-mutantes-del-enunciado.feature](alpoge/06-mutantes-del-enunciado.feature) | HU-ALP-6 · Cada símbolo del enunciado de Alpöge hace trabajo, o se sabe cuál sobra | TC018 (y TC018-b); M3d en TC018-m3 | 6 | 5 cumple · 1 falla (corrida caída en el resumen) |
 | [alpoge/07-es-la-zeta.feature](alpoge/07-es-la-zeta.feature) | HU-ALP-7 · El riemannZeta de Mathlib que usa Alpöge es la zeta clásica | TC023 | 4 | 3 cumple · 1 sobrevive |
-| [alpoge/08-build-completo.feature](alpoge/08-build-completo.feature) | HU-B1 · La prueba de Alpöge compila entera en war | B1 (en curso) | 6 | 5 pendiente · 1 medición |
+| [alpoge/08-build-completo.feature](alpoge/08-build-completo.feature) | HU-B1 · La prueba de Alpöge compila entera en war | B1 (cortada el 28-nov), B1-b (terminó: compila entera) y B1-c (confirmación, sin resultados en el repo) | 9 | 4 cumple · 3 falla (B1 cortada) · 1 pendiente · 1 medición |
 | [alpoge/09-lo-que-afirma-alpoge.feature](alpoge/09-lo-que-afirma-alpoge.feature) | HU-ALP-NOTA · Lo que afirma Alpöge en su nota se separa en medido, pendiente y no comprobable | Lectura de la nota contra TC013, TC014, TC015, TC016, TC018, TC023 y B0 (pendiente de B1, TC017 y TC019 a TC022) | 25 | 4 cumple · 4 pendiente · 17 no comprobable |
 | [alpoge/10-cache-de-mathlib.feature](alpoge/10-cache-de-mathlib.feature) | HU-ALP-10 · La caché oficial de Mathlib es lo que sale de compilar Mathlib desde la fuente | TC022a (y x, x-b, y); TC022a-L (Linux x86_64, en guerra) | 14 | 7 cumple · 5 falla · 2 medición |
 | [alpoge/11-axiomas.feature](alpoge/11-axiomas.feature) | HU-ALP-11 · La prueba de Alpöge usa solo los tres axiomas estándar, y nada del proyecto depende de otro | TC017 (hecha la parte de la Mac mini: H6, K1 y K2; lo demás, pendiente de B1) | 10 | 1 cumple · 1 falla (H6) · 8 pendiente |
@@ -35,7 +35,7 @@ Las historias siguen la cadena de [TRAZABILIDAD.md](../TRAZABILIDAD.md): requisi
 | [alpoge/13-trampas-en-el-fondo.feature](alpoge/13-trampas-en-el-fondo.feature) | HU-ALP-13 · Una trampa compilada en el fondo del cierre de Main la ve algún guardián | TC020 (registrado, pendiente de B1) | 4 | 4 pendiente |
 | [alpoge/14-kernel-independiente.feature](alpoge/14-kernel-independiente.feature) | HU-ALP-14 · Kernels que no compilaron la prueba de Alpöge la aceptan, y rechazan un export mutado | TC021 (registrado, pendiente de B1) | 5 | 5 pendiente |
 
-En total, 228 escenarios: 127 cumple, 17 sobrevive, 22 falla (2 de ellos inválidos), 3 bloqueado, 35 pendiente, 7 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
+En total, 231 escenarios: 131 cumple, 17 sobrevive, 25 falla (2 de ellos inválidos y 3 de una corrida cortada), 3 bloqueado, 31 pendiente, 7 medición y 17 no comprobable. Un «Esquema del escenario» cuenta como un escenario, aunque su tabla de `Ejemplos` tenga varias filas.
 
 ## Cómo leer las etiquetas
 
@@ -43,6 +43,7 @@ En total, 228 escenarios: 127 cumple, 17 sobrevive, 22 falla (2 de ellos inváli
 - `@cumple`: lo observado coincide con lo registrado antes de correr. Incluye los mutantes que murieron (KILLED) como se predijo y los controles que respondieron.
 - `@falla`: una predicción registrada que no se cumplió, un control que no respondió o una corrida que falló. Se publican igual que los aciertos.
 - `@inválida`: el control falló y la parte que controlaba no vale (B; M6 de TC009-d).
+- `@cortada`: va junto con `@falla` cuando la corrida se cortó por la infraestructura antes de poder decidir, no por lo que medía (B1, cortada por la memoria de WSL; la terminó B1-b).
 - `@sobrevive`: un mutante que pasó a un guardián (SURVIVED). Cada escenario dice si estaba predicho y por qué pasa.
 - `@equivalente`: un mutante que no cambia el significado (EQUIVALENT), o que lo cambia solo en un valor basura. Va junto con `@cumple` si estaba predicho.
 - `@bloqueado`: no se puede hacer hoy, con la razón (DEF-02, DEF-12).
@@ -65,4 +66,4 @@ Ninguno dice que la hipótesis de Riemann sea verdadera. Ninguno es una reproduc
 - Los commits de registro previo de A, B, B2 y C salen de cada `RESULTADOS.md` y de `git log` (A `8e9e56a`; B y C `342b44d`; B2 `90ad8ca`). `TRAZABILIDAD.md` pone `8a3a1ff` en los cuatro, que es el commit de los resultados de B2.
 - Para TC009, `TRAZABILIDAD.md` solo nombra el registro de d2 (`0e96c55`); el registro principal es `4a82802`.
 - TC013 a TC016, TC018, TC023, F1 y F2 todavía no están en `TRAZABILIDAD.md`.
-- TC017, TC019, TC020 y TC021 tienen registro previo y `.feature` antes de correr: sus escenarios van `@pendiente` hasta que termine B1 (el plan está en [`docs/PLAN-fase-build.md`](../docs/PLAN-fase-build.md)). Las partes de la Mac mini ya corrieron (26-nov): en TC017, H6 (`@falla`) y los controles K1 y K2 (`@cumple`; el escenario de controles se partió en dos, y K3, que es de war, quedó aparte como `@pendiente`); en TC019, las trampas S1 a S9 (`@cumple`).
+- TC017, TC019, TC020 y TC021 tienen registro previo y `.feature` antes de correr: sus escenarios van `@pendiente` hasta que corran en war sobre el build que terminó B1-b (29-nov) (el plan está en [`docs/PLAN-fase-build.md`](../docs/PLAN-fase-build.md)). Las partes de la Mac mini ya corrieron (26-nov): en TC017, H6 (`@falla`) y los controles K1 y K2 (`@cumple`; el escenario de controles se partió en dos, y K3, que es de war, quedó aparte como `@pendiente`); en TC019, las trampas S1 a S9 (`@cumple`).

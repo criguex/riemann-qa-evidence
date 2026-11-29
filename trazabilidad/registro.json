@@ -331,7 +331,7 @@
  "aparte": [
   {
    "titulo": "Prueba de Alpöge (fuera del plan externo)",
-   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1): ya tienen registro previo, `.feature` y scripts (plan en `docs/PLAN-fase-build.md`); de TC017 y TC019 están hechas las partes de la Mac mini (H6, K1 y K2; TC019-a), y lo demás espera a B1; de TC022 está hecha la primera parte (TC022a, solo Mathlib, y TC022a-L, los mismos módulos en Linux).",
+   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1, que terminó en B1-b el 29-nov): ya tienen registro previo, `.feature` y scripts (plan en `docs/PLAN-fase-build.md`); de TC017 y TC019 están hechas las partes de la Mac mini (H6, K1 y K2; TC019-a), y lo demás espera su corrida en war sobre ese build; de TC022 está hecha la primera parte (TC022a, solo Mathlib, y TC022a-L, los mismos módulos en Linux).",
    "pruebas": {
     "B0": {
      "titulo": "Piloto del build en war (y su análisis posterior)",
@@ -342,9 +342,13 @@
      "veredicto": "H1, H2 y H3 PASS: caché de Mathlib bajada, `Statements` compila y 30 min de `lake build` con 0 líneas `error:`. 2 014 módulos, 62 a 68 `.olean`/min, RAM máxima 10,2 GB de 30; estimación de 42 a 47 h para los 175 187 módulos. El límite es el disco. B0-posterior (no estaba en el registro previo, con recibo propio): los `setup.json` pesan 12,1 de 13,9 GB y `lake` no los necesita después de compilar; sin ellos el build completo se estima en ~160 GB."
     },
     "B1": {
-     "titulo": "Build completo de la prueba de Alpöge en war",
-     "estado_manual": "en curso (sin evidencia ni RESULTADOS.md en el repo)",
-     "veredicto": "en curso"
+     "titulo": "Build completo de la prueba de Alpöge en war (B1 cortada, terminada en B1-b; B1-c, confirmación)",
+     "evidencia_extra": [
+      "B1/B1",
+      "B1/B1-b"
+     ],
+     "estado_manual": "con resultados (cuenta B1-b; B1-c sin evidencia en el repo todavía)",
+     "veredicto": "B1-b: H1 a H5 PASS y H5b PASS. `lake build` terminó con exit 0 y 0 líneas `error:`; 175 187 de 175 187 `.olean`; 14 357 módulos compilados, 0 repetidos; 38 717 s; RAM máxima 10,8 GB de 48; C: mínimo 108,7 GB; el barrendero borró 14 361 `setup.json` (105,1 GB); `memoria.txt` no existe. B1 se cortó el 28-nov sin recibo (WSL en su tope de 30,8 GB) en 160 830 `.olean`, con 0 errores y 0 repetidos; sus tres logs grandes se comprimieron con gzip en el repo. B1-c, lanzada después de que B1-b terminara, solo repasa el árbol: confirmación, H6 y H7 no aplican. Compilar no es demostrar: TC017 a TC021."
     },
     "TC013": {
      "titulo": "Integridad del espejo y sus guardianes",

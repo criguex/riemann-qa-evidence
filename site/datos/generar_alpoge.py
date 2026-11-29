@@ -1,6 +1,6 @@
 """Escribe site/datos/alpoge.json para la estación 8 (revisores.html): los resultados de
-TC013 a TC016, TC018, TC023 y B0 sobre la prueba en Lean de Alpöge (20-nov-2026), el
-estado de B1 y la cuenta de la revisión de su nota.
+TC013 a TC016, TC018, TC023, B0 y B1 (B1-b) sobre la prueba en Lean de Alpöge (20-nov-2026)
+y la cuenta de la revisión de su nota.
 
 Nada se escribe a mano: cada número sale de evidence/ (commiteado) o de un archivo del
 repo, y el SHA-256 de cada archivo leído queda en la salida. Un caso que todavía no
@@ -117,15 +117,35 @@ def b0():
 
 
 def b1():
-    """B1 todavía no tiene evidencia: se dice «en curso» solo si el índice de features lo dice."""
-    if (EV / "B1").exists():
-        raise SystemExit("evidence/B1 ya existe: falta enseñarle a generar_alpoge.py a leer sus resultados")
-    p = RAIZ / "features" / "README.md"
-    texto = "B1 (en curso)"
-    if texto not in p.read_text(encoding="utf-8"):
-        raise SystemExit(f"no encuentro «{texto}» en {rel(p)}")
-    fuentes.append({"ruta": rel(p), "sha256": sha256(p)})
-    return {"estado": "en_curso", "cita": {"texto": texto, "fuente": rel(p)}}
+    """B1 (el build completo). B1 se cortó el 28-nov sin recibo; lo terminó B1-b, que sí tiene recibo
+    y resumen.json. Si evidence/B1 existe sin el resumen de B1-b, se detiene: hay que enseñarle a leer
+    lo que haya."""
+    if not (EV / "B1").exists():
+        p = RAIZ / "features" / "README.md"
+        texto = "B1 (en curso)"
+        if texto not in p.read_text(encoding="utf-8"):
+            raise SystemExit(f"no encuentro «{texto}» en {rel(p)}")
+        fuentes.append({"ruta": rel(p), "sha256": sha256(p)})
+        return {"estado": "en_curso", "cita": {"texto": texto, "fuente": rel(p)}}
+    p = EV / "B1" / "B1-b" / "resumen.json"
+    if not p.is_file():
+        raise SystemExit("evidence/B1 existe sin B1-b/resumen.json: falta enseñarle a generar_alpoge.py a leer sus resultados")
+    recibo = leer(EV / "B1" / "B1-b" / "B1-b.run.json")
+    d = leer(p)
+    if recibo["resultados"].get(rel(p)) != sha256(p):
+        raise SystemExit(f"{rel(p)} no coincide con el hash de su recibo")
+    # Hasta dónde llegó B1 antes del corte: la última muestra de su recursos.csv.
+    r = EV / "B1" / "B1" / "recursos.csv"
+    fuentes.append({"ruta": rel(r), "sha256": sha256(r)})
+    filas = [l.split(",") for l in r.read_text(encoding="utf-8").splitlines()]
+    oleans_b1 = int(filas[-1][filas[0].index("oleans")])
+    todo_pass = all(v == "PASS" for v in d["veredictos"].values())
+    compilo = recibo["codigo_salida"] == 0 and d["codigo_salida"] == 0 and d["lineas_error"] == 0 and d["oleans_final"] == d["oleans_esperados"]
+    return {"estado": "hecha", "corrida": "B1-b", "compilo_entera": compilo and todo_pass,
+            "veredictos": d["veredictos"], "codigo_salida": d["codigo_salida"], "lineas_error": d["lineas_error"],
+            "modulos": d["oleans_final"], "modulos_esperados": d["oleans_esperados"],
+            "horas_b1b": round(recibo["duracion_s"] / 3600, 1), "ram_max_gb": round(d["ram_max_gb"], 1),
+            "b1_cortada_en": oleans_b1, "axiomas": "pendiente (TC017)"}
 
 
 def nota():
@@ -150,7 +170,7 @@ def nota():
 
 def main():
     salida = {
-        "que_es": "Resultados de TC013 a TC016, TC018, TC023 y B0 sobre la prueba en Lean de Alpöge (20-nov-2026), estado de B1 y revisión de su nota",
+        "que_es": "Resultados de TC013 a TC016, TC018, TC023, B0 y B1 (terminado en B1-b) sobre la prueba en Lean de Alpöge (20-nov-2026) y revisión de su nota",
         "archivo_original": archivo_original(),
         "TC013": tc013(), "TC014": tc014(), "TC015": tc015(), "TC016": tc016(),
         "TC018": tc018(), "TC023": tc023(), "B0": b0(), "B1": b1(), "nota": nota(),

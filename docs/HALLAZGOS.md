@@ -3,15 +3,15 @@
 Documento vivo: cada vez que una prueba entrega algo nuevo, se agrega aquí qué encontramos, qué implica y qué **no** implica, en lenguaje claro y con la ruta de la evidencia.
 Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (Claude Code, Opus 5.5) a pedido de Cristian Guerra: **no es una revisión independiente**.
 
-Última actualización: 2026-11-27.
+Última actualización: 2026-11-29.
 
 ## Dónde vamos con la prueba de Alpöge
 
 | Pregunta | Estado | Evidencia |
 |---|---|---|
 | ¿El enunciado es la hipótesis de Riemann de verdad? | **Sí, comprobado** | TC018 y TC023 |
-| ¿Compila entera? | **En curso**: 80 % de 175 187 módulos, sin un solo error | B1 (`prereg/B1-build-completo-alpoge-war.md`) |
-| ¿Usa «créeme» escondidos? | **Pendiente**: TC017, sobre el build de B1 | `prereg/TC017-alpoge-axiomas.md` |
+| ¿Compila entera? | **Sí, B1-b**: los 175 187 módulos, exit 0 y 0 líneas `error:` (B1 se cortó por memoria y B1-b lo terminó) | `experiments/B1/RESULTADOS.md` y `evidence/B1/B1-b/` |
+| ¿Usa «créeme» escondidos? | **Pendiente**: TC017, sobre el build que terminó B1-b | `prereg/TC017-alpoge-axiomas.md` |
 | ¿Otro kernel la acepta? | **Pendiente**: TC021 | `prereg/TC021-alpoge-kernel-independiente.md` |
 | ¿Demuestra exactamente el enunciado? | **Pendiente**: TC019-b, con Comparator ya probado en 9 de 9 trampas | `prereg/TC019-alpoge-comparator.md` y `experiments/TC019/RESULTADOS.md` |
 | ¿Una trampa en el fondo se vería? | **Pendiente**: TC020 | `prereg/TC020-alpoge-trampas-en-el-fondo.md` |
@@ -60,6 +60,7 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar: lo 
 
 - **Qué encontramos:** 2 014 módulos en el piloto y más del 80 % del build completo, sin una sola línea de error.
 - **Qué implica:** todo es consistente con la nota hasta ahora.
+- **Actualización (29-nov):** el build completo terminó en B1-b, sin errores; ver el hallazgo 10.
 - **Qué NO implica:** que la prueba esté bien. En este mismo repo, `sorry` y teoremas de tipo `False` compilaron con exit 0 (FINDINGS). Lo que decide son TC017, TC019, TC020 y TC021.
 
 ## 7. La caché de Mathlib no se explica por la plataforma: Linux da lo mismo que la Mac (TC022a-L, 27-nov)
@@ -68,6 +69,32 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar: lo 
 - **Qué implica:** el CI de Mathlib compila en Linux, así que la explicación obvia («Mac y Linux numeran distinto los lemas auxiliares») queda descartada. Dos máquinas distintas, con sistemas y procesadores distintos, dan el mismo resultado; la caché es la que se aparta. Lo que la produjo está en cómo se armó la caché y fuera de lo que Lake anota (por ejemplo, un `lean` compilado distinto con la misma versión, opciones o variables que no entran en la traza, o artefactos subidos desde otra corrida). Para nosotros sigue igual lo práctico: lo privado de la caché no se puede verificar comparando hashes con un build propio; hay que recalcular (como hace TC017) o compilar desde la fuente.
 - **Qué NO implica:** que la caché esté mal. Los tipos públicos son los mismos y no se corrió el kernel: son pruebas distintas de los mismos enunciados. Tampoco sabemos todavía qué hace distinto el CI; eso pediría mirar cómo construye y sube la caché. Nada de esto toca la prueba de Alpöge.
 - **Evidencia:** `experiments/TC022a-L/RESULTADOS.md`, `evidence/TC022a-L/` (tabla en `tabla.tsv`) y el video `evidence/TC022a-L/video/TC022a-L.mp4`.
+
+## 10. La prueba de Alpöge compila entera, sin un solo error (B1 y B1-b, 29-nov)
+
+- **Qué encontramos:**
+  - En war, `lake build` compiló los **175 187 módulos** de la prueba con Lean 4.33.1 y la caché oficial de Mathlib.
+  - Terminó con **exit 0 y 0 líneas `error:`**, y quedó un `.olean` por cada `.lean`. H1 a H5 PASS, y la memoria nunca bajó de 36 GB disponibles (H5b).
+  - Hicieron falta dos corridas:
+    - **B1** se cortó el 28-nov en 160 830 módulos, sin errores, cuando WSL llegó a su tope de 30,8 GB y dejó de responder.
+    - **B1-b**, con 48 GB y 6 hilos, retomó desde ahí y terminó el 29-nov en 10,75 h.
+  - Ningún módulo se compiló dos veces. En total fueron unas 81 h, frente a las 42 a 47 de B0, y unos 109 GB de disco, frente a los ~160 estimados.
+  - Los últimos módulos (`Main` y los teoremas principales de `Supplements.Kernels`) tardan unos 30 min cada uno, uno tras otro.
+- **Qué implica:**
+  - Se cumple la parte mecánica de lo que dice la nota: Lean 4.33.1 acepta cada módulo tal como está escrito.
+  - Ya hay un árbol compilado entero en war, que era lo que faltaba para TC017 (axiomas), TC019-b (Comparator contra `Main`), TC020 (trampas en el fondo) y TC021 (kernels independientes).
+  - Nada de lo medido contradice la nota.
+- **Qué NO implica:**
+  - **Que la prueba esté bien. Compilar no es demostrar:** en este repo, `sorry` y teoremas de tipo `False` compilaron con exit 0 (hallazgo 6).
+  - **Que no use «créeme» escondidos:** axiomas extra, `sorry` o `native_decide`, que además cambió de nombre en 4.33.1 (hallazgo 3). Eso lo deciden TC017 a TC021.
+  - **Nada sobre la caché de Mathlib** (TC022), ni sobre otra máquina.
+  - Que la memoria haya sido la causa del corte de B1: es lo más probable, pero no está comprobado.
+  - Lo corrió una IA: no es una reproducción independiente.
+- **Evidencia:**
+  - `experiments/B1/RESULTADOS.md`.
+  - `evidence/B1/B1-b/` (recibo `B1-b.run.json` y `resumen.json`).
+  - `evidence/B1/B1/`: lo que dejó B1 hasta el corte, sin recibo; sus tres logs grandes van comprimidos con gzip.
+  - B1-c, lanzada después de que B1-b terminara, solo repasa el árbol y queda como confirmación; su evidencia todavía no está en el repo.
 
 ---
 
