@@ -1,0 +1,9 @@
+inicio 2026-11-30T16:51:14Z id=TC019-b2 commit=2e88915
+raiz en /dev/sdd
+read_ahead_kb /sys/block/sda 8192
+read_ahead_kb /sys/block/sdb 8192
+read_ahead_kb /sys/block/sdc 8192
+read_ahead_kb /sys/block/sdd 128
+windows libre (física, comprometida) GB: 49.22	54.31
+{"id": "TC019-b2", "codigo_salida": -15, "duracion_s": 11360.71}
+fin 2026-11-30T20:00:36Z salida=241

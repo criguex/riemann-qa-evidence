@@ -1,6 +1,33 @@
-# TC019 · Resultados: solo TC019-a (Comparator contra las trampas, Mac mini)
+# TC019 · Resultados: TC019-a (trampas, Mac mini) y TC019-b / TC019-b2 (contra `Main`, war, sin veredicto)
 
-**Aquí está solo TC019-a.** TC019-b (la base `Desafio` contra `Main`, los mutantes M1 a M5 y los controles C1 y C2) corre en war sobre el build B1 y sigue pendiente.
+**TC019-b no tiene veredicto todavía.** En war, Comparator no pudo con `Main`: TC019-b no llegó a correrlo (un error de mi script, F25) y en TC019-b2 la base se quedó sin memoria a mitad del export (abajo). Lo que sigue más abajo es TC019-a.
+
+## TC019-b y TC019-b2 (war, 30-nov)
+
+| Recibo | Qué pasó | Código | Duración |
+|---|---|---|---|
+| `evidence/TC019-b/` | Las 8 corridas salieron con 2 en 0,00 s: el prefijo de `systemd-run` llevaba `-E PATH=$PATH` sin comillas y el PATH de WSL trae `Program Files (x86)`. Comparator no corrió (FINDINGS F25) | 0 | 176 s |
+| `evidence/TC019-b2/` | `base` exportó 23,04 GB del cierre de `Main` en ~2 h, llenó el swap (64 GB) y quedó sin avanzar; la paré a las 3,1 h. M1 a C2 no corrieron (decisión de Cristian) | −15 | 11 361 s |
+
+**Veredictos frente al registro previo:**
+
+| Id | Predicción | Observado |
+|---|---|---|
+| B0 (`base`) | ACCEPTED (0,7) | **INFRA, memoria**: no terminó el export de `Main` |
+| M1 a M5, C1, C2 | KILLED en el enunciado / ACCEPTED | **No corrieron** (desviación de la regla «ningún paso se salta», decidida por Cristian: cada uno exporta `Main` otra vez y habría muerto igual) |
+| R | Comparator termina sin que lo mate el OOM (0,5) | **Falló**: el OOM no lo mató, pero no terminó; se quedó sin avanzar con el swap lleno |
+
+**Lo que se midió:**
+- Hasta el corte, lean4export escribió **23,04 GB** de export (`/proc/<pid>/io`, `wchar`) y **no había terminado**. El registro estimaba de 10 a 14 GB para todo el cierre: el cierre de los 5 teoremas de `Main` es mucho más grande.
+- Comparator guardaba esos 23 GB en **55,3 GB** de memoria, unas 2,4 veces el texto. lean4export, al cortar, usaba otros ~32 GB propios (20,3 en RAM y 11,7 en swap) más ~11 GB de `.olean` mapeados. `systemd-run`: `Memory peak: 36.3G`, `Memory swap peak: 63.9G`.
+- Por etapas (`base.tsv`): el desafío compiló en 31 s; `Building Main` (Lake rehízo las 183 893 tareas) hasta ~110 s; después, el export. El swap creció ~1,4 GB/min la primera hora y se estancó en 64 GB a las ~2 h 45 min.
+- **Con WSL en 40 GB + 64 GB de swap, Comparator no puede revisar `Main`**: guarda el export entero como texto, y solo lo exportado hasta el corte ya ocupaba 55 GB.
+
+**Qué NO dice:** nada sobre la prueba de Alpöge. Comparator no llegó a comparar enunciados ni a correr un kernel. Tampoco dice cuánto pesa el export completo; solo que pasa de 23 GB.
+
+**Lo que esto implica para TC021:** su paso X hace el mismo export, pero a disco (697 GB libres), así que va a dar el tamaño exacto. Sus revisores, en cambio, cargan el export en memoria (en la prueba de humo, de 2 a 5,5 veces el tamaño del archivo), y con un export de más de 23 GB eso probablemente no cabe en war.
+
+### TC019-a (Mac mini, 26-nov)
 
 Registro previo: [prereg/TC019-alpoge-comparator.md](../../prereg/TC019-alpoge-comparator.md), commit `ef41bfd`, antes de correr Comparator sobre cualquier trampa. Plan: [docs/PLAN-fase-build.md](../../docs/PLAN-fase-build.md) §1.
 

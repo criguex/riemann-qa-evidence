@@ -13,7 +13,7 @@ Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (C
 | ¿Compila entera? | **Sí, B1-b**: los 175 187 módulos, exit 0 y 0 líneas `error:` (B1 se cortó por memoria y B1-b lo terminó) | `experiments/B1/RESULTADOS.md` y `evidence/B1/B1-b/` |
 | ¿Usa «créeme» escondidos? | **No, en los axiomas (TC017-c)**: los 5 teoremas de `Main` usan solo `propext`, `Classical.choice` y `Quot.sound`, por `#print axioms` y recalculado desde las pruebas; ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro; nada depende de `sorryAx` ni de `native_decide`. Falta ver si una trampa en el fondo se vería (TC020) | `experiments/TC017/RESULTADOS.md` y `evidence/TC017-c/` |
 | ¿Otro kernel la acepta? | **Pendiente**: TC021 | `prereg/TC021-alpoge-kernel-independiente.md` |
-| ¿Demuestra exactamente el enunciado? | **Pendiente**: TC019-b2, con Comparator ya probado en 9 de 9 trampas. TC019-b (30-nov) **no llegó a correr Comparator**: un error de mi script (F25), declarado en `evidence/TC019-b/LEEME.md` | `prereg/TC019-alpoge-comparator.md` y `experiments/TC019/RESULTADOS.md` |
+| ¿Demuestra exactamente el enunciado? | **Sin veredicto**: Comparator (9 de 9 trampas en TC019-a) no puede con `Main` en war. Guarda el export como texto en memoria y, con 23 GB exportados y sin terminar, llenó los 64 GB de swap (TC019-b2, hallazgo 12) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
 | ¿Una trampa en el fondo se vería? | **Pendiente**: TC020 | `prereg/TC020-alpoge-trampas-en-el-fondo.md` |
 
 Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien: lo que falta decidir es de TC019, TC020 y TC021.
@@ -119,6 +119,20 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y l
   - `experiments/TC017/RESULTADOS.md`.
   - `evidence/TC017-c/`: el recibo, `a2.json` y el volcado de los axiomas de cada constante, `a2_volcado.tsv.gz`.
   - `evidence/TC017/` y `evidence/TC017-b/`: las dos corridas con A2 parado, cada una con su `LEEME.md`.
+
+## 12. Comparator no puede revisar `Main` en war: el export no cabe en memoria (TC019-b y TC019-b2, 30-nov)
+
+- **Qué encontramos:**
+  - Comparator (la herramienta de Lean FRO que comprueba que una prueba demuestra exactamente un enunciado) exporta el cierre de los teoremas y **lo guarda entero como texto en memoria**.
+  - Con `Main`, lean4export escribió **23,04 GB** en unas 2 h sin terminar. Comparator ocupaba 55 GB para guardarlos y llenó los 64 GB de swap de WSL. Ahí quedó sin avanzar y lo paré a las 3,1 h.
+  - El registro previo estimaba de 10 a 14 GB para el export completo: el cierre de los 5 teoremas de `Main` es mucho más grande.
+  - El primer intento, TC019-b, no llegó a correr Comparator por un error de mi script (F25).
+- **Qué implica:**
+  - TC019-b sigue **sin veredicto**. No sabemos si `Main` demuestra exactamente `Statements.lean`; tampoco hay ningún indicio en contra.
+  - Para revisarlo con Comparator hace falta una máquina con mucha más memoria, o una herramienta que no guarde el export entero en memoria.
+  - TC021 hace el mismo export, pero a disco: va a dar el tamaño exacto. Sus revisores sí lo cargan en memoria, así que probablemente tampoco quepan en war.
+- **Qué NO implica:** nada sobre la prueba. Comparator no llegó a comparar enunciados ni a correr un kernel: es un límite de memoria de la herramienta en esta máquina, no un rechazo.
+- **Evidencia:** `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b/LEEME.md` y `evidence/TC019-b2/LEEME.md`.
 
 ---
 
