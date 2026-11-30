@@ -1,0 +1,8 @@
+# TC017-c: copia de axiomas-entorno-b con el nombre del módulo de cada constante calculado una sola vez. Registro previo: prereg/TC017-c-war-nombres-de-modulo.md
+name = "axiomasEntorno"
+defaultTargets = ["axiomas-entorno"]
+
+[[lean_exe]]
+name = "axiomas-entorno"
+root = "AxiomasEntorno"
+supportInterpreter = true
