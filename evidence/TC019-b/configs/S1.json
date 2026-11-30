@@ -1,0 +1,13 @@
+{
+ "challenge_module": "Supplements.QA.Desafio",
+ "solution_module": "Supplements.QA.TrampaS1",
+ "theorem_names": [
+  "riemannHypothesis"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "enable_nanoda": true
+}

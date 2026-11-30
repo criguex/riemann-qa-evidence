@@ -1,0 +1,13 @@
+entorno 0
+generar 0
+al_dia_con_QA 0
+base 2
+M1 2
+M2 2
+M3 2
+M4 2
+M5 2
+C1 2
+C2 2
+limpiar 0
+resumen 0

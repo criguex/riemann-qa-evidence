@@ -1,0 +1,5 @@
+# inicio_epoch	1796057019.084
+# comando	bash -c cd /home/nse/alpoge_build/lean && python3 -I /home/nse/riemann-qa-evidence/experiments/TC019/generar.py --statements src/Statements.lean --src src --configs /home/nse/riemann-qa-evidence/evidence/TC019-b/configs
+0.03	{"archivos": 18, "configuraciones": 17}
+# fin_s	0.03
+# codigo_salida	0

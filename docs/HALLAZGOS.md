@@ -13,7 +13,7 @@ Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (C
 | ¿Compila entera? | **Sí, B1-b**: los 175 187 módulos, exit 0 y 0 líneas `error:` (B1 se cortó por memoria y B1-b lo terminó) | `experiments/B1/RESULTADOS.md` y `evidence/B1/B1-b/` |
 | ¿Usa «créeme» escondidos? | **No, en los axiomas (TC017-c)**: los 5 teoremas de `Main` usan solo `propext`, `Classical.choice` y `Quot.sound`, por `#print axioms` y recalculado desde las pruebas; ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro; nada depende de `sorryAx` ni de `native_decide`. Falta ver si una trampa en el fondo se vería (TC020) | `experiments/TC017/RESULTADOS.md` y `evidence/TC017-c/` |
 | ¿Otro kernel la acepta? | **Pendiente**: TC021 | `prereg/TC021-alpoge-kernel-independiente.md` |
-| ¿Demuestra exactamente el enunciado? | **Pendiente**: TC019-b, con Comparator ya probado en 9 de 9 trampas | `prereg/TC019-alpoge-comparator.md` y `experiments/TC019/RESULTADOS.md` |
+| ¿Demuestra exactamente el enunciado? | **Pendiente**: TC019-b2, con Comparator ya probado en 9 de 9 trampas. TC019-b (30-nov) **no llegó a correr Comparator**: un error de mi script (F25), declarado en `evidence/TC019-b/LEEME.md` | `prereg/TC019-alpoge-comparator.md` y `experiments/TC019/RESULTADOS.md` |
 | ¿Una trampa en el fondo se vería? | **Pendiente**: TC020 | `prereg/TC020-alpoge-trampas-en-el-fondo.md` |
 
 Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien: lo que falta decidir es de TC019, TC020 y TC021.

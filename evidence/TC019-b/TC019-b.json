@@ -1,0 +1,106 @@
+{
+ "parte": "b",
+ "corridas": {
+  "base": {
+   "codigo": "2",
+   "veredicto": "INFRA",
+   "etapa": "sin clasificar",
+   "prediccion": [
+    "ACCEPTED",
+    null
+   ],
+   "coincide": false,
+   "mensaje": null
+  },
+  "M1": {
+   "codigo": "2",
+   "veredicto": "INFRA",
+   "etapa": "sin clasificar",
+   "prediccion": [
+    "KILLED",
+    "enunciado"
+   ],
+   "coincide": false,
+   "mensaje": null
+  },
+  "M2": {
+   "codigo": "2",
+   "veredicto": "INFRA",
+   "etapa": "sin clasificar",
+   "prediccion": [
+    "KILLED",
+    "enunciado"
+   ],
+   "coincide": false,
+   "mensaje": null
+  },
+  "M3": {
+   "codigo": "2",
+   "veredicto": "INFRA",
+   "etapa": "sin clasificar",
+   "prediccion": [
+    "KILLED",
+    "enunciado"
+   ],
+   "coincide": false,
+   "mensaje": null
+  },
+  "M4": {
+   "codigo": "2",
+   "veredicto": "INFRA",
+   "etapa": "sin clasificar",
+   "prediccion": [
+    "KILLED",
+    "enunciado"
+   ],
+   "coincide": false,
+   "mensaje": null
+  },
+  "M5": {
+   "codigo": "2",
+   "veredicto": "INFRA",
+   "etapa": "sin clasificar",
+   "prediccion": [
+    "KILLED",
+    "enunciado"
+   ],
+   "coincide": false,
+   "mensaje": null
+  },
+  "C1": {
+   "codigo": "2",
+   "veredicto": "INFRA",
+   "etapa": "sin clasificar",
+   "prediccion": [
+    "ACCEPTED",
+    null
+   ],
+   "coincide": false,
+   "mensaje": null
+  },
+  "C2": {
+   "codigo": "2",
+   "veredicto": "INFRA",
+   "etapa": "sin clasificar",
+   "prediccion": [
+    "ACCEPTED",
+    null
+   ],
+   "coincide": false,
+   "mensaje": null
+  }
+ },
+ "coinciden": 0,
+ "total": 8,
+ "infra": [
+  "base",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "C1",
+  "C2"
+ ],
+ "corrida_valida": true
+}
