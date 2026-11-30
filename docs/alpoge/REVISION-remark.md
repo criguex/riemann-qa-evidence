@@ -8,13 +8,13 @@
 
 ## En una frase
 
-La nota hace **25 afirmaciones**. Medimos 4, y las 4 coinciden con lo que dice la nota. Ninguna choca con lo medido en el repo. Hay 4 pendientes del build completo y de los casos que vienen después. Las otras 17 no las podemos comprobar nosotros: son matemáticas de fondo, opiniones o cosas del proceso con Claude.
+La nota hace **25 afirmaciones**. Medimos 6, y las 6 coinciden con lo que dice la nota. Ninguna choca con lo medido en el repo. Hay 2 pendientes de los casos que vienen después del build. Las otras 17 no las podemos comprobar nosotros: son matemáticas de fondo, opiniones o cosas del proceso con Claude. (Hasta el 30-nov eran 4 medidas y 4 pendientes; A7 y A12 se midieron con B1-b y TC017.)
 
 | Estado | Cuántas | Cuáles |
 |---|---|---|
-| **Medida** (y coincide) | 4 | A2, A3, A11, A15 |
+| **Medida** (y coincide) | 6 | A2, A3, A7, A11, A12, A15 |
 | **Contradicha** | 0 | ninguna |
-| **Pendiente** de B1, TC017 o TC019 a TC022 | 4 | A4, A5, A7, A12 |
+| **Pendiente** de TC019 a TC022 | 2 | A4, A5 |
 | **No comprobable por nosotros** | 17 | A1, A6, A8, A9, A10, A13, A14, A16 a A25 |
 
 ## Cómo se leyó
@@ -96,6 +96,11 @@ La nota hace **25 afirmaciones**. Medimos 4, y las 4 coinciden con lo que dice l
   - **Pero** esos escáneres dejan pasar **3 de 10** trampas sembradas (M4, M5 y M8 de TC015), y `CutCptCopy` crea declaraciones que no están en el texto (TC014 H5: está en el cierre de `Main`).
   - TC016: el kernel v4.33.1 todavía acepta la reducción nativa. Si la prueba la usara, aparecería el axioma `Lean.ofReduceBool`. El texto no lo menciona, pero eso solo lo confirma `#print axioms`.
 - **Estado:** **pendiente de TC017** (sobre el build de B1), con TC020 para las trampas en el fondo y TC022 para la caché.
+- **Nota del 2026-11-30 (TC017, en war sobre el build de B1-b):**
+  - `#print axioms` de los cinco teoremas de `Main` da `[propext, Classical.choice, Quot.sound]` en las tres corridas (TC017, TC017-b y TC017-c).
+  - Recalculados desde las pruebas, sin la lista que guarda cada `.olean` (TC017-c, `evidence/TC017-c/a2.json`): lo mismo en los cinco. En el entorno de `Main` (2 701 132 constantes) hay 15 axiomas, los mismos 15 de Lean que ya están en el entorno de `import Statements`; **ninguno es del proyecto**. Ninguna de las 1 905 921 constantes del proyecto depende de un axioma fuera de los tres, tampoco las 45 `…Cpt` de `CutMainCpt` (las 21 que crea `cpt_copy_thms` incluidas). `sorryAx`, `Lean.ofReduceBool` y `Lean.ofReduceNat` tienen 0 dependientes, y no hay ningún axioma `….native_decide.ax_…`.
+  - Lo que se vio raro, explicado: el guardián de TC011, que vuelve a elaborar `CutMainCpt.lean` con `lake env lean`, da un error y `sorryAx` en 4 declaraciones de su copia, porque no aplica las opciones del lakefile de Alpöge; con ellas compila sin errores y solo con los tres axiomas (TC017-c, paso A3-b). Detalle en `experiments/TC017/RESULTADOS.md`.
+  - **Estado desde el 30-nov: medida, y coincide.** Lo que no dice: que el kernel revisara bien la prueba (TC021), que una trampa en el fondo se viera (TC020) ni que demuestre exactamente el enunciado (TC019).
 
 ### A8 · Claude lo superó cerca de la meta; él guio hasta la situación análoga al modelo de juguete
 
@@ -123,6 +128,7 @@ La nota hace **25 afirmaciones**. Medimos 4, y las 4 coinciden con lo que dice l
 - **¿Comprobable?** Sí: compilando todo y mirando que no quede ningún hueco (`sorry` o axioma nuevo).
 - **Evidencia hasta hoy:** B0 compiló 2 014 módulos sin errores (`experiments/B0/RESULTADOS.md`). El texto no tiene `sorry` (TC015 H1). Falta el resto del build y los axiomas.
 - **Estado:** **pendiente de B1 y TC017.**
+- **Nota del 2026-11-30:** B1-b compiló los 175 187 módulos con exit 0 y 0 líneas `error:` (`experiments/B1/RESULTADOS.md`), y TC017-c no encontró ningún hueco: ninguna constante del entorno de `Main` depende de `sorryAx` y el proyecto no declara ningún axioma (`experiments/TC017/RESULTADOS.md`). **Estado desde el 30-nov: medida, y coincide.** «Terminada» aquí quiere decir «sin huecos que Lean registre»; que las matemáticas sean correctas lo revisa el kernel (TC021), no esto.
 
 ### A13 · Es rutina producir un documento enorme e ilegible con suficiente detalle
 
@@ -226,7 +232,7 @@ Todos son matemática de fondo con una fecha. Ninguno se puede medir con lo que 
 **No.** Ninguna afirmación queda contradicha. Hay tres puntos para precisar:
 
 1. **El alcance de «GRH».** La nota dice «la hipótesis de Riemann generalizada». En Lean son tres enunciados del autor sobre funciones L de Dirichlet, que Mathlib no tiene para comparar. Los mutantes de TC018 muestran que dos de sus cláusulas hacen trabajo y que `(χ ≠ 1 ∨ s ≠ 1)` sobra en matemáticas (A5); desde el 25-nov (noche, TC018-m3) eso está demostrado en Lean.
-2. **«Sin suposiciones» todavía no está medido.** La búsqueda de texto da 0 atajos, pero TC015 midió que esa búsqueda deja pasar 3 de 10 trampas. Y `CutCptCopy` crea declaraciones que no están en el texto. Solo `#print axioms` sobre el build lo decide (A7).
+2. **«Sin suposiciones» ya está medido (30-nov) y coincide.** La búsqueda de texto daba 0 atajos, pero dejaba pasar 3 de 10 trampas, y `CutCptCopy` crea declaraciones que no están en el texto. TC017 recalculó los axiomas de todo el entorno compilado, también de esas declaraciones: solo los tres estándar (A7).
 3. **La cronología no va en orden de fecha** y el autor avisa que es aproximada. Las fechas cuadran con el calendario: el domingo del anuncio interno es el 15-nov, y «GRH» el lunes 16 (A14 y A22).
 
 ## Las tres más importantes que siguen sin comprobar
@@ -234,7 +240,7 @@ Todos son matemática de fondo con una fecha. Ninguno se puede medir con lo que 
 | | Afirmación | Qué la comprobaría |
 |---|---|---|
 | 1 | **A4 · Es una prueba:** Lean acepta los 175 187 módulos | B1 (build completo) y, sobre él, TC021 (kernel independiente: nanoda y lean4lean, con un control de export mutado) y TC022 (la caché de Mathlib frente a compilar desde la fuente) |
-| 2 | **A7 · Sin suposiciones** | TC017: `#print axioms` de los 5 teoremas de `Main` y `collectAxioms` sobre todo el entorno, con las declaraciones de `CutCptCopy`, compilando el proyecto desde la fuente. Debe salir solo `propext`, `Classical.choice` y `Quot.sound`. TC020 siembra trampas en el fondo para probar que eso se vería |
+| 2 | **A7 · Sin suposiciones** | **Medida el 30-nov (TC017-c):** solo `propext`, `Classical.choice` y `Quot.sound`, en los 5 teoremas y en todo el proyecto. Falta TC020, que siembra trampas en el fondo para probar que eso se vería |
 | 3 | **A5 · GRH** | Lo mismo que A4 y A7 para los tres teoremas de Dirichlet, más TC019 (Comparator con `Statements.lean` como desafío). El caso N ≥ 2 de M3 de TC018 ya se cerró en Lean (TC018-m3, 25-nov) |
 
 ## Preguntas abiertas para el autor

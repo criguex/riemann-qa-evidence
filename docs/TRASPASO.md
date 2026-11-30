@@ -1,4 +1,4 @@
-# Traspaso: estado al 2026-11-29 (para seguir en otra sesión)
+# Traspaso: estado al 2026-11-30 (para seguir en otra sesión)
 
 Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el contexto casi lleno. Rama de trabajo: `alpoge-negativos` (PR #2 hacia `main`). El PR #1 ya se fusionó en `main` (`f233940`).
 
@@ -10,7 +10,8 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
 | **B1-b (48 GB, 6 hilos)** | **Terminó: exit 0, 175 187 de 175 187 `.olean`, 0 líneas `error:`, H1 a H5 PASS**, 38 717 s, terminó el 2026-11-29 a las 07:00 UTC | war: `evidence/B1/B1-b/` (recibo `B1-b.run.json`, `resumen.json`), **sin commitear todavía** |
 | B1-c (40 GB, 9 hilos) | Lanzado el 29-nov por error, después de que B1-b terminara: solo repasa lo ya compilado. Se declara como confirmación | war: tarea programada `AlpogeB1c`, `evidence/B1/B1-c/` |
 | El árbol compilado | 175 187 módulos | war: `/home/nse/alpoge_build/lean` (`.lake/build`, ~80 GB de `.olean`; los `setup.json` los borró el barrendero) |
-| TC017, TC019-b, TC020, TC021 | Registrados, **pendientes de correr en war** | `prereg/TC017-…`, `TC019-…`, `TC020-…`, `TC021-…`; los comandos exactos están en `docs/PLAN-fase-build.md` |
+| **TC017 (war)** | **Hecho el 30-nov (cuenta TC017-c)**: los 5 teoremas y todo el proyecto, solo los tres axiomas; H7 falla (guardián sin las opciones del lakefile). TC017 y TC017-b pararon A2 por dos cuellos de la herramienta (F22, F23) | `experiments/TC017/RESULTADOS.md`, `evidence/TC017-c/` |
+| TC019-b, TC020, TC021 | Registrados, **pendientes de correr en war** | `prereg/TC019-…`, `TC020-…`, `TC021-…`; los comandos exactos están en `docs/PLAN-fase-build.md` |
 | TC017-macmini, TC019-a | Hechos (Mac mini) | `experiments/TC017/RESULTADOS.md`, `experiments/TC019/RESULTADOS.md` |
 
 ## Lo que falta, en orden (una sola cosa pesada a la vez en war)
@@ -21,8 +22,17 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
    - Actualizar `docs/HALLAZGOS.md` («¿Compila entera?» → sí), la estación 8 (`site/datos/generar_alpoge.py` se detiene adrede si existe `evidence/B1`: enseñarle a leer B1-b) y `trazabilidad/registro.json`.
    - Regenerar Merkle; `verificar.py` debe dar 6 de 6.
 2. **Antes de la fase final en war,** cuando no corra nada: memoria de WSL y swap. Hoy `.wslconfig` dice `memory=40GB` y `autoMemoryReclaim=dropcache`. La sesión de Riemann en la nube propuso agregar `swap=64GB`: **lo decide Cristian**. Reiniciar WSL con `wsl --shutdown`: el clasificador de permisos de Claude Code puede pedir que lo corra Cristian.
-3. **TC017 (war)** → **TC019-b** → **TC020** → **TC021**, cada uno con su registro previo ya commiteado. Cada corrida va como tarea programada de Windows (modelo: `experiments/B1/lanzar_c.sh` y la tarea `AlpogeB1c`), con recibo `tools/evidencia.py` y log sellado. Cada resultado va a `docs/HALLAZGOS.md`, aunque falle o sobreviva algo.
+3. ~~TC017 (war)~~ (hecho el 30-nov) → **TC019-b (lo siguiente)** → **TC020** → **TC021**, cada uno con su registro previo ya commiteado. Cada corrida va como tarea programada de Windows (modelo: `experiments/TC017/lanzar_war_c.sh` y la tarea `AlpogeTC017c`, ya borrada), con recibo `tools/evidencia.py` y log sellado. Cada resultado va a `docs/HALLAZGOS.md`, aunque falle o sobreviva algo.
 4. Actualizar la descripción del PR #2: el #1 ya está fusionado, no «superado».
+
+### Antes de TC019-b (lecciones de TC017, 30-nov)
+
+- **Lectura anticipada del disco de WSL:** `echo 128 > /sys/block/sdd/queue/read_ahead_kb` (como root, `wsl -u root`). Viene en 8 192 y con eso importar `Main` tarda 44 a 59 min en vez de 5 a 7,5. Hoy está en 128, pero se pierde si WSL se reinicia. Revisar con `cat` antes de lanzar y declararlo en el registro previo.
+- **Memoria comprometida de Windows, no la física:** con WSL lleno, Windows quedó con 0,7 a 3,3 GB de memoria virtual libre (`Win32_OperatingSystem.FreeVirtualMemory`) y sshd cortó 9 min con 10,7 GB físicos libres. Stable Diffusion Forge (`python … launch.py --api --port 7860`, desde el 25-nov) ocupa 17,7 GB comprometidos y ComfyUI 2,2 GB: **preguntarle a Cristian si se cierran antes de TC019-b**, que guarda el export entero en memoria.
+- **Herramientas de TC019, TC020 y TC021:** probarlas con un entorno grande antes (o medir con dos tamaños): `axiomas-entorno` tenía dos cuellos que solo aparecieron con `Main` (F22, F23). Cualquier uso de `env.header.moduleNames` dentro de un recorrido de constantes es O(constantes × módulos).
+- **Guardianes que reelaboran archivos de Alpöge:** pasar las `leanOptions` y `moreLeanArgs` del lakefile (`experiments/TC017/guardian_b.py` lo hace con `--opcion=`). Sin ellas, `CutMainCpt.lean` no compila (FINDINGS, «Fase con build, war»).
+- **Para parar un proceso de una corrida:** su PID exacto, no `pgrep -f` (F24).
+- Queda la tarea programada `AlpogeB1c` en war (lista, sin correr): no la creé yo; borrarla cuando Cristian decida qué hacer con `evidence/B1/B1-c/`.
 
 ## Accesos
 

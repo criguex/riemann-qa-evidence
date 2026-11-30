@@ -1,0 +1,23 @@
+	Command being timed: "bash experiments/TC021/herramientas.sh /home/nse/fase-build-herramientas ."
+	User time (seconds): 105.05
+	System time (seconds): 35.28
+	Percent of CPU this job got: 141%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:39.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1705072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6947
+	Minor (reclaiming a frame) page faults: 2982854
+	Voluntary context switches: 184852
+	Involuntary context switches: 1322
+	Swaps: 0
+	File system inputs: 5526536
+	File system outputs: 4169200
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

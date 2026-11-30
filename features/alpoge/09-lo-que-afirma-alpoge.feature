@@ -66,14 +66,16 @@ Característica: Lo que afirma Alpöge en su nota se separa en medido, pendiente
     Entonces ninguno es sobre otra función que ζ o las L de Dirichlet, lo que cuadra con que no está hecha
     Pero una expectativa no se puede medir
 
-  @A7 @TC015 @TC016 @TC017 @TC020 @pendiente
+  @A7 @TC015 @TC016 @TC017 @TC020 @cumple
   Escenario: A7 · Los argumentos están formalizados sin suposiciones
     Dado que los cinco teoremas de "Main.lean" no tienen premisas
     Y que los dos escáneres de texto dan 0 "sorry", "axiom" y "native_decide"
     Pero esos escáneres dejan pasar 3 de 10 trampas y "CutCptCopy" crea declaraciones que no están en el texto
-    Cuando corra "#print axioms" y "collectAxioms" sobre el build de B1 (TC017)
-    Entonces se sabrá si solo usa "propext", "Classical.choice" y "Quot.sound"
-    Y la evidencia de hoy queda en "evidence/TC015/TC015.json", "evidence/TC014/TC014.json" y "experiments/TC016/RESULTADOS.md"
+    Cuando corro "#print axioms" sobre el build de B1-b y recalculo los axiomas de todo el entorno desde las pruebas (TC017-c, 30-nov)
+    Entonces los cinco teoremas usan solo "propext", "Classical.choice" y "Quot.sound"
+    Y ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro, incluidas las que crea "CutCptCopy"
+    Y la evidencia queda en "evidence/TC017-c/" y "experiments/TC017/RESULTADOS.md"
+    Pero los axiomas dicen de qué depende la prueba, no si el kernel la revisó bien (TC021) ni si una trampa en el fondo se vería (TC020)
 
   @A8 @no-comprobable
   Escenario: A8 · Claude lo superó cerca de la meta y él guio hasta la situación análoga al modelo de juguete
@@ -104,12 +106,12 @@ Característica: Lo que afirma Alpöge en su nota se separa en medido, pendiente
     Y la evidencia queda en "evidence/TC014/TC014.json"
     Pero «increíblemente» es un juicio; lo medido son las cifras
 
-  @A12 @B1 @TC017 @pendiente
+  @A12 @B1 @TC017 @cumple
   Escenario: A12 · La formalización está terminada
     Dado que B0 compiló 2 014 módulos sin errores y que el texto no tiene "sorry"
-    Cuando termine B1 y corra TC017
-    Entonces se sabrá si compila entera y sin huecos
-    Y la evidencia de hoy queda en "experiments/B0/RESULTADOS.md" y "evidence/TC015/TC015.json"
+    Cuando B1-b compila los 175 187 módulos y TC017-c recalcula los axiomas de todo el entorno
+    Entonces compila entera, con 0 líneas "error:", y ninguna constante depende de "sorryAx" ni de un axioma del proyecto
+    Y la evidencia queda en "experiments/B1/RESULTADOS.md" y "experiments/TC017/RESULTADOS.md"
     Pero compilar con código 0 no es «demostrado»: aquí ya compilaron "sorry" y teoremas de tipo False
 
   @A13 @no-comprobable

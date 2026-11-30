@@ -118,3 +118,10 @@ TC017 en war usa la **caché oficial de Mathlib**, igual que B1. Lo decidió Cri
 
 - **Windows Update en pausa hasta el 2026-12-04** (`HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings`, claves `Pause*`; antes no había ninguna pausa). Así un reinicio automático no corta B1 ni la fase final. Al terminar la fase se puede quitar la pausa desde Configuración.
 - **Memoria de WSL: 48 GB** (`C:\Users\criguex\.wslconfig`, `[wsl2] memory=48GB`; antes no había archivo y WSL usaba la mitad, unos 30 GB). Hace falta para TC019-b, porque Comparator guarda el export entero en memoria. **Se aplica al reiniciar WSL**: se hace con `wsl --shutdown` solo cuando B1 haya terminado y su evidencia esté a salvo, nunca antes.
+
+## Estado al 30-nov: TC017 hecho
+
+- **TC017 corrió en war sobre B1-b y cuenta TC017-c** (`experiments/TC017/RESULTADOS.md`). Hicieron falta tres corridas: la herramienta `axiomas-entorno` tenía dos cuellos de botella que solo aparecieron con `Main` (FINDINGS F22 y F23), arreglados en copias con su registro previo (`prereg/TC017-b-war-…` y `TC017-c-war-…`). Tiempo de TC017-c: 2,6 h (el plan estimaba 1 a 3 h).
+- El comando del §2.2 pasa `evidence/B1/build.tsv.gz`, que no existe: se usó `evidence/B1/B1-b/build.tsv.gz`. Para TC020, lo mismo con `--b1` de `dependientes.py`.
+- Antes de cada paso pesado: `read_ahead_kb` del disco de WSL en 128 (viene en 8 192; con eso importar `Main` tarda 59 min en vez de 7) y la **memoria comprometida** de Windows, no solo la física (ver `docs/TRASPASO.md`).
+- Lo siguiente es **TC019-b**.

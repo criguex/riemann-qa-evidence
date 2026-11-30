@@ -331,7 +331,7 @@
  "aparte": [
   {
    "titulo": "Prueba de Alpöge (fuera del plan externo)",
-   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1, que terminó en B1-b el 29-nov): ya tienen registro previo, `.feature` y scripts (plan en `docs/PLAN-fase-build.md`); de TC017 y TC019 están hechas las partes de la Mac mini (H6, K1 y K2; TC019-a), y lo demás espera su corrida en war sobre ese build; de TC022 está hecha la primera parte (TC022a, solo Mathlib, y TC022a-L, los mismos módulos en Linux).",
+   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1, que terminó en B1-b el 29-nov): ya tienen registro previo, `.feature` y scripts (plan en `docs/PLAN-fase-build.md`); TC017 está hecha (war, TC017-c, 30-nov; y la parte de la Mac mini), de TC019 está hecha TC019-a, y lo demás espera su corrida en war sobre ese build; de TC022 está hecha la primera parte (TC022a, solo Mathlib, y TC022a-L, los mismos módulos en Linux).",
    "pruebas": {
     "B0": {
      "titulo": "Piloto del build en war (y su análisis posterior)",
@@ -405,9 +405,11 @@
     },
     "TC017": {
      "titulo": "Axiomas de los 5 teoremas de `Main` y de todo el entorno, recalculados sin las listas de los `.olean`",
-     "estado_manual": "parcial: hecha la parte de la Mac mini (H6, K1, K2); falta la corrida en war sobre B1",
-     "veredicto": "Parcial (Mac mini, TC017-macmini-b; la primera corrida se paró sin recibo, FINDINGS F20). K1 y K2 responden. H6 FALLA por la regla: de 771 134 constantes comunes de `import Statements`, el lema auxiliar privado `MonomialOrder.sPolynomial_decomposition._simp_1_2` tiene otros axiomas en la caché y en la fuente (es otro lema con el mismo nombre); las 4 declaraciones públicas de TC022a y los 15 axiomas del entorno coinciden. H1 a H5, H7, K3 y M: pendientes de B1 en war.",
+     "estado_manual": "con resultados (cuenta TC017-c; TC017 y TC017-b pararon A2 y se repitieron)",
+     "veredicto": "TC017-c (war, sobre B1-b): H1, H2, H3a, H3b, H3c, H4, H5a, H5b y H5c PASS; K3 responde. Los 5 teoremas de `Main`: `[propext, Classical.choice, Quot.sound]` por `#print axioms` y recalculado. Entorno de `Main`: 186 200 módulos, 2 701 132 constantes (1 905 921 del proyecto), 236 322 623 aristas, 15 axiomas (los de Lean; 0 del proyecto). Ninguna constante del proyecto depende de un axioma fuera de los tres; `sorryAx`, `Lean.ofReduceBool` y `Lean.ofReduceNat`, 0 dependientes; con dependientes y no permitidos solo `lcProof` (260) y `Lean.trustCompiler` (4), ninguno del proyecto. Listas guardadas: 2 207 de 2 602 348 distintas, todas por faltarles axiomas permitidos. `CutMainCpt`: 45 `…Cpt` = 24 + 21, solo los tres axiomas, 29 en el cierre. Cierre de los 5: 1 478 243. H7 FALLA: el guardián de TC011 marca también `rhOfAll` y, sin las `leanOptions` del lakefile, su copia de `CutMainCpt.lean` no compila (línea 862) y ve `sorryAx` en 4 declaraciones; con las opciones (A3-b) compila limpio y GA y GB dan PASS. TC017 y TC017-b: A2 parado por dos cuellos de la herramienta (F22, F23); A1 y A3 dieron lo mismo. Parte de la Mac mini (TC017-macmini-b): K1 y K2 responden, H6 falla por la regla (un auxiliar privado con el mismo nombre).",
      "evidencia_extra": [
+      "TC017-b",
+      "TC017-c",
       "TC017-macmini",
       "TC017-macmini-b"
      ]

@@ -3,7 +3,7 @@
 Documento vivo: cada vez que una prueba entrega algo nuevo, se agrega aquí qué encontramos, qué implica y qué **no** implica, en lenguaje claro y con la ruta de la evidencia.
 Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (Claude Code, Opus 5.5) a pedido de Cristian Guerra: **no es una revisión independiente**.
 
-Última actualización: 2026-11-29.
+Última actualización: 2026-11-30.
 
 ## Dónde vamos con la prueba de Alpöge
 
@@ -11,12 +11,12 @@ Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (C
 |---|---|---|
 | ¿El enunciado es la hipótesis de Riemann de verdad? | **Sí, comprobado** | TC018 y TC023 |
 | ¿Compila entera? | **Sí, B1-b**: los 175 187 módulos, exit 0 y 0 líneas `error:` (B1 se cortó por memoria y B1-b lo terminó) | `experiments/B1/RESULTADOS.md` y `evidence/B1/B1-b/` |
-| ¿Usa «créeme» escondidos? | **Pendiente**: TC017, sobre el build que terminó B1-b | `prereg/TC017-alpoge-axiomas.md` |
+| ¿Usa «créeme» escondidos? | **No, en los axiomas (TC017-c)**: los 5 teoremas de `Main` usan solo `propext`, `Classical.choice` y `Quot.sound`, por `#print axioms` y recalculado desde las pruebas; ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro; nada depende de `sorryAx` ni de `native_decide`. Falta ver si una trampa en el fondo se vería (TC020) | `experiments/TC017/RESULTADOS.md` y `evidence/TC017-c/` |
 | ¿Otro kernel la acepta? | **Pendiente**: TC021 | `prereg/TC021-alpoge-kernel-independiente.md` |
 | ¿Demuestra exactamente el enunciado? | **Pendiente**: TC019-b, con Comparator ya probado en 9 de 9 trampas | `prereg/TC019-alpoge-comparator.md` y `experiments/TC019/RESULTADOS.md` |
 | ¿Una trampa en el fondo se vería? | **Pendiente**: TC020 | `prereg/TC020-alpoge-trampas-en-el-fondo.md` |
 
-Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar: lo que decide son TC017, TC019, TC020 y TC021.
+Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien: lo que falta decidir es de TC019, TC020 y TC021.
 
 ---
 
@@ -86,7 +86,7 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar: lo 
   - Nada de lo medido contradice la nota.
 - **Qué NO implica:**
   - **Que la prueba esté bien. Compilar no es demostrar:** en este repo, `sorry` y teoremas de tipo `False` compilaron con exit 0 (hallazgo 6).
-  - **Que no use «créeme» escondidos:** axiomas extra, `sorry` o `native_decide`, que además cambió de nombre en 4.33.1 (hallazgo 3). Eso lo deciden TC017 a TC021.
+  - **Que no use «créeme» escondidos:** axiomas extra, `sorry` o `native_decide`, que además cambió de nombre en 4.33.1 (hallazgo 3). Eso lo deciden TC017 a TC021. **Actualización (30-nov):** TC017 ya lo midió en los axiomas; ver el hallazgo 11.
   - **Nada sobre la caché de Mathlib** (TC022), ni sobre otra máquina.
   - Que la memoria haya sido la causa del corte de B1: es lo más probable, pero no está comprobado.
   - Lo corrió una IA: no es una reproducción independiente.
@@ -95,6 +95,30 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar: lo 
   - `evidence/B1/B1-b/` (recibo `B1-b.run.json` y `resumen.json`).
   - `evidence/B1/B1/`: lo que dejó B1 hasta el corte, sin recibo; sus tres logs grandes van comprimidos con gzip.
   - B1-c, lanzada después de que B1-b terminara, solo repasa el árbol y queda como confirmación; su evidencia todavía no está en el repo.
+
+## 11. La prueba de Alpöge usa solo los tres axiomas estándar, recalculado desde las pruebas (TC017, 29 y 30-nov)
+
+- **Qué encontramos:**
+  - `#print axioms` de los 5 teoremas de `Main` da `[propext, Classical.choice, Quot.sound]`.
+  - Recalculando desde las pruebas, sin la lista que guarda cada `.olean` (la lección del hallazgo 1), da lo mismo. El entorno de `Main` tiene 2 701 132 constantes, 1 905 921 del proyecto. Hay 15 axiomas, todos de Lean y los mismos que ya trae `import Statements`. El proyecto no declara ninguno.
+  - **Ninguna constante del proyecto depende de un axioma fuera de los tres.** Tampoco las 45 `…Cpt` de `CutMainCpt`, que incluyen las 21 que un metaprograma crea sin texto. Nada en todo el entorno depende de `sorryAx`, `Lean.ofReduceBool` o `Lean.ofReduceNat`, y no hay ningún axioma `….native_decide.ax_…` (el nombre nuevo del hallazgo 3).
+  - Las listas guardadas que no coinciden con lo recalculado son 2 207 de 2 602 348. A todas les faltan axiomas permitidos, como en el hallazgo 1, y ninguna esconde uno no permitido.
+  - Los axiomas recalculados de las 771 134 constantes de `import Statements` salen iguales en war (dentro de `Main`) y en la Mac mini (TC017-macmini-b): 0 diferencias.
+  - Lo que se vio raro, y su causa: el guardián de TC011 vuelve a elaborar `CutMainCpt.lean` con `lake env lean` y da un error y `sorryAx` en 4 declaraciones de **su copia**. `lake build` aplica las opciones del lakefile de Alpöge (entre ellas `maxSynthPendingDepth = 3`) y `lake env lean` no. Con esas opciones, la copia compila sin errores y solo con los tres axiomas (TC017-c, paso A3-b). El `.olean` que compiló B1-b nunca tuvo ese `sorryAx`.
+- **Qué implica:**
+  - La afirmación «sin suposiciones» de la nota (A7) queda medida y coincide. «Terminada» (A12) también: compila entera (B1-b) y sin huecos que Lean registre.
+  - Para quien audite con guardianes: volver a elaborar un archivo fuera de `lake build` puede mostrar un `sorryAx` que la prueba no tiene. Hay que usar las opciones del proyecto, o leer el `.olean` compilado (como hace `axiomas-entorno`).
+- **Qué NO implica:**
+  - Que la prueba sea correcta. Los axiomas dicen de qué depende, no si el kernel la revisó bien; eso es TC021, con kernels independientes.
+  - Que una trampa escondida en el fondo se hubiera visto. Eso lo prueba TC020.
+  - Que demuestre exactamente el enunciado de `Statements.lean`; eso es TC019-b.
+  - Nada sobre la caché de Mathlib más allá de lo medido en TC022a: se usó la caché, como decidió Cristian.
+  - Lo corrió una IA: no es una reproducción independiente.
+- **Cómo se llegó, y lo que costó:** hicieron falta tres corridas. La herramienta propia tenía dos cuellos de botella que en la Mac mini no se notaban y en `Main` la hacían tardar semanas (FINDINGS F22 y F23). Se arreglaron con copias de una línea cada una, con registro previo propio y el mismo resultado que la original en cinco entornos de prueba. Además, bajar la lectura anticipada del disco de WSL de 8 MB a 128 KB hizo que importar `Main` pasara de 59 a 7,5 min.
+- **Evidencia:**
+  - `experiments/TC017/RESULTADOS.md`.
+  - `evidence/TC017-c/`: el recibo, `a2.json` y el volcado de los axiomas de cada constante, `a2_volcado.tsv.gz`.
+  - `evidence/TC017/` y `evidence/TC017-b/`: las dos corridas con A2 parado, cada una con su `LEEME.md`.
 
 ---
 

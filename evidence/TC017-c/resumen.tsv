@@ -1,0 +1,153 @@
+# inicio_epoch	1796038662.257
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC017/resumen.py /home/nse/riemann-qa-evidence/evidence/TC017-c
+0.02	{
+0.02	 "codigos": {
+0.02	  "entorno": 0,
+0.02	  "b1_al_dia": 0,
+0.02	  "a1_print_axioms": 0,
+0.02	  "a2_entorno": 0,
+0.02	  "a3_guardian": 2,
+0.02	  "a3b_guardian_opciones": 2,
+0.02	  "copiadas": 0
+0.02	 },
+0.02	 "A1": {
+0.02	  "riemannHypothesis": [
+0.02	   "Classical.choice",
+0.02	   "Quot.sound",
+0.02	   "propext"
+0.02	  ],
+0.02	  "riemannZeta_eq_zero_re": [
+0.02	   "Classical.choice",
+0.02	   "Quot.sound",
+0.02	   "propext"
+0.02	  ],
+0.02	  "LFunction_ne_zero_of_half_lt_re": [
+0.02	   "Classical.choice",
+0.02	   "Quot.sound",
+0.03	   "propext"
+0.03	  ],
+0.03	  "LFunction_eq_zero_re": [
+0.03	   "Classical.choice",
+0.03	   "Quot.sound",
+0.03	   "propext"
+0.03	  ],
+0.03	  "LFunction_eq_zero_re_of_isPrimitive": [
+0.03	   "Classical.choice",
+0.03	   "Quot.sound",
+0.03	   "propext"
+0.03	  ]
+0.03	 },
+0.03	 "H1": "PASS",
+0.03	 "H2": "PASS",
+0.03	 "H3a": {
+0.03	  "axiomas_del_proyecto": [],
+0.03	  "veredicto": "PASS"
+0.03	 },
+0.03	 "H3b": {
+0.03	  "axiomas_no_permitidos_con_dependientes_del_proyecto": {},
+0.03	  "veredicto": "PASS"
+0.03	 },
+0.03	 "H3c": [
+0.03	  "Classical.choice",
+0.03	  "Lean.ofReduceBool",
+0.03	  "Lean.ofReduceNat",
+0.03	  "Lean.trustCompiler",
+0.03	  "Quot.lcInv",
+0.03	  "Quot.sound",
+0.03	  "isScalarObj",
+0.03	  "lcAny",
+0.03	  "lcCast",
+0.03	  "lcErased",
+0.03	  "lcProof",
+0.03	  "lcUnreachable",
+0.03	  "lcVoid",
+0.03	  "propext",
+0.03	  "sorryAx"
+0.03	 ],
+0.03	 "H4": {
+0.03	  "listas_guardadas_comparadas": 2602348,
+0.03	  "listas_guardadas_distintas": 2207,
+0.03	  "guardadas_con_axiomas_que_no_recalculo": 0,
+0.03	  "guardadas_a_las_que_les_faltan_axiomas": 2207,
+0.03	  "distintas_en_un_axioma_no_permitido": 0,
+0.03	  "distintas_en_un_axioma_no_permitido_del_proyecto": 0,
+0.03	  "veredicto": "PASS"
+0.03	 },
+0.03	 "H5a": {
+0.03	  "copied_N": [
+0.03	   21
+0.03	  ],
+0.03	  "textuales_Cpt": 24,
+0.03	  "terminan_en_Cpt": 45,
+0.03	  "veredicto": "PASS"
+0.03	 },
+0.03	 "H5b": "PASS",
+0.03	 "H5c": "PASS",
+0.03	 "K3": "responde",
+0.03	 "M": {
+0.03	  "modulos": 186200,
+0.03	  "constantes": 2701132,
+0.03	  "constantes_por_origen": {
+0.03	   "proyecto": 1905921,
+0.03	   "nucleo": 206654,
+0.03	   "bibliotecas": 588557
+0.03	  },
+0.03	  "aristas": 236322623,
+0.03	  "cierre_union_por_origen": {
+0.03	   "proyecto": 1265279,
+0.03	   "nucleo": 9672,
+0.03	   "bibliotecas": 203292
+0.03	  },
+0.03	  "segundos": {
+0.03	   "total": 5779,
+0.03	   "listas_guardadas": 61,
+0.03	   "import": 314,
+0.03	   "grafo_y_axiomas": 1916
+0.03	  },
+0.03	  "cierre_por_teorema": {
+0.03	   "riemannHypothesis": 1478219,
+0.03	   "riemannZeta_eq_zero_re": 1478221,
+0.03	   "LFunction_ne_zero_of_half_lt_re": 1478211,
+0.03	   "LFunction_eq_zero_re": 1478224,
+0.03	   "LFunction_eq_zero_re_of_isPrimitive": 1478214
+0.03	  }
+0.03	 },
+0.03	 "H7": {
+0.03	  "veredicto": "FAIL",
+0.03	  "codigo_guardian": 2,
+0.03	  "por_archivo": {
+0.03	   "Main.lean": {
+0.03	    "GA": {
+0.03	     "veredicto": "KILLED",
+0.03	     "motivos": [
+0.03	      "declaración con tipo RiemannHypothesis/RHPlan/RHClay: riemannHypothesis"
+0.03	     ]
+0.03	    },
+0.03	    "GB": "PASS"
+0.03	   },
+0.03	   "MainTheorems.lean": {
+0.03	    "GA": {
+0.03	     "veredicto": "KILLED",
+0.03	     "motivos": [
+0.03	      "declaración con tipo RiemannHypothesis/RHPlan/RHClay: rhOfAll"
+0.03	     ]
+0.03	    },
+0.03	    "GB": "PASS"
+0.03	   },
+0.03	   "CutMainCpt.lean": {
+0.03	    "GA": {
+0.03	     "veredicto": "KILLED",
+0.03	     "motivos": [
+0.03	      "código de salida 1",
+0.03	      "1 errores de compilación",
+0.03	      "axiomas no estándar: sorryAx"
+0.03	     ]
+0.03	    },
+0.03	    "GB": "NA"
+0.03	   }
+0.03	  }
+0.03	 },
+0.03	 "corrida_valida": true
+0.03	}
+# fin_s	0.03
+# codigo_salida	0

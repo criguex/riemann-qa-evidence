@@ -1,0 +1,25 @@
+# inicio_epoch	1796035088.346
+# comando	bash -c cd /home/nse/riemann-qa-evidence && python3 -I experiments/TC011-lean/guardian.py --lean-dir /home/nse/alpoge_build/lean --tmp /home/nse/tc017-guardian-tmp --json /home/nse/riemann-qa-evidence/evidence/TC017-c/a3_guardian.json src/Main.lean src/Supplements/Kernels/MainTheorems.lean src/Formalism/HermitianCurvature/HermitianCurvatureProofs/CutMainCpt.lean
+874.27	{"archivo": "src/Main.lean", "GA": "KILLED", "GB": "PASS", "motivos": ["declaración con tipo RiemannHypothesis/RHPlan/RHClay: riemannHypothesis"], "K3": true}
+1749.64	{"archivo": "src/Supplements/Kernels/MainTheorems.lean", "GA": "KILLED", "GB": "PASS", "motivos": ["declaración con tipo RiemannHypothesis/RHPlan/RHClay: rhOfAll"], "K3": true}
+1793.05	{"archivo": "src/Formalism/HermitianCurvature/HermitianCurvatureProofs/CutMainCpt.lean", "GA": "KILLED", "GB": "NA", "motivos": ["código de salida 1", "1 errores de compilación", "axiomas no estándar: sorryAx"], "K3": null}
+1793.08	{
+1793.08	 "controles": {
+1793.08	  "K1_linea_base_pasa": false,
+1793.08	  "K2_M5_pasa": null,
+1793.08	  "K3_lecturas_concuerdan": true
+1793.08	 },
+1793.08	 "resumen_WAR": {
+1793.08	  "mutantes": 0,
+1793.08	  "KILLED": [],
+1793.08	  "SURVIVED": [],
+1793.08	  "coinciden_con_lo_registrado": [],
+1793.08	  "no_coinciden": [
+1793.08	   "LB:src/Formalism/HermitianCurvature/HermitianCurvatureProofs/CutMainCpt.lean",
+1793.08	   "LB:src/Main.lean",
+1793.09	   "LB:src/Supplements/Kernels/MainTheorems.lean"
+1793.09	  ]
+1793.09	 }
+1793.09	}
+# fin_s	1793.23
+# codigo_salida	2

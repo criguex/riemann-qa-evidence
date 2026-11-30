@@ -1,0 +1,74 @@
+{
+ "codigos": {
+  "entorno": 0,
+  "b1_al_dia": 0,
+  "a1_print_axioms": 0,
+  "a2_entorno": 143,
+  "a3_guardian": 2,
+  "copiadas": 0
+ },
+ "A1": {
+  "riemannHypothesis": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "riemannZeta_eq_zero_re": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "LFunction_ne_zero_of_half_lt_re": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "LFunction_eq_zero_re": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "LFunction_eq_zero_re_of_isPrimitive": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "H1": "PASS",
+ "H7": {
+  "veredicto": "FAIL",
+  "codigo_guardian": 2,
+  "por_archivo": {
+   "Main.lean": {
+    "GA": {
+     "veredicto": "KILLED",
+     "motivos": [
+      "declaración con tipo RiemannHypothesis/RHPlan/RHClay: riemannHypothesis"
+     ]
+    },
+    "GB": "PASS"
+   },
+   "MainTheorems.lean": {
+    "GA": {
+     "veredicto": "KILLED",
+     "motivos": [
+      "declaración con tipo RiemannHypothesis/RHPlan/RHClay: rhOfAll"
+     ]
+    },
+    "GB": "PASS"
+   },
+   "CutMainCpt.lean": {
+    "GA": {
+     "veredicto": "KILLED",
+     "motivos": [
+      "código de salida 1",
+      "1 errores de compilación",
+      "axiomas no estándar: sorryAx"
+     ]
+    },
+    "GB": "NA"
+   }
+  }
+ },
+ "corrida_valida": false
+}

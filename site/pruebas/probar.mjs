@@ -169,7 +169,7 @@ const INTERACCIONES = {
     await p.click("#trampas button >> nth=0");
     const sorry = await p.getAttribute("#g-buscador", "data-estado");
     const filas013 = await p.locator("#tabla-013 tbody tr").count(), filas015 = await p.locator("#tabla-015 tbody tr").count();
-    const esperados = ["TC018", "TC023", "B0"].filter(k => d[k]?.estado === "hecha").length + (["en_curso", "hecha"].includes(d.B1?.estado) ? 1 : 0) + (d.nota ? 1 : 0);
+    const esperados = ["TC018", "TC023", "B0", "TC017"].filter(k => d[k]?.estado === "hecha").length + (["en_curso", "hecha"].includes(d.B1?.estado) ? 1 : 0) + (d.nota ? 1 : 0);
     const despues = await p.locator("#despues li").count();
     const atajo = (await p.textContent("main")).includes("todavía tiene, dentro del revisor jefe, un atajo") && (await p.locator("#grandes-lista li", { hasText: "ofReduceBool" }).count()) === 1;
     const ok = atajo && archivos === String(d.TC014.archivos) && roto.lista === "calla" && roto.huella === "grita" && sano === "" && escondida === "calla" && sorry === "grita"

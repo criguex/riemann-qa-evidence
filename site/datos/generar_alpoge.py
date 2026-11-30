@@ -1,5 +1,5 @@
 """Escribe site/datos/alpoge.json para la estación 8 (revisores.html): los resultados de
-TC013 a TC016, TC018, TC023, B0 y B1 (B1-b) sobre la prueba en Lean de Alpöge (20-nov-2026)
+TC013 a TC016, TC018, TC023, B0, B1 (B1-b) y TC017 (TC017-c) sobre la prueba en Lean de Alpöge (20-nov-2026)
 y la cuenta de la revisión de su nota.
 
 Nada se escribe a mano: cada número sale de evidence/ (commiteado) o de un archivo del
@@ -145,7 +145,40 @@ def b1():
             "veredictos": d["veredictos"], "codigo_salida": d["codigo_salida"], "lineas_error": d["lineas_error"],
             "modulos": d["oleans_final"], "modulos_esperados": d["oleans_esperados"],
             "horas_b1b": round(recibo["duracion_s"] / 3600, 1), "ram_max_gb": round(d["ram_max_gb"], 1),
-            "b1_cortada_en": oleans_b1, "axiomas": "pendiente (TC017)"}
+            "b1_cortada_en": oleans_b1, "axiomas": "ver TC017"}
+
+
+def tc017():
+    """TC017 (axiomas de los 5 teoremas de Main y de todo el entorno, recalculados). Cuenta TC017-c:
+    TC017 y TC017-b pararon A2 y se repitieron (experiments/G2/corridas-repetidas.tsv). Lee los
+    veredictos de resumen.py (TC017.json), lo que recalculó la herramienta (a2.json) y el guardián con
+    las opciones del lakefile (a3b_guardian.json), y comprueba sus SHA-256 contra el recibo."""
+    car = EV / "TC017-c"
+    p = car / "TC017.json"
+    if not p.is_file():
+        return {"estado": "pendiente"}
+    recibo = leer(car / "TC017-c.run.json")
+    for f in ("TC017.json", "a2.json", "a3b_guardian.json"):
+        if recibo["resultados"].get(rel(car / f)) != sha256(car / f):
+            raise SystemExit(f"{rel(car / f)} no coincide con el hash de su recibo")
+    d, a2, g = leer(p), leer(car / "a2.json"), leer(car / "a3b_guardian.json")
+    permitidos = sorted(["propext", "Classical.choice", "Quot.sound"])
+    no_perm = {x["axioma"]: x["dependientes"] for x in a2["por_axioma"] if not x["permitido"] and x["dependientes"] > 0}
+    del_proyecto = sum(x["por_origen"].get("proyecto", 0) for x in a2["por_axioma"] if not x["permitido"])
+    sorry = next(x["dependientes"] for x in a2["por_axioma"] if x["axioma"] == "sorryAx")
+    cut = next(x for x in g["archivos"] if x["archivo"].endswith("CutMainCpt.lean"))
+    return {"estado": "hecha", "corrida": "TC017-c", "corrida_valida": d["corrida_valida"],
+            "teoremas": {t: ax for t, ax in d["A1"].items()},
+            "solo_los_tres": all(sorted(ax) == permitidos for ax in d["A1"].values()) and d["H2"] == "PASS",
+            "veredictos": {k: (d[k] if isinstance(d[k], str) else d[k]["veredicto"]) for k in
+                           ("H1", "H2", "H3a", "H3b", "H4", "H5a", "H5b", "H5c", "H7")},
+            "constantes": a2["constantes"], "constantes_del_proyecto": a2["constantes_por_origen"]["proyecto"],
+            "axiomas_en_el_entorno": a2["axiomas_en_el_entorno"],
+            "no_permitidos_con_dependientes": no_perm, "dependientes_del_proyecto_de_no_permitidos": del_proyecto,
+            "dependientes_de_sorryAx": sorry,
+            "cierre_de_los_5": sum(a2["cierre_union_por_origen"].values()),
+            "guardian_con_opciones_cutmaincpt": {"GA": cut["GA"]["veredicto"], "GB": cut["GB"]["veredicto"],
+                                                 "declaraciones": cut["declaraciones_auditadas"]}}
 
 
 def nota():
@@ -170,10 +203,10 @@ def nota():
 
 def main():
     salida = {
-        "que_es": "Resultados de TC013 a TC016, TC018, TC023, B0 y B1 (terminado en B1-b) sobre la prueba en Lean de Alpöge (20-nov-2026) y revisión de su nota",
+        "que_es": "Resultados de TC013 a TC016, TC018, TC023, B0, B1 (terminado en B1-b) y TC017 (TC017-c) sobre la prueba en Lean de Alpöge (20-nov-2026) y revisión de su nota",
         "archivo_original": archivo_original(),
         "TC013": tc013(), "TC014": tc014(), "TC015": tc015(), "TC016": tc016(),
-        "TC018": tc018(), "TC023": tc023(), "B0": b0(), "B1": b1(), "nota": nota(),
+        "TC018": tc018(), "TC023": tc023(), "B0": b0(), "B1": b1(), "TC017": tc017(), "nota": nota(),
     }
     salida["fuentes"] = fuentes
     salida["generador"] = generador(__file__)
