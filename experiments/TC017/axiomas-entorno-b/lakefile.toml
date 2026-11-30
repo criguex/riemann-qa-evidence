@@ -1,0 +1,8 @@
+# TC017-b: copia de axiomas-entorno con la búsqueda hacia atrás en funciones aparte (lineal). Registro previo: prereg/TC017-b-war-axiomas-entorno-lineal.md
+name = "axiomasEntorno"
+defaultTargets = ["axiomas-entorno"]
+
+[[lean_exe]]
+name = "axiomas-entorno"
+root = "AxiomasEntorno"
+supportInterpreter = true
