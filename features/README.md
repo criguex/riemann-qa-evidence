@@ -1,3 +1,5 @@
+English: [README.en.md](README.en.md)
+
 # Escenarios en Gherkin
 
 Cada archivo `.feature` es una historia de usuario de la auditoría, escrita en Gherkin en español (`# language: es`): **Dado** el contexto, **Cuando** la acción y **Entonces** el resultado que se puede medir. La línea **Pero** de cada escenario dice lo que ese escenario no afirma.

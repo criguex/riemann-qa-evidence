@@ -1,3 +1,5 @@
+English: [PLAN-fase-build.en.md](PLAN-fase-build.en.md)
+
 # Plan de corrida · Fase con build (TC017, TC019, TC020 y TC021)
 
 Escrito el 2026-11-25, mientras B1 sigue en war (le faltaban unas 33 h). Lo escribe un asistente de IA (Claude Code, Opus 5.5) a pedido de Cristian Guerra. Los tiempos salen de las pruebas de humo en la Mac mini (declaradas en cada registro previo) y de B0; donde dice «estimo» es una extrapolación, no una medida.

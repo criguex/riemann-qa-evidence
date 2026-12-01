@@ -1,3 +1,5 @@
+English: [FINDINGS.en.md](FINDINGS.en.md)
+
 # Hallazgos y errores propios
 
 Lo que salió mal, o distinto de lo previsto, al ejecutar el plan externo el 25-nov-2026. Incluye los errores del orquestador (un asistente de IA, Claude) y de los 7 agentes de IA que trabajaron en paralelo. Se publica para que nadie tenga que adivinarlo. Cada punto dice dónde se ve.

@@ -1,3 +1,5 @@
+English: [CONTEXTO-ALPOGE.en.md](CONTEXTO-ALPOGE.en.md)
+
 # Contexto: prueba en Lean de Alpöge (RH y GRH de Dirichlet)
 
 Contexto para el oráculo y para los agentes que van a romper la prueba con escenarios negativos. Lo medí localmente el 25-nov-2026. Lo marcado como *sin medir* viene de terceros.

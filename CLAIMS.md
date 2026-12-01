@@ -1,3 +1,5 @@
+English: [CLAIMS.en.md](CLAIMS.en.md)
+
 # Afirmaciones, con su evidencia y su límite
 
 Cada afirmación del proyecto, con el archivo que la sostiene y lo que no dice. Si una afirmación no está aquí, el proyecto no la hace.

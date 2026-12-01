@@ -1,3 +1,5 @@
+English: [PLAN.en.md](PLAN.en.md)
+
 # Plan
 
 Cada fase se registra antes de correr (`prereg/`), deja su evidencia con comandos, versiones, hashes y códigos de salida (`evidence/`), y publica lo que falla tal cual.
