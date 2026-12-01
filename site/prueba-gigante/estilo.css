@@ -190,6 +190,10 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-w
 table.datos { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
 table.datos th, table.datos td { text-align: left; padding: 0.45em 0.6em; border-bottom: 1px solid var(--borde); vertical-align: top; }
 details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+/* Cajitas «Para grandes»: el detalle técnico, cerrado por defecto, para que el texto del niño quede corto. */
+details.grandes { border-top: 1px dashed var(--borde); padding-top: 2px; min-width: 0; }
+details.grandes > summary { font-size: 0.92rem; color: var(--tinta-suave); }
+details.grandes p { font-size: 0.95rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 
 /* ===== Juego 2: trampas en el fondo (predicciones) ===== */
 .aviso-pred { border: 3px dashed var(--naranja); background: var(--naranja-fondo); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; }

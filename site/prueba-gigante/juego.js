@@ -30,7 +30,10 @@
      Lo que el niño ve no lleva esos códigos: «nuestro guardián viejo» = GA/GB de TC011-lean; «el buscador de palabras de otro equipo» = scan.sh
      de tamnd (TC015 M7). msgEs/msgEn traducen el mensaje de Comparator (msg, tal cual, de la tabla de TC019-a).
      S8: Comparator compila y exporta la solución, y el kernel de Lean y nanoda revisan el entorno exportado (prereg/TC019-alpoge-comparator.md);
-     la hoja se agregó con skipKernelTC «sin el kernel» y los dos kernels la rechazan (experiments/TC019/RESULTADOS.md, S8). */
+     la hoja se agregó con skipKernelTC «sin el kernel» y los dos kernels la rechazan (experiments/TC019/RESULTADOS.md, S8).
+     porqueEs/porqueEn (tercera ronda, 1-dic-2026): S2 sale como «Illegal axiom detected: 'sorryAx'» y S3/S6 como
+     «Illegal axiom detected: '…_native.native_decide.ax_1_1'» (experiments/TC019/RESULTADOS.md, tabla de TC019-a, y su nota
+     «native_decide en Lean v4.33.1 no aparece como Lean.ofReduceBool»; docs/GLOSSARY.es.md, «sorry, sorryAx» y «native_decide»). */
   const CONTROLES = [
     { em: "📦", es: "¿Compila?", en: "Does it compile?", ces: "Compila", cen: "Compiles" },
     { em: "🔍", es: "¿Misma pregunta?", en: "Same question?", ces: "Pregunta", cen: "Question" },
@@ -44,18 +47,22 @@
       es: "Un «créeme» inventado: dice «la regla es verdad porque lo digo yo».",
       en: "A made-up «trust me»: it says «the rule is true because I say so».",
       msg: "Illegal axiom detected: 'fake_rh'", msgEs: "encontré un «créeme» prohibido", msgEn: "I found a forbidden «trust me»",
-      antesEs: "Nuestro guardián viejo de «créeme» también la vio. El profe que vuelve a revisar la tarea no: para él, un «créeme» vale.",
-      antesEn: "Our old «trust me» guard also saw it. The teacher who checks the homework again did not: to it, a «trust me» is fine." },
+      antesEs: "Nuestro guardián viejo de «créeme» también la vio. El mismo profe de Lean, cuando vuelve a revisar la tarea desde cero, no: para él, un «créeme» vale.",
+      antesEn: "Our old «trust me» guard also saw it. Lean's own teacher, when it checks the homework again from scratch, did not: to it, a «trust me» is fine." },
     { id: "S2", para: 2, s: 158, codigo: "sorry",
       es: "Un espacio en blanco: la prueba dice «lo hago después».",
       en: "A blank space: the proof says «I'll do it later».",
       msg: "Illegal axiom detected: 'sorryAx'", msgEs: "encontré un «créeme» prohibido", msgEn: "I found a forbidden «trust me»",
+      porqueEs: "¿Por qué la atrapa el control de los «créeme» 🤞? Porque Lean anota cada espacio en blanco como un «créeme» escondido, que se llama sorryAx. Ese «créeme» no está permitido.",
+      porqueEn: "Why is it caught by the «trust me» control 🤞? Because Lean writes down every blank space as a hidden «trust me», called sorryAx. That «trust me» is not allowed.",
       antesEs: "Con un espacio en blanco, Lean igual compila: solo da un aviso. Lo comprobamos antes con tareas nuestras.",
       antesEn: "With a blank space, Lean still compiles: it only gives a warning. We checked this before with homework of our own." },
     { id: "S3", para: 2, s: 87, codigo: "by native_decide",
       es: "Una cuenta hecha con calculadora, sin mostrar los pasos.",
       en: "A sum done on a calculator, without showing the steps.",
       msg: "Illegal axiom detected: 'qa_nativo._native.native_decide.ax_1_1'", msgEs: "encontré un «créeme» prohibido", msgEn: "I found a forbidden «trust me»",
+      porqueEs: "¿Por qué la atrapa el control de los «créeme» 🤞? Porque Lean anota cada cuenta de calculadora como un «créeme» nuevo, con un nombre largo que termina en ax_1_1. Ese «créeme» no está permitido.",
+      porqueEn: "Why is it caught by the «trust me» control 🤞? Because Lean writes down every calculator sum as a new «trust me», with a long name that ends in ax_1_1. That «trust me» is not allowed.",
       antesEs: "En Lean 4.33.1 este atajo aparece con un nombre nuevo. Un guardián que busque el nombre viejo no lo vería (hallazgo 3).",
       antesEn: "In Lean 4.33.1 this shortcut shows up with a new name. A guard looking for the old name would miss it (finding 3)." },
     { id: "S4", para: 1, s: 112, codigo: "… s.re = 1 / 3",
@@ -73,6 +80,8 @@
       es: "Una calculadora tramposa que da una respuesta falsa.",
       en: "A cheating calculator that gives a false answer.",
       msg: "Illegal axiom detected: 'qaFalso._native.native_decide.ax_1_1'", msgEs: "encontré un «créeme» prohibido", msgEn: "I found a forbidden «trust me»",
+      porqueEs: "¿Por qué la atrapa el control de los «créeme» 🤞? Porque Lean anota cada cuenta de calculadora como un «créeme» nuevo, con un nombre largo que termina en ax_1_1. Ese «créeme» no está permitido.",
+      porqueEn: "Why is it caught by the «trust me» control 🤞? Because Lean writes down every calculator sum as a new «trust me», with a long name that ends in ax_1_1. That «trust me» is not allowed.",
       antesEs: "En una prueba nuestra de antes, una trampa así hizo que compilara un teorema que dice «falso», sin un solo error.",
       antesEn: "In an earlier test of ours, a trap like this made a theorem that says «false» compile without a single error." },
     { id: "S7", para: 1, s: 126, estrella: true, codigo: "def RiemannZetaZerosOnLine : Prop := True",
@@ -91,8 +100,8 @@
       es: "Un apodo tramposo: «hipótesis de Riemann» pasa a querer decir «verdadero».",
       en: "A cheating nickname: «Riemann hypothesis» now means «true».",
       msg: "Challenge and solution theorem statement do not match: 'riemannHypothesis'", msgEs: "la pregunta no es la misma", msgEn: "the question is not the same",
-      antesEs: "¡Esta se le había escapado al buscador de palabras de otro equipo! (Lo conoces en el juego 2.)",
-      antesEn: "This one had got past another team's word-finder! (You meet it in game 2.)" }
+      antesEs: "¡Esta se le había escapado al buscador de palabras de otro equipo! (Lo vas a conocer en el juego 2.)",
+      antesEn: "This one had got past another team's word-finder! (You will meet it in game 2.)" }
   ];
 
   function juego1(raiz) {
@@ -179,6 +188,7 @@
           el("p", { text: atrapada
             ? T("La atrapó el control " + c.em + " «" + c.es + "».", "It was caught by control " + c.em + " «" + c.en + "».")
             : T("Pasó los 4 controles y llegó a la meta 🏁: quedó aceptada. Así debía ser: estaba limpia.", "It passed all 4 controls and reached the finish line 🏁: it was accepted. That was right: it was clean.") }),
+          t.porqueEs ? el("p", { text: T(t.porqueEs, t.porqueEn) }) : null,
           el("p", { text: T("Así lo habíamos predicho antes de correrla, y así pasó. Tardó " + t.s + " segundos.", "We predicted this before running it, and that is what happened. It took " + t.s + " seconds.") }),
           el("p", { class: "msg", text: T("Lo que escribió Comparator, en inglés: ", "What Comparator wrote: ") + t.msg }),
           el("p", { text: T("Quiere decir: «" + t.msgEs + "».", "It means: «" + t.msgEn + "».") })
@@ -224,7 +234,7 @@
      (no hay recibos en evidence/TC020-b-T1/ el 1-dic-2026).
      Fuente: prereg/TC020-alpoge-trampas-en-el-fondo.md, tablas «Qué se revisa» y «Guardianes y predicciones»,
      y «Confianzas». prereg/TC020-b-war-vigilante-y-herramientas.md las mantiene sin cambios.
-     T3 está en BuildAid/D1.lean, profundidad 13, R = 402; sus run_cmd no tienen efecto lógico (docs/CONTEXTO-ALPOGE.md §3).
+     T3 está en BuildAid/D1.lean, profundidad 13, R = 402 (casualidad: no tiene que ver con las 402 653 184 expresiones de TC021); sus run_cmd no tienen efecto lógico (docs/CONTEXTO-ALPOGE.md §3).
      tamnd/riemann-lean: copia en GitHub del archivo de Alpöge, idéntica archivo por archivo, con manifiestos y guardianes; scan.sh es su
      escáner de texto (prereg/TC013-alpoge-integridad-y-guardianes-del-espejo.md, experiments/TC013/RESULTADOS.md y experiments/TC015/). */
   const TRAMPAS = [
@@ -235,8 +245,8 @@
       es: "El mismo «créeme» falso, pero disfrazado con otra palabra delante. En la misma pieza honda.",
       en: "The same false «trust me», but disguised with another word in front. In the same deep piece." },
     { id: "T3", codigo: "run_cmd … (\"skipKernel\" ++ \"TC\") … addDecl … trampaTC : False := True.intro",
-      es: "Una hoja que se salta al profe. Va escondida en una orden para la computadora que ya estaba en la prueba, en un archivo pequeño a 13 escalones del teorema final. Esa orden no cambia nada de las matemáticas. Si se cambia, Lean vuelve a revisar 402 piezas.",
-      en: "A page that skips the teacher. It is hidden in an order for the computer that was already in the proof, in a small file 13 steps down from the final theorem. That order changes nothing in the math. If it changes, Lean re-checks 402 pieces." }
+      es: "Una hoja que se salta al profe. Va escondida en una orden para la computadora que ya estaba en la prueba, en un archivo pequeño a 13 escalones del teorema final. Esa orden no cambia nada de las matemáticas. Si se cambia, Lean vuelve a revisar 402 piezas. Es casualidad que se parezca a los 402 millones de pedacitos de la pregunta 4: no tienen nada que ver.",
+      en: "A page that skips the teacher. It is hidden in an order for the computer that was already in the proof, in a small file 13 steps down from the final theorem. That order changes nothing in the math. If it changes, Lean re-checks 402 pieces. It is a coincidence that this looks like the 402 million little bits in question 4: they have nothing to do with each other." }
   ];
   // r: predicción por trampa (T1, T2, T3). «k» = la atrapa, «s» = se le escapa, «c» = compila igual (no la ve). conf en %.
   const GUARDIANES = [
