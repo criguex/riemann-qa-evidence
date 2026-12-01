@@ -1,0 +1,106 @@
+cff-version: 1.2.0
+message: "If you reference this QA audit, please cite it as below. The mathematics and the Lean proof belong to Levent Alpöge; cite his note for them."
+type: dataset
+title: "Riemann QA Evidence: a software-QA audit of the Riemann hypothesis statement, computed zeros and Levent Alpöge's Lean proof"
+authors:
+  - family-names: Guerra Gómez
+    given-names: Cristian
+    orcid: "https://orcid.org/0009-0001-7189-5214"
+    alias: criguex
+    city: Medellín
+    country: CO
+repository-code: "https://github.com/criguex/riemann-qa-evidence"
+url: "https://github.com/criguex/riemann-qa-evidence"
+abstract: >-
+  A software-QA audit package, run by AI assistants (Claude Code) at the
+  author's request; it is not an independent review. It checks in Lean that
+  Mathlib's RiemannHypothesis matches the Clay Institute's wording, compares
+  the first million zeros of the zeta function with Odlyzko's tables using
+  FLINT and an engine of its own, and plants faults to test the checkers. For
+  Levent Alpöge's Lean 4 proof (November 2026), it builds all 175,187 modules
+  with Lean v4.33.1 and the official Mathlib cache (exit 0, no errors),
+  recomputes the axioms of the whole environment (only propext,
+  Classical.choice and Quot.sound), mutates the statement, and tests
+  Comparator against nine planted traps (9 of 9 caught). Comparator and
+  independent kernels could not check the main theorems because the export
+  of their closure did not fit in memory. Every run has a pre-registration,
+  a receipt with SHA-256 hashes and a published result, including failures.
+  It does not prove or refute the Riemann hypothesis.
+keywords:
+  - software testing
+  - quality assurance
+  - reproducibility
+  - mutation testing
+  - formal verification
+  - Lean 4
+  - Mathlib
+  - Riemann hypothesis
+references:
+  - type: report
+    title: "remark.pdf: note of 20 November 2026 with a Lean 4 proof of the Riemann hypothesis and of GRH for Dirichlet L-functions"
+    authors:
+      - family-names: Alpöge
+        given-names: Levent
+    url: "https://alpo.ge/remark.pdf"
+    date-published: 2026-11-20
+  - type: report
+    title: "Problems of the Millennium: the Riemann Hypothesis"
+    authors:
+      - family-names: Bombieri
+        given-names: E.
+    institution:
+      name: Clay Mathematics Institute
+    url: "https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf"
+  - type: software
+    title: "Lean 4"
+    authors:
+      - name: Lean FRO and contributors
+    repository-code: "https://github.com/leanprover/lean4"
+    version: v4.33.1
+  - type: software
+    title: "Mathlib"
+    authors:
+      - name: The Mathlib Community
+    repository-code: "https://github.com/leanprover-community/mathlib4"
+    commit: 0df444a360eaa60ab8c11dca51a86af692955474
+  - type: software
+    title: "Comparator"
+    authors:
+      - name: Lean FRO
+    repository-code: "https://github.com/leanprover/comparator"
+    commit: 3927ad383f208ae977c340a91c48ac9b497d2097
+  - type: software
+    title: "lean4export"
+    authors:
+      - name: Lean FRO
+    repository-code: "https://github.com/leanprover/lean4export"
+    commit: 15f6055e299ad5b89345e533cc2192f4cc00f659
+  - type: software
+    title: "lean4lean"
+    authors:
+      - name: digama0
+    repository-code: "https://github.com/digama0/lean4lean"
+    commit: f38a4509971938efcad3474120b64c9b54dcde88
+  - type: software
+    title: "nanoda_lib"
+    authors:
+      - name: ammkrn
+    repository-code: "https://github.com/ammkrn/nanoda_lib"
+    commit: 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
+  - type: software
+    title: "landrun"
+    authors:
+      - name: Zouuup
+    repository-code: "https://github.com/Zouuup/landrun"
+    commit: 573aa723afb16bb1da2dbe24fc00df46cd0ad13b
+  - type: software
+    title: "FLINT: Fast Library for Number Theory"
+    authors:
+      - name: The FLINT team
+    repository-code: "https://github.com/flintlib/flint"
+    version: "3.6.0"
+  - type: data
+    title: "Tables of zeros of the Riemann zeta function"
+    authors:
+      - family-names: Odlyzko
+    url: "https://www-users.cse.umn.edu/~odlyzko/zeta_tables/index.html"
