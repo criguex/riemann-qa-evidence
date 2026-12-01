@@ -1,0 +1,4 @@
+# inicio_epoch	1796132629.419
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC021/freno.py -- bash -c cd /home/nse/alpoge_build/lean && lake env /home/nse/fase-build-herramientas/lean4export/.lake/build/bin/lean4export Main -- riemannHypothesis riemannZeta_eq_zero_re LFunction_ne_zero_of_half_lt_re LFunction_eq_zero_re LFunction_eq_zero_re_of_isPrimitive > /home/nse/fase-build-trabajo/main5.ndjson && ls -l /home/nse/fase-build-trabajo/main5.ndjson && wc -l < /home/nse/fase-build-trabajo/main5.ndjson && sha256sum /home/nse/fase-build-trabajo/main5.ndjson && grep -cE '^\{"(thm|def|axiom|opaque|quot|inductive)"' /home/nse/fase-build-trabajo/main5.ndjson
+# fin_s	11745.11
+# codigo_salida	143

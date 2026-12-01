@@ -1,0 +1,5 @@
+# inicio_epoch	1796132624.206
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC021/freno.py -- bash -c cd /home/nse/fase-build-herramientas/lean4export && timeout 12h lake env lean --run /home/nse/riemann-qa-evidence/experiments/TC021/ReplayExport.lean /home/nse/fase-build-trabajo/fixture.base.ndjson
+3.95	LEAN_KERNEL_ACCEPT
+# fin_s	4.09
+# codigo_salida	0

@@ -22,6 +22,7 @@
 - Comparator guardaba esos 23 GB en **55,3 GB** de memoria, unas 2,4 veces el texto. lean4export, al cortar, usaba otros ~32 GB propios (20,3 en RAM y 11,7 en swap) más ~11 GB de `.olean` mapeados. `systemd-run`: `Memory peak: 36.3G`, `Memory swap peak: 63.9G`.
 - Por etapas (`base.tsv`): el desafío compiló en 31 s; `Building Main` (Lake rehízo las 183 893 tareas) hasta ~110 s; después, el export. El swap creció ~1,4 GB/min la primera hora y se estancó en 64 GB a las ~2 h 45 min.
 - **Con WSL en 40 GB + 64 GB de swap, Comparator no puede revisar `Main`**: guarda el export entero como texto, y solo lo exportado hasta el corte ya ocupaba 55 GB.
+- **Actualización (1-dic, TC021):** lean4export solo, sin Comparator, se atascó en el mismo punto (23 040 806 912 bytes; aquí, 23 040 405 754): su tabla de expresiones se duplica en 402 653 184 entradas y, con todo en swap, no avanza. El atasco de `base` es ese; la memoria de Comparator lo agravó. Ver `experiments/TC021/RESULTADOS.md`.
 
 **Qué NO dice:** nada sobre la prueba de Alpöge. Comparator no llegó a comparar enunciados ni a correr un kernel. Tampoco dice cuánto pesa el export completo; solo que pasa de 23 GB.
 

@@ -1,0 +1,5 @@
+# inicio_epoch	1796132623.743
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC021/freno.py -- bash -c cd /home/nse/fase-build-herramientas/lean4lean && timeout 24h lake env /home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean --import /home/nse/fase-build-trabajo/fixture.base.ndjson
+0.40	checked 9 declarations
+# fin_s	0.44
+# codigo_salida	0

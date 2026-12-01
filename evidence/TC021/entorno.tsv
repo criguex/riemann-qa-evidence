@@ -1,0 +1,40 @@
+# inicio_epoch	1796132513.234
+# comando	bash -c date -u; uname -a; nproc; head -3 /proc/meminfo; df -h /home/nse/alpoge_build/lean /home/nse/fase-build-trabajo; cd /home/nse/alpoge_build/lean && lean --version && sha256sum src/Main.lean; cat /home/nse/fase-build-herramientas/herramientas.txt; sha256sum /home/nse/riemann-qa-evidence/experiments/TC021/mutate_export.py /home/nse/riemann-qa-evidence/experiments/TC021/mutar_export_flujo.py /home/nse/riemann-qa-evidence/experiments/TC021/ReplayExport.lean /home/nse/riemann-qa-evidence/experiments/TC021/KernelFixture.lean /home/nse/riemann-qa-evidence/experiments/TC021/freno.py; for d in /sys/block/sd*; do echo read_ahead_kb $d $(cat $d/queue/read_ahead_kb); done
+0.00	Tue Dec  1 13:41:53 UTC 2026
+0.00	Linux War 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+0.01	12
+0.01	MemTotal:       41073260 kB
+0.01	MemFree:        38775272 kB
+0.01	MemAvailable:   40070632 kB
+0.01	Filesystem      Size  Used Avail Use% Mounted on
+0.01	/dev/sdd       1007G  274G  683G  29% /
+0.01	/dev/sdd       1007G  274G  683G  29% /
+0.34	Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.34	017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939  src/Main.lean
+0.34	fecha_utc 2026-11-29T19:50:17Z
+0.34	Linux War 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+0.34	Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.34	cargo 1.100.1 (3acc79c0c 2026-11-05)
+0.34	rustc 1.100.1 (20ddd0171 2026-11-25)
+0.34	lean4export 15f6055e299ad5b89345e533cc2192f4cc00f659  M lean-toolchain 
+0.34	comparator 3927ad383f208ae977c340a91c48ac9b497d2097  M lean-toolchain 
+0.34	lean4lean f38a4509971938efcad3474120b64c9b54dcde88  M lean-toolchain 
+0.34	nanoda_lib 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929 
+0.34	landrun 573aa723afb16bb1da2dbe24fc00df46cd0ad13b 
+0.34	805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5  lean4export/.lake/build/bin/lean4export
+0.34	2606a0c6b5209ac522ae51f8f530c56b58ee70fb5f53245e3cc24a98cf55c697  comparator/.lake/build/bin/comparator
+0.34	805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5  comparator/.lake/packages/lean4export/.lake/build/bin/lean4export
+0.34	6efcacc0f7c5037c52d804fcfdcbbe942f2bb7689a1aa09fbc7f9f954499b5a1  lean4lean/.lake/build/bin/lean4lean
+0.34	0d0b1dc6cd7b2218623511e3b9bbccf093db66e42c07b408546a0386e90e0f57  nanoda_lib/target/release/nanoda_bin
+0.34	fac2f1bfed47586075195a9a320c6c45ef34e20ce77a39f30157c952ada3a419  axiomas-entorno/.lake/build/bin/axiomas-entorno
+0.34	0584808bc443c0e736a46784112b3032caf9b0af0b883703bc0df42afd5be278  /home/nse/riemann-qa-evidence/experiments/TC021/mutate_export.py
+0.34	8dbff5fd46c0154383c2f47edcb0d43549bc04c2d199b9faefc48fe9a65bee2e  /home/nse/riemann-qa-evidence/experiments/TC021/mutar_export_flujo.py
+0.34	1bdc97d7b390deb2b460b9bd8ce6f8cd5a55d72d1b952f25912dab24e0590857  /home/nse/riemann-qa-evidence/experiments/TC021/ReplayExport.lean
+0.34	10839136a8412011f617d4e57924a159cd58a680020cb3c5774c63c748923c27  /home/nse/riemann-qa-evidence/experiments/TC021/KernelFixture.lean
+0.34	370f1e894c9c0fd3568f1b086a36730ac977cae27938acf0146f3dc25b2aa527  /home/nse/riemann-qa-evidence/experiments/TC021/freno.py
+0.34	read_ahead_kb /sys/block/sda 8192
+0.35	read_ahead_kb /sys/block/sdb 8192
+0.35	read_ahead_kb /sys/block/sdc 8192
+0.35	read_ahead_kb /sys/block/sdd 128
+# fin_s	0.35
+# codigo_salida	0

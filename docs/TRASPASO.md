@@ -12,7 +12,8 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
 | El árbol compilado | 175 187 módulos | war: `/home/nse/alpoge_build/lean` (`.lake/build`, ~80 GB de `.olean`; los `setup.json` los borró el barrendero) |
 | **TC017 (war)** | **Hecho el 30-nov (cuenta TC017-c)**: los 5 teoremas y todo el proyecto, solo los tres axiomas; H7 falla (guardián sin las opciones del lakefile). TC017 y TC017-b pararon A2 por dos cuellos de la herramienta (F22, F23) | `experiments/TC017/RESULTADOS.md`, `evidence/TC017-c/` |
 | **TC019-b y TC019-b2 (war)** | **Sin veredicto (30-nov).** TC019-b: Comparator no corrió (F25). TC019-b2: `base` exportó 23 GB de `Main` sin terminar, llenó los 64 GB de swap y la paré a las 3,1 h; M1 a C2 no corrieron (decisión de Cristian). Comparator no cabe en war con `Main` | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/LEEME.md` |
-| TC021, TC020-b | Registrados, **pendientes**. Orden decidido por Cristian el 30-nov: **TC021 y después TC020-b**. TC020-b ya tiene registro y scripts (`ef74969`) | `prereg/TC021-…`, `prereg/TC020-b-…` |
+| **TC021 (war)** | **Sin veredicto (1-dic).** K0 vale (los 3 kernels responden). El export de `Main` se atascó a los 23 GB (la tabla de lean4export se duplica en 402 653 184 expresiones con todo en swap); parado a las 3 h 16 min con acuerdo de Cristian. El export parcial queda en war, `~/fase-build-trabajo/main5.ndjson` (23 GB) | `experiments/TC021/RESULTADOS.md`, `evidence/TC021/LEEME.md` |
+| TC020-b | Registrado (`ef74969`), **lo siguiente**. No necesita el export | `prereg/TC020-b-…` |
 | TC017-macmini, TC019-a | Hechos (Mac mini) | `experiments/TC017/RESULTADOS.md`, `experiments/TC019/RESULTADOS.md` |
 
 ## Lo que falta, en orden (una sola cosa pesada a la vez en war)
@@ -23,7 +24,7 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
    - Actualizar `docs/HALLAZGOS.md` («¿Compila entera?» → sí), la estación 8 (`site/datos/generar_alpoge.py` se detiene adrede si existe `evidence/B1`: enseñarle a leer B1-b) y `trazabilidad/registro.json`.
    - Regenerar Merkle; `verificar.py` debe dar 6 de 6.
 2. **Antes de la fase final en war,** cuando no corra nada: memoria de WSL y swap. Hoy `.wslconfig` dice `memory=40GB` y `autoMemoryReclaim=dropcache`. La sesión de Riemann en la nube propuso agregar `swap=64GB`: **lo decide Cristian**. Reiniciar WSL con `wsl --shutdown`: el clasificador de permisos de Claude Code puede pedir que lo corra Cristian.
-3. ~~TC017 (war)~~ (hecho el 30-nov) → ~~TC019-b / TC019-b2~~ (sin veredicto, memoria) → **TC021 (lo siguiente; ver «Antes de TC021»)** → **TC020-b**, cada uno con su registro previo ya commiteado. Cada corrida va como tarea programada de Windows (modelo: `experiments/TC017/lanzar_war_c.sh` y la tarea `AlpogeTC017c`, ya borrada), con recibo `tools/evidencia.py` y log sellado. Cada resultado va a `docs/HALLAZGOS.md`, aunque falle o sobreviva algo.
+3. ~~TC017 (war)~~ (hecho el 30-nov) → ~~TC019-b / TC019-b2~~ (sin veredicto, memoria) → ~~TC021~~ (sin veredicto, memoria) → **TC020-b (lo siguiente)**, cada uno con su registro previo ya commiteado. Cada corrida va como tarea programada de Windows (modelo: `experiments/TC017/lanzar_war_c.sh` y la tarea `AlpogeTC017c`, ya borrada), con recibo `tools/evidencia.py` y log sellado. Cada resultado va a `docs/HALLAZGOS.md`, aunque falle o sobreviva algo.
 4. Actualizar la descripción del PR #2: el #1 ya está fusionado, no «superado».
 
 ### Antes de TC019-b (lecciones de TC017, 30-nov)
@@ -62,3 +63,9 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
 - **Otras cargas en war:** el 30-nov, de 18:35 a 18:57 UTC, corrió `/home/nse/pvsnp-lean-audit/correr.sh` (otro proyecto) con su propio Comparator, en medio de TC019-b2. Mirar `ps` antes de lanzar y que el vigía avise si aparece otra.
 - **El clon de war está en `2e88915`** más la evidencia de TC019-b2 sin commitear allá (ya está en el repo, comprimida, desde la MacBook). Los bundles incrementales van a `/home/nse/alpoge_piloto/` y se aplican con `git fetch <bundle> alpoge-negativos` y `merge --ff-only` (si hay archivos sin seguimiento iguales, comprobar el SHA-256 y `reset --hard`, como el 30-nov).
 - `read_ahead_kb` y la memoria comprometida, como antes de TC019-b.
+
+### Después de TC021 (1-dic)
+
+- **ADN-Generation-Server está deshabilitada** desde el 30-nov (decisión de Cristian): hay que habilitarla al terminar la fase (`Enable-ScheduledTask ADN-Generation-Server` y `Start-ScheduledTask`).
+- **Para revisar `Main` con Comparator o con otros kernels hace falta más memoria.** Opciones para Cristian: subir WSL a ~56 GB (war tiene 64 físicos; con ADN apagada alcanza; requiere `wsl --shutdown`), una máquina con más RAM, o un lean4export con `visitedExprs` creada de 2³⁰ o 2³¹ casillas desde el principio (cambio de herramienta, con su registro).
+- El export parcial de TC021 (23 GB) ocupa disco en war; se puede borrar cuando Cristian decida.

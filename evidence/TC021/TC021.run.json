@@ -1,0 +1,45 @@
+{
+ "id": "TC021",
+ "prereg": {
+  "ruta": "prereg/TC021-war-freno-de-memoria.md",
+  "commit": "9b04f38c0bda8143788cb96bd0ca96cf14a509da"
+ },
+ "repo": {
+  "commit": "9b04f38c0bda8143788cb96bd0ca96cf14a509da",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "bash",
+  "experiments/TC021/correr_b.sh",
+  "/home/nse/alpoge_build/lean",
+  "evidence/TC021",
+  "/home/nse/fase-build-herramientas",
+  "/home/nse/fase-build-trabajo"
+ ],
+ "entradas": {
+  "experiments/TC021/correr_b.sh": "5cebeb670126d5b9a3e760d4e6f19011290da1df55dd243e2c49dfa1ddb89722",
+  "experiments/TC021/freno.py": "370f1e894c9c0fd3568f1b086a36730ac977cae27938acf0146f3dc25b2aa527",
+  "experiments/TC021/resumen_b.py": "75275ed24ed427112236e964ad8771d7b3924dc261aa7eac5127ea691dea1aab",
+  "experiments/TC021/mutate_export.py": "0584808bc443c0e736a46784112b3032caf9b0af0b883703bc0df42afd5be278",
+  "experiments/TC021/mutar_export_flujo.py": "8dbff5fd46c0154383c2f47edcb0d43549bc04c2d199b9faefc48fe9a65bee2e",
+  "experiments/TC021/ReplayExport.lean": "1bdc97d7b390deb2b460b9bd8ce6f8cd5a55d72d1b952f25912dab24e0590857",
+  "experiments/TC021/KernelFixture.lean": "10839136a8412011f617d4e57924a159cd58a680020cb3c5774c63c748923c27"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-12-01T13:41:53+00:00",
+ "duracion_s": 11862.0,
+ "fin_utc": "2026-12-01T16:59:35+00:00",
+ "codigo_salida": -15,
+ "salidas": {
+  "TC021.out": "c7aaadc94da4f301e5ca312fe7cc13403be47681eb3bb21da975b8c10754c6e7",
+  "TC021.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {},
+ "resultados_faltantes": [
+  "evidence/TC021/TC021.json"
+ ]
+}

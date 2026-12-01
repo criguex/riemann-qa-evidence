@@ -3,7 +3,7 @@
 Documento vivo: cada vez que una prueba entrega algo nuevo, se agrega aquí qué encontramos, qué implica y qué **no** implica, en lenguaje claro y con la ruta de la evidencia.
 Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (Claude Code, Opus 5.5) a pedido de Cristian Guerra: **no es una revisión independiente**.
 
-Última actualización: 2026-11-30.
+Última actualización: 2026-12-01.
 
 ## Dónde vamos con la prueba de Alpöge
 
@@ -12,11 +12,11 @@ Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (C
 | ¿El enunciado es la hipótesis de Riemann de verdad? | **Sí, comprobado** | TC018 y TC023 |
 | ¿Compila entera? | **Sí, B1-b**: los 175 187 módulos, exit 0 y 0 líneas `error:` (B1 se cortó por memoria y B1-b lo terminó) | `experiments/B1/RESULTADOS.md` y `evidence/B1/B1-b/` |
 | ¿Usa «créeme» escondidos? | **No, en los axiomas (TC017-c)**: los 5 teoremas de `Main` usan solo `propext`, `Classical.choice` y `Quot.sound`, por `#print axioms` y recalculado desde las pruebas; ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro; nada depende de `sorryAx` ni de `native_decide`. Falta ver si una trampa en el fondo se vería (TC020) | `experiments/TC017/RESULTADOS.md` y `evidence/TC017-c/` |
-| ¿Otro kernel la acepta? | **Pendiente**: TC021 | `prereg/TC021-alpoge-kernel-independiente.md` |
+| ¿Otro kernel la acepta? | **Sin veredicto**: los tres kernels responden en el control chico (K0), pero el export de `Main` no cabe en war. `lean4export` se atasca a los 23 GB (TC021, hallazgo 13) | `experiments/TC021/RESULTADOS.md`, `evidence/TC021/` |
 | ¿Demuestra exactamente el enunciado? | **Sin veredicto**: Comparator (9 de 9 trampas en TC019-a) no puede con `Main` en war. Guarda el export como texto en memoria y, con 23 GB exportados y sin terminar, llenó los 64 GB de swap (TC019-b2, hallazgo 12) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
 | ¿Una trampa en el fondo se vería? | **Pendiente**: TC020 | `prereg/TC020-alpoge-trampas-en-el-fondo.md` |
 
-Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien: lo que falta decidir es de TC019, TC020 y TC021.
+Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien. TC019 y TC021 no pudieron decidirlo en war por memoria (hallazgos 12 y 13); falta TC020.
 
 ---
 
@@ -125,6 +125,7 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y l
 - **Qué encontramos:**
   - Comparator (la herramienta de Lean FRO que comprueba que una prueba demuestra exactamente un enunciado) exporta el cierre de los teoremas y **lo guarda entero como texto en memoria**.
   - Con `Main`, lean4export escribió **23,04 GB** en unas 2 h sin terminar. Comparator ocupaba 55 GB para guardarlos y llenó los 64 GB de swap de WSL. Ahí quedó sin avanzar y lo paré a las 3,1 h.
+  - **Actualización (1-dic):** TC021 se atascó en el mismo byte sin Comparator: el atasco es de lean4export (hallazgo 13). La memoria de Comparator lo agravó, pero no fue la única causa.
   - El registro previo estimaba de 10 a 14 GB para el export completo: el cierre de los 5 teoremas de `Main` es mucho más grande.
   - El primer intento, TC019-b, no llegó a correr Comparator por un error de mi script (F25).
 - **Qué implica:**
@@ -133,6 +134,19 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y l
   - TC021 hace el mismo export, pero a disco: va a dar el tamaño exacto. Sus revisores sí lo cargan en memoria, así que probablemente tampoco quepan en war.
 - **Qué NO implica:** nada sobre la prueba. Comparator no llegó a comparar enunciados ni a correr un kernel: es un límite de memoria de la herramienta en esta máquina, no un rechazo.
 - **Evidencia:** `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b/LEEME.md` y `evidence/TC019-b2/LEEME.md`.
+
+## 13. El export de `Main` no cabe en war: lean4export se atasca a los 23 GB (TC021, 1-dic)
+
+- **Qué encontramos:**
+  - Antes de revisar la prueba, los tres kernels pasaron el control chico: aceptan un teorema bien tipado y rechazan uno mutado (nanoda, lean4lean y el kernel de Lean).
+  - Para revisar `Main` hay que exportar a un archivo todo lo que usan sus 5 teoremas. lean4export escribió 18 GB en media hora y se detuvo a los **23 040 806 912 bytes**, casi el mismo byte que en TC019-b2 (hallazgo 12).
+  - La causa está en el código de lean4export. Guarda cada expresión ya exportada en una tabla que se duplica al llenarse al 75 %. En **402 653 184 expresiones** (0,75 × 2²⁹) tocó duplicarla, con 400 millones de entradas casi todas en swap: en 2 minutos, 0 bytes escritos y 662 282 lecturas de disco por fallos de página. Lo paré a las 3 h 16 min, con acuerdo de Cristian.
+- **Qué implica:**
+  - El cierre de los 5 teoremas tiene más de 402 millones de expresiones. Con 40 GB de RAM para WSL no se puede exportar en un tiempo razonable, y los revisores necesitarían todavía más memoria.
+  - Para responder «¿otro kernel la acepta?» hace falta más memoria (subir la de WSL o una máquina más grande), o un lean4export que cree la tabla del tamaño final desde el principio.
+  - El freno de TC021 solo miraba si el swap se llenaba. Un proceso puede quedarse quieto con swap libre (F27).
+- **Qué NO implica:** nada sobre la prueba. Ningún kernel llegó a revisar `Main`: no es un rechazo.
+- **Evidencia:** `experiments/TC021/RESULTADOS.md` y `evidence/TC021/LEEME.md`.
 
 ---
 
