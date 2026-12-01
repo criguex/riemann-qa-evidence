@@ -74,7 +74,7 @@ def info_prueba(pid, extra=()):
     scripts = []
     if exp.is_dir():
         scripts = sorted(p.relative_to(RAIZ).as_posix() for p in exp.rglob("*")
-                         if p.is_file() and p.name != "RESULTADOS.md" and "__pycache__" not in p.parts)
+                         if p.is_file() and p.name != "RESULTADOS.md" and not p.name.endswith(".en.md") and "__pycache__" not in p.parts)
     recibos = []
     for d_evi in dirs_evi:
         if not d_evi.is_dir():
@@ -158,6 +158,8 @@ def generar():
     mapa_gherkin = gherkin()
     casos = {c["tc"]: c for c in reg["casos"]}
     L = []
+    L.append("English: [TRAZABILIDAD.en.md](TRAZABILIDAD.en.md)")
+    L.append("")
     L.append("# Trazabilidad")
     L.append("")
     L.append("Archivo **generado** por `tools/trazabilidad.py` desde `trazabilidad/registro.json` y el repo. No se edita a mano: se regenera con `python tools/trazabilidad.py`.")

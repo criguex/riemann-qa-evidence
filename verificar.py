@@ -221,6 +221,9 @@ def chequeo_recibos():
     problemas, avisos, sin_commit = [], [], 0
     n_no_versionados = n_en_git = 0
     repetidas = {f[0]: f[1] for f in leer_tsv_g2("corridas-repetidas.tsv")}
+    # Corridas paradas a mano por decisión de Cristian, sin repetición: su resultado faltante es aviso, no falla,
+    # solo si el registro dice quién decidió y la carpeta de la corrida tiene un LEEME.md que lo explica.
+    paradas = {f[0]: f for f in leer_tsv_g2("corridas-paradas.tsv")}
     for rc in recibos:
         try:
             d = json.loads(rc.read_text(encoding="utf-8"))
@@ -274,6 +277,9 @@ def chequeo_recibos():
                     ok_rep = False
             if ok_rep:
                 avisos.append(f"{msg}: corrida repetida y declarada en experiments/G2/corridas-repetidas.tsv; vale {rep}")
+            elif not rep and rel(rc) in paradas and paradas[rel(rc)][1].strip() and (rc.parent / "LEEME.md").is_file():
+                avisos.append(f"{msg}: corrida parada y declarada en experiments/G2/corridas-paradas.tsv "
+                              f"({paradas[rel(rc)][1].strip()}); ver {rel(rc.parent / 'LEEME.md')}")
             elif rep:
                 problemas.append(f"{msg}: su repetición declarada {rep} no existe, no es JSON o no terminó bien")
             else:

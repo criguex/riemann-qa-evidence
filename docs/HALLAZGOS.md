@@ -15,7 +15,7 @@ Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (C
 | ¿Compila entera? | **Sí, B1-b**: los 175 187 módulos, exit 0 y 0 líneas `error:` (B1 se cortó por memoria y B1-b lo terminó) | `experiments/B1/RESULTADOS.md` y `evidence/B1/B1-b/` |
 | ¿Usa «créeme» escondidos? | **No, en los axiomas (TC017-c)**: los 5 teoremas de `Main` usan solo `propext`, `Classical.choice` y `Quot.sound`, por `#print axioms` y recalculado desde las pruebas; ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro; nada depende de `sorryAx` ni de `native_decide`. Falta ver si una trampa en el fondo se vería (TC020) | `experiments/TC017/RESULTADOS.md` y `evidence/TC017-c/` |
 | ¿Otro kernel la acepta? | **Sin veredicto**: los tres kernels responden en el control chico (K0), pero el export de `Main` no cabe en war. `lean4export` se atasca a los 23 GB (TC021, hallazgo 13) | `experiments/TC021/RESULTADOS.md`, `evidence/TC021/` |
-| ¿Demuestra exactamente el enunciado? | **Sin veredicto**: Comparator (9 de 9 trampas en TC019-a) no puede con `Main` en war. Guarda el export como texto en memoria y, con 23 GB exportados y sin terminar, llenó los 64 GB de swap (TC019-b2, hallazgo 12) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
+| ¿Demuestra exactamente el enunciado? | **Sin veredicto**: Comparator (8 de 8 trampas y el control en TC019-a) no puede con `Main` en war. Guarda el export como texto en memoria y, con 23 GB exportados y sin terminar, llenó los 64 GB de swap (TC019-b2, hallazgo 12) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
 | ¿Una trampa en el fondo se vería? | **Pendiente**: TC020 | `prereg/TC020-alpoge-trampas-en-el-fondo.md` |
 
 Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien. TC019 y TC021 no pudieron decidirlo en war por memoria (hallazgos 12 y 13); falta TC020.
@@ -29,9 +29,9 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y l
 - **Qué NO implica:** que haya algo malo. Las listas incompletas solo omiten axiomas legítimos. Cambia el **método**, no el veredicto.
 - **Evidencia:** `prereg/TC017-alpoge-axiomas.md` (ya visto antes de registrar) y `experiments/TC017/RESULTADOS.md` (TC017-macmini-b).
 
-## 2. Comparator atrapa las 9 trampas, incluidas dos que se nos habían escapado (26-nov)
+## 2. Comparator atrapa las 8 trampas, incluidas dos que se nos habían escapado (26-nov)
 
-- **Qué encontramos:** contra 9 soluciones tramposas (axioma falso, `sorry`, `native_decide`, enunciado debilitado con el mismo nombre, `notation "RiemannHypothesis" => True` y otras), Comparator rechazó las 9 y aceptó la solución buena.
+- **Qué encontramos:** contra 8 soluciones tramposas (axioma falso, `sorry`, `native_decide`, enunciado debilitado con el mismo nombre, `notation "RiemannHypothesis" => True` y otras) y 1 solución buena de control, Comparator rechazó las 8 y aceptó la buena: 9 de 9 como se predijo.
 - **Qué implica:** cuando B1 termine, pasar `Main` de Alpöge por Comparator (TC019-b) es una prueba fuerte. Si la acepta, lo demostrado es exactamente `Statements.lean`, sin las trampas conocidas.
 - **El matiz:** uno de los kernels que usa, nanoda, **se cae** (`panicked … assertion failed`) en vez de rechazar con un mensaje. Comparator cuenta la caída como rechazo, pero una caída no es un veredicto limpio.
 - **Evidencia:** `experiments/TC019/RESULTADOS.md` (TC019-a) y el video `evidence/TC019-a/video/`.

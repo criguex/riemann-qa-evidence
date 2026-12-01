@@ -39,12 +39,12 @@ At the end it prints a **data version** (computed from the files under `evidence
 
 ### State on this branch (measured on 2026-12-01)
 
-A run on commit `3720a11` of `alpoge-negativos` (macOS arm64, Python 3.9.6) gave data version `2cbfd5d1d3a3`, fingerprint `9D07-B62C-D95A` and **4 of 6 OK**:
+A run on the `bilingue` branch (macOS arm64, Python 3.9.6) gave data version `2e5043d6cafa`, fingerprint `2E4F-3C03-2746` and **6 of 6 OK**. Two things were needed after the runs that were stopped on war:
 
-- **Check 2 fails** with 5 problems, all from the runs that were stopped on war: `TC019-b.out`, `TC019-b2.out` and `TC021.out` are missing, and the receipts of TC019-b2 and TC021 list result files that do not exist (`resultados_faltantes`).
-- **Check 3 fails** with 133 differences: the published Merkle manifest is older than the evidence of TC019-b, TC019-b2 and TC021, which was added afterwards.
+- The `.out` files of TC019-b, TC019-b2 and TC021 are larger than GitHub's 100 MB limit. They are stored compressed (`*.out.gz`, the same content, whose SHA-256 once decompressed is the one in the receipt), and a `.gitignore` in each folder marks the uncompressed file as not versioned by design, as was already done for TC017-b.
+- TC019-b2 and TC021 were stopped by hand, on Cristian's decision, so their receipts name result files that do not exist. They are declared in [`experiments/G2/corridas-paradas.tsv`](../experiments/G2/corridas-paradas.tsv), with who decided and why, and each folder has a `LEEME.md` that explains it. `verificar.py` turns a missing result into a warning only when both are present.
 
-`docs/TRASPASO.md` (in Spanish) lists "regenerate Merkle; `verificar.py` must give 6 of 6" as pending work. These two failures are about the record keeping of those runs, not about Alpöge's proof.
+These are about the record keeping of those runs, not about Alpöge's proof.
 
 ### Continuous integration
 

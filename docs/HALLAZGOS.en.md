@@ -15,7 +15,7 @@ Last update: 2026-12-01.
 | Does it build completely? | **Yes, B1-b**: all 175,187 modules, exit 0 and 0 `error:` lines (B1 was cut short by memory and B1-b finished it) | `experiments/B1/RESULTADOS.md` and `evidence/B1/B1-b/` |
 | Does it use hidden "trust me" steps? | **No, as far as axioms go (TC017-c)**: the 5 theorems of `Main` use only `propext`, `Classical.choice` and `Quot.sound`, by `#print axioms` and recomputed from the proofs; none of the project's 1,905,921 constants declares an axiom or depends on another one; nothing depends on `sorryAx` or `native_decide`. Still to see: whether a trap deep in the proof would show (TC020) | `experiments/TC017/RESULTADOS.md` and `evidence/TC017-c/` |
 | Does another kernel accept it? | **No verdict**: the three kernels respond on the small control (K0), but the export of `Main` does not fit on war. `lean4export` stalls at 23 GB (TC021, finding 13) | `experiments/TC021/RESULTADOS.md`, `evidence/TC021/` |
-| Does it prove exactly the statement? | **No verdict**: Comparator (9 of 9 traps in TC019-a) cannot handle `Main` on war. It keeps the export as text in memory and, with 23 GB exported and not finished, it filled the 64 GB of swap (TC019-b2, finding 12) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
+| Does it prove exactly the statement? | **No verdict**: Comparator (8 of 8 traps and the control in TC019-a) cannot handle `Main` on war. It keeps the export as text in memory and, with 23 GB exported and not finished, it filled the 64 GB of swap (TC019-b2, finding 12) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
 | Would a trap deep in the proof show? | **Pending**: TC020 | `prereg/TC020-alpoge-trampas-en-el-fondo.md` |
 
 So far **nothing contradicts** the author's note. Building is not proving, and the axioms do not say whether the kernel checked correctly. TC019 and TC021 could not decide it on war because of memory (findings 12 and 13); TC020 is still missing.
@@ -29,9 +29,9 @@ So far **nothing contradicts** the author's note. Building is not proving, and t
 - **What it does NOT imply:** that anything is wrong. The incomplete lists only leave out legitimate axioms. What changes is the **method**, not the verdict.
 - **Evidence:** `prereg/TC017-alpoge-axiomas.md` (already seen before registering) and `experiments/TC017/RESULTADOS.md` (TC017-macmini-b).
 
-## 2. Comparator catches all 9 traps, including two that had slipped past us (Nov 26)
+## 2. Comparator catches all 8 traps, including two that had slipped past us (Nov 26)
 
-- **What we found:** against 9 cheating solutions (a false axiom, `sorry`, `native_decide`, a weakened statement with the same name, `notation "RiemannHypothesis" => True` and others), Comparator refused all 9 and accepted the good solution.
+- **What we found:** against 8 cheating solutions (a false axiom, `sorry`, `native_decide`, a weakened statement with the same name, `notation "RiemannHypothesis" => True` and others) and 1 good control solution, Comparator refused the 8 and accepted the good one: 9 of 9 as predicted.
 - **What it implies:** once B1 finishes, running Alpöge's `Main` through Comparator (TC019-b) is a strong test. If it accepts it, what is proved is exactly `Statements.lean`, without the known traps.
 - **The caveat:** one of the kernels it uses, nanoda, **crashes** (`panicked … assertion failed`) instead of refusing with a message. Comparator counts the crash as a refusal, but a crash is not a clean verdict.
 - **Evidence:** `experiments/TC019/RESULTADOS.md` (TC019-a) and the video `evidence/TC019-a/video/`.

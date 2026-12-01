@@ -39,12 +39,12 @@ Al final imprime una **versión de los datos** (calculada con los archivos de `e
 
 ### Estado en esta rama (medido el 2026-12-01)
 
-Una corrida en el commit `3720a11` de `alpoge-negativos` (macOS arm64, Python 3.9.6) dio la versión de los datos `2cbfd5d1d3a3`, la huella `9D07-B62C-D95A` y **4 de 6 OK**:
+Una corrida en la rama `bilingue` (macOS arm64, Python 3.9.6) dio la versión de los datos `2e5043d6cafa`, la huella `2E4F-3C03-2746` y **6 de 6 OK**. Después de las corridas que se pararon en war hicieron falta dos cosas:
 
-- **El chequeo 2 falla** con 5 problemas, todos de las corridas que se pararon en war: faltan `TC019-b.out`, `TC019-b2.out` y `TC021.out`, y los recibos de TC019-b2 y TC021 nombran archivos de resultado que no existen (`resultados_faltantes`).
-- **El chequeo 3 falla** con 133 diferencias: el manifiesto de Merkle publicado es anterior a la evidencia de TC019-b, TC019-b2 y TC021, que se agregó después.
+- Los `.out` de TC019-b, TC019-b2 y TC021 pasan el límite de 100 MB de GitHub. Van comprimidos (`*.out.gz`, el mismo contenido, cuyo SHA-256 descomprimido es el del recibo), y un `.gitignore` en cada carpeta marca el archivo sin comprimir como no versionado por diseño, como ya se hizo con TC017-b.
+- TC019-b2 y TC021 se pararon a mano, por decisión de Cristian, así que sus recibos nombran archivos de resultado que no existen. Están declaradas en [`experiments/G2/corridas-paradas.tsv`](../experiments/G2/corridas-paradas.tsv), con quién decidió y por qué, y cada carpeta tiene un `LEEME.md` que lo explica. `verificar.py` cambia un resultado faltante por un aviso solo cuando están las dos cosas.
 
-`docs/TRASPASO.md` tiene pendiente «regenerar Merkle; `verificar.py` debe dar 6 de 6». Estas dos fallas son del registro de esas corridas, no de la prueba de Alpöge.
+Esto es del registro de esas corridas, no de la prueba de Alpöge.
 
 ### Integración continua
 
