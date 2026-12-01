@@ -8,7 +8,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **Proof, to prove (demostración, prueba).** *Here a proof is not a test at school: it is an explanation, step by step, of why something is true.* A chain of steps, each one allowed by the rules, from accepted facts to the statement. In Lean, a term whose type is the statement.
 
-**Theorem.** *A math sentence that has already been proved.* A declaration with a statement and its proof. `Main.lean` in Alpöge's proof has 12 lines and 5 theorems; the first is `riemannHypothesis` ([context](CONTEXTO-ALPOGE.en.md)).
+**Theorem.** *In Lean, `theorem` is the word you use to write a sentence together with its proof. When Alpöge writes the Riemann hypothesis as a theorem, it means he says he proved it. That is exactly what is being checked: writing `theorem` does not make it proved.* A declaration with a statement and its proof. `Main.lean` in Alpöge's proof has 12 lines and 5 theorems; the first is `riemannHypothesis` ([context](CONTEXTO-ALPOGE.en.md)).
 
 **Hypothesis.** *An idea that looks true, but that nobody has proved yet.* A statement put forward without proof.
 
@@ -36,7 +36,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **`.olean`.** *The checked homework, saved so nobody has to check it again.* The compiled file Lean writes for each module. It also stores data such as the list of axioms each constant uses. `.olean.private` holds the private parts and `.ilean` holds information for the editor.
 
-**Mathlib cache.** *Homework that someone else already checked and saved for you.* Prebuilt Mathlib `.olean` files that Lake can download instead of building them. B1 used it, by Cristian's decision. TC022a found that its public files are identical to a build from source, but some private files are not.
+**Mathlib cache (the Mathlib you download from the internet).** *The Mathlib library, already checked and ready to use. It is not copying someone else's homework: it is using the library that was already checked, like using a dictionary instead of writing one yourself. Alpöge's own 175,187 files were compiled here, piece by piece (B1).* Prebuilt Mathlib `.olean` files that Lake can download instead of building them. B1 used it, by Cristian's decision. TC022a found that its public files are identical to a build from source, but some private files are not.
 
 **Kernel.** *The teacher who checks every step, one by one.* The small part of Lean that gives the final yes or no on each declaration. Everything else in Lean can have bugs without breaking the verdict, as long as the kernel is right.
 
@@ -44,7 +44,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **`#print axioms`.** *Asking the homework which "trust me" steps it used.* The Lean command that lists the axioms a constant depends on. Finding 1 showed that it reads a list stored when compiling and does not walk through the proof; that is why TC017 recomputed the axioms from the proofs with its own tool, `axiomas-entorno`.
 
-**`sorry`, `sorryAx`.** *A blank space in the homework.* `sorry` is Lean's placeholder for a missing proof; it compiles, with a warning, and leaves a dependency on the axiom `sorryAx`. A proof that depends on `sorryAx` is not finished.
+**`sorry`, `sorryAx`.** *A blank space in the homework. The name is like saying "sorry, I didn't do this part".* `sorry` is Lean's placeholder for a missing proof; it compiles, with a warning, and leaves a dependency on the axiom `sorryAx`. A proof that depends on `sorryAx` is not finished.
 
 **`native_decide`.** *Letting a calculator answer instead of the teacher.* A tactic that trusts compiled code instead of the kernel. In Lean 4.33.1 each use leaves a new axiom named `<theorem>._native.native_decide.ax_1_1`, not `Lean.ofReduceBool` (finding 3).
 
@@ -58,7 +58,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **nanoda.** *A teacher from another school, who learned on their own. It matters because if two teachers who learned in different ways say the same thing, it is harder for both of them to get the same thing wrong.* A kernel for Lean written separately in Rust (`nanoda_lib` `0da9f98`). It reads the export. In TC019-a it refused a bad solution by crashing (`panicked … assertion failed`) instead of with an error message.
 
-**lean4lean.** *A teacher who learned from the same book as Lean's, written in another language.* A Lean kernel written in Lean (`f38a450`, branch `arena-v4.33.0`). Its README says it is derived directly from the C++ implementation, so it counts only as partly independent (TC021 pre-registration).
+**lean4lean.** *A teacher written in another language, who learned from the same book as Lean's teacher.* A Lean kernel written in Lean (`f38a450`, branch `arena-v4.33.0`). Its README says it is derived directly from the C++ implementation, so it counts only as partly independent (TC021 pre-registration).
 
 **con-leche, con-ron.** *Two more teachers we have not been able to invite yet.* Verified kernels that Lean FRO announced in October 2026. They come with Lean versions later than v4.33.1, and it was not checked whether they read this export. Third parties say they accept Alpöge's proof; we have not measured it.
 
@@ -92,7 +92,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 ## The machines
 
-**Memory (RAM), GB.** *Memory is not the space for photos on a phone: it is the table where the computer is working right now. A GB (gigabyte) is a measure of how much fits: roughly a billion letters.* RAM is the working memory of a machine; a GB is 10⁹ bytes. On war, WSL gets 40 GB of the 64 GB of RAM, plus 64 GB of swap (`experiments/TC021/RESULTADOS.md`).
+**Memory (RAM), GB.** *Memory is not the space for photos on a phone: it is the table where the computer is working right now. A GB (gigabyte) is a measure of how much fits: roughly a billion letters. On war we leave 40 of the 64 GB to Lean, because Windows, which runs the computer, needs its share too: if it runs out, the connection we use to give war orders gets cut.* RAM is the working memory of a machine; a GB is 10⁹ bytes. On war, WSL gets 40 GB of the 64 GB of RAM, plus 64 GB of swap (`experiments/TC021/RESULTADOS.md`). B1-b ran with 48 GB; with 48 GB, Windows was left with too little free memory and sshd dropped the connections, so the cap went back to 40 GB (`docs/TRASPASO.md`, FINDINGS F26).
 
 **war.** *war and guerra are the names of two of Cristian's computers. war is the big one, where the heavy work runs.* A Windows machine with 64 GB of RAM that runs Linux through WSL. B0, B1-b, TC015, TC017-c, TC019-b2 and TC021 ran there.
 
@@ -100,4 +100,4 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **Mac mini.** *A smaller computer, for the work that only needs Mathlib.* An Apple M2 Pro with 16 GB. TC017-macmini-b, TC018, TC019-a, TC022a and TC023 ran there.
 
-**WSL, swap, committed memory.** *Linux living inside Windows; extra "memory" borrowed from the disk; and what Windows has already promised to programs.* WSL is the Windows Subsystem for Linux; its memory cap is set in `.wslconfig`. Swap is disk space used as slow memory; a program that lives in swap can stop making progress (finding 13). Committed memory is what Windows has promised to programs; on war, sshd dropped connections when it ran low, even with free physical memory (FINDINGS F26).
+**Linux, WSL, swap, committed memory.** *Linux is another system for running computers, like Windows or the one on your phone. WSL is Linux living inside Windows; extra "memory" borrowed from the disk; and what Windows has already promised to programs.* WSL is the Windows Subsystem for Linux; its memory cap is set in `.wslconfig`. Swap is disk space used as slow memory; a program that lives in swap can stop making progress (finding 13). Committed memory is what Windows has promised to programs; on war, sshd dropped connections when it ran low, even with free physical memory (FINDINGS F26).

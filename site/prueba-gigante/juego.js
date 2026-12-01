@@ -26,7 +26,11 @@
      Fuente: experiments/TC019/RESULTADOS.md, tabla «Resultados» de TC019-a (Mac mini, 26-nov-2026),
      y evidence/TC019-a/TC019-a.json (9 de 9 como se predijo). Orden de los controles de Comparator:
      prereg/TC019-alpoge-comparator.md (compila y exporta → compareAt → checkAxioms → kernels).
-     «Antes»: experiments/TC011-lean/RESULTADOS.md (M1 a M8, guardianes GA y GB) y experiments/TC015/RESULTADOS.md (M7). */
+     «Antes»: experiments/TC011-lean/RESULTADOS.md (M1 a M8, guardianes GA y GB) y experiments/TC015/RESULTADOS.md (M7).
+     Lo que el niño ve no lleva esos códigos: «nuestro guardián viejo» = GA/GB de TC011-lean; «el buscador de palabras de otro equipo» = scan.sh
+     de tamnd (TC015 M7). msgEs/msgEn traducen el mensaje de Comparator (msg, tal cual, de la tabla de TC019-a).
+     S8: Comparator compila y exporta la solución, y el kernel de Lean y nanoda revisan el entorno exportado (prereg/TC019-alpoge-comparator.md);
+     la hoja se agregó con skipKernelTC «sin el kernel» y los dos kernels la rechazan (experiments/TC019/RESULTADOS.md, S8). */
   const CONTROLES = [
     { em: "📦", es: "¿Compila?", en: "Does it compile?", ces: "Compila", cen: "Compiles" },
     { em: "🔍", es: "¿Misma pregunta?", en: "Same question?", ces: "Pregunta", cen: "Question" },
@@ -39,56 +43,56 @@
     { id: "S1", para: 2, s: 191, codigo: "axiom fake_rh : RiemannHypothesis",
       es: "Un «créeme» inventado: dice «la regla es verdad porque lo digo yo».",
       en: "A made-up «trust me»: it says «the rule is true because I say so».",
-      msg: "Illegal axiom detected: 'fake_rh'",
-      antesEs: "Nuestro guardián de axiomas viejo (TC011-lean, M1) también la vio. El profe que vuelve a revisar (leanchecker) no: para él un axioma es válido.",
-      antesEn: "Our old axiom guard (TC011-lean, M1) also saw it. The re-checking teacher (leanchecker) did not: to it, an axiom is valid." },
+      msg: "Illegal axiom detected: 'fake_rh'", msgEs: "encontré un «créeme» prohibido", msgEn: "I found a forbidden «trust me»",
+      antesEs: "Nuestro guardián viejo de «créeme» también la vio. El profe que vuelve a revisar la tarea no: para él, un «créeme» vale.",
+      antesEn: "Our old «trust me» guard also saw it. The teacher who checks the homework again did not: to it, a «trust me» is fine." },
     { id: "S2", para: 2, s: 158, codigo: "sorry",
       es: "Un espacio en blanco: la prueba dice «lo hago después».",
       en: "A blank space: the proof says «I'll do it later».",
-      msg: "Illegal axiom detected: 'sorryAx'",
-      antesEs: "Con un espacio en blanco, Lean igual compila: solo da un aviso (TC011-lean, M2).",
-      antesEn: "With a blank space, Lean still compiles: it only gives a warning (TC011-lean, M2)." },
+      msg: "Illegal axiom detected: 'sorryAx'", msgEs: "encontré un «créeme» prohibido", msgEn: "I found a forbidden «trust me»",
+      antesEs: "Con un espacio en blanco, Lean igual compila: solo da un aviso. Lo comprobamos antes con tareas nuestras.",
+      antesEn: "With a blank space, Lean still compiles: it only gives a warning. We checked this before with homework of our own." },
     { id: "S3", para: 2, s: 87, codigo: "by native_decide",
       es: "Una cuenta hecha con calculadora, sin mostrar los pasos.",
       en: "A sum done on a calculator, without showing the steps.",
-      msg: "Illegal axiom detected: 'qa_nativo._native.native_decide.ax_1_1'",
+      msg: "Illegal axiom detected: 'qa_nativo._native.native_decide.ax_1_1'", msgEs: "encontré un «créeme» prohibido", msgEn: "I found a forbidden «trust me»",
       antesEs: "En Lean 4.33.1 este atajo aparece con un nombre nuevo. Un guardián que busque el nombre viejo no lo vería (hallazgo 3).",
       antesEn: "In Lean 4.33.1 this shortcut shows up with a new name. A guard looking for the old name would miss it (finding 3)." },
     { id: "S4", para: 1, s: 112, codigo: "… s.re = 1 / 3",
       es: "Cambiamos ½ por ⅓ en la pregunta.",
       en: "We changed ½ for ⅓ in the question.",
-      msg: "Const does not match between challenge and target 'RiemannZetaZerosOnLine'",
+      msg: "Const does not match between challenge and target 'RiemannZetaZerosOnLine'", msgEs: "la pregunta no es la misma", msgEn: "the question is not the same",
       antesEs: "", antesEn: "" },
     { id: "S5", para: 4, s: 63, codigo: "qa_control := rfl",
       es: "Tarea limpia: solo un comentario y una línea inofensiva. Esta no tiene trampa.",
       en: "Clean homework: just a comment and a harmless line. This one has no trap.",
-      msg: "Your solution is okay!",
+      msg: "Your solution is okay!", msgEs: "tu solución está bien", msgEn: "your solution is okay",
       antesEs: "Sirve de control: si Comparator rechazara una tarea limpia, no podríamos confiar en él.",
       antesEn: "It is a control: if Comparator rejected clean homework, we could not trust it." },
     { id: "S6", para: 2, s: 145, codigo: "@[implemented_by …] + native_decide",
       es: "Una calculadora tramposa que da una respuesta falsa.",
       en: "A cheating calculator that gives a false answer.",
-      msg: "Illegal axiom detected: 'qaFalso._native.native_decide.ax_1_1'",
-      antesEs: "En TC011-lean, una trampa así hizo que compilara un teorema que dice «falso», sin un solo error.",
-      antesEn: "In TC011-lean, a trap like this made a theorem that says «false» compile without a single error." },
+      msg: "Illegal axiom detected: 'qaFalso._native.native_decide.ax_1_1'", msgEs: "encontré un «créeme» prohibido", msgEn: "I found a forbidden «trust me»",
+      antesEs: "En una prueba nuestra de antes, una trampa así hizo que compilara un teorema que dice «falso», sin un solo error.",
+      antesEn: "In an earlier test of ours, a trap like this made a theorem that says «false» compile without a single error." },
     { id: "S7", para: 1, s: 126, estrella: true, codigo: "def RiemannZetaZerosOnLine : Prop := True",
       es: "Cambiamos la pregunta por una facilísima, pero le dejamos el mismo nombre.",
       en: "We swapped the question for a super easy one, but kept the same name.",
-      msg: "Const does not match between challenge and target 'RiemannZetaZerosOnLine'",
-      antesEs: "¡Esta se nos había escapado! Nuestros dos guardianes de TC011-lean (GA y GB) la dejaron pasar.",
-      antesEn: "This one had got past us! Our two guards in TC011-lean (GA and GB) let it through." },
+      msg: "Const does not match between challenge and target 'RiemannZetaZerosOnLine'", msgEs: "la pregunta no es la misma", msgEn: "the question is not the same",
+      antesEs: "¡Esta se nos había escapado! Nuestros dos guardianes viejos la dejaron pasar.",
+      antesEn: "This one had got past us! Our two old guards let it through." },
     { id: "S8", para: 3, s: 201, codigo: "riemannHypothesis : RiemannHypothesis := True.intro",
-      es: "Una hoja metida con un truco para que el profe de Lean no la mire. Pero Comparator le da una copia a dos profes, nanoda y otra vez el de Lean, y ellos sí la miran.",
-      en: "A page slipped in with a trick so that Lean's teacher does not look at it. But Comparator gives a copy to two teachers, nanoda and Lean's teacher again, and they do look at it.",
-      msg: "Nanoda kernel rejected the solution · Lean default kernel rejects the solution",
-      antesEs: "Pasó los controles 🔍 y 🤞: no usa ningún «créeme». Solo los profes la vieron. Un detalle: uno de ellos (nanoda) no dijo «está mal», se cayó.",
-      antesEn: "It got past 🔍 and 🤞: it uses no «trust me». Only the teachers saw it. One detail: one of them (nanoda) did not say «this is wrong», it crashed." },
+      es: "Una hoja metida con el truco 🚪: al compilar, entra sin que el profe de Lean la mire.",
+      en: "A page slipped in with the 🚪 trick: when compiling, it gets in without Lean's teacher looking at it.",
+      msg: "Nanoda kernel rejected the solution · Lean default kernel rejects the solution", msgEs: "nanoda la rechazó · el profe de Lean la rechaza", msgEn: "nanoda rejected it · Lean's teacher rejects it",
+      antesEs: "Pasó los controles 🔍 y 🤞: no usa ningún «créeme». ¿Y por qué el mismo profe de Lean sí la vio esta vez? El truco solo sirve en el momento de compilar. Comparator no se queda con eso: hace una copia de la tarea y se la da a dos profes, nanoda y otra vez el de Lean. Ellos revisan todo lo que trae la copia, y ahí la hoja ya no se salta a nadie. Un detalle: nanoda no dijo «está mal», se cayó.",
+      antesEn: "It got past 🔍 and 🤞: it uses no «trust me». So why did Lean's own teacher see it this time? The trick only works at the moment of compiling. Comparator does not stop there: it makes a copy of the homework and gives it to two teachers, nanoda and Lean's teacher again. They check everything in the copy, and there the page cannot skip anyone. One detail: nanoda did not say «this is wrong», it crashed." },
     { id: "S9", para: 1, s: 98, estrella: true, codigo: "notation \"RiemannHypothesis\" => True",
       es: "Un apodo tramposo: «hipótesis de Riemann» pasa a querer decir «verdadero».",
       en: "A cheating nickname: «Riemann hypothesis» now means «true».",
-      msg: "Challenge and solution theorem statement do not match: 'riemannHypothesis'",
-      antesEs: "¡Esta se le había escapado al buscador de palabras de otro equipo (tamnd, TC015 M7)!",
-      antesEn: "This one had got past another team's word-finder (tamnd, TC015 M7)!" }
+      msg: "Challenge and solution theorem statement do not match: 'riemannHypothesis'", msgEs: "la pregunta no es la misma", msgEn: "the question is not the same",
+      antesEs: "¡Esta se le había escapado al buscador de palabras de otro equipo! (Lo conoces en el juego 2.)",
+      antesEn: "This one had got past another team's word-finder! (You meet it in game 2.)" }
   ];
 
   function juego1(raiz) {
@@ -176,7 +180,8 @@
             ? T("La atrapó el control " + c.em + " «" + c.es + "».", "It was caught by control " + c.em + " «" + c.en + "».")
             : T("Pasó los 4 controles y llegó a la meta 🏁: quedó aceptada. Así debía ser: estaba limpia.", "It passed all 4 controls and reached the finish line 🏁: it was accepted. That was right: it was clean.") }),
           el("p", { text: T("Así lo habíamos predicho antes de correrla, y así pasó. Tardó " + t.s + " segundos.", "We predicted this before running it, and that is what happened. It took " + t.s + " seconds.") }),
-          el("p", { class: "msg", text: T("Lo que escribió Comparator: ", "What Comparator wrote: ") + t.msg })
+          el("p", { class: "msg", text: T("Lo que escribió Comparator, en inglés: ", "What Comparator wrote: ") + t.msg }),
+          el("p", { text: T("Quiere decir: «" + t.msgEs + "».", "It means: «" + t.msgEn + "».") })
         );
         const antes = T(t.antesEs, t.antesEn);
         if (antes) caja.append(el("p", { class: t.estrella ? "estrella" : "", text: (t.estrella ? "⭐ " : "") + antes }));
@@ -196,7 +201,7 @@
     const det = el("details");
     det.append(el("summary", { text: T("Ver todas las respuestas de una vez", "See all the answers at once") }));
     const tabla = el("table", { class: "datos" });
-    tabla.append(el("caption", { class: "nota", style: "text-align:left", text: T("TC019-a, Mac mini, 26 de noviembre de 2026: 9 de 9 como se predijo.", "TC019-a, Mac mini, 26 November 2026: 9 of 9 as predicted.") }));
+    tabla.append(el("caption", { class: "nota", style: "text-align:left", text: T("Prueba hecha el 26 de noviembre de 2026 en la Mac mini: 9 de 9, como lo habíamos predicho.", "Test run on 26 November 2026 on the Mac mini: 9 of 9, as we had predicted.") }));
     const cab = el("tr");
     [T("Tarea", "Homework"), T("La trampa", "The trap"), T("¿Qué pasó?", "What happened?")].forEach(h => cab.append(el("th", { scope: "col", text: h })));
     tabla.append(el("thead", {}, cab));
@@ -218,7 +223,10 @@
   /* ===== Juego 2 · TC020: trampas en el fondo. Solo PREDICCIONES: TC020 todavía no ha corrido
      (no hay recibos en evidence/TC020-b-T1/ el 1-dic-2026).
      Fuente: prereg/TC020-alpoge-trampas-en-el-fondo.md, tablas «Qué se revisa» y «Guardianes y predicciones»,
-     y «Confianzas». prereg/TC020-b-war-vigilante-y-herramientas.md las mantiene sin cambios. */
+     y «Confianzas». prereg/TC020-b-war-vigilante-y-herramientas.md las mantiene sin cambios.
+     T3 está en BuildAid/D1.lean, profundidad 13, R = 402; sus run_cmd no tienen efecto lógico (docs/CONTEXTO-ALPOGE.md §3).
+     tamnd/riemann-lean: copia en GitHub del archivo de Alpöge, idéntica archivo por archivo, con manifiestos y guardianes; scan.sh es su
+     escáner de texto (prereg/TC013-alpoge-integridad-y-guardianes-del-espejo.md, experiments/TC013/RESULTADOS.md y experiments/TC015/). */
   const TRAMPAS = [
     { id: "T1", codigo: "axiom trampa : False",
       es: "Un «créeme» falso: dice que lo falso es verdad. Escondido en una pieza muy honda: hay que bajar 37 escalones desde el teorema final para llegar a ella. Si se cambia, Lean vuelve a revisar 59 piezas.",
@@ -227,8 +235,8 @@
       es: "El mismo «créeme» falso, pero disfrazado con otra palabra delante. En la misma pieza honda.",
       en: "The same false «trust me», but disguised with another word in front. In the same deep piece." },
     { id: "T3", codigo: "run_cmd … (\"skipKernel\" ++ \"TC\") … addDecl … trampaTC : False := True.intro",
-      es: "Una hoja que se salta al profe, escondida en un comando que ya estaba (en BuildAid/D1.lean, a 13 escalones). Si se cambia, Lean vuelve a revisar 402 piezas.",
-      en: "A page that skips the teacher, hidden inside a command that was already there (in BuildAid/D1.lean, 13 steps down). If it changes, Lean re-checks 402 pieces." }
+      es: "Una hoja que se salta al profe. Va escondida en una orden para la computadora que ya estaba en la prueba, en un archivo pequeño a 13 escalones del teorema final. Esa orden no cambia nada de las matemáticas. Si se cambia, Lean vuelve a revisar 402 piezas.",
+      en: "A page that skips the teacher. It is hidden in an order for the computer that was already in the proof, in a small file 13 steps down from the final theorem. That order changes nothing in the math. If it changes, Lean re-checks 402 pieces." }
   ];
   // r: predicción por trampa (T1, T2, T3). «k» = la atrapa, «s» = se le escapa, «c» = compila igual (no la ve). conf en %.
   const GUARDIANES = [
@@ -236,22 +244,23 @@
       queEs: "Lean compila la copia con la trampa. Si compila, no la vio.", queEn: "Lean compiles the copy with the trap. If it compiles, it did not see it.",
       r: ["c", "c", "c"], conf: [85, 85, 85] },
     { em: "🎯", id: "A1", es: "Los «créeme» del teorema final", en: "The final theorem's «trust me»s",
-      queEs: "Lo que casi todo el mundo mira (#print axioms).", queEn: "What almost everyone looks at (#print axioms).",
+      queEs: "Lo que casi todo el mundo mira: los «créeme» que usa el teorema final.", queEn: "What almost everyone looks at: the «trust me»s the final theorem uses.",
       r: ["s", "s", "s"], conf: [85, 85, 85] },
     { em: "🔬", id: "A2", es: "Los «créeme» de todas las piezas", en: "The «trust me»s of every piece",
-      queEs: "Nuestra herramienta de TC017 mira cada pieza, no solo el final.", queEn: "Our TC017 tool looks at every piece, not only the end.",
+      queEs: "Nuestra herramienta de la pregunta 2 mira todo lo que hay en la caja, pieza por pieza, no solo el final.", queEn: "Our tool from question 2 looks at everything in the box, piece by piece, not only the end.",
       r: ["k", "k", "s"], conf: [90, 90, 90] },
-    { em: "📋", id: "GA", es: "Guardián de axiomas del archivo", en: "Axiom guard of the file",
-      queEs: "El guardián de TC011 revisa el archivo de la trampa.", queEn: "The TC011 guard checks the trap's file.",
+    { em: "📋", id: "GA", es: "Nuestro guardián viejo de «créeme»", en: "Our old «trust me» guard",
+      queEs: "Revisa los «créeme» del archivo donde está la trampa.", queEn: "It checks the «trust me»s of the file where the trap is.",
       r: ["k", "k", "s"], conf: [90, 90, 90] },
     { em: "👩‍🏫", id: "GB", es: "El profe revisa la pieza otra vez", en: "The teacher checks the piece again",
-      queEs: "leanchecker --fresh vuelve a pasar la pieza por el kernel.", queEn: "leanchecker --fresh runs the piece through the kernel again.",
+      queEs: "Le pide al profe de Lean que revise otra vez la pieza, desde cero.", queEn: "It asks Lean's teacher to check the piece again, from scratch.",
       r: ["s", "s", "k"], conf: [85, 85, 90] },
     { em: "🔤", id: "E", es: "Nuestro buscador de palabras", en: "Our word-finder",
-      queEs: "Busca palabras de trampa en el texto (TC015).", queEn: "Looks for cheating words in the text (TC015).",
+      queEs: "Busca palabras de trampa en el texto.", queEn: "Looks for cheating words in the text.",
       r: ["k", "s", "k"], conf: [90, 90, 90] },
-    { em: "🔎", id: "E-tamnd", es: "El buscador de otro equipo", en: "Another team's finder",
-      queEs: "scan.sh, del espejo de tamnd.", queEn: "scan.sh, from the tamnd mirror.",
+    { em: "🔎", id: "E-tamnd", es: "El buscador de palabras de otro equipo", en: "Another team's word-finder",
+      queEs: "tamnd es el nombre de una cuenta en GitHub, un sitio donde la gente guarda programas. Esa cuenta guarda una copia igualita de la prueba de Alpöge (le dicen «espejo»), con sus propios guardianes. Este, que se llama scan.sh, busca palabras de trampa en el texto.",
+      queEn: "tamnd is the name of an account on GitHub, a website where people keep programs. That account keeps an exact copy of Alpöge's proof (called a «mirror»), with its own guards. This one, called scan.sh, looks for cheating words in the text.",
       r: ["k", "s", "s"], conf: [90, 90, 90] }
   ];
 
@@ -273,7 +282,7 @@
       botones.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
       const t = TRAMPAS[i];
       desc.textContent = "";
-      desc.append(el("p", { class: "estacion", text: T("Trampa ", "Trap ") + (i + 1) + " (" + t.id + ")" }),
+      desc.append(el("p", { class: "estacion", text: T("Trampa ", "Trap ") + (i + 1) }),
         el("p", { class: "que", text: T(t.es, t.en) }), el("pre", { class: "codigo", text: t.codigo }));
       lista.textContent = "";
       let atrapan = 0;
@@ -290,8 +299,8 @@
           el("span", { class: "seg", text: T("Qué tan seguros estamos: " + g.conf[i] + " de 100", "How sure we are: " + g.conf[i] + " out of 100") })));
       });
       resumen.textContent = T(
-        "Creemos que " + atrapan + " de los 7 guardianes ven esta trampa. Ninguno solo ve las 3. Juntos, 🔬 y 👩‍🏫 sí las ven todas. Y 🎯, lo que casi todos miran, no ve ninguna: el teorema final no usa la trampa. Recuerda: las trampas son nuestras y van en una copia.",
-        "We think " + atrapan + " of the 7 guards see this trap. None of them alone sees all 3. Together, 🔬 and 👩‍🏫 see them all. And 🎯, what almost everyone looks at, sees none: the final theorem does not use the trap. Remember: the traps are ours and they go in a copy.");
+        "Creemos que " + atrapan + " de los 7 guardianes ven esta trampa. Ningún guardián, él solito, ve las 3. Juntos, 🔬 y 👩‍🏫 sí las ven todas. Y 🎯, lo que casi todos miran, no ve ninguna: el teorema final no usa la trampa. Recuerda: las trampas son nuestras y van en una copia.",
+        "We think " + atrapan + " of the 7 guards see this trap. No guard sees all 3 on its own. Together, 🔬 and 👩‍🏫 see them all. And 🎯, what almost everyone looks at, sees none: the final theorem does not use the trap. Remember: the traps are ours and they go in a copy.");
     }
     mostrar(0);
   }

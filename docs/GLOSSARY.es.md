@@ -8,7 +8,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **Demostración, prueba, demostrar.** *Aquí «prueba» no es un examen: es una explicación, paso a paso, de por qué algo es verdad.* Una cadena de pasos, cada uno permitido por las reglas, que va de hechos aceptados al enunciado. En Lean, un término cuyo tipo es el enunciado.
 
-**Teorema.** *Una frase de matemáticas que ya se demostró.* Una declaración con un enunciado y su prueba. El `Main.lean` de la prueba de Alpöge tiene 12 líneas y 5 teoremas; el primero es `riemannHypothesis` ([contexto](CONTEXTO-ALPOGE.md)).
+**Teorema.** *En Lean, `theorem` es la palabra con la que se escribe una frase junto con su prueba. Que Alpöge escriba la hipótesis de Riemann como teorema quiere decir que él dice que la demostró. Eso es justo lo que se está revisando: escribir `theorem` no la deja demostrada.* Una declaración con un enunciado y su prueba. El `Main.lean` de la prueba de Alpöge tiene 12 líneas y 5 teoremas; el primero es `riemannHypothesis` ([contexto](CONTEXTO-ALPOGE.md)).
 
 **Hipótesis.** *Una idea que parece verdad, pero que nadie ha demostrado todavía.* Un enunciado que se propone sin prueba.
 
@@ -36,7 +36,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **`.olean`.** *La tarea ya revisada, guardada para que nadie la tenga que revisar otra vez.* El archivo compilado que Lean escribe por cada módulo. También guarda datos como la lista de axiomas que usa cada constante. `.olean.private` guarda las partes privadas y `.ilean` información para el editor.
 
-**Caché de Mathlib.** *Una tarea que otra persona ya revisó y te guardó.* Archivos `.olean` de Mathlib ya compilados que Lake puede bajar en vez de compilarlos. B1 la usó, por decisión de Cristian. TC022a encontró que sus archivos públicos son idénticos a un build desde la fuente, pero algunos archivos privados no.
+**Caché de Mathlib (la Mathlib que se baja de internet).** *La biblioteca Mathlib, ya revisada y lista para usar. No es copiarse la tarea: es usar la biblioteca ya revisada, como usar un diccionario en vez de escribirlo uno mismo. Los 175 187 archivos de Alpöge sí se compilaron aquí, pieza por pieza (B1).* Archivos `.olean` de Mathlib ya compilados que Lake puede bajar en vez de compilarlos. B1 la usó, por decisión de Cristian. TC022a encontró que sus archivos públicos son idénticos a un build desde la fuente, pero algunos archivos privados no.
 
 **Kernel.** *El profesor que revisa cada paso, uno por uno.* La parte pequeña de Lean que da el sí o el no final sobre cada declaración. El resto de Lean puede tener errores sin dañar el veredicto, siempre que el kernel esté bien.
 
@@ -44,7 +44,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **`#print axioms`.** *Preguntarle a la tarea qué «créeme» usó.* El comando de Lean que lista los axiomas de los que depende una constante. El hallazgo 1 mostró que lee una lista guardada al compilar y no recorre la prueba; por eso TC017 recalculó los axiomas desde las pruebas con su propia herramienta, `axiomas-entorno`.
 
-**`sorry`, `sorryAx`.** *Un espacio en blanco en la tarea.* `sorry` es lo que Lean usa para marcar una prueba que falta; compila, con una advertencia, y deja una dependencia del axioma `sorryAx`. Una prueba que depende de `sorryAx` no está terminada.
+**`sorry`, `sorryAx`.** *Un espacio en blanco en la tarea. En inglés, «sorry» quiere decir «perdón», como quien dice «perdón, esta parte no la hice».* `sorry` es lo que Lean usa para marcar una prueba que falta; compila, con una advertencia, y deja una dependencia del axioma `sorryAx`. Una prueba que depende de `sorryAx` no está terminada.
 
 **`native_decide`.** *Dejar que una calculadora responda en vez del profesor.* Una táctica que confía en código compilado en vez de en el kernel. En Lean 4.33.1 cada uso deja un axioma nuevo llamado `<teorema>._native.native_decide.ax_1_1`, no `Lean.ofReduceBool` (hallazgo 3).
 
@@ -58,7 +58,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **nanoda.** *Un profesor de otro colegio, que aprendió por su cuenta. Importa porque, si dos profes que aprendieron distinto dicen lo mismo, es más difícil que los dos se equivoquen en lo mismo.* Un kernel para Lean escrito aparte, en Rust (`nanoda_lib` `0da9f98`). Lee el export. En TC019-a rechazó una solución mala cayéndose (`panicked … assertion failed`) en vez de con un mensaje de error.
 
-**lean4lean.** *Un profesor que aprendió del mismo libro que el de Lean, escrito en otro idioma.* Un kernel de Lean escrito en Lean (`f38a450`, rama `arena-v4.33.0`). Su README dice que está derivado directamente de la implementación en C++, así que cuenta solo como parcialmente independiente (registro previo de TC021).
+**lean4lean.** *Un profe escrito en otro idioma, que aprendió del mismo libro que el profe de Lean.* Un kernel de Lean escrito en Lean (`f38a450`, rama `arena-v4.33.0`). Su README dice que está derivado directamente de la implementación en C++, así que cuenta solo como parcialmente independiente (registro previo de TC021).
 
 **con-leche, con-ron.** *Dos profesores más que todavía no hemos podido invitar.* Kernels verificados que Lean FRO anunció en octubre de 2026. Vienen con versiones de Lean posteriores a v4.33.1, y no se comprobó si leen este export. Terceros dicen que aceptan la prueba de Alpöge; nosotros no lo hemos medido.
 
@@ -92,7 +92,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 ## Las máquinas
 
-**Memoria (RAM), GB.** *La memoria no es el espacio para fotos del celular: es la mesa donde la computadora trabaja en este momento. Un GB (gigabyte) es una medida de cuánto cabe: más o menos mil millones de letras.* La RAM es la memoria de trabajo de una máquina; un GB son 10⁹ bytes. En war, WSL tiene 40 GB de los 64 GB de RAM, más 64 GB de swap (`experiments/TC021/RESULTADOS.md`).
+**Memoria (RAM), GB.** *La memoria no es el espacio para fotos del celular: es la mesa donde la computadora trabaja en este momento. Un GB (gigabyte) es una medida de cuánto cabe: más o menos mil millones de letras. En war le dejamos a Lean 40 de los 64 GB, porque Windows, que maneja la computadora, también necesita su parte: si se queda sin ella, se corta la conexión con la que le damos órdenes a war.* La RAM es la memoria de trabajo de una máquina; un GB son 10⁹ bytes. En war, WSL tiene 40 GB de los 64 GB de RAM, más 64 GB de swap (`experiments/TC021/RESULTADOS.md`). B1-b corrió con 48 GB; con 48 GB, a Windows le quedaba muy poca memoria libre y sshd cortaba las conexiones, así que el tope volvió a 40 GB (`docs/TRASPASO.md`, FINDINGS F26).
 
 **war.** *war y guerra son los nombres de dos computadoras de Cristian. war es la grande, donde corre lo pesado.* Una máquina Windows con 64 GB de RAM que corre Linux con WSL. Allí corrieron B0, B1-b, TC015, TC017-c, TC019-b2 y TC021.
 
@@ -100,4 +100,4 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **Mac mini.** *Una computadora más pequeña, para lo que solo necesita Mathlib.* Una Apple M2 Pro con 16 GB. Allí corrieron TC017-macmini-b, TC018, TC019-a, TC022a y TC023.
 
-**WSL, swap, memoria comprometida.** *Linux viviendo dentro de Windows; «memoria» extra prestada del disco; y lo que Windows ya les prometió a los programas.* WSL es el Subsistema de Windows para Linux; su tope de memoria se fija en `.wslconfig`. El swap es espacio de disco que se usa como memoria lenta; un programa que vive en el swap puede dejar de avanzar (hallazgo 13). La memoria comprometida es la que Windows les prometió a los programas; en war, sshd cortó las conexiones cuando quedaba poca, aunque hubiera memoria física libre (FINDINGS F26).
+**Linux, WSL, swap, memoria comprometida.** *Linux es otro sistema para manejar computadoras, como Windows o el de tu celular. WSL es Linux viviendo dentro de Windows; «memoria» extra prestada del disco; y lo que Windows ya les prometió a los programas.* WSL es el Subsistema de Windows para Linux; su tope de memoria se fija en `.wslconfig`. El swap es espacio de disco que se usa como memoria lenta; un programa que vive en el swap puede dejar de avanzar (hallazgo 13). La memoria comprometida es la que Windows les prometió a los programas; en war, sshd cortó las conexiones cuando quedaba poca, aunque hubiera memoria física libre (FINDINGS F26).
