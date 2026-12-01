@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Cómo revisamos la prueba gigante?</title>
+<meta name="description" content="La demostración en Lean de la hipótesis de Riemann que publicó Levent Alpöge, y cómo revisamos a sus revisores, explicado para niños y niñas desde los 10 años.">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="en" href="../giant-proof/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&amp;family=Baloo+2:wght@600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<!--
+  De dónde sale cada cifra de esta página (todas son archivos del repositorio, rama alpoge-negativos, commit 3720a11):
+  - Fecha, autor, nota de 4 páginas, 14 partes, Lean v4.33.1, Statements.lean de 16 líneas y Main.lean de 12 líneas: docs/CONTEXTO-ALPOGE.md (§1 y §2).
+  - 175 187 archivos y 17 374 215 líneas: docs/CONTEXTO-ALPOGE.md §1 y experiments/TC014/RESULTADOS.md (H1).
+  - «Más de 200 días»: cuenta hecha aquí, 17 374 215 líneas ÷ 86 400 segundos por día = 201,09 días.
+  - La línea de Main.lean: experiments/TC018/entradas-alpoge/Main.lean.
+  - 25 afirmaciones (6 medidas, 0 contradichas, 2 pendientes, 17 no comprobables): docs/alpoge/REVISION-remark.md («En una frase»).
+  - Un sorry y dos teoremas de tipo False que compilaron con código 0: experiments/TC011-lean/RESULTADOS.md.
+  - Paso 1: experiments/B1/RESULTADOS.md y docs/HALLAZGOS.md (hallazgo 10).
+  - Paso 2: experiments/TC017/RESULTADOS.md (TC017-c) y docs/HALLAZGOS.md (hallazgos 1 y 11).
+  - Paso 3: experiments/TC019/RESULTADOS.md (TC019-a y TC019-b2) y docs/HALLAZGOS.md (hallazgos 2 y 12).
+  - Paso 4: experiments/TC021/RESULTADOS.md y docs/HALLAZGOS.md (hallazgo 13).
+  - Paso 5 y juego 2: prereg/TC020-alpoge-trampas-en-el-fondo.md y prereg/TC020-b-war-vigilante-y-herramientas.md.
+  - Juego 1: experiments/TC019/RESULTADOS.md (tabla de TC019-a); los datos están en juego.js con su ruta.
+  - Hallazgos 1 a 13: docs/HALLAZGOS.md (actualizado el 2026-12-01).
+  - 27 errores propios (F1 a F27) y F22 «habría tardado un mes»: FINDINGS.md («Errores de proceso»).
+-->
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra envoltura">
+  <a class="volver" href="../index.html#es">← Mapa</a>
+  <span class="derecha"><span class="estacion">La prueba gigante · cómo la revisamos</span><a class="idioma" href="../giant-proof/index.html" lang="en" hreflang="en" data-idioma="en">English</a></span>
+</header>
+
+<main id="contenido" class="envoltura">
+  <section class="heroe">
+    <p class="estacion">Para curiosos desde los 10 años · actualizado el 1 de diciembre de 2026</p>
+    <h1>¿Cómo revisamos la <span class="resaltado">prueba gigante</span>?</h1>
+    <p class="entrada lectura">En noviembre de 2026, un matemático publicó una demostración muy, muy larga. Dice que resuelve un problema famoso que nadie había podido resolver. Aquí te contamos cómo la revisamos, paso a paso. Y también lo que todavía no sabemos.</p>
+  </section>
+
+  <section class="ojo" aria-label="Lo más importante">
+    <strong>Lo más importante</strong>
+    <p>Todavía <strong>no sabemos</strong> si la demostración está bien. Hasta ahora no encontramos nada malo, pero faltan revisiones.</p>
+    <p>Nosotros no revisamos las matemáticas. Revisamos a los programas que la revisan.</p>
+    <p>Esto lo hizo una inteligencia artificial (Claude) ayudando a Cristian Guerra. Por eso <strong>no es una revisión independiente</strong>: hacen falta otras personas que lo repitan.</p>
+  </section>
+
+  <!-- ===== 1. Qué publicó Alpöge ===== -->
+  <section class="ficha" aria-labelledby="t-que">
+    <p class="estacion">Parte 1</p>
+    <h2 id="t-que">¿Qué publicó Alpöge?</h2>
+    <!-- docs/CONTEXTO-ALPOGE.md §1: Levent Alpöge (Anthropic), con Claude, 20-nov-2026, nota de 4 páginas, archivo en 14 partes. -->
+    <p class="lectura">El 20 de noviembre de 2026, Levent Alpöge publicó una nota de 4 páginas y una demostración. Él trabaja en Anthropic, la empresa que hizo a Claude. Hizo la demostración con ayuda de Claude.</p>
+    <p class="lectura">Hay unos números especiales que se llaman los <strong>ceros</strong> de la función zeta. La <strong>hipótesis de Riemann</strong> es una regla que dice que todos los ceros importantes están en una misma línea: la línea del ½. Puedes verlos en el <a href="../paisaje.html#es">paisaje zeta</a>. Alpöge dice que demostró esa regla.</p>
+    <aside class="quees" aria-label="¿Qué es Lean?">
+      <span class="t">¿Qué es?</span>
+      <b>Lean</b>
+      <p>Un lenguaje para escribir matemáticas que una computadora puede revisar paso por paso, sin saltarse ninguno. Las matemáticas que ya están revisadas se guardan en una biblioteca que se llama <strong>Mathlib</strong>. De ahí sale la regla de Riemann que usa Alpöge.</p>
+    </aside>
+    <p class="lectura">Alpöge no escribió su demostración en un cuaderno: la escribió en Lean. Y es enorme.</p>
+    <!-- 175 187 y 17 374 215: docs/CONTEXTO-ALPOGE.md §1 y experiments/TC014/RESULTADOS.md (H1). 201 días: 17 374 215 / 86 400 = 201,09. -->
+    <div class="cifras">
+      <div><span class="cifra num">175&nbsp;187</span><span>piezas (archivos de Lean)</span></div>
+      <div><span class="cifra num">17&nbsp;374&nbsp;215</span><span>líneas</span></div>
+      <div><span class="cifra">+200 días</span><span>si leyeras una línea por segundo, de día y de noche, sin parar</span></div>
+    </div>
+    <p class="lectura">Nadie puede leer todo eso. Pero lo importante cabe en una sola línea. Esta es la primera del archivo final, <code>Main.lean</code>:</p>
+    <!-- experiments/TC018/entradas-alpoge/Main.lean, línea 4. Main.lean tiene 12 líneas y 5 teoremas: docs/CONTEXTO-ALPOGE.md §2. -->
+    <pre class="codigo" lang="en">theorem riemannHypothesis : RiemannHypothesis := rhOfAll</pre>
+    <p class="lectura">En palabras: «Teorema: la hipótesis de Riemann es verdad. La prueba se llama <code>rhOfAll</code>». Casi todas las demás líneas, millones y millones, son la prueba <code>rhOfAll</code>.</p>
+    <!-- docs/CONTEXTO-ALPOGE.md §2 y TC018: RiemannHypothesis es la definición de Mathlib, no una del autor. -->
+    <p class="lectura">Revisamos que <code>RiemannHypothesis</code> sea la regla de verdad, la de Mathlib, y no una que Alpöge haya escrito a su manera. Sí lo es.</p>
+    <!-- docs/alpoge/REVISION-remark.md, «En una frase»: 25 afirmaciones; 6 medidas y coinciden, 0 contradichas, 2 pendientes, 17 no comprobables. -->
+    <p class="nota lectura">La nota de Alpöge dice 25 cosas. Pudimos medir 6, y las 6 coinciden. Ninguna choca con lo que medimos. Faltan 2, y las otras 17 no las podemos comprobar nosotros (por ejemplo, las ideas matemáticas). Eso no quiere decir que sean falsas.</p>
+  </section>
+
+  <!-- ===== 2. Compilar no es demostrar ===== -->
+  <section class="ficha" aria-labelledby="t-compilar">
+    <p class="estacion">Parte 2</p>
+    <h2 id="t-compilar">Compilar no es demostrar</h2>
+    <aside class="quees" aria-label="¿Qué es compilar?">
+      <span class="t">¿Qué es?</span>
+      <b>Compilar</b>
+      <p>Pedirle a Lean que lea todo y diga si lo acepta. Es como entregar la tarea y que el profe diga: «está completa y la puedo leer». Eso no quiere decir que todas las respuestas estén bien.</p>
+    </aside>
+    <aside class="quees" aria-label="¿Qué es el kernel?">
+      <span class="t">¿Qué es?</span>
+      <b>El kernel</b>
+      <p>El profe que vive dentro de Lean y revisa cada paso. Es un programa pequeño, para que sea más fácil confiar en él.</p>
+    </aside>
+    <p class="lectura">El problema es que en Lean hay maneras <strong>permitidas</strong> de no hacer todo el trabajo. La tarea se entrega igual. Estas son las que buscamos:</p>
+    <ul class="atajos">
+      <li><span class="em" aria-hidden="true">🤞</span><h3>Un «créeme»</h3><p>Escribir <code>axiom</code>: «esto es verdad porque lo digo yo». Si el «créeme» es falso, con él se puede «demostrar» cualquier cosa.</p></li>
+      <li><span class="em" aria-hidden="true">⬜</span><h3>Un espacio en blanco</h3><p>Escribir <code>sorry</code>: «lo hago después». Lean solo da un aviso.</p></li>
+      <li><span class="em" aria-hidden="true">🧮</span><h3>Calculadora sin pasos</h3><p>Escribir <code>native_decide</code>: la computadora hace una cuenta y el profe no la revisa.</p></li>
+      <li><span class="em" aria-hidden="true">🚪</span><h3>Saltarse al profe</h3><p>Un truco para meter una hoja sin que el kernel la mire.</p></li>
+      <li><span class="em" aria-hidden="true">🔁</span><h3>Cambiar la pregunta</h3><p>Responder una pregunta más fácil y ponerle el mismo nombre que la difícil.</p></li>
+    </ul>
+    <aside class="quees" aria-label="¿Qué es un axioma?">
+      <span class="t">¿Qué es?</span>
+      <b>Axioma</b>
+      <p>Un «créeme»: algo que se acepta sin prueba. Lean trae 3 que casi todos los matemáticos aceptan. La trampa sería inventar uno nuevo.</p>
+    </aside>
+    <aside class="quees" aria-label="¿Qué es sorry?">
+      <span class="t">¿Qué es?</span>
+      <b><code>sorry</code></b>
+      <p>Dejar un espacio en blanco en la prueba. Lean lo deja pasar con un aviso.</p>
+    </aside>
+    <!-- experiments/TC011-lean/RESULTADOS.md: «sorry compila con código 0 (M2)» y «Dos teoremas de tipo False compilaron con código 0: M6 y M8». -->
+    <p class="lectura"><strong>Lo comprobamos nosotros mismos.</strong> Hicimos tareas con trampa a propósito. Una con un espacio en blanco y dos que «demostraban» algo falso compilaron sin un solo error. Por eso, después de compilar, hacemos más preguntas.</p>
+  </section>
+
+  <!-- ===== 3. El camino de la revisión ===== -->
+  <section aria-labelledby="t-camino">
+    <div class="ficha">
+      <p class="estacion">Parte 3</p>
+      <h2 id="t-camino">El camino de la revisión</h2>
+      <p class="lectura">Son 5 preguntas, una detrás de otra. Toca una casilla para ver qué encontramos.</p>
+      <!-- Estado de cada pregunta: docs/HALLAZGOS.md, tabla «Dónde vamos con la prueba de Alpöge». -->
+      <ol class="camino">
+        <li class="si"><a href="#paso-1"><span class="casilla" aria-hidden="true">✅</span><span class="q">1. ¿Compila?</span><span class="tc">B1-b</span><span class="chip si">Sí</span></a></li>
+        <li class="si"><a href="#paso-2"><span class="casilla" aria-hidden="true">✅</span><span class="q">2. ¿Tiene «créeme» escondidos?</span><span class="tc">TC017-c</span><span class="chip si">No encontramos</span></a></li>
+        <li class="espera"><a href="#paso-3"><span class="casilla" aria-hidden="true">⏸️</span><span class="q">3. ¿Responde la pregunta exacta?</span><span class="tc">TC019</span><span class="chip espera">Sin respuesta aún</span></a></li>
+        <li class="espera"><a href="#paso-4"><span class="casilla" aria-hidden="true">⏸️</span><span class="q">4. ¿Otro profe la acepta?</span><span class="tc">TC021</span><span class="chip espera">Sin respuesta aún</span></a></li>
+        <li class="falta"><a href="#paso-5"><span class="casilla" aria-hidden="true">⏳</span><span class="q">5. ¿Una trampa honda se vería?</span><span class="tc">TC020</span><span class="chip falta">Falta</span></a></li>
+      </ol>
+      <aside class="quees" aria-label="¿Qué es la memoria?">
+        <span class="t">¿Qué es?</span>
+        <b>La memoria (y war)</b>
+        <p>La memoria es como la mesa donde la computadora pone lo que está usando. Si la mesa se llena, guarda cosas en el piso (el disco), y todo va muy, muy lento. Nuestra computadora grande se llama <strong>war</strong>. Hoy su mesa tiene 40 GB y su piso, 64 GB.</p>
+        <!-- experiments/TC021/RESULTADOS.md: war, WSL2, memory=40GB, swap=64GB. -->
+      </aside>
+    </div>
+
+    <div class="pasos">
+      <!-- Paso 1 · experiments/B1/RESULTADOS.md y docs/HALLAZGOS.md (hallazgo 10): 175 187 módulos, exit 0, 0 líneas error:, B1 cortada en 160 830, B1-b en 10,75 h, unas 81 h en total. -->
+      <article class="ficha paso" id="paso-1" aria-labelledby="t-p1">
+        <div class="cab"><span class="estacion">Pregunta 1 · B1-b</span><span class="chip si">✅ Sí</span></div>
+        <h3 id="t-p1">¿Lean acepta las 175&nbsp;187 piezas?</h3>
+        <div class="tres">
+          <div><h3>Lo que encontramos</h3><p>Pusimos a Lean a revisar todo en war. En total tardó unas 81 horas: más de 3 días. Terminó sin un solo error.</p><p>Hubo que hacerlo dos veces. La primera vez, war dejó de responder cuando iba en la pieza 160&nbsp;830, casi seguro por falta de memoria. La segunda vez terminó.</p></div>
+          <div><h3>Qué quiere decir</h3><p>Lean acepta cada pieza tal como está escrita. Ya tenemos todo compilado para las preguntas siguientes.</p></div>
+          <div class="no"><h3>Qué NO quiere decir</h3><p>Que la demostración esté bien. Puede haber «créeme» o espacios en blanco escondidos. Eso es la pregunta 2.</p></div>
+        </div>
+        <p class="evid">Evidencia: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/B1/RESULTADOS.md">experiments/B1/RESULTADOS.md</a></p>
+      </article>
+
+      <!-- Paso 2 · experiments/TC017/RESULTADOS.md (TC017-c): propext, Classical.choice, Quot.sound; 1 905 921 constantes del proyecto; nada depende de sorryAx ni de native_decide. Hallazgo 1: #print axioms lee una lista guardada. -->
+      <article class="ficha paso" id="paso-2" aria-labelledby="t-p2">
+        <div class="cab"><span class="estacion">Pregunta 2 · TC017-c</span><span class="chip si">✅ No encontramos</span></div>
+        <h3 id="t-p2">¿Usa algún «créeme» escondido?</h3>
+        <div class="tres">
+          <div><h3>Lo que encontramos</h3><p>Miramos las 1&nbsp;905&nbsp;921 piezas pequeñas del proyecto, una por una. Solo usan los 3 «créeme» que trae Lean y que casi todos aceptan. Ni un <code>sorry</code>, ni un axioma inventado, ni calculadora sin pasos.</p><p>No le creímos a la lista que guarda Lean: la volvimos a calcular, porque descubrimos que a veces está incompleta (hallazgo 1).</p></div>
+          <div><h3>Qué quiere decir</h3><p>Cuando la nota dice «sin suposiciones», coincide con lo que medimos.</p></div>
+          <div class="no"><h3>Qué NO quiere decir</h3><p>Que el profe haya revisado bien cada paso (pregunta 4). Tampoco sabemos todavía si una trampa muy escondida se vería (pregunta 5).</p></div>
+        </div>
+        <p class="evid">Evidencia: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC017/RESULTADOS.md">experiments/TC017/RESULTADOS.md</a></p>
+      </article>
+
+      <!-- Paso 3 · experiments/TC019/RESULTADOS.md: TC019-a 9 de 9 (8 trampas atrapadas, control aceptado); TC019-b2: 23,04 GB exportados sin terminar, 55,3 GB de memoria de Comparator, swap de 64 GB lleno, parada a las 3,1 h. -->
+      <article class="ficha paso" id="paso-3" aria-labelledby="t-p3">
+        <div class="cab"><span class="estacion">Pregunta 3 · TC019</span><span class="chip espera">⏸️ Sin respuesta aún</span></div>
+        <h3 id="t-p3">¿Responde exactamente la pregunta que le hicieron?</h3>
+        <aside class="quees" aria-label="¿Qué es Comparator?">
+          <span class="t">¿Qué es?</span>
+          <b>Comparator</b>
+          <p>Un programa del equipo de Lean. Compara que la pregunta que respondiste sea la misma que te hicieron. También mira los «créeme» y les pide a dos profes que revisen.</p>
+        </aside>
+        <div class="tres">
+          <div><h3>Lo que encontramos</h3><p>Primero lo probamos con 9 tareas nuestras: 8 con trampa y 1 limpia. Atrapó las 8 y dejó pasar la limpia. Puedes jugarlo abajo.</p><p>Con la prueba gigante no pudo. Comparator hace una copia de la prueba y la guarda en la mesa. La copia pasó de 23 mil millones de letras y signos (23 GB) sin terminar. Ya ocupaba 55 GB, más que toda la mesa, y llenó también el piso. Lo paramos después de 3 horas.</p></div>
+          <div><h3>Qué quiere decir</h3><p>Todavía no sabemos si responde la pregunta exacta. Hace falta una computadora con mucha más memoria.</p></div>
+          <div class="no"><h3>Qué NO quiere decir</h3><p>Que la haya rechazado. Comparator no alcanzó a comparar nada. Es un «no cupo», no un «está mal».</p></div>
+        </div>
+        <p class="evid">Evidencia: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC019/RESULTADOS.md">experiments/TC019/RESULTADOS.md</a></p>
+      </article>
+
+      <!-- Paso 4 · experiments/TC021/RESULTADOS.md: K0 vale para los 3 revisores; lean4export 18,2 GB en 31 min, atascado en 23 040 806 912 bytes; tabla que se duplica al 75 %, 0,75 × 2^29 = 402 653 184; parado a las 3 h 16 min. -->
+      <article class="ficha paso" id="paso-4" aria-labelledby="t-p4">
+        <div class="cab"><span class="estacion">Pregunta 4 · TC021</span><span class="chip espera">⏸️ Sin respuesta aún</span></div>
+        <h3 id="t-p4">¿Otros profes, escritos por otras personas, la aceptan?</h3>
+        <div class="tres">
+          <div><h3>Lo que encontramos</h3><p>Hay otros profes (otros kernels) escritos por otras personas. Primero les pusimos un examen chiquito: los 3 aceptaron una tarea buena y rechazaron una dañada.</p><p>Para que lean la prueba gigante, hay que copiarla a un archivo. El programa que copia escribió 18 mil millones de letras en media hora. Después se trabó en la letra número 23&nbsp;040&nbsp;806&nbsp;912.</p><p>¿Por qué? Anota en una lista todo lo que ya copió. Cuando la lista se llena hasta las tres cuartas partes, tiene que hacer una del doble y pasar todo. Eso le tocó en la cosa número 402&nbsp;653&nbsp;184, con casi todo en el piso. Ahí dejó de avanzar. Lo paramos después de 3 horas y 16 minutos.</p></div>
+          <div><h3>Qué quiere decir</h3><p>Lo que usan los 5 teoremas finales tiene más de 402 millones de pedacitos de fórmulas. En war no cabe. Hace falta más memoria, o cambiar el programa que copia.</p></div>
+          <div class="no"><h3>Qué NO quiere decir</h3><p>Que la hayan rechazado. Ningún profe alcanzó a leerla.</p></div>
+        </div>
+        <p class="evid">Evidencia: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC021/RESULTADOS.md">experiments/TC021/RESULTADOS.md</a></p>
+      </article>
+
+      <!-- Paso 5 · prereg/TC020-alpoge-trampas-en-el-fondo.md (registrado el 2026-11-25) y prereg/TC020-b-war-vigilante-y-herramientas.md (2026-11-30): corre después de TC021. No hay recibos en evidence/TC020-b-T1/ el 2026-12-01. -->
+      <article class="ficha paso" id="paso-5" aria-labelledby="t-p5">
+        <div class="cab"><span class="estacion">Pregunta 5 · TC020</span><span class="chip falta">⏳ Falta</span></div>
+        <h3 id="t-p5">Si alguien escondiera una trampa muy honda, ¿se vería?</h3>
+        <div class="tres">
+          <div><h3>Lo que vamos a hacer</h3><p>Vamos a esconder trampas nuestras en una copia de la prueba, en una pieza muy honda que el teorema final no usa. Después miramos qué guardián las ve.</p><p>Ya escribimos qué creemos que va a pasar. Lo ves en el juego 2, abajo.</p></div>
+          <div><h3>Qué querría decir</h3><p>Si pasa lo que creemos, mirar solo los «créeme» del teorema final no basta: no ve lo que el teorema no usa.</p></div>
+          <div class="no"><h3>Qué NO querría decir</h3><p>Nada sobre la prueba de Alpöge: las trampas son nuestras.</p></div>
+        </div>
+        <p class="evid">Plan escrito antes de correr: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/prereg/TC020-alpoge-trampas-en-el-fondo.md">prereg/TC020-alpoge-trampas-en-el-fondo.md</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 4. Juego 1 ===== -->
+  <section class="ficha" aria-labelledby="t-juego1">
+    <p class="estacion">Juego 1 · TC019-a · resultados de verdad</p>
+    <h2 id="t-juego1">¿El guardián la atrapa?</h2>
+    <aside class="quees" aria-label="¿Qué es un guardián y una trampa sembrada?">
+      <span class="t">¿Qué es?</span>
+      <b>Guardián y trampa sembrada</b>
+      <p>Un guardián es un programa que revisa a otro. Una trampa sembrada es un error que escondemos a propósito, para ver si el guardián lo nota. Si lo nota, decimos que la <strong>atrapó</strong>. Si no, que <strong>se le escapó</strong>.</p>
+    </aside>
+    <p class="lectura">Le dimos a Comparator 9 tareas. Unas tienen trampa y otras no. Adivina qué pasa con cada una, y mira la respuesta de verdad.</p>
+    <div class="juego" id="juego1">
+      <noscript><p>Este juego necesita JavaScript. Los resultados están en <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC019/RESULTADOS.md">experiments/TC019/RESULTADOS.md</a>.</p></noscript>
+    </div>
+  </section>
+
+  <!-- ===== 5. Juego 2 (predicciones) ===== -->
+  <section class="ficha" aria-labelledby="t-juego2">
+    <p class="estacion">Juego 2 · TC020 · todavía no se juega de verdad</p>
+    <h2 id="t-juego2">Trampas en el fondo: ¿quién las vería?</h2>
+    <div class="aviso-pred" role="note">
+      <span class="t">Esto es una predicción</span>
+      <p>TC020 todavía no ha corrido: no hay resultados. Lo que ves es lo que <strong>creemos</strong> que va a pasar. Lo escribimos el 25 de noviembre de 2026, antes de correrlo, y no lo vamos a cambiar. Cuando corra, contaremos si acertamos.</p>
+    </div>
+    <p class="lectura">Elige una trampa y mira qué creemos que hará cada guardián.</p>
+    <div class="juego" id="juego2">
+      <noscript><p>Este juego necesita JavaScript. Las predicciones están en <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/prereg/TC020-alpoge-trampas-en-el-fondo.md">prereg/TC020-alpoge-trampas-en-el-fondo.md</a>.</p></noscript>
+    </div>
+  </section>
+
+  <!-- ===== 6. Lo que descubrimos (docs/HALLAZGOS.md, hallazgos 1 a 13) ===== -->
+  <section aria-labelledby="t-hallazgos">
+    <div class="ficha">
+      <p class="estacion">Parte 4</p>
+      <h2 id="t-hallazgos">Lo que hemos descubierto</h2>
+      <p class="lectura">Cada vez que una prueba nos enseña algo, lo anotamos con un número. Están todos, también los que nos dejaron mal parados.</p>
+    </div>
+    <ol class="hallazgos">
+      <!-- Hallazgo 1 · docs/HALLAZGOS.md: 417 listas incompletas en Lean y 1 594 en Mathlib. -->
+      <li><span class="n"><b>1</b> 25 y 26 de noviembre</span><h3>La lista de «créeme» que guarda Lean no siempre está completa</h3><p>El comando que todos usan para ver los «créeme» lee una lista guardada; no revisa la prueba. Encontramos 417 listas incompletas en Lean y 1&nbsp;594 en Mathlib.</p><p class="no"><b>Esto NO quiere decir</b> que haya algo malo: a esas listas solo les faltan «créeme» permitidos. Cambió cómo revisamos: ahora lo calculamos todo otra vez.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC017/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 2 · experiments/TC019/RESULTADOS.md (TC019-a): 9 de 9; 8 trampas atrapadas y el control aceptado; nanoda se cae en S8. -->
+      <li><span class="n"><b>2</b> 26 de noviembre</span><h3>Comparator atrapó las 8 trampas, también 2 que se nos habían escapado</h3><p>Y dejó pasar la tarea limpia. Un detalle: con una trampa, uno de sus profes (nanoda) no dijo «está mal»: se cayó.</p><p class="no"><b>Esto NO quiere decir</b> nada sobre la prueba de Alpöge: las tareas eran nuestras.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC019/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 3 · docs/HALLAZGOS.md: native_decide aparece como <teorema>._native.native_decide.ax_1_1 en Lean 4.33.1. -->
+      <li><span class="n"><b>3</b> 26 de noviembre</span><h3>Un atajo cambió de nombre</h3><p>En la versión de Lean que usa Alpöge, la «calculadora sin pasos» aparece con un nombre nuevo. Un guardián que busque el nombre viejo no la vería.</p><p class="no"><b>Esto NO quiere decir</b> que la prueba la use: no la usa (pregunta 2).</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC019/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 4 · experiments/TC022a/RESULTADOS.md: 8 691 .olean públicos idénticos; difieren 10 .olean.private y 11 .ilean. -->
+      <li><span class="n"><b>4</b> 25 y 26 de noviembre</span><h3>La copia de Mathlib que se baja de internet es igual en lo público, pero no letra por letra</h3><p>8&nbsp;691 piezas públicas salen idénticas a las que compilamos nosotros. Otros 21 archivos salen distintos, por unas piezas de ayuda privadas que cada vez se numeran distinto.</p><p class="no"><b>Esto NO quiere decir</b> que esa copia esté mal: ningún teorema público cambia.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC022a/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 5 · experiments/TC018-m3/RESULTADOS.md: (χ ≠ 1 ∨ s ≠ 1) sobra; LFunction 1 1 nunca es 0. -->
+      <li><span class="n"><b>5</b> 25 de noviembre</span><h3>Una condición de un enunciado de Alpöge sobra</h3><p>Lo demostramos en Lean: quitarla da lo mismo.</p><p class="no"><b>Esto NO quiere decir</b> que sea un error de Alpöge. Es una precaución de más.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC018-m3/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 6 · docs/HALLAZGOS.md: 2 014 módulos en el piloto B0 sin errores; sorry y False compilaron con exit 0 (TC011-lean). -->
+      <li><span class="n"><b>6</b> B0 y B1</span><h3>Compilar sin errores todavía no es demostrar</h3><p>En una prueba pequeña (el piloto), 2&nbsp;014 piezas compilaron sin un error. Pero en nuestras pruebas, tareas con trampa también compilaron sin errores.</p><p class="no"><b>Esto NO quiere decir</b> que la prueba esté bien ni mal.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC011-lean/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 7 · experiments/TC022a-L/RESULTADOS.md: 11 módulos en Linux iguales a la Mac mini, 2 de 2 veces; se predijo lo contrario con 0,55. -->
+      <li><span class="n"><b>7</b> 27 de noviembre</span><h3>Adivinamos mal: la diferencia no es por usar Mac o Linux</h3><p>Creíamos que en Linux las 11 piezas distintas saldrían iguales a la copia de internet. Salieron iguales a las de nuestra Mac, 2 de 2 veces.</p><p class="no"><b>Esto NO quiere decir</b> que la copia de internet esté mal. Todavía no sabemos de dónde sale la diferencia.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC022a-L/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 8 · experiments/TC024/RESULTADOS.md (aparte de Alpöge). -->
+      <li class="aparte"><span class="n"><b>8</b> Aparte: candados</span><h3>Un candado RSA bien hecho no se abre; uno mal hecho sí</h3><p>Abrir un candado bien hecho de 2048 bits, con nuestros métodos, tardaría más que la edad del universo (es una estimación). Cuatro candados mal hechos del mismo tamaño se abren en segundos o menos. Míralo en la <a href="../candados.html#es">estación 6</a>.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC024/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 9 · experiments/TC025/RESULTADOS.md (aparte de Alpöge): G1 dejaba pasar 2; G3 los rechaza, 0 falsas alarmas en 5 000 claves. -->
+      <li class="aparte"><span class="n"><b>9</b> Aparte: candados</span><h3>El guardián viejo de candados dejaba pasar 2 débiles; el nuevo los atrapa</h3><p>Y no dio ni una falsa alarma con 5&nbsp;000 candados buenos. Todavía deja pasar 2 casos, como predijimos.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC025/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 10 · experiments/B1/RESULTADOS.md. -->
+      <li><span class="n"><b>10</b> 29 de noviembre</span><h3>La prueba compila entera: 175&nbsp;187 piezas, cero errores</h3><p>Es la pregunta 1 del camino.</p><p class="no"><b>Esto NO quiere decir</b> que la prueba esté bien: compilar no es demostrar.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/B1/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 11 · experiments/TC017/RESULTADOS.md (TC017-c). -->
+      <li><span class="n"><b>11</b> 29 y 30 de noviembre</span><h3>Solo usa los 3 «créeme» permitidos</h3><p>Lo calculamos de nuevo, pieza por pieza. Es la pregunta 2 del camino.</p><p class="no"><b>Esto NO quiere decir</b> que el profe la haya revisado bien, ni que responda la pregunta exacta.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC017/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 12 · experiments/TC019/RESULTADOS.md (TC019-b2). -->
+      <li><span class="n"><b>12</b> 30 de noviembre</span><h3>Comparator no cupo en nuestra computadora</h3><p>La copia de la prueba pasó de 23 mil millones de letras y no terminó. Es la pregunta 3 del camino.</p><p class="no"><b>Esto NO quiere decir</b> que la haya rechazado.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC019/RESULTADOS.md">Ver la evidencia</a></li>
+      <!-- Hallazgo 13 · experiments/TC021/RESULTADOS.md. -->
+      <li><span class="n"><b>13</b> 1 de diciembre</span><h3>El programa que copia la prueba se trabó en los 23 mil millones</h3><p>Su lista tenía que crecer al doble y no cabía en la mesa. Es la pregunta 4 del camino.</p><p class="no"><b>Esto NO quiere decir</b> que otro profe la haya rechazado: ninguno alcanzó a leerla.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC021/RESULTADOS.md">Ver la evidencia</a></li>
+    </ol>
+  </section>
+
+  <!-- ===== 7. Cómo trabajamos ===== -->
+  <section class="ficha" aria-labelledby="t-metodo">
+    <p class="estacion">Parte 5</p>
+    <h2 id="t-metodo">Cómo trabajamos</h2>
+    <ul class="metodo">
+      <li><span class="em" aria-hidden="true">📝</span><h3>Primero apostamos</h3><p>Antes de cada prueba escribimos qué creemos que va a pasar y qué tan seguros estamos (por ejemplo, 85 de 100). Lo guardamos con fecha en la carpeta <code>prereg/</code>. Después no se puede cambiar.</p></li>
+      <li><span class="em" aria-hidden="true">🧾</span><h3>Guardamos recibos</h3><p>Cada vez que corremos algo, un programa guarda un recibo: qué se corrió, cuánto tardó y la <a href="../huella.html#es">huella</a> de cada archivo. Así se nota si alguien cambia algo después.</p></li>
+      <li><span class="em" aria-hidden="true">🪤</span><h3>Ponemos trampas a propósito</h3><p>Escondemos errores para ver si los guardianes los notan. Y siempre ponemos una tarea limpia: si el guardián la rechaza, no le creemos.</p></li>
+      <!-- FINDINGS.md, «Errores de proceso (nuestros)»: F1 a F27. F22: «habría tardado un mes». -->
+      <li><span class="em" aria-hidden="true">🙋</span><h3>Contamos nuestros errores</h3><p>Ya publicamos 27 errores nuestros. Por ejemplo, un programa nuestro era tan lento que con la prueba gigante habría tardado un mes. Cuando una predicción nos falla, también lo contamos.</p></li>
+      <li><span class="em" aria-hidden="true">🧑‍💻</span><h3>Cristian decide</h3><p>La IA propone y corre las pruebas. Las decisiones importantes las toma Cristian, y quedan escritas. Por ejemplo, parar el programa que se trabó.</p></li>
+    </ul>
+  </section>
+
+  <!-- ===== 8. Lo que no sabemos ===== -->
+  <section class="ficha" aria-labelledby="t-limites">
+    <p class="estacion">Parte 6</p>
+    <h2 id="t-limites">Lo que no sabemos (y lo que no hicimos)</h2>
+    <ul class="lista lectura">
+      <li><strong>No sabemos si la demostración está bien.</strong> Lean aceptó cada pieza y no encontramos «créeme» escondidos. Pero faltan dos revisiones importantes, las preguntas 3 y 4, y no cupieron en nuestra computadora.</li>
+      <li><strong>No revisamos las matemáticas.</strong> Que personas que saben la lean y la entiendan es otra cosa, y toma tiempo.</li>
+      <li><strong>Lo hizo una IA ayudando a Cristian.</strong> Claude Code (una IA) diseñó y corrió las pruebas, y Cristian dirigió. Claude también ayudó a Alpöge a hacer la demostración. Por eso no es una revisión independiente.</li>
+      <li><strong>No demostramos la hipótesis de Riemann</strong>, ni decimos que sea falsa.</li>
+      <li>Otros equipos dicen que sus revisores aceptan la prueba. <strong>Eso no lo medimos nosotros.</strong></li>
+      <!-- FINDINGS.md, «Decisiones de Cristian»: se usó la caché oficial de Mathlib (27-nov). -->
+      <li>Usamos la copia de Mathlib que se baja de internet. Lo decidió Cristian y quedó escrito.</li>
+    </ul>
+  </section>
+
+  <details class="ficha" id="grandes">
+    <summary>Para grandes: de dónde sale cada cifra</summary>
+    <ul class="lista nota">
+      <li>Cada cifra de esta página sale de un archivo del repositorio <code>riemann-qa-evidence</code>. La ruta está en un comentario del código de la página, junto a la cifra.</li>
+      <li>Estado de cada pregunta y hallazgos: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/docs/HALLAZGOS.md">docs/HALLAZGOS.md</a>.</li>
+      <li>Qué contiene el archivo de Alpöge: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/docs/CONTEXTO-ALPOGE.md">docs/CONTEXTO-ALPOGE.md</a>. Revisión de su nota: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/docs/alpoge/REVISION-remark.md">docs/alpoge/REVISION-remark.md</a>.</li>
+      <li>Errores propios y predicciones que fallaron: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/FINDINGS.md">FINDINGS.md</a>.</li>
+      <li>Los «3 créeme permitidos» son <code>propext</code>, <code>Classical.choice</code> y <code>Quot.sound</code>. Los guardianes del juego 2 son B, A1, A2, GA, GB, E-nuestro y E-tamnd del registro previo de TC020.</li>
+      <li>Los enlaces van a la rama <code>main</code> del repositorio.</li>
+    </ul>
+  </details>
+</main>
+
+<footer class="pie envoltura">
+  <nav aria-label="Navegación">
+    <a href="../revisores.html#es">← Estación 8: la prueba gigante</a>
+    <a href="../index.html#es">Volver al mapa →</a>
+  </nav>
+  <p><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No decimos si la demostración de Alpöge está bien o mal: revisamos a los revisores. No demuestra la hipótesis de Riemann ni dice si es verdadera.</p>
+  <p class="nota">Parte de <em>riemann-qa-evidence</em>, una auditoría de QA de Cristian Guerra Gómez (Medellín, Colombia). Cada cifra sale de un archivo del repositorio y su ruta está en un comentario de esta página.</p>
+</footer>
+<script src="juego.js"></script>
+</body>
+</html>
