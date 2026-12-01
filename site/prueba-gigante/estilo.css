@@ -221,6 +221,13 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .metodo h3 { font-size: 1.15rem; }
 .metodo p { font-size: 1rem; }
 
+/* Las preguntas de un niño de 10 años */
+.preguntas { margin: 0; padding: 0; list-style: none; counter-reset: pregunta; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px; }
+.preguntas li { counter-increment: pregunta; border: 2px solid var(--borde); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; background: var(--papel); min-width: 0; }
+.preguntas h3 { font-size: 1.12rem; display: flex; gap: 8px; align-items: baseline; }
+.preguntas h3::before { content: counter(pregunta); flex: none; font: 800 1rem/1 var(--f-titulo); width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--amarillo); color: var(--sobre-amarillo); border: 2px solid var(--tinta); }
+.preguntas p { font-size: 1rem; }
+
 .pie { border-top: 2px dashed var(--borde); padding-block: 1.6rem 2.2rem; display: grid; gap: 1rem; font-size: 0.98rem; }
 .pie nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 .pie nav a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }

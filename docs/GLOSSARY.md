@@ -4,15 +4,23 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 ## The mathematics
 
-**Prime number.** *A number of things you cannot split into equal rows, like 7 cookies.* A whole number greater than 1 whose only divisors are 1 and itself.
+**Prime number.** *A number is prime if you cannot arrange it in 2 or more equal rows, with 2 or more things in each row. With 6 cookies you can: 2 rows of 3. With 7 you can't. 1 does not count as a prime.* A whole number greater than 1 whose only divisors are 1 and itself.
 
-**Riemann hypothesis (RH).** *A rule about how the primes are spread out that nobody had proved.* The statement that every non-trivial zero of the Riemann zeta function has real part ½. In Mathlib it is the definition `RiemannHypothesis`. The official text of the problem is E. Bombieri's description for the Clay Mathematics Institute ([docs/INVENTARIO.md](INVENTARIO.md)).
+**Proof, to prove (demostración, prueba).** *Here a proof is not a test at school: it is an explanation, step by step, of why something is true.* A chain of steps, each one allowed by the rules, from accepted facts to the statement. In Lean, a term whose type is the statement.
 
-**Zeta function, zeros.** *A machine that takes a number and gives back another; the zeros are the inputs where it gives back exactly 0.* ζ(s) = Σ n^(−s) for Re s > 1, extended to the rest of the complex plane. The "trivial" zeros are −2, −4, −6…; the others, the non-trivial ones, are the ones RH talks about. In Lean, `riemannZeta` (TC023 checks that it is the classical one).
+**Theorem.** *A math sentence that has already been proved.* A declaration with a statement and its proof. `Main.lean` in Alpöge's proof has 12 lines and 5 theorems; the first is `riemannHypothesis` ([context](CONTEXTO-ALPOGE.en.md)).
 
-**Generalized Riemann hypothesis (GRH), Dirichlet L-functions.** *The same rule, for a whole family of cousins of the zeta function.* The analogous statement for the L-functions of Dirichlet characters. Mathlib has no definition of it; the three Dirichlet statements in Alpöge's proof are his own ([context](CONTEXTO-ALPOGE.en.md)).
+**Hypothesis.** *An idea that looks true, but that nobody has proved yet.* A statement put forward without proof.
+
+**Riemann hypothesis (RH).** *A rule about where the zeros of the zeta function are: all the important ones on the ½ line. Knowing where the zeros are tells you how the primes are spread out. Nobody had proved it.* The statement that every non-trivial zero of the Riemann zeta function has real part ½. In Mathlib it is the definition `RiemannHypothesis`. The official text of the problem is E. Bombieri's description for the Clay Mathematics Institute ([docs/INVENTARIO.md](INVENTARIO.md)).
+
+**Zeta function, zeros.** *A machine that takes a number and gives back another; the zeros are the inputs where it gives back exactly 0. They are not the number 0: they are the numbers that make the answer 0.* ζ(s) = Σ n^(−s) for Re s > 1, extended to the rest of the complex plane. The "trivial" zeros are −2, −4, −6…; the others, the non-trivial ones, are the ones RH talks about. In Lean, `riemannZeta` (TC023 checks that it is the classical one).
+
+**Generalized Riemann hypothesis (GRH), Dirichlet L-functions.** *The same rule, for other machines from the same family as the zeta function.* The analogous statement for the L-functions of Dirichlet characters. Mathlib has no definition of it; the three Dirichlet statements in Alpöge's proof are his own ([context](CONTEXTO-ALPOGE.en.md)).
 
 **Junk value.** *What a calculator shows when you ask it something that has no answer, like dividing by zero.* The value Mathlib gives a function at a point where it is not defined in the usual sense, such as `riemannZeta 1` or `LFunction 1 1`. TC018-m3 proves in Lean that `LFunction 1 1` is never 0.
+
+**Clay Mathematics Institute.** *The organization that published the official text of the problem and offers a prize to whoever solves it. The prize is not given by a computer: the Institute decides, with its own rules.* Its official statement of the problem is E. Bombieri's description ([docs/INVENTARIO.md](INVENTARIO.md), in Spanish). This repository claims no Millennium Prize result.
 
 **Odlyzko's tables, FLINT.** *A famous list of zeros, and a calculator that can be trusted with many digits.* Odlyzko's published tables of zeros (`zeros1`, `zeros6`), and FLINT, a library that computes with interval arithmetic (each result comes with an error bound). TC003 and TC003C compare them.
 
@@ -48,7 +56,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **landrun, sandbox.** *A locked room where you run a program so it cannot touch anything else.* landrun restricts what a process can read and write using Linux Landlock. Comparator asks for it; on the Mac mini TC019-a ran without it (`fake-landrun.sh`), declared.
 
-**nanoda.** *A teacher from another school, who learned on their own.* A kernel for Lean written separately in Rust (`nanoda_lib` `0da9f98`). It reads the export. In TC019-a it refused a bad solution by crashing (`panicked … assertion failed`) instead of with an error message.
+**nanoda.** *A teacher from another school, who learned on their own. It matters because if two teachers who learned in different ways say the same thing, it is harder for both of them to get the same thing wrong.* A kernel for Lean written separately in Rust (`nanoda_lib` `0da9f98`). It reads the export. In TC019-a it refused a bad solution by crashing (`panicked … assertion failed`) instead of with an error message.
 
 **lean4lean.** *A teacher who learned from the same book as Lean's, written in another language.* A Lean kernel written in Lean (`f38a450`, branch `arena-v4.33.0`). Its README says it is derived directly from the C++ implementation, so it counts only as partly independent (TC021 pre-registration).
 
@@ -62,7 +70,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **Mutant, mutation testing.** *A copy with a mistake hidden on purpose, to see if the taster notices.* A copy of code, data, a statement or a proof changed on purpose (for example ½ → ⅓). If a guard detects it, the mutant is "killed". This is how we test the testers (the WAR paradigm in [PLAN.en.md](../PLAN.en.md)).
 
-**PASS, KILLED, SURVIVED, EQUIVALENT, INFRA.** *Right, caught, missed, harmless, and "the computer broke before it could answer".* PASS: a correct version passed, as it should. KILLED: a mutant was caught. SURVIVED: a mutant got through; it is published, never hidden. EQUIVALENT: the mutant does not change the meaning. INFRA: the step could not decide because the infrastructure failed (for example, out of memory), which is not a verdict.
+**PASS, KILLED, SURVIVED, EQUIVALENT, INFRA.** *Right, caught, missed, harmless, and "the computer could not finish (memory, time)", which does not mean it broke.* PASS: a correct version passed, as it should. KILLED: a mutant was caught. SURVIVED: a mutant got through; it is published, never hidden. EQUIVALENT: the mutant does not change the meaning. INFRA: the step could not decide because the infrastructure failed (for example, out of memory), which is not a verdict.
 
 **Control.** *A test where you already know the right answer, to check that the test itself works.* A case with a known result that is run next to the real one. If the control fails, the test is invalid (as happened in B).
 
@@ -70,7 +78,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **Receipt (recibo).** *The ticket that proves what was run, with what, and what came out.* A `*.run.json` file written by `tools/evidencia.py`: the command, the inputs and outputs with their SHA-256, the exit code, the machine, the times and the commit of the pre-registration. `verificar.py` checks every receipt.
 
-**Hash, SHA-256.** *A fingerprint of a file: change one letter and almost the whole fingerprint changes.* A 256-bit digest of a file's bytes. The repository uses it to show that a file is the one that was recorded.
+**Hash, SHA-256.** *Like the fingerprint of a finger, but for a file: change one letter and almost the whole fingerprint changes.* A 256-bit digest of a file's bytes. The repository uses it to show that a file is the one that was recorded.
 
 **Merkle manifest, Merkle root.** *One fingerprint for the whole box of files, built from the fingerprints of each one.* `tools/merkle.py` lists the SHA-256 of every file under `evidence/`, `experiments/`, `prereg/` and `plan-externo/` (`trazabilidad/MANIFIESTO.sha256`) and combines them into a single root (`trazabilidad/merkle.json`). The file path enters each leaf, so renaming a file changes the root.
 
@@ -78,13 +86,17 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **Gherkin, user story.** *Telling each test as a short story: given this, when that, then this must happen.* The scenarios in `features/` use `Dado` / `Cuando` / `Entonces` / `Pero` (Given / When / Then / But), with tags such as `@cumple` or `@falla` ([features/README.en.md](../features/README.en.md)).
 
+**Software tester, QA.** *Someone whose job is to look for mistakes in programs before people use them. Cristian is one; he is not a mathematician.* QA (quality assurance) checks software against what it promises, with tests designed to make it fail. This repository applies that method to the evidence around the Riemann hypothesis.
+
 **Independent review, independent reproduction.** *Someone who is not us, with their own computer, checking the same thing.* A check made by a person who is not the author and does not depend on the author's setup. Everything in this repository was run by AI assistants at Cristian Guerra's request, so none of it is independent.
 
 ## The machines
 
-**war.** *The big computer at home, where the heavy work runs.* A Windows machine with 64 GB of RAM that runs Linux through WSL. B0, B1-b, TC015, TC017-c, TC019-b2 and TC021 ran there.
+**Memory (RAM), GB.** *Memory is not the space for photos on a phone: it is the table where the computer is working right now. A GB (gigabyte) is a measure of how much fits: roughly a billion letters.* RAM is the working memory of a machine; a GB is 10⁹ bytes. On war, WSL gets 40 GB of the 64 GB of RAM, plus 64 GB of swap (`experiments/TC021/RESULTADOS.md`).
 
-**guerra.** *Another Windows computer, used to try things on Linux.* A second Windows machine with WSL (Ubuntu 24.04). TC022a-L, TC024 and TC025 ran there.
+**war.** *war and guerra are the names of two of Cristian's computers. war is the big one, where the heavy work runs.* A Windows machine with 64 GB of RAM that runs Linux through WSL. B0, B1-b, TC015, TC017-c, TC019-b2 and TC021 ran there.
+
+**guerra.** *war and guerra are the names of two of Cristian's computers. guerra is the other one, used to try things on Linux.* A second Windows machine with WSL (Ubuntu 24.04). TC022a-L, TC024 and TC025 ran there.
 
 **Mac mini.** *A smaller computer, for the work that only needs Mathlib.* An Apple M2 Pro with 16 GB. TC017-macmini-b, TC018, TC019-a, TC022a and TC023 ran there.
 

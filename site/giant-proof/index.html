@@ -29,6 +29,18 @@
   - Game 1: experiments/TC019/RESULTADOS.md (TC019-a table); the data is in ../prueba-gigante/juego.js with its path.
   - Findings 1 to 13: docs/HALLAZGOS.md (updated 2026-12-01).
   - 27 of our own mistakes (F1 to F27) and F22 «would have taken a month»: FINDINGS.md («Errores de proceso»).
+  Revision of 1-Dec-2026 (branch explicacion-10-anos, on top of 93f6fa3), after a 10-year-old test reader read it:
+  - Main.lean: 12 lines and 5 theorems; the first is riemannHypothesis: docs/CONTEXTO-ALPOGE.md §2.
+  - 1,905,921 project constants (names): experiments/TC017/RESULTADOS.md (TC017-c, «Tamaño»).
+  - war: 64 GB physical; WSL with memory=40GB and swap=64GB: experiments/TC021/RESULTADOS.md (header and «Qué hace falta») and experiments/TC019/RESULTADOS.md (TC019-b2).
+  - B1 stopping because of memory is «the most likely reading, not confirmed»: experiments/B1/RESULTADOS.md.
+  - 21 different files (10 .olean.private and 11 .ilean) from 11 modules: docs/HALLAZGOS.md (findings 4 and 7).
+  - lean4export's table doubles at 75 % (3 of every 4 slots), at entry 402,653,184: experiments/TC021/RESULTADOS.md.
+  - The file seeded in TC020 is in Main's import closure (R = 59 modules, Main among them): prereg/TC020-alpoge-trampas-en-el-fondo.md.
+  - skipKernelTC: 0 files in the proof's text (docs/CONTEXTO-ALPOGE.md §3); built in pieces, text scanners miss it (experiments/TC015/RESULTADOS.md, M8).
+  - The 3 axioms allowed in Comparator's configuration: prereg/TC019-alpoge-comparator.md.
+  - To go on: more memory, or a lean4export with a final-size table; the checkers used 2 to 5.5 times the export's size: experiments/TC021/RESULTADOS.md («Qué hace falta»).
+  - What third parties say (Lean FRO, con-leche, con-ron, Waterloo): docs/CONTEXTO-ALPOGE.md §4 (not measured).
 -->
 <a class="saltar" href="#contenido">Skip to content</a>
 <header class="barra envoltura">
@@ -40,14 +52,14 @@
   <section class="heroe">
     <p class="estacion">For curious people aged 10 and up · updated 1 December 2026</p>
     <h1>How did we check the <span class="resaltado">giant proof</span>?</h1>
-    <p class="entrada lectura">In November 2026, a mathematician published a very, very long proof. He says it solves a famous problem that nobody had managed to solve. Here we tell you how we checked it, step by step. And also what we still don't know.</p>
+    <p class="entrada lectura">In November 2026, a mathematician published a very, very long proof. He says it solves a famous problem that nobody had managed to solve. A proof is not a test at school: it is an explanation, step by step, of why something is true. Here we tell you how we checked it, step by step. And also what we still don't know.</p>
   </section>
 
   <section class="ojo" aria-label="The most important thing">
     <strong>The most important thing</strong>
-    <p>We still <strong>don't know</strong> if the proof is right. So far we have found nothing wrong, but some checks are still missing.</p>
+    <p>Everything we could measure matches what Alpöge says. But important checks are still missing. So we still <strong>don't know</strong> whether the proof is right, or whether it is wrong.</p>
     <p>We don't check the math. We check the programs that check it.</p>
-    <p>This was done by an artificial intelligence (Claude) helping Cristian Guerra. That is why it is <strong>not an independent review</strong>: other people need to repeat it.</p>
+    <p>This was done by an artificial intelligence (Claude) helping Cristian Guerra. Cristian is a software tester: his job is to look for mistakes in programs before people use them. That is why it is <strong>not an independent review</strong>: other people need to repeat it.</p>
   </section>
 
   <!-- ===== 1. What Alpöge published ===== -->
@@ -56,7 +68,20 @@
     <h2 id="t-que">What did Alpöge publish?</h2>
     <!-- docs/CONTEXTO-ALPOGE.md §1: Levent Alpöge (Anthropic), with Claude, 20-Nov-2026, 4-page note, archive in 14 parts. -->
     <p class="lectura">On 20 November 2026, Levent Alpöge published a 4-page note and a proof. He works at Anthropic, the company that made Claude. He made the proof with Claude's help.</p>
-    <p class="lectura">There are some special numbers called the <strong>zeros</strong> of the zeta function. The <strong>Riemann hypothesis</strong> is a rule that says all the important zeros sit on the same line: the ½ line. You can see them in the <a href="../paisaje.html#en">zeta landscape</a>. Alpöge says he proved that rule.</p>
+    <p class="lectura">The <strong>Riemann hypothesis</strong> is a rule in mathematics. It is called a hypothesis because it looks true, but nobody had proved it.</p>
+    <aside class="quees" aria-label="What are the zeros?">
+      <span class="t">What is it?</span>
+      <b>The zeta function and its zeros</b>
+      <p>The zeta function is like a machine: you give it a number and it gives you back another one. The <strong>zeros</strong> are the numbers for which the machine answers 0. They are not the number 0: they are the numbers that make the answer 0.</p>
+    </aside>
+    <!-- The ½ line as a red string: site/paisaje.html («The red line is the tightrope: σ = ½»). Zeros → waves → prime staircase: site/musica.html. -->
+    <p class="lectura">Riemann's rule says where the zeros are: all the important ones sit on the same line, the ½ line. The numbers you give the machine can be drawn as points on a map. The ½ line is a straight line on that map. In the <a href="../paisaje.html#en">zeta landscape</a> you see it as a red string.</p>
+    <p class="lectura">And what does that have to do with the primes? Knowing where the zeros are tells you how the primes are spread out. You can hear it in <a href="../musica.html#en">The music of the primes</a>: each zero is a wave, and adding up waves gives the prime staircase. Alpöge says he proved Riemann's rule.</p>
+    <aside class="quees" aria-label="What is a prime number?">
+      <span class="t">What is it?</span>
+      <b>A prime number</b>
+      <p>A number is prime if you cannot arrange it in 2 or more equal rows, with 2 or more things in each row. With 6 cookies you can: 2 rows of 3. With 7 you can't. 1 does not count as a prime.</p>
+    </aside>
     <aside class="quees" aria-label="What is Lean?">
       <span class="t">What is it?</span>
       <b>Lean</b>
@@ -65,16 +90,16 @@
     <p class="lectura">Alpöge did not write his proof in a notebook: he wrote it in Lean. And it is huge.</p>
     <!-- 175,187 and 17,374,215: docs/CONTEXTO-ALPOGE.md §1 and experiments/TC014/RESULTADOS.md (H1). 201 days: 17,374,215 / 86,400 = 201.09. -->
     <div class="cifras">
-      <div><span class="cifra num">175,187</span><span>pieces (Lean files)</span></div>
+      <div><span class="cifra num">175,187</span><span>Lean files (here we call them pieces)</span></div>
       <div><span class="cifra num">17,374,215</span><span>lines</span></div>
       <div><span class="cifra">200+ days</span><span>if you read one line per second, day and night, without stopping</span></div>
     </div>
-    <p class="lectura">Nobody can read all that. But the important part fits in one line. This is the first one in the final file, <code>Main.lean</code>:</p>
-    <!-- experiments/TC018/entradas-alpoge/Main.lean, line 4. Main.lean has 12 lines and 5 theorems: docs/CONTEXTO-ALPOGE.md §2. -->
+    <!-- experiments/TC018/entradas-alpoge/Main.lean, line 4. Main.lean has 12 lines and 5 theorems; the first is riemannHypothesis, the second is the same rule written by Alpöge and the other 3 are about Dirichlet L-functions: docs/CONTEXTO-ALPOGE.md §2. -->
+    <p class="lectura">Nobody can read all that. But the important part fits in one short file, the final one: <code>Main.lean</code>. It has 12 lines and 5 <strong>theorems</strong>. A theorem is a math sentence that has already been proved. The first of the 5 is the Riemann hypothesis:</p>
     <pre class="codigo">theorem riemannHypothesis : RiemannHypothesis := rhOfAll</pre>
-    <p class="lectura">In words: «Theorem: the Riemann hypothesis is true. The proof is called <code>rhOfAll</code>». Almost all the other lines, millions and millions of them, are the proof <code>rhOfAll</code>.</p>
+    <p class="lectura">In words: «Theorem: the Riemann hypothesis is true. The proof is called <code>rhOfAll</code>». Almost all the other lines, millions and millions of them, are the proof <code>rhOfAll</code>. The other 4 theorems are the same rule written another way, and similar rules for other machines from the same family as zeta.</p>
     <!-- docs/CONTEXTO-ALPOGE.md §2 and TC018: RiemannHypothesis is Mathlib's definition, not the author's. -->
-    <p class="lectura">We checked that <code>RiemannHypothesis</code> is the real rule, the one from Mathlib, and not one Alpöge wrote his own way. It is.</p>
+    <p class="lectura">The exact sentence a theorem promises to prove is called its <strong>statement</strong>. We checked that the statement <code>RiemannHypothesis</code> is the real rule, the one from Mathlib, and not one Alpöge wrote his own way. It is.</p>
     <!-- docs/alpoge/REVISION-remark.md, «En una frase»: 25 claims; 6 measured and matching, 0 contradicted, 2 pending, 17 not checkable. -->
     <p class="nota lectura">Alpöge's note says 25 things. We could measure 6, and all 6 match. None clashes with what we measured. 2 are still to do, and the other 17 we cannot check ourselves (for example, the math ideas). That does not mean they are false.</p>
   </section>
@@ -98,7 +123,7 @@
       <li><span class="em" aria-hidden="true">🤞</span><h3>A «trust me»</h3><p>Writing <code>axiom</code>: «this is true because I say so». If the «trust me» is false, you can «prove» anything with it.</p></li>
       <li><span class="em" aria-hidden="true">⬜</span><h3>A blank space</h3><p>Writing <code>sorry</code>: «I'll do it later». Lean only gives a warning.</p></li>
       <li><span class="em" aria-hidden="true">🧮</span><h3>Calculator, no steps</h3><p>Writing <code>native_decide</code>: the computer does a sum and the teacher does not check it.</p></li>
-      <li><span class="em" aria-hidden="true">🚪</span><h3>Skipping the teacher</h3><p>A trick to slip a page in without the kernel looking at it.</p></li>
+      <li><span class="em" aria-hidden="true">🚪</span><h3>Skipping the teacher</h3><p>A trick to slip a page in without the kernel looking at it. In Lean it is called <code>skipKernelTC</code>.</p></li>
       <li><span class="em" aria-hidden="true">🔁</span><h3>Changing the question</h3><p>Answering an easier question and giving it the same name as the hard one.</p></li>
     </ul>
     <aside class="quees" aria-label="What is an axiom?">
@@ -129,11 +154,13 @@
         <li class="espera"><a href="#paso-4"><span class="casilla" aria-hidden="true">⏸️</span><span class="q">4. Does another teacher accept it?</span><span class="tc">TC021</span><span class="chip espera">No answer yet</span></a></li>
         <li class="falta"><a href="#paso-5"><span class="casilla" aria-hidden="true">⏳</span><span class="q">5. Would a deep trap show up?</span><span class="tc">TC020</span><span class="chip falta">To do</span></a></li>
       </ol>
+      <p class="lectura"><strong>Why so many questions, if Lean's teacher already said yes when compiling?</strong> Because Lean's teacher is a program too, and it could have a mistake. Or someone could slip a page in without it looking (the 🚪 trick). That is why we want other teachers, made by other people. If two teachers who learned in different ways say the same thing, it is harder for both of them to get the same thing wrong. That check is question 4, and it is the one that did not fit in memory.</p>
       <aside class="quees" aria-label="What is memory?">
         <span class="t">What is it?</span>
         <b>Memory (and war)</b>
-        <p>Memory is like the table where the computer puts what it is using. If the table fills up, it keeps things on the floor (the disk), and everything gets very, very slow. Our big computer is called <strong>war</strong>. Today its table is 40 GB and its floor, 64 GB.</p>
-        <!-- experiments/TC021/RESULTADOS.md: war, WSL2, memory=40GB, swap=64GB. -->
+        <p>Memory is not the space for photos on a phone: it is the table where the computer is working right now. If the table fills up, it keeps things on the floor (the disk), and everything gets very, very slow.</p>
+        <p>Our big computer is called <strong>war</strong>. war has 64 GB of memory. We leave 40 GB to the part where Lean runs: that is the table. The floor (the disk) lends another 64 GB, but it is very slow. A GB is a measure of how much fits: roughly a billion letters.</p>
+        <!-- experiments/TC021/RESULTADOS.md: war, WSL2, memory=40GB, swap=64GB; «war tiene 64 GB físicos». One byte = one letter or sign, as in question 3 (23 GB = 23 billion letters and signs). -->
       </aside>
     </div>
 
@@ -143,7 +170,7 @@
         <div class="cab"><span class="estacion">Question 1 · B1-b</span><span class="chip si">✅ Yes</span></div>
         <h3 id="t-p1">Does Lean accept all 175,187 pieces?</h3>
         <div class="tres">
-          <div><h3>What we found</h3><p>We had Lean check everything on war. In total it took about 81 hours: more than 3 days. It finished without a single error.</p><p>We had to do it twice. The first time, war stopped responding at piece 160,830, almost certainly because it ran out of memory. The second time it finished.</p></div>
+          <div><h3>What we found</h3><p>We had Lean check everything on war. In total it took about 81 hours: more than 3 days. It finished without a single error.</p><p>We had to do it twice. The first time, war stopped responding at piece 160,830, most likely because it ran out of memory. The second time it finished.</p></div>
           <div><h3>What it means</h3><p>Lean accepts every piece exactly as written. Now everything is compiled for the next questions.</p></div>
           <div class="no"><h3>What it does NOT mean</h3><p>That the proof is right. There could be hidden «trust me»s or blank spaces. That is question 2.</p></div>
         </div>
@@ -155,7 +182,7 @@
         <div class="cab"><span class="estacion">Question 2 · TC017-c</span><span class="chip si">✅ None found</span></div>
         <h3 id="t-p2">Does it use any hidden «trust me»?</h3>
         <div class="tres">
-          <div><h3>What we found</h3><p>We looked at all 1,905,921 small pieces of the project, one by one. They only use the 3 «trust me»s that come with Lean and that almost everyone accepts. Not one <code>sorry</code>, no invented axiom, no calculator without steps.</p><p>We did not believe the list Lean keeps: we worked it out again, because we found out it is sometimes incomplete (finding 1).</p></div>
+          <div><h3>What we found</h3><p>Inside the 175,187 files there are 1,905,921 names: theorems, definitions and other things. We looked at every name. They only use the 3 «trust me»s that come with Lean and that almost everyone accepts. Not one <code>sorry</code>, no invented axiom, no calculator without steps.</p><p>We did not believe the list Lean keeps: we worked it out again, because we found out it is sometimes incomplete (finding 1).</p></div>
           <div><h3>What it means</h3><p>When the note says «no assumptions», it matches what we measured.</p></div>
           <div class="no"><h3>What it does NOT mean</h3><p>That the teacher checked every step correctly (question 4). We also don't know yet whether a very well hidden trap would show up (question 5).</p></div>
         </div>
@@ -184,7 +211,7 @@
         <div class="cab"><span class="estacion">Question 4 · TC021</span><span class="chip espera">⏸️ No answer yet</span></div>
         <h3 id="t-p4">Do other teachers, written by other people, accept it?</h3>
         <div class="tres">
-          <div><h3>What we found</h3><p>There are other teachers (other kernels) written by other people. First we gave them a tiny test: all 3 accepted a good homework and rejected a broken one.</p><p>For them to read the giant proof, it has to be copied into a file. The copying program wrote 18 billion letters in half an hour. Then it got stuck at letter number 23,040,806,912.</p><p>Why? It writes down in a list everything it has already copied. When the list is three quarters full, it has to make one twice as big and move everything over. That happened at item number 402,653,184, with almost everything on the floor. There it stopped moving. We stopped it after 3 hours and 16 minutes.</p></div>
+          <div><h3>What we found</h3><p>We tried 3 teachers that read a copy of the proof: nanoda and lean4lean, made by other people, and Lean's own teacher. First we gave them a tiny test: all 3 accepted a good homework and rejected a broken one.</p><p>For them to read the giant proof, it has to be copied into a file. The copying program wrote 18 billion letters in half an hour. Then it got stuck.</p><p>Why? The program writes down in a list every little bit of formula it has already copied. When the list is almost full (3 of every 4 places taken), it has to make a list twice as big and move everything over. That happened at little bit number 402,653,184. By then it had already written 23 billion letters. Moving everything to the new list, with the table full, was so slow that it stood still. We stopped it after 3 hours and 16 minutes.</p></div>
           <div><h3>What it means</h3><p>What the 5 final theorems use has more than 402 million little bits of formulas. It doesn't fit on war. It needs more memory, or a change to the copying program.</p></div>
           <div class="no"><h3>What it does NOT mean</h3><p>That they rejected it. No teacher got to read it.</p></div>
         </div>
@@ -196,9 +223,9 @@
         <div class="cab"><span class="estacion">Question 5 · TC020</span><span class="chip falta">⏳ To do</span></div>
         <h3 id="t-p5">If someone hid a trap very deep down, would it show up?</h3>
         <div class="tres">
-          <div><h3>What we will do</h3><p>We will hide traps of our own in a copy of the proof, in a very deep piece that the final theorem does not use. Then we look at which guard sees them.</p><p>We already wrote down what we think will happen. You can see it in game 2, below.</p></div>
+          <div><h3>What we will do</h3><p>The traps are <strong>ours</strong>, and they go in a <strong>copy</strong>: Alpöge's archive is not touched. We will hide traps in a copy of the proof, inside a very deep piece. The final theorem needs that piece, but it does not use the trap. We think that if we only look at the final theorem's «trust me»s, we won't see it. We want to know which guards do see it.</p><p>We already wrote down what we think will happen. You can see it in game 2, below.</p></div>
           <div><h3>What it would mean</h3><p>If what we think happens, looking only at the final theorem's «trust me»s is not enough: it doesn't see what the theorem doesn't use.</p></div>
-          <div class="no"><h3>What it would NOT mean</h3><p>Anything about Alpöge's proof: the traps are ours.</p></div>
+          <div class="no"><h3>What it would NOT mean</h3><p>Anything about Alpöge's proof. It is not that we suspect it: we plant the traps ourselves, to test the guards.</p></div>
         </div>
         <p class="evid">Plan written before running: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/prereg/TC020-alpoge-trampas-en-el-fondo.md">prereg/TC020-alpoge-trampas-en-el-fondo.md</a> (in Spanish)</p>
       </article>
@@ -239,7 +266,7 @@
     <div class="ficha">
       <p class="estacion">Part 4</p>
       <h2 id="t-hallazgos">What we have found out</h2>
-      <p class="lectura">Every time a test teaches us something, we write it down with a number. They are all here, including the ones that made us look bad.</p>
+      <p class="lectura">Every time a test teaches us something, we write it down with a number. They are all here, including the ones that made us look bad. Findings 8 and 9 are at the end, set apart, because they come from a different experiment.</p>
     </div>
     <ol class="hallazgos">
       <!-- Finding 1 · docs/HALLAZGOS.md: 417 incomplete lists in Lean and 1,594 in Mathlib. -->
@@ -249,25 +276,31 @@
       <!-- Finding 3 · docs/HALLAZGOS.md: native_decide shows up as <theorem>._native.native_decide.ax_1_1 in Lean 4.33.1. -->
       <li><span class="n"><b>3</b> 26 November</span><h3>A shortcut changed its name</h3><p>In the Lean version Alpöge uses, the «calculator without steps» shows up with a new name. A guard looking for the old name would not see it.</p><p class="no"><b>This does NOT mean</b> the proof uses it: it doesn't (question 2).</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC019/RESULTADOS.md">See the evidence</a></li>
       <!-- Finding 4 · experiments/TC022a/RESULTADOS.md: 8,691 public .olean identical; 10 .olean.private and 11 .ilean differ. -->
-      <li><span class="n"><b>4</b> 25 and 26 November</span><h3>The copy of Mathlib you download is the same in its public part, but not letter by letter</h3><p>8,691 public pieces come out identical to the ones we compiled ourselves. Another 21 files come out different, because of some private helper pieces that get numbered differently each time.</p><p class="no"><b>This does NOT mean</b> that copy is wrong: no public theorem changes.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC022a/RESULTADOS.md">See the evidence</a></li>
+      <li><span class="n"><b>4</b> 25 and 26 November</span><h3>The copy of Mathlib you download is the same in its public part, but not letter by letter</h3><p>8,691 public files come out identical to the ones we compiled ourselves. 21 files come out different. They come from 11 pieces. The difference is in some private helpers that get numbered differently each time.</p><p class="no"><b>This does NOT mean</b> that copy is wrong: no public theorem changes.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC022a/RESULTADOS.md">See the evidence</a></li>
       <!-- Finding 5 · experiments/TC018-m3/RESULTADOS.md: (χ ≠ 1 ∨ s ≠ 1) is unnecessary; LFunction 1 1 is never 0. -->
       <li><span class="n"><b>5</b> 25 November</span><h3>A condition in one of Alpöge's statements is not needed</h3><p>We proved it in Lean: removing it gives the same thing.</p><p class="no"><b>This does NOT mean</b> it is a mistake by Alpöge. It is an extra precaution.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC018-m3/RESULTADOS.md">See the evidence</a></li>
       <!-- Finding 6 · docs/HALLAZGOS.md: 2,014 modules in pilot B0 without errors; sorry and False compiled with exit 0 (TC011-lean). -->
       <li><span class="n"><b>6</b> B0 and B1</span><h3>Compiling without errors is still not proving</h3><p>In a small test run (the pilot), 2,014 pieces compiled without an error. But in our own tests, homework with traps also compiled without errors.</p><p class="no"><b>This does NOT mean</b> the proof is right or wrong.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC011-lean/RESULTADOS.md">See the evidence</a></li>
       <!-- Finding 7 · experiments/TC022a-L/RESULTADOS.md: 11 modules on Linux equal to the Mac mini, 2 of 2 times; the opposite was predicted with 0.55. -->
-      <li><span class="n"><b>7</b> 27 November</span><h3>We guessed wrong: the difference is not about using a Mac or Linux</h3><p>We thought that on Linux the 11 different pieces would come out equal to the downloaded copy. They came out equal to the ones from our Mac, 2 out of 2 times.</p><p class="no"><b>This does NOT mean</b> the downloaded copy is wrong. We still don't know where the difference comes from.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC022a-L/RESULTADOS.md">See the evidence</a></li>
-      <!-- Finding 8 · experiments/TC024/RESULTADOS.md (aside from Alpöge). -->
-      <li class="aparte"><span class="n"><b>8</b> Aside: locks</span><h3>A well-made RSA lock doesn't open; a badly made one does</h3><p>Opening a well-made 2048-bit lock with our methods would take longer than the age of the universe (it is an estimate). Four badly made locks of the same size open in seconds or less. See it in <a href="../candados.html#en">station 6</a>.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC024/RESULTADOS.md">See the evidence</a></li>
-      <!-- Finding 9 · experiments/TC025/RESULTADOS.md (aside from Alpöge): G1 let 2 through; G3 rejects them, 0 false alarms in 5,000 keys. -->
-      <li class="aparte"><span class="n"><b>9</b> Aside: locks</span><h3>The old lock guard let 2 weak ones through; the new one catches them</h3><p>And it gave not a single false alarm with 5,000 good locks. It still lets 2 cases through, as we predicted.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC025/RESULTADOS.md">See the evidence</a></li>
+      <li><span class="n"><b>7</b> 27 November</span><h3>We guessed wrong: the difference is not about using a Mac or Linux</h3><p>We thought that on Linux the 11 pieces from finding 4 would come out equal to the downloaded copy. They came out equal to the ones from our Mac, 2 out of 2 times.</p><p class="no"><b>This does NOT mean</b> the downloaded copy is wrong. We still don't know where the difference comes from.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC022a-L/RESULTADOS.md">See the evidence</a></li>
       <!-- Finding 10 · experiments/B1/RESULTADOS.md. -->
       <li><span class="n"><b>10</b> 29 November</span><h3>The whole proof compiles: 175,187 pieces, zero errors</h3><p>It is question 1 on the path.</p><p class="no"><b>This does NOT mean</b> the proof is right: compiling is not proving.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/B1/RESULTADOS.md">See the evidence</a></li>
       <!-- Finding 11 · experiments/TC017/RESULTADOS.md (TC017-c). -->
-      <li><span class="n"><b>11</b> 29 and 30 November</span><h3>It only uses the 3 allowed «trust me»s</h3><p>We worked it out again, piece by piece. It is question 2 on the path.</p><p class="no"><b>This does NOT mean</b> the teacher checked it correctly, or that it answers the exact question.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC017/RESULTADOS.md">See the evidence</a></li>
+      <li><span class="n"><b>11</b> 29 and 30 November</span><h3>It only uses the 3 allowed «trust me»s</h3><p>We worked it out again, name by name. It is question 2 on the path.</p><p class="no"><b>This does NOT mean</b> the teacher checked it correctly, or that it answers the exact question.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC017/RESULTADOS.md">See the evidence</a></li>
       <!-- Finding 12 · experiments/TC019/RESULTADOS.md (TC019-b2). -->
       <li><span class="n"><b>12</b> 30 November</span><h3>Comparator did not fit on our computer</h3><p>The copy of the proof went past 23 billion letters and did not finish. It is question 3 on the path.</p><p class="no"><b>This does NOT mean</b> it rejected it.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC019/RESULTADOS.md">See the evidence</a></li>
       <!-- Finding 13 · experiments/TC021/RESULTADOS.md. -->
       <li><span class="n"><b>13</b> 1 December</span><h3>The program that copies the proof got stuck at 23 billion</h3><p>Its list had to double in size and did not fit on the table. It is question 4 on the path.</p><p class="no"><b>This does NOT mean</b> another teacher rejected it: none of them got to read it.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC021/RESULTADOS.md">See the evidence</a></li>
+    </ol>
+    <div class="ficha" id="candados">
+      <h3>Another experiment of ours, which has nothing to do with Alpöge's proof: computer locks</h3>
+      <p class="lectura">Findings 8 and 9 are about something else. Computers use prime numbers to make locks that keep secrets. We tested those locks. None of this says anything about Alpöge's proof.</p>
+    </div>
+    <ol class="hallazgos">
+      <!-- Finding 8 · experiments/TC024/RESULTADOS.md (aside from Alpöge). -->
+      <li class="aparte"><span class="n"><b>8</b> Locks</span><h3>A well-made RSA lock doesn't open; a badly made one does</h3><p>Opening a well-made 2048-bit lock with our methods would take longer than the age of the universe (it is an estimate). Four badly made locks of the same size open in seconds or less. See it in <a href="../candados.html#en">station 6</a>.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC024/RESULTADOS.md">See the evidence</a></li>
+      <!-- Finding 9 · experiments/TC025/RESULTADOS.md (aside from Alpöge): G1 let 2 through; G3 rejects them, 0 false alarms in 5,000 keys. -->
+      <li class="aparte"><span class="n"><b>9</b> Locks</span><h3>The old lock guard let 2 weak ones through; the new one catches them</h3><p>And it gave not a single false alarm with 5,000 good locks. It still lets 2 cases through, as we predicted.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC025/RESULTADOS.md">See the evidence</a></li>
     </ol>
   </section>
 
@@ -298,6 +331,35 @@
       <!-- FINDINGS.md, «Decisiones de Cristian»: the official Mathlib cache was used (27-Nov). -->
       <li>We used the copy of Mathlib that you download from the internet. Cristian decided this and it is written down.</li>
     </ul>
+  </section>
+
+  <!-- ===== 9. A 10-year-old's questions ===== -->
+  <section class="ficha" id="preguntas" aria-labelledby="t-preguntas">
+    <p class="estacion">Part 7</p>
+    <h2 id="t-preguntas">Questions a 10-year-old asked us</h2>
+    <p class="lectura">A test reader read this page pretending to be a child in fifth grade. It was an AI, not a real child. These are its questions, with short answers.</p>
+    <ol class="preguntas">
+      <!-- Q1 · docs/CONTEXTO-ALPOGE.md §3 (skipKernelTC: 0 files in the text); experiments/TC015/RESULTADOS.md (M8: built in pieces, the scanners miss it); experiments/TC021/RESULTADOS.md. -->
+      <li><h3>If the teacher already checked every step, what could be wrong?</h3><p>Lean's teacher is a program too, and programs can have mistakes. Also, there is a trick to slip a page in without the teacher looking at it (the 🚪). We searched the proof's text for its name and it is not there, but it can be disguised. That is why we want other teachers, made by other people, to check it too. That is question 4, and it has no answer yet.</p></li>
+      <!-- Q2 · site/musica.html and site/paisaje.html. -->
+      <li><h3>What are the zeros, and what do they have to do with the primes?</h3><p>The zeta function is a machine: you give it a number and it gives you back another one. The zeros are the numbers for which it answers 0. Riemann's rule says where they are: all the important ones, on the ½ line. And knowing where the zeros are tells you how the primes are spread out. See it in <a href="../musica.html#en">The music of the primes</a> and in the <a href="../paisaje.html#en">zeta landscape</a>.</p></li>
+      <!-- Q3 · prereg/TC020-alpoge-trampas-en-el-fondo.md («Qué NO dice»: the traps are ours; one copy per trap) and experiments/TC019/RESULTADOS.md (TC019-a: our own homeworks). -->
+      <li><h3>Are the traps yours, or do you suspect Alpöge?</h3><p>They are ours. We put them in copies or in homeworks of our own, never in Alpöge's archive. It is like the cook who adds too much salt to the soup on purpose: he does not think the soup is bad; he wants to know whether the taster notices.</p></li>
+      <!-- Q4 · prereg/TC020-alpoge-trampas-en-el-fondo.md: A1 (#print axioms of Main) is «what almost everyone runs». -->
+      <li><h3>If the trap is where the theorem doesn't use it, why does it matter?</h3><p>Because almost everyone checks only the final theorem's «trust me»s. If a trap can sit inside the proof without that check seeing it, we want to know. And we want to know which guards do see it, so we know which ones to trust.</p></li>
+      <!-- Q5 · prereg/TC019-alpoge-comparator.md (allowed axioms: propext, Quot.sound and Classical.choice); experiments/TC017/RESULTADOS.md (Mathlib and Lean use them). -->
+      <li><h3>Why are 3 «trust me»s allowed, and who decides?</h3><p>They are 3 basic rules that almost all of mathematics accepts. Lean comes with them, Mathlib uses them and Comparator allows them. Nobody invented them for this proof. A proof that used another «trust me» would have to explain why.</p></li>
+      <!-- Q6 · docs/CONTEXTO-ALPOGE.md §1 (Alpöge, with Claude) and README.md («It is not an independent review»). -->
+      <li><h3>The same AI helped Alpöge and helped check. Does that matter?</h3><p>Yes, it matters, and that is why we say it. It does not change what the machines measure: anyone can run the same programs and see the same thing. But it is not an independent review. Other people need to repeat it, on their own computers.</p></li>
+      <!-- Q7 · experiments/TC021/RESULTADOS.md («Qué hace falta»): raise WSL's memory (war has 64 GB physical) or a machine with more RAM; the checkers used 2 to 5.5 times the export's size; or a lean4export with a final-size table. experiments/TC019/RESULTADOS.md: Comparator keeps the whole export in memory. -->
+      <li><h3>What would it take to finish the missing checks?</h3><p>More memory: a bigger table for Lean on war (war has 64 GB and today we give it 40), or a bigger computer. The other teachers need even more: in the tiny test they used 2 to 5.5 times the size of the copy. Another way is to change the programs so they don't keep everything on the table, or so the copying program makes its list the final size from the start.</p></li>
+      <!-- Q8 · README.md (Cristian Guerra Gómez, QA automation engineer, Medellín; «I am a software tester, not a mathematician»; «AI use»). -->
+      <li><h3>Who is Cristian, and what is a software tester?</h3><p>Cristian Guerra Gómez lives in Medellín, Colombia. He is a software tester: his job is to look for mistakes in programs before people use them. He is not a mathematician. That is why he doesn't check the math: he checks the programs that check it. He asked for this work and made the decisions. An AI (Claude) designed and ran the tests.</p></li>
+      <!-- Q9 · docs/CONTEXTO-ALPOGE.md §4 (what third parties claim, not measured). -->
+      <li><h3>If other teams say their checkers accept it, isn't that enough?</h3><p>It is fine for them to say so, and we don't say they are wrong. But we did not measure it. We want to be able to repeat it, with receipts. And we also want to test whether those checkers catch traps hidden on purpose: a checker that says «yes» to everything is no use.</p></li>
+      <!-- Q10 · README.md («What this is not»: it does not prove or refute the hypothesis and claims no Millennium Prize result); docs/GLOSSARY.md (Bombieri's official text for the Clay Institute). The prize rules are not in the repository: no number from them is quoted. -->
+      <li><h3>If all the teachers accept it, is the hypothesis proved?</h3><p>It would say something important: that the computer found no mistakes in the proof written in Lean, and that the question it answers is the right one. But mathematicians still have to understand the idea. And the prize is not given by a computer. The Clay Mathematics Institute decides, with its own rules. The Clay Institute is the organization that published the official text of the problem and offers a prize to whoever solves it.</p></li>
+    </ol>
   </section>
 
   <details class="ficha" id="grandes">

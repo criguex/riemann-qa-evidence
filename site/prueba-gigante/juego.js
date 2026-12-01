@@ -78,8 +78,8 @@
       antesEs: "¡Esta se nos había escapado! Nuestros dos guardianes de TC011-lean (GA y GB) la dejaron pasar.",
       antesEn: "This one had got past us! Our two guards in TC011-lean (GA and GB) let it through." },
     { id: "S8", para: 3, s: 201, codigo: "riemannHypothesis : RiemannHypothesis := True.intro",
-      es: "Una hoja que pasó sin que el profe la mirara.",
-      en: "A page that got through without the teacher looking at it.",
+      es: "Una hoja metida con un truco para que el profe de Lean no la mire. Pero Comparator le da una copia a dos profes, nanoda y otra vez el de Lean, y ellos sí la miran.",
+      en: "A page slipped in with a trick so that Lean's teacher does not look at it. But Comparator gives a copy to two teachers, nanoda and Lean's teacher again, and they do look at it.",
       msg: "Nanoda kernel rejected the solution · Lean default kernel rejects the solution",
       antesEs: "Pasó los controles 🔍 y 🤞: no usa ningún «créeme». Solo los profes la vieron. Un detalle: uno de ellos (nanoda) no dijo «está mal», se cayó.",
       antesEn: "It got past 🔍 and 🤞: it uses no «trust me». Only the teachers saw it. One detail: one of them (nanoda) did not say «this is wrong», it crashed." },
@@ -117,7 +117,7 @@
     const marcador = el("p", { class: "marcador", "aria-live": "polite" });
     const tarjeta = el("div", { class: "tarjeta" });
     raiz.append(
-      el("p", { class: "lectura", text: T("Comparator revisa cada tarea con 4 controles, uno detrás de otro. Si uno la ataja, ahí se queda.", "Comparator checks each homework with 4 controls, one after the other. If one stops it, it stays there.") }),
+      el("p", { class: "lectura", text: T("Comparator revisa cada tarea con 4 controles, uno detrás de otro. Si uno la ataja, ahí se queda. La quinta casilla, 🏁, no es un control: es la meta. Si una tarea llega ahí, quedó aceptada.", "Comparator checks each homework with 4 controls, one after the other. If one stops it, it stays there. The fifth square, 🏁, is not a control: it is the finish line. If a homework gets there, it has been accepted.") }),
       pista, selector, tarjeta, marcador);
 
     function posicion(i) { return ((i + 0.5) / 5) * 100; }
@@ -174,7 +174,7 @@
           el("p", { class: "grande", text: bien ? T("¡Acertaste!", "You got it!") : T("¡Esta vez no!", "Not this time!") }),
           el("p", { text: atrapada
             ? T("La atrapó el control " + c.em + " «" + c.es + "».", "It was caught by control " + c.em + " «" + c.en + "».")
-            : T("Pasó los 4 controles y quedó aceptada. Así debía ser: estaba limpia.", "It passed all 4 controls and was accepted. That was right: it was clean.") }),
+            : T("Pasó los 4 controles y llegó a la meta 🏁: quedó aceptada. Así debía ser: estaba limpia.", "It passed all 4 controls and reached the finish line 🏁: it was accepted. That was right: it was clean.") }),
           el("p", { text: T("Así lo habíamos predicho antes de correrla, y así pasó. Tardó " + t.s + " segundos.", "We predicted this before running it, and that is what happened. It took " + t.s + " seconds.") }),
           el("p", { class: "msg", text: T("Lo que escribió Comparator: ", "What Comparator wrote: ") + t.msg })
         );
@@ -290,8 +290,8 @@
           el("span", { class: "seg", text: T("Qué tan seguros estamos: " + g.conf[i] + " de 100", "How sure we are: " + g.conf[i] + " out of 100") })));
       });
       resumen.textContent = T(
-        "Creemos que " + atrapan + " de los 7 guardianes ven esta trampa. Ninguno solo ve las 3. Juntos, 🔬 y 👩‍🏫 sí las ven todas. Y 🎯, lo que casi todos miran, no ve ninguna: el teorema final no usa la trampa.",
-        "We think " + atrapan + " of the 7 guards see this trap. None of them alone sees all 3. Together, 🔬 and 👩‍🏫 see them all. And 🎯, what almost everyone looks at, sees none: the final theorem does not use the trap.");
+        "Creemos que " + atrapan + " de los 7 guardianes ven esta trampa. Ninguno solo ve las 3. Juntos, 🔬 y 👩‍🏫 sí las ven todas. Y 🎯, lo que casi todos miran, no ve ninguna: el teorema final no usa la trampa. Recuerda: las trampas son nuestras y van en una copia.",
+        "We think " + atrapan + " of the 7 guards see this trap. None of them alone sees all 3. Together, 🔬 and 👩‍🏫 see them all. And 🎯, what almost everyone looks at, sees none: the final theorem does not use the trap. Remember: the traps are ours and they go in a copy.");
     }
     mostrar(0);
   }

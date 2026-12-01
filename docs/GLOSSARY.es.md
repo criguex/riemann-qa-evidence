@@ -4,15 +4,23 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 ## Las matemáticas
 
-**Número primo.** *Una cantidad de cosas que no se puede repartir en filas iguales, como 7 galletas.* Un número entero mayor que 1 cuyos únicos divisores son 1 y él mismo.
+**Número primo.** *Un número es primo si no puedes ordenarlo en 2 o más filas iguales, con 2 o más cosas en cada fila. Con 6 galletas sí puedes: 2 filas de 3. Con 7 no. El 1 no cuenta como primo.* Un número entero mayor que 1 cuyos únicos divisores son 1 y él mismo.
 
-**Hipótesis de Riemann (RH).** *Una regla sobre cómo están repartidos los primos que nadie había demostrado.* El enunciado de que todos los ceros no triviales de la función zeta de Riemann tienen parte real ½. En Mathlib es la definición `RiemannHypothesis`. El texto oficial del problema es la descripción de E. Bombieri para el Instituto Clay de Matemáticas ([docs/INVENTARIO.md](INVENTARIO.md)).
+**Demostración, prueba, demostrar.** *Aquí «prueba» no es un examen: es una explicación, paso a paso, de por qué algo es verdad.* Una cadena de pasos, cada uno permitido por las reglas, que va de hechos aceptados al enunciado. En Lean, un término cuyo tipo es el enunciado.
 
-**Función zeta, ceros.** *Una máquina que recibe un número y devuelve otro; los ceros son las entradas en las que devuelve exactamente 0.* ζ(s) = Σ n^(−s) para Re s > 1, extendida al resto del plano complejo. Los ceros «triviales» son −2, −4, −6…; los otros, los no triviales, son de los que habla la RH. En Lean, `riemannZeta` (TC023 comprueba que es la clásica).
+**Teorema.** *Una frase de matemáticas que ya se demostró.* Una declaración con un enunciado y su prueba. El `Main.lean` de la prueba de Alpöge tiene 12 líneas y 5 teoremas; el primero es `riemannHypothesis` ([contexto](CONTEXTO-ALPOGE.md)).
 
-**Hipótesis de Riemann generalizada (GRH), funciones L de Dirichlet.** *La misma regla, para toda una familia de primas de la función zeta.* El enunciado análogo para las funciones L de los caracteres de Dirichlet. Mathlib no tiene una definición; los tres enunciados de Dirichlet de la prueba de Alpöge son suyos ([contexto](CONTEXTO-ALPOGE.md)).
+**Hipótesis.** *Una idea que parece verdad, pero que nadie ha demostrado todavía.* Un enunciado que se propone sin prueba.
+
+**Hipótesis de Riemann (RH).** *Una regla sobre dónde están los ceros de la función zeta: todos los importantes, en la línea del ½. Saber dónde están los ceros dice cómo se reparten los primos. Nadie la había demostrado.* El enunciado de que todos los ceros no triviales de la función zeta de Riemann tienen parte real ½. En Mathlib es la definición `RiemannHypothesis`. El texto oficial del problema es la descripción de E. Bombieri para el Instituto Clay de Matemáticas ([docs/INVENTARIO.md](INVENTARIO.md)).
+
+**Función zeta, ceros.** *Una máquina que recibe un número y devuelve otro; los ceros son las entradas en las que devuelve exactamente 0. No son el número 0: son los números que hacen que la respuesta sea 0.* ζ(s) = Σ n^(−s) para Re s > 1, extendida al resto del plano complejo. Los ceros «triviales» son −2, −4, −6…; los otros, los no triviales, son de los que habla la RH. En Lean, `riemannZeta` (TC023 comprueba que es la clásica).
+
+**Hipótesis de Riemann generalizada (GRH), funciones L de Dirichlet.** *La misma regla, para otras máquinas de la misma familia que la función zeta.* El enunciado análogo para las funciones L de los caracteres de Dirichlet. Mathlib no tiene una definición; los tres enunciados de Dirichlet de la prueba de Alpöge son suyos ([contexto](CONTEXTO-ALPOGE.md)).
 
 **Valor basura.** *Lo que muestra una calculadora cuando le preguntas algo que no tiene respuesta, como dividir por cero.* El valor que Mathlib le da a una función en un punto donde no está definida en el sentido usual, como `riemannZeta 1` o `LFunction 1 1`. TC018-m3 demuestra en Lean que `LFunction 1 1` nunca es 0.
+
+**Instituto Clay de Matemáticas.** *La organización que publicó el texto oficial del problema y ofrece un premio a quien lo resuelva. El premio no lo da una computadora: lo decide el Instituto, con sus propias reglas.* Su enunciado oficial del problema es la descripción de E. Bombieri ([docs/INVENTARIO.md](INVENTARIO.md)). Este repositorio no reclama ningún resultado del Premio del Milenio.
 
 **Tablas de Odlyzko, FLINT.** *Una lista famosa de ceros, y una calculadora en la que se puede confiar con muchas cifras.* Las tablas de ceros que publicó Odlyzko (`zeros1`, `zeros6`), y FLINT, una biblioteca que calcula con aritmética de intervalos (cada resultado trae su cota de error). TC003 y TC003C las comparan.
 
@@ -48,7 +56,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **landrun, sandbox.** *Un cuarto cerrado donde se corre un programa para que no pueda tocar nada más.* landrun limita lo que un proceso puede leer y escribir usando Landlock de Linux. Comparator lo pide; en la Mac mini, TC019-a corrió sin él (`fake-landrun.sh`), y quedó declarado.
 
-**nanoda.** *Un profesor de otro colegio, que aprendió por su cuenta.* Un kernel para Lean escrito aparte, en Rust (`nanoda_lib` `0da9f98`). Lee el export. En TC019-a rechazó una solución mala cayéndose (`panicked … assertion failed`) en vez de con un mensaje de error.
+**nanoda.** *Un profesor de otro colegio, que aprendió por su cuenta. Importa porque, si dos profes que aprendieron distinto dicen lo mismo, es más difícil que los dos se equivoquen en lo mismo.* Un kernel para Lean escrito aparte, en Rust (`nanoda_lib` `0da9f98`). Lee el export. En TC019-a rechazó una solución mala cayéndose (`panicked … assertion failed`) en vez de con un mensaje de error.
 
 **lean4lean.** *Un profesor que aprendió del mismo libro que el de Lean, escrito en otro idioma.* Un kernel de Lean escrito en Lean (`f38a450`, rama `arena-v4.33.0`). Su README dice que está derivado directamente de la implementación en C++, así que cuenta solo como parcialmente independiente (registro previo de TC021).
 
@@ -62,7 +70,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **Mutante, pruebas de mutación.** *Una copia con un error escondido a propósito, para ver si el que prueba la sopa se da cuenta.* Una copia de código, datos, un enunciado o una prueba cambiada a propósito (por ejemplo ½ → ⅓). Si un guardián la detecta, el mutante «muere». Así se prueba a los que prueban (el paradigma WAR de [PLAN.md](../PLAN.md)).
 
-**PASS, KILLED, SURVIVED, EQUIVALENT, INFRA.** *Bien, atrapado, se escapó, inofensivo, y «la computadora se dañó antes de responder».* PASS: una versión correcta pasó, como debía. KILLED: un mutante fue atrapado. SURVIVED: un mutante pasó; se publica, nunca se esconde. EQUIVALENT: el mutante no cambia el significado. INFRA: el paso no pudo decidir porque falló la infraestructura (por ejemplo, sin memoria), y eso no es un veredicto.
+**PASS, KILLED, SURVIVED, EQUIVALENT, INFRA.** *Bien, atrapado, se escapó, inofensivo, y «la computadora no pudo terminar (memoria, tiempo)», que no quiere decir que se haya roto.* PASS: una versión correcta pasó, como debía. KILLED: un mutante fue atrapado. SURVIVED: un mutante pasó; se publica, nunca se esconde. EQUIVALENT: el mutante no cambia el significado. INFRA: el paso no pudo decidir porque falló la infraestructura (por ejemplo, sin memoria), y eso no es un veredicto.
 
 **Control.** *Una prueba en la que ya sabes la respuesta correcta, para comprobar que la prueba misma funciona.* Un caso con un resultado conocido que se corre junto al real. Si el control falla, la prueba no vale (como pasó en B).
 
@@ -70,7 +78,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **Recibo.** *El tiquete que prueba qué se corrió, con qué, y qué salió.* Un archivo `*.run.json` que escribe `tools/evidencia.py`: el comando, las entradas y salidas con su SHA-256, el código de salida, la máquina, los tiempos y el commit del registro previo. `verificar.py` revisa cada recibo.
 
-**Hash, SHA-256.** *La huella de un archivo: cambias una letra y cambia casi toda la huella.* Un resumen de 256 bits de los bytes de un archivo. El repositorio lo usa para mostrar que un archivo es el que quedó registrado.
+**Hash, SHA-256.** *Como la huella digital de un dedo, pero de un archivo: cambias una letra y cambia casi toda la huella.* Un resumen de 256 bits de los bytes de un archivo. El repositorio lo usa para mostrar que un archivo es el que quedó registrado.
 
 **Manifiesto de Merkle, raíz de Merkle.** *Una sola huella para toda la caja de archivos, armada con las huellas de cada uno.* `tools/merkle.py` lista el SHA-256 de cada archivo bajo `evidence/`, `experiments/`, `prereg/` y `plan-externo/` (`trazabilidad/MANIFIESTO.sha256`) y los combina en una sola raíz (`trazabilidad/merkle.json`). La ruta del archivo entra en cada hoja, así que renombrar un archivo cambia la raíz.
 
@@ -78,13 +86,17 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **Gherkin, historia de usuario.** *Contar cada prueba como una historia corta: dado esto, cuando pasa aquello, entonces tiene que pasar esto.* Los escenarios de `features/` usan `Dado` / `Cuando` / `Entonces` / `Pero`, con etiquetas como `@cumple` o `@falla` ([features/README.md](../features/README.md)).
 
+**Probador de software, QA.** *Alguien cuyo trabajo es buscar errores en los programas antes de que los use la gente. Cristian es uno; no es matemático.* QA (aseguramiento de la calidad) revisa un software contra lo que promete, con pruebas diseñadas para hacerlo fallar. Este repositorio aplica ese método a la evidencia sobre la hipótesis de Riemann.
+
 **Revisión independiente, reproducción independiente.** *Alguien que no somos nosotros, con su propia computadora, revisando lo mismo.* Una comprobación hecha por una persona que no es el autor y que no depende de su configuración. Todo lo de este repositorio lo corrieron asistentes de IA a pedido de Cristian Guerra, así que nada es independiente.
 
 ## Las máquinas
 
-**war.** *La computadora grande de la casa, donde corre lo pesado.* Una máquina Windows con 64 GB de RAM que corre Linux con WSL. Allí corrieron B0, B1-b, TC015, TC017-c, TC019-b2 y TC021.
+**Memoria (RAM), GB.** *La memoria no es el espacio para fotos del celular: es la mesa donde la computadora trabaja en este momento. Un GB (gigabyte) es una medida de cuánto cabe: más o menos mil millones de letras.* La RAM es la memoria de trabajo de una máquina; un GB son 10⁹ bytes. En war, WSL tiene 40 GB de los 64 GB de RAM, más 64 GB de swap (`experiments/TC021/RESULTADOS.md`).
 
-**guerra.** *Otra computadora con Windows, para probar cosas en Linux.* Una segunda máquina Windows con WSL (Ubuntu 24.04). Allí corrieron TC022a-L, TC024 y TC025.
+**war.** *war y guerra son los nombres de dos computadoras de Cristian. war es la grande, donde corre lo pesado.* Una máquina Windows con 64 GB de RAM que corre Linux con WSL. Allí corrieron B0, B1-b, TC015, TC017-c, TC019-b2 y TC021.
+
+**guerra.** *war y guerra son los nombres de dos computadoras de Cristian. guerra es la otra, para probar cosas en Linux.* Una segunda máquina Windows con WSL (Ubuntu 24.04). Allí corrieron TC022a-L, TC024 y TC025.
 
 **Mac mini.** *Una computadora más pequeña, para lo que solo necesita Mathlib.* Una Apple M2 Pro con 16 GB. Allí corrieron TC017-macmini-b, TC018, TC019-a, TC022a y TC023.
 
