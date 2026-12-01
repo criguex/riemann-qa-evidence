@@ -1,3 +1,5 @@
+English: [TRAZABILIDAD.en.md](TRAZABILIDAD.en.md)
+
 # Trazabilidad
 
 Archivo **generado** por `tools/trazabilidad.py` desde `trazabilidad/registro.json` y el repo. No se edita a mano: se regenera con `python tools/trazabilidad.py`.

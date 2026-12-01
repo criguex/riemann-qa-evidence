@@ -1,3 +1,5 @@
+English: [HALLAZGOS.en.md](HALLAZGOS.en.md)
+
 # Hallazgos y qué significan
 
 Documento vivo: cada vez que una prueba entrega algo nuevo, se agrega aquí qué encontramos, qué implica y qué **no** implica, en lenguaje claro y con la ruta de la evidencia.
