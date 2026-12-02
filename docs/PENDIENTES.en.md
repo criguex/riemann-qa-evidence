@@ -28,7 +28,7 @@ A single list of what is left, so nothing gets published just to publish it. Upd
 
 | # | What | Status |
 |---|---|---|
-| C1 | U9: bridges to Clay's text | In progress (agent on war) |
+| ~~C1~~ | ~~U9: bridges to Clay's text~~ | **Done (Dec 2):** all 8 bridges proved in Lean, no `sorry`, only the 3 axioms; (D) and ¬(B) **without** the pressure erratum (the prediction said they would need it: a missed prediction). Branch `ns-unforced`, commits `e07a7c6` and `1993c8a` |
 | C2 | 3D figure of that audit | In progress |
 | C3 | Push the `ns-unforced` branch (plan, results, receipts) | Cristian's decision |
 | C4 | Issue or comment for the authors' repository and a message for the Zulip | To be drafted when U9 ends; Cristian's decision |

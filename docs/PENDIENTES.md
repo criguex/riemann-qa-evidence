@@ -28,7 +28,7 @@ Lista única de lo que falta, para no publicar por publicar. Actualizada el 2026
 
 | # | Qué | Estado |
 |---|---|---|
-| C1 | U9: puentes con el texto de Clay | En curso (agente en war) |
+| ~~C1~~ | ~~U9: puentes con el texto de Clay~~ | **Hecho (2-dic):** los 8 puentes demostrados en Lean, sin `sorry`, solo los 3 axiomas; (D) y ¬(B) **sin** la errata de la presión (la predicción decía que la necesitaban: predicción no cumplida). Rama `ns-unforced`, commits `e07a7c6` y `1993c8a` |
 | C2 | Figura 3D de esa auditoría | En curso |
 | C3 | Subir la rama `ns-unforced` (plan, resultados, recibos) | Decisión de Cristian |
 | C4 | Issue o comentario para el repo de los autores y mensaje para el Zulip | Por redactar cuando termine U9; decisión de Cristian |
