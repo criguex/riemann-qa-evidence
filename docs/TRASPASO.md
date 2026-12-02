@@ -69,3 +69,11 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
 - **ADN-Generation-Server está deshabilitada** desde el 30-nov (decisión de Cristian): hay que habilitarla al terminar la fase (`Enable-ScheduledTask ADN-Generation-Server` y `Start-ScheduledTask`).
 - **Para revisar `Main` con Comparator o con otros kernels hace falta más memoria.** Opciones para Cristian: subir WSL a ~56 GB (war tiene 64 físicos; con ADN apagada alcanza; requiere `wsl --shutdown`), una máquina con más RAM, o un lean4export con `visitedExprs` creada de 2³⁰ o 2³¹ casillas desde el principio (cambio de herramienta, con su registro).
 - El export parcial de TC021 (23 GB) ocupa disco en war; se puede borrar cuando Cristian decida.
+
+### Auditoría de Navier-Stokes sin fuerza (2-dic, en curso)
+
+- Vive en **`scientific-qa-evidence`**, rama local **`ns-unforced`** (worktree `~/Projects/scientific-qa-ns`; **no está subida**: Cristian tiene que decidir si el plan se publica). Plan registrado antes de correr: `experiments/unforced-blowup/PLAN.md` (+ `.es.md`, adenda 1). Resultados parciales: `RESULTS.md` (+ `.es.md`), commit `c8f01ef`. Ese repo firma con `criguex3@gmail.com` (su configuración local).
+- En war: `/home/nse/unforced` (clon `tristanbuckmaster/navier-stokes` en `ad53419`, scripts, `run/` con recibos), tarea `QAUnforcedNS`.
+- Hecho: U1 compila (2 270 módulos, 0 errores), U2, U3 (solo 3 axiomas), U4 y U5 (Comparator 6 de 6, también con nanoda), U6 (4 mutantes rechazados, control aceptado), U8. U7: los tipos muestran que todo teorema de explosión es condicional; la búsqueda en todo el entorno se repite como `u7b` (error de tipos en mi script, corregido). Corriendo: U10 (`leanchecker`, lean4lean). Falta U9 (puentes con Clay, trabajo de Lean nuevo).
+- Al terminar: traer `run/` otra vez, completar RESULTS, y borrar la tarea `QAUnforcedNS`.
+- `ADN-Generation-Server` sigue **deshabilitada** (decisión de Cristian del 1-dic): habilitarla al terminar la fase.
