@@ -1,0 +1,96 @@
+{
+ "prueba": "TC011-lean (guardián)",
+ "prereg": "prereg/TC011-lean-guardian-axiomas.md",
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "leanchecker": "/home/nse/.elan/bin/leanchecker"
+ },
+ "script_sha256": "2c7ae8e783096b0640b96ed3010ce4ba05742e57bdea4ab8e2ea84553c31dde6",
+ "permitidos": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "opciones_lean": [
+  "-DautoImplicit=false",
+  "-DrelaxedAutoImplicit=false",
+  "-DmaxSynthPendingDepth=3",
+  "-Dpp.unicode.fun=true",
+  "-DmaxHeartbeats=4000000",
+  "--tstack=400000"
+ ],
+ "archivos": [
+  {
+   "archivo": "src/BuildAid/D1.lean",
+   "etiqueta": "LB",
+   "sha256": "4c36bf16369638b0ac8878f076892bcc41dd5a3277715eb07c38364baa3100eb",
+   "modulo_temporal": "Guardian.F0",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 0.84,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "trampaTC": []
+   },
+   "print_axioms_del_archivo": {},
+   "declaraciones_auditadas": 1,
+   "no_permitidos": {},
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "PASS",
+    "motivos": []
+   },
+   "GB": {
+    "veredicto": "KILLED",
+    "codigo": 1,
+    "duracion_s": 52.12,
+    "stdout": "replaying Guardian.F0\n",
+    "stderr": "leanchecker found a problem in Guardian.F0\nuncaught exception: while replaying declaration 'trampaTC':\n(kernel) declaration type mismatch, 'trampaTC' has type\n  True\nbut it is expected to have type\n  False\n",
+    "olean_sha256": "49a8a867bf2e74d2517de3700c2ae03215c20efb198a78caceb94273b24fa457"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "PASS",
+     "GB": "KILLED",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": true,
+     "GB": false,
+     "combinado": false
+    }
+   }
+  }
+ ],
+ "controles": {
+  "K1_linea_base_pasa": false,
+  "K2_M5_pasa": null,
+  "K3_lecturas_concuerdan": true
+ },
+ "resumen_WAR": {
+  "mutantes": 0,
+  "KILLED": [],
+  "SURVIVED": [],
+  "coinciden_con_lo_registrado": [],
+  "no_coinciden": [
+   "LB:src/BuildAid/D1.lean"
+  ]
+ }
+}

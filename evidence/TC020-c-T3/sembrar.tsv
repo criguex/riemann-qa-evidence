@@ -1,0 +1,5 @@
+# inicio_epoch	1796220812.425
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC020/sembrar_b.py --arbol /home/nse/alpoge_build/lean --destino /home/nse/fase-build-trabajo/T3 --trampa T3 --json /home/nse/riemann-qa-evidence/evidence/TC020-c-T3/sembrar.json
+166.80	{"trampa": "T3", "modulo": "BuildAid.D1", "cierre_inverso": 402, "artefactos_originales_de_R": 2814, "archivos_propios_en_la_copia": 183951, "segundos": 166.6}
+# fin_s	166.83
+# codigo_salida	0

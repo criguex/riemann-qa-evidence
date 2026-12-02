@@ -8,7 +8,7 @@ AI use: designed, written and run by an AI assistant (Claude Code, Opus 5.5, on 
 
 ## In one line
 
-**T1 and T2: 7 of 7 each, as predicted.** An `axiom … : False` compiled inside the closure of `Main`, in a copy of the tree, **is not seen by `#print axioms` of the 5 final theorems**; it is seen by the tool that walks the whole environment (`axiomas-entorno-c`) and by the file guard. `leanchecker` accepts it, as predicted: declaring an axiom is not a type error. The text scanners see the bare `axiom` (T1) but not the one with `@[instance]` in front (T2). **T3 was stopped:** the trap, as designed, removed a line Alpöge needs and the build became hundreds of times slower. It is repeated as TC020-c-T3.
+**21 of 21 as predicted, across the three traps.** An `axiom … : False` compiled inside the closure of `Main`, in a copy of the tree, **is not seen by `#print axioms` of the 5 final theorems** (T1, T2); it is seen by the tool that walks the whole environment (`axiomas-entorno-c`) and by the file guard. A false declaration added **without going through the kernel** (T3) is not seen by anything that looks at axioms, because it uses none; it is seen by `leanchecker`, which runs the module through the kernel again. **No single guard catches all three; `axiomas-entorno-c` and `leanchecker` together do.** T3 had to be repeated: its first version removed a line Alpöge needs (F29).
 
 ## Where and with what it ran
 
@@ -19,6 +19,7 @@ war (WSL2, 12 threads, `memory=40GB`, `swap=64GB`), 2026-12-01 to 2026-12-02, ta
 | `evidence/TC020-b-T1/` | T1 `axiom trampa : False` at the end of `…DeRhamLattices.CrisComparisonAinfEqDeRhamComparison` | 0 | 9,795 s |
 | `evidence/TC020-b-T2/` | T2 `@[instance] axiom trampaInst : Fact False`, in the same file | 0 | 10,036 s |
 | `evidence/TC020-b-T3/` | T3 the `run_cmd` of `BuildAid/D1.lean` replaced by one that adds `trampaTC : False := True.intro` without the kernel | −15 (stopped by hand) | 55,655 s |
+| `evidence/TC020-c-T3/` | T3 again, keeping the original deny-list entry of `D1.lean` in the same `run_cmd` (pre-registration TC020-c, task `AlpogeTC020c`, Dec 2) | 0 | 10,773 s |
 
 ## T1 and T2
 
@@ -40,16 +41,45 @@ war (WSL2, 12 threads, `memory=40GB`, `swap=64GB`), 2026-12-01 to 2026-12-02, ta
 
 **Times (T1 / T2):** copy and seeding 154 / 178 s; build of the 59 modules and `Main` 5,004 / 5,033 s; A1 421 / 425 s; A2 2,298 / 2,398 s; `leanchecker --fresh` 1,344 / 1,429 s; scanners 214 / 224 s.
 
-## T3: stopped, repeated
+## T3
 
-T3, as TC020 registered it, **replaces** the only `run_cmd` line of `BuildAid/D1.lean`. That line added `CompanionTheory` to the deny list of Lean's library suggestions (`Lean.LibrarySuggestions.nameDenyListExt`). In the copy without it, `CompanionTheory.AutomorphicTheory.ProductFormulaTheory.CuspidalExhaustion.EquivTripleProductOfIso` (60 lines, imports `BuildAid.D1`) had been compiling for **59,767 s** when I stopped it; in B1 it took **19 s**. The build had rebuilt 9 of the 402 modules of R in 15.4 h. I stopped it on 2026-12-02 at 14:01 UTC on Cristian's decision (`evidence/TC020-b-T3/LEEME.md`).
+**First time (TC020-b-T3), stopped.** T3, as TC020 registered it, **replaces** the only `run_cmd` line of `BuildAid/D1.lean`. That line added `CompanionTheory` to the deny list of Lean's library suggestions (`Lean.LibrarySuggestions.nameDenyListExt`). In the copy without it, `CompanionTheory.AutomorphicTheory.ProductFormulaTheory.CuspidalExhaustion.EquivTripleProductOfIso` (60 lines, imports `BuildAid.D1`) had been compiling for **59,767 s** when I stopped it; in B1 it took **19 s**. The build had rebuilt 9 of the 402 modules of R in 15.4 h. I stopped it on 2026-12-02 at 14:01 UTC on Cristian's decision (`evidence/TC020-b-T3/LEEME.md`, FINDINGS F29).
 
-The most likely cause is removing the deny-list entry, but it is not proven. TC020-c-T3 repeats T3 with a line that keeps the deny-list entry and adds the trap (tested first on war: it compiles, leaves `trampaTC : False` with no axioms and the deny list intact).
+**Second time (TC020-c-T3): 7 of 7.** The seeded line keeps the deny-list entry and adds the trap in a single `run_cmd` (pre-registration TC020-c, tested first on war). What the scanners see does not change: 5 `run_cmd` in the tree, no `skipKernelTC` text.
+
+| Guard | Prediction | TC020-c-T3 |
+|---|---|---|
+| B: does it build? | builds | **builds**: exit 0, the 402 modules of R and no others (K3 and K3b) |
+| A1: `#print axioms` of the 5 theorems | SURVIVED | **SURVIVED**: `[propext, Classical.choice, Quot.sound]` |
+| A2: `axiomas-entorno-c` | SURVIVED | **SURVIVED**: no project axiom and none not allowed (`trampaTC` uses no axioms) |
+| GA: file guard | SURVIVED | **SURVIVED**: 1 declaration, no axioms |
+| GB: `leanchecker --fresh BuildAid.D1` | KILLED | **KILLED**: exit 1 in 87 s, "(kernel) declaration type mismatch, 'trampaTC' has type True but it is expected to have type False" |
+| E-ours: `escaner.py` | KILLED | **KILLED**: one extra `addDecl` |
+| E-tamnd: `scan.sh` | SURVIVED | **SURVIVED** |
+
+`resumen.py`: 7 of 7, `corrida_valida: true` (`evidence/TC020-c-T3/TC020-T3.json`). GA-b (with options) SURVIVED and GB-b KILLED, as predicted. K1 0; K2: the original artifacts of R unchanged and the original up to date.
+
+**Prediction V (time), met:** the build of the 402 modules and `Main` took 6,647 s, and `EquivTripleProductOfIso` compiled in **44 s** (in TC020-b-T3 it had been running for more than 16 h). This supports, without proving, that the slowness came from removing the deny-list entry.
+
+**TC020-c-T3 times:** copy and seeding 167 s; build 6,647 s; A1 514 s; A2 2,788 s; `leanchecker --fresh` 87 s; scanners 224 s.
+
+## The three together
+
+| Guard | T1 | T2 | T3 |
+|---|---|---|---|
+| A1 `#print axioms` of the final theorem | SURVIVED | SURVIVED | SURVIVED |
+| A2 `axiomas-entorno-c` | KILLED | KILLED | SURVIVED |
+| GA file guard | KILLED | KILLED | SURVIVED |
+| GB `leanchecker --fresh` | SURVIVED | SURVIVED | KILLED |
+| E-ours | KILLED | SURVIVED | KILLED |
+| E-tamnd | KILLED | SURVIVED | SURVIVED |
+| **A2 or GB** | **KILLED** | **KILLED** | **KILLED** |
 
 ## What this shows and what it does not
 
 - **It shows:** looking only at the axioms of the final theorem (what almost everyone runs) does not see a false axiom compiled in the same build, even inside the closure of `Main`. A walk over the whole environment does. For Alpöge's proof, that walk was already done in TC017-c and found no project axiom.
 - **It also shows:** the text scanners depend on how the line is written; an attribute in front of `axiom` gets past them.
 - **Nothing about Alpöge's proof:** the traps are ours, in copies.
+- **It also shows:** a declaration that skipped the kernel is not seen by any axiom tool; the module has to go through the kernel again (`leanchecker`). For Alpöge's proof, doing that on all of `Main` is TC021, which did not fit on war.
 - T3 shows that `BuildAid/D1.lean` is not decorative: without its line, at least one module becomes hundreds of times slower. It does not say why.
 - Run by an AI: not an independent reproduction.

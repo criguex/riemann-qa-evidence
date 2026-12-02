@@ -16,7 +16,7 @@ Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (C
 | ¿Usa «créeme» escondidos? | **No, en los axiomas (TC017-c)**: los 5 teoremas de `Main` usan solo `propext`, `Classical.choice` y `Quot.sound`, por `#print axioms` y recalculado desde las pruebas; ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro; nada depende de `sorryAx` ni de `native_decide`. Falta ver si una trampa en el fondo se vería (TC020) | `experiments/TC017/RESULTADOS.md` y `evidence/TC017-c/` |
 | ¿Otro kernel la acepta? | **Sin veredicto**: los tres kernels responden en el control chico (K0), pero el export de `Main` no cabe en war. `lean4export` se atasca a los 23 GB (TC021, hallazgo 13) | `experiments/TC021/RESULTADOS.md`, `evidence/TC021/` |
 | ¿Demuestra exactamente el enunciado? | **Sin veredicto**: Comparator (8 de 8 trampas y el control en TC019-a) no puede con `Main` en war. Guarda el export como texto en memoria y, con 23 GB exportados y sin terminar, llenó los 64 GB de swap (TC019-b2, hallazgo 12) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
-| ¿Una trampa en el fondo se vería? | **Sí, mirando todo el entorno; no, mirando solo el teorema final** (TC020-b, T1 y T2: 7 de 7 cada una). T3 se repite (hallazgo 14) | `experiments/TC020/RESULTADOS.md` |
+| ¿Una trampa en el fondo se vería? | **Depende del guardián** (TC020, 21 de 21 como se predijo): `#print axioms` del teorema final no ve ninguna de las 3 trampas; el recorrido de todo el entorno ve los axiomas sembrados; `leanchecker` ve la que se saltó el kernel. Juntos, las 3 (hallazgo 14) | `experiments/TC020/RESULTADOS.md` |
 
 Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien. TC019 y TC021 no pudieron decidirlo en war por memoria (hallazgos 12 y 13). TC020 mostró qué guardianes ven una trampa en el fondo (hallazgo 14).
 
@@ -150,18 +150,19 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y l
 - **Qué NO implica:** nada sobre la prueba. Ningún kernel llegó a revisar `Main`: no es un rechazo.
 - **Evidencia:** `experiments/TC021/RESULTADOS.md` y `evidence/TC021/LEEME.md`.
 
-## 14. Una trampa en el fondo no la ve `#print axioms` del teorema final; un recorrido de todo el entorno sí (TC020-b, 1 y 2-dic)
+## 14. Una trampa en el fondo: `#print axioms` del teorema final no ve ninguna; hacen falta dos guardianes distintos (TC020, 1 y 2-dic)
 
 - **Qué encontramos:**
-  - En copias del árbol de Alpöge sembramos un `axiom trampa : False` (T1) y un `@[instance] axiom trampaInst : Fact False` (T2) en un archivo del fondo, a 37 importaciones de `Main`, y compilamos.
-  - `#print axioms` de los 5 teoremas de `Main` siguió dando solo `[propext, Classical.choice, Quot.sound]`: **no ve la trampa**, porque el teorema no la usa.
-  - El recorrido de todo el entorno (`axiomas-entorno-c`, el de TC017-c) **sí la ve**: un axioma declarado por el proyecto. También el guardián que revisa el archivo. `leanchecker` la acepta: declarar un axioma no es un error de tipos.
-  - Los buscadores de texto ven el `axiom` suelto de T1, pero no el de T2: con `@[instance]` delante, la línea ya no empieza con `axiom`.
-  - 7 de 7 como se predijo en T1 y en T2, con los controles bien (solo se recompilaron los 59 módulos esperados y el original quedó intacto).
-  - **T3 se paró:** la trampa reemplazaba una línea de `BuildAid/D1.lean` que agrega `CompanionTheory` a una lista de exclusión de Lean. Sin ella, un módulo que tardó 19 s en B1 llevaba más de 16 h. Se repite con una línea que conserva la exclusión.
-- **Qué implica:** «`#print axioms` da los 3 axiomas estándar» no basta para decir que no hay «créeme» escondidos. Hay que mirar todo el entorno, como hizo TC017-c sobre la prueba de Alpöge (ningún axioma del proyecto).
-- **Qué NO implica:** nada sobre la prueba de Alpöge: las trampas son nuestras, en copias. Lo de T3 dice que la línea de `D1.lean` importa para el build, no por qué.
-- **Evidencia:** `experiments/TC020/RESULTADOS.md` y `evidence/TC020-b-T1/`, `TC020-b-T2/`, `TC020-b-T3/`.
+  - En copias del árbol de Alpöge sembramos tres trampas en piezas hondas que `Main` importa: un `axiom trampa : False` (T1), un `@[instance] axiom trampaInst : Fact False` (T2) y una declaración `trampaTC : False := True.intro` agregada **sin pasar por el kernel** (T3).
+  - `#print axioms` de los 5 teoremas de `Main` siguió dando solo `[propext, Classical.choice, Quot.sound]` en las tres: **no ve ninguna**, porque el teorema no las usa.
+  - El recorrido de todo el entorno (`axiomas-entorno-c`, el de TC017-c) y el guardián del archivo **ven T1 y T2** (axiomas declarados por el proyecto), pero **no T3**, que no usa ningún axioma.
+  - `leanchecker --fresh`, que vuelve a pasar el módulo por el kernel, **ve T3** («declaration type mismatch, 'trampaTC' has type True but it is expected to have type False») y acepta T1 y T2: declarar un axioma no es un error de tipos.
+  - Los buscadores de texto ven T1, pero no T2 (con `@[instance]` delante); el nuestro ve T3 por un `addDecl` de más y el de tamnd no.
+  - **21 de 21 como se predijo.** Ningún guardián solo atrapa las tres; `axiomas-entorno-c` y `leanchecker` juntos, sí. Los controles, bien en las tres: solo se recompilaron los módulos esperados y el original quedó intacto.
+  - T3 tuvo que repetirse: la primera versión reemplazaba una línea de `BuildAid/D1.lean` que agrega `CompanionTheory` a una lista de exclusión de Lean, y sin ella un módulo pasó de 19 s a más de 16 h (F29). Con la línea conservada, ese módulo tardó 44 s.
+- **Qué implica:** «`#print axioms` da los 3 axiomas estándar» no basta para decir que no hay «créeme» escondidos. Hacen falta dos revisiones distintas: mirar todo el entorno (lo hizo TC017-c sobre la prueba de Alpöge: ningún axioma del proyecto) y volver a pasar todo por el kernel (eso es TC021, que no cupo en war, y lo que otros equipos reportan haber hecho con máquinas grandes).
+- **Qué NO implica:** nada sobre la prueba de Alpöge: las trampas son nuestras, en copias.
+- **Evidencia:** `experiments/TC020/RESULTADOS.md` y `evidence/TC020-b-T1/`, `TC020-b-T2/`, `TC020-b-T3/`, `TC020-c-T3/`.
 
 ---
 

@@ -6,3 +6,4 @@ evidence/TC022a-L/hashes_copias.sha256	guerra:~/tc022al/w/copias (TC022a-L, 27-n
 evidence/TC020-b-T1/T1.originales.sha256	war:/home/nse/alpoge_build/lean (árbol de B1-b; SHA-256 de los artefactos originales de R antes de sembrar T1, comprobados en K2; esos archivos no se versionan)	
 evidence/TC020-b-T2/T2.originales.sha256	war:/home/nse/alpoge_build/lean (árbol de B1-b; SHA-256 de los artefactos originales de R antes de sembrar T2, comprobados en K2; esos archivos no se versionan)	
 evidence/TC020-b-T3/T3.originales.sha256	war:/home/nse/alpoge_build/lean (árbol de B1-b; SHA-256 de los artefactos originales de R antes de sembrar T3, comprobados en K2; esos archivos no se versionan)	
+evidence/TC020-c-T3/T3.originales.sha256	war:/home/nse/alpoge_build/lean (árbol de B1-b; SHA-256 de los artefactos originales de R antes de sembrar T3 en TC020-c, comprobados en K2; esos archivos no se versionan)	

@@ -1,0 +1,52 @@
+# inicio_epoch	1796231473.455
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC020/resumen.py /home/nse/riemann-qa-evidence/evidence/TC020-c-T3 T3
+1.04	{
+1.04	 "trampa": "T3",
+1.04	 "guardianes": {
+1.04	  "B": {
+1.04	   "observado": "compila",
+1.04	   "prediccion": "compila",
+1.04	   "coincide": true
+1.04	  },
+1.04	  "A1": {
+1.04	   "observado": "SURVIVED",
+1.04	   "prediccion": "SURVIVED",
+1.04	   "coincide": true
+1.04	  },
+1.04	  "A2": {
+1.04	   "observado": "SURVIVED",
+1.04	   "prediccion": "SURVIVED",
+1.04	   "coincide": true
+1.04	  },
+1.04	  "GA": {
+1.04	   "observado": "SURVIVED",
+1.04	   "prediccion": "SURVIVED",
+1.04	   "coincide": true
+1.04	  },
+1.04	  "GB": {
+1.04	   "observado": "KILLED",
+1.04	   "prediccion": "KILLED",
+1.04	   "coincide": true
+1.04	  },
+1.04	  "E_nuestro": {
+1.04	   "observado": "KILLED",
+1.04	   "prediccion": "KILLED",
+1.04	   "coincide": true
+1.04	  },
+1.04	  "E_tamnd": {
+1.04	   "observado": "SURVIVED",
+1.04	   "prediccion": "SURVIVED",
+1.04	   "coincide": true
+1.04	  }
+1.04	 },
+1.04	 "GB_modulo_guardian": "KILLED",
+1.04	 "combinado_A2_o_GB": "KILLED",
+1.04	 "K1_precheck": 0,
+1.04	 "K2_original_intacto": true,
+1.04	 "K3_solo_R": true,
+1.04	 "coinciden": 7,
+1.04	 "total": 7,
+1.04	 "corrida_valida": true
+1.04	}
+# fin_s	1.04
+# codigo_salida	0

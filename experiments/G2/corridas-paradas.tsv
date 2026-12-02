@@ -1,4 +1,3 @@
 recibo	decision	motivo
 evidence/TC019-b2/TC019-b2.run.json	Cristian Guerra, 2026-11-30 («dejar base; parar después»)	base se quedó sin memoria a las 3,1 h (el export de Main pasa de 23 GB); M1 a C2 no corrieron porque habrían muerto igual. Sin TC019-b.json. Ver hallazgo 12
 evidence/TC021/TC021.run.json	Cristian Guerra, 2026-12-01 («parar y documentar»)	x_export se atascó a los 23 GB (tabla de lean4export en 402 653 184 expresiones); K1, las bases, L0 y resumen no corrieron. Sin TC021.json. Ver hallazgo 13
-evidence/TC020-b-T3/TC020-b-T3.run.json	Cristian Guerra, 2026-12-02 («parar T3 y rehacerla bien»)	build de la copia parado a las 15,4 h: un módulo de R pasó de 19 s a más de 16 h porque la trampa reemplazó la línea de exclusión de BuildAid/D1.lean; se repite como TC020-c-T3. Sin TC020-T3.json
