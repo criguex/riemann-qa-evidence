@@ -61,3 +61,4 @@ El proyecto se escribió en español. Cuando un documento tiene dos versiones, a
 | [site/pruebas/LECTURA-NINO-2026-11-25.md](../site/pruebas/LECTURA-NINO-2026-11-25.md) | Una IA leyendo el sitio como lo haría alguien de 10 años (no es una prueba con niños de verdad) |
 | [CONTRIBUTING.es.md](../CONTRIBUTING.es.md) · [CONTRIBUTING.md](../CONTRIBUTING.md) | Reglas para cambiar este repositorio |
 | [CITATION.cff](../CITATION.cff) | Cómo citarlo (todavía sin DOI) |
+| [`PENDIENTES.md`](PENDIENTES.md) | Pendientes, en orden, antes de publicar |

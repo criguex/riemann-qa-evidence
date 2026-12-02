@@ -61,3 +61,4 @@ The project was written in Spanish. Where a document has two versions, both are 
 | [site/pruebas/LECTURA-NINO-2026-11-25.md](../site/pruebas/LECTURA-NINO-2026-11-25.md) (es) | An AI reading the site as a 10-year-old would (not a test with real children) |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) · [CONTRIBUTING.es.md](../CONTRIBUTING.es.md) | Rules for changing this repository |
 | [CITATION.cff](../CITATION.cff) | How to cite it (no DOI yet) |
+| [`PENDIENTES.en.md`](PENDIENTES.en.md) | Pending items, in order, before publishing |
