@@ -134,8 +134,6 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-w
 .camino li.si .casilla { background: var(--verde-fondo); border-color: var(--verde); }
 .camino li.espera .casilla { background: var(--naranja-fondo); border-color: var(--naranja); }
 .camino li.falta .casilla { border-style: dashed; }
-/* Parcial: una parte ya tiene respuesta y otra falta (pregunta 5: trampas 1 y 2 sí, la 3 falta). */
-.camino li.parcial .casilla { background: var(--verde-fondo); border-color: var(--verde); border-style: dashed; }
 .camino .chip, .paso .cab .chip { white-space: normal; text-align: left; border-radius: 12px; }
 .camino .q { font-family: var(--f-titulo); font-weight: 700; font-size: 1.12rem; line-height: 1.2; }
 .camino .tc { font: 0.8rem var(--f-num); color: var(--tinta-suave); }
@@ -160,6 +158,8 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-w
 
 /* ===== Juego 1: ¿El guardián la atrapa? (juego.js) ===== */
 .juego { display: grid; gap: 14px; }
+/* Que una tabla ancha no estire la columna del juego (juego 2, «Ver las 3 trampas de una vez», a 360 px). */
+.juego > * { min-width: 0; }
 .pista { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 58px; }
 .pista .carril { position: absolute; left: 6%; right: 6%; top: 30px; height: 6px; border-radius: 3px; background: var(--cuadricula); border: 1px solid var(--borde); }
 .pista .control { position: relative; display: grid; justify-items: center; gap: 4px; text-align: center; padding-inline: 2px; min-width: 0; }
@@ -192,13 +192,15 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-w
 .tabla-envoltura { overflow-x: auto; min-width: 0; }
 table.datos { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
 table.datos th, table.datos td { text-align: left; padding: 0.45em 0.6em; border-bottom: 1px solid var(--borde); vertical-align: top; }
+table.datos.trampas { font-size: 0.9rem; }
+table.datos.trampas th, table.datos.trampas td { padding: 0.4em 0.35em; }
 details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 /* Cajitas «Para grandes»: el detalle técnico, cerrado por defecto, para que el texto del niño quede corto. */
 details.grandes { border-top: 1px dashed var(--borde); padding-top: 2px; min-width: 0; }
 details.grandes > summary { font-size: 0.92rem; color: var(--tinta-suave); }
 details.grandes p { font-size: 0.95rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 
-/* ===== Juego 2: trampas en el fondo (resultados de T1 y T2; predicción de T3) ===== */
+/* ===== Juego 2: trampas en el fondo (resultados de T1, T2 y T3) ===== */
 .aviso-pred { border: 3px dashed var(--naranja); background: var(--naranja-fondo); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; }
 .aviso-pred .t { font-family: var(--f-num); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--naranja); }
 .guardias { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
