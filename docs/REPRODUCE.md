@@ -39,7 +39,7 @@ At the end it prints a **data version** (computed from the files under `evidence
 
 ### State on this branch (measured on 2026-12-01)
 
-A run on the `bilingue` branch (macOS arm64, Python 3.9.6) gave data version `2e5043d6cafa`, fingerprint `2E4F-3C03-2746` and **6 of 6 OK**. Two things were needed after the runs that were stopped on war:
+A run on the `bilingue` branch (macOS arm64, Python 3.9.6) gave data version `2c9405a03c0d`, fingerprint `72AC-284F-7EB9` (after adding the TC020-b evidence and the TC020-c pre-registration on 2026-12-02) and **6 of 6 OK**. Two things were needed after the runs that were stopped on war:
 
 - The `.out` files of TC019-b, TC019-b2 and TC021 are larger than GitHub's 100 MB limit. They are stored compressed (`*.out.gz`, the same content, whose SHA-256 once decompressed is the one in the receipt), and a `.gitignore` in each folder marks the uncompressed file as not versioned by design, as was already done for TC017-b.
 - TC019-b2 and TC021 were stopped by hand, on Cristian's decision, so their receipts name result files that do not exist. They are declared in [`experiments/G2/corridas-paradas.tsv`](../experiments/G2/corridas-paradas.tsv), with who decided and why, and each folder has a `LEEME.md` that explains it. `verificar.py` turns a missing result into a warning only when both are present.

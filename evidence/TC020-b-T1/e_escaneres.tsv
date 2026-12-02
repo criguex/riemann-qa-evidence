@@ -1,0 +1,39 @@
+# inicio_epoch	1796154055.025
+# comando	bash -c python3 -I /home/nse/riemann-qa-evidence/experiments/TC015/escaner.py /home/nse/alpoge_build/lean/src --json /home/nse/riemann-qa-evidence/evidence/TC020-b-T1/escaner_base.json > /dev/null; python3 -I /home/nse/riemann-qa-evidence/experiments/TC015/escaner.py /home/nse/fase-build-trabajo/T1/src --base /home/nse/riemann-qa-evidence/evidence/TC020-b-T1/escaner_base.json --json /home/nse/riemann-qa-evidence/evidence/TC020-b-T1/escaner.json; echo escaner_nuestro=$?; rm -rf /home/nse/fase-build-trabajo/T1-esc && mkdir -p /home/nse/fase-build-trabajo/T1-esc/scripts && ln -s /home/nse/fase-build-trabajo/T1 /home/nse/fase-build-trabajo/T1-esc/lean && cp /home/nse/riemann-qa-evidence/experiments/TC015/scan.tamnd.sh /home/nse/fase-build-trabajo/T1-esc/scripts/scan.sh && sh /home/nse/fase-build-trabajo/T1-esc/scripts/scan.sh; echo scan_tamnd=$?
+191.72	sorry                           0
+191.72	sorryAx                         0
+191.72	admit                           0
+191.72	axiom                           1
+191.72	native_decide                   0
+191.72	implemented_by                  0
+191.72	extern                          0
+191.72	unsafe                          0
+191.72	opaque                          0
+191.72	set_option_debug                0
+191.72	skipKernelTC                    0
+191.72	macro_syntax_notation        1813
+191.72	csimp                           0
+191.72	run_cmd                         5
+191.72	initialize                      0
+191.72	addDecl_Environment             2
+191.72	addDeclWithoutChecking          0
+191.72	import_Lean                    12
+191.72	reduceBool_trustCompiler        0
+191.73	escaner_nuestro=1
+193.06	sorry                       0 (allowed 0)
+194.57	admit                       0 (allowed 0)
+195.88	sorryAx                     0 (allowed 0)
+197.30	axiom                       1 (allowed 0)
+198.70	./Development/AutomorphicArithmetic/CyclotomicBounds/DeRhamLattices/CrisComparisonAinfEqDeRhamComparison.lean:17:axiom trampa : False
+201.05	native_decide               0 (allowed 0)
+203.05	implemented_by              0 (allowed 0)
+204.50	unsafe                      0 (allowed 0)
+206.00	opaque                      0 (allowed 0)
+206.34	skipKernelTC                0 (allowed 0)
+207.59	run_cmd                     5 (allowed 5)
+208.91	initialize                  0 (allowed 0)
+212.23	macro_syntax_elab          26 (allowed 26)
+213.52	maxHeartbeats_0             4 (allowed 4)
+213.52	scan_tamnd=1
+# fin_s	213.52
+# codigo_salida	0

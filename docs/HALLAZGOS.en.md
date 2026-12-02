@@ -16,9 +16,9 @@ Last update: 2026-12-01.
 | Does it use hidden "trust me" steps? | **No, as far as axioms go (TC017-c)**: the 5 theorems of `Main` use only `propext`, `Classical.choice` and `Quot.sound`, by `#print axioms` and recomputed from the proofs; none of the project's 1,905,921 constants declares an axiom or depends on another one; nothing depends on `sorryAx` or `native_decide`. Still to see: whether a trap deep in the proof would show (TC020) | `experiments/TC017/RESULTADOS.md` and `evidence/TC017-c/` |
 | Does another kernel accept it? | **No verdict**: the three kernels respond on the small control (K0), but the export of `Main` does not fit on war. `lean4export` stalls at 23 GB (TC021, finding 13) | `experiments/TC021/RESULTADOS.md`, `evidence/TC021/` |
 | Does it prove exactly the statement? | **No verdict**: Comparator (8 of 8 traps and the control in TC019-a) cannot handle `Main` on war. It keeps the export as text in memory and, with 23 GB exported and not finished, it filled the 64 GB of swap (TC019-b2, finding 12) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
-| Would a trap deep in the proof show? | **Pending**: TC020 | `prereg/TC020-alpoge-trampas-en-el-fondo.md` |
+| Would a trap deep in the proof show? | **Yes, looking at the whole environment; no, looking only at the final theorem** (TC020-b, T1 and T2: 7 of 7 each). T3 is repeated (finding 14) | `experiments/TC020/RESULTADOS.en.md` |
 
-So far **nothing contradicts** the author's note. Building is not proving, and the axioms do not say whether the kernel checked correctly. TC019 and TC021 could not decide it on war because of memory (findings 12 and 13); TC020 is still missing.
+So far **nothing contradicts** the author's note. Building is not proving, and the axioms do not say whether the kernel checked correctly. TC019 and TC021 could not decide it on war because of memory (findings 12 and 13). TC020 showed which guards see a trap deep in the proof (finding 14).
 
 ---
 
@@ -149,6 +149,19 @@ So far **nothing contradicts** the author's note. Building is not proving, and t
   - TC021's brake only watched whether swap filled up. A process can sit still with free swap (F27).
 - **What it does NOT imply:** anything about the proof. No kernel got to check `Main`: it is not a refusal.
 - **Evidence:** `experiments/TC021/RESULTADOS.md` and `evidence/TC021/LEEME.md`.
+
+## 14. A trap deep in the proof is not seen by `#print axioms` of the final theorem; a walk over the whole environment sees it (TC020-b, Dec 1 and 2)
+
+- **What we found:**
+  - In copies of Alpöge's tree we planted an `axiom trampa : False` (T1) and an `@[instance] axiom trampaInst : Fact False` (T2) in a file deep in the proof, 37 imports below `Main`, and built.
+  - `#print axioms` of the 5 theorems of `Main` still gave only `[propext, Classical.choice, Quot.sound]`: **it does not see the trap**, because the theorem does not use it.
+  - The walk over the whole environment (`axiomas-entorno-c`, the one from TC017-c) **does see it**: an axiom declared by the project. So does the guard that checks the file. `leanchecker` accepts it: declaring an axiom is not a type error.
+  - The text scanners see T1's bare `axiom` but not T2's: with `@[instance]` in front, the line no longer starts with `axiom`.
+  - 7 of 7 as predicted in T1 and in T2, with the controls right (only the 59 expected modules were rebuilt and the original stayed intact).
+  - **T3 was stopped:** the trap replaced a line of `BuildAid/D1.lean` that adds `CompanionTheory` to a Lean deny list. Without it, a module that took 19 s in B1 had been compiling for more than 16 h. It is repeated with a line that keeps the deny-list entry.
+- **What it implies:** "`#print axioms` gives the 3 standard axioms" is not enough to say there are no hidden "trust me" steps. One must look at the whole environment, as TC017-c did on Alpöge's proof (no project axiom).
+- **What it does NOT imply:** anything about Alpöge's proof: the traps are ours, in copies. T3 says that the `D1.lean` line matters for the build, not why.
+- **Evidence:** `experiments/TC020/RESULTADOS.en.md` and `evidence/TC020-b-T1/`, `TC020-b-T2/`, `TC020-b-T3/`.
 
 ---
 

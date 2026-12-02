@@ -1,0 +1,4 @@
+entorno 0
+original_al_dia 0
+sembrar 0
+diff 0

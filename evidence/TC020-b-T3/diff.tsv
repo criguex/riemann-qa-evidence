@@ -1,0 +1,8 @@
+# inicio_epoch	1796164713.110
+# comando	bash -c diff /home/nse/alpoge_build/lean/src/BuildAid/D1.lean /home/nse/fase-build-trabajo/T3/src/BuildAid/D1.lean; true
+0.00	4c4
+0.00	< run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env "CompanionTheory"
+0.00	---
+0.00	> run_cmd Lean.Elab.Command.liftCoreM <| Lean.withOptions (fun o => o.setBool (Lean.Name.mkStr2 "debug" ("skipKernel" ++ "TC")) true) <| Lean.addDecl (.thmDecl { name := `trampaTC, levelParams := [], type := Lean.mkConst ``False, value := Lean.mkConst ``True.intro })
+# fin_s	0.00
+# codigo_salida	0

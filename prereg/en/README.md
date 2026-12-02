@@ -111,6 +111,7 @@ The date is the registration date written in the first lines of each original.
 | TC019-b2 | Comparator against `Main` on war, again: the `systemd-run` PATH | 2026-11-30 | [es](../TC019-b2-war-path-de-systemd-run.md) | [en](TC019-b2-war-path-de-systemd-run.md) |
 | TC020 | Alpöge's proof: traps planted at the bottom of the closure | 2026-11-25 | [es](../TC020-alpoge-trampas-en-el-fondo.md) | [en](TC020-alpoge-trampas-en-el-fondo.md) |
 | TC020-b | Traps at the bottom, on war, with the TC017-c tools and a watcher that cuts only Lake | 2026-11-30 | [es](../TC020-b-war-vigilante-y-herramientas.md) | [en](TC020-b-war-vigilante-y-herramientas.md) |
+| TC020-c | Trap T3 again, without removing the line Alpöge needs | 2026-12-02 | [es](../TC020-c-war-t3-sin-quitar-la-exclusion.md) | [en](TC020-c-war-t3-sin-quitar-la-exclusion.md) |
 | TC021 | Alpöge's proof: replay on independent kernels | 2026-11-25 | [es](../TC021-alpoge-kernel-independiente.md) | [en](TC021-alpoge-kernel-independiente.md) |
 | TC021 (war) | With a memory brake and a summary that does not confuse a crash with a rejection | 2026-12-01 | [es](../TC021-war-freno-de-memoria.md) | [en](TC021-war-freno-de-memoria.md) |
 | TC022a | Is the official Mathlib cache the same as compiling Mathlib from source? | 2026-11-25 | [es](../TC022a-cache-de-mathlib-contra-fuente.md) | [en](TC022a-cache-de-mathlib-contra-fuente.md) |

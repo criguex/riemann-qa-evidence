@@ -1,0 +1,21 @@
+{
+ "trampa": "T3",
+ "modulo": "BuildAid.D1",
+ "arbol": "/home/nse/alpoge_build/lean",
+ "destino": "/home/nse/fase-build-trabajo/T3",
+ "cierre_inverso": 402,
+ "artefactos_originales_de_R": 2814,
+ "archivos_propios_en_la_copia": 183951,
+ "bytes_propios": 926510776,
+ "precheck_no_build": {
+  "codigo": 0,
+  "salida": "arning: src/Development/AutomorphicArithmetic/Foundations/EtaleClopenDescent/LefschetzFixedPointFiniteEtaleCorrespondence.lean:352:4: Try this: \n  haveI̵\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\n⚠ [183880/183893] Replayed Development.AbelianVarietyTheory.Proofs.SatakeParameters.LefschetzFixedPointFiniteEtaleCorrespondence\nwarning: src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/LefschetzFixedPointFiniteEtaleCorrespondence.lean:15:83: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/LefschetzFixedPointFiniteEtaleCorrespondence.lean:15:83: Unused tactic linter: `exact UpperTheory.Cb.lefschetz_fixedPoint_finite_etale_correspondence` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [183886/183893] Replayed Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.ClassNumberThree\nwarning: src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/ClassNumberThree.lean:94:2: Try this: \n  haveI̵\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nwarning: src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/ClassNumberThree.lean:95:2: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\n⚠ [183887/183893] Replayed Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.LenEqZeroIff\nwarning: src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/LenEqZeroIff.lean:13:54: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/LenEqZeroIff.lean:13:54: Unused tactic linter: `(ext x; simp [ZlSub, Submodule.mem_one])` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [183888/183893] Replayed Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.OnePoint\nwarning: src/Development/AutomorphicArithmetic/AutomorphicVarieties/SmallClassNumbers/OnePoint.lean:35:58: `zero_le'` has been deprecated: Use `zero_le` instead\nAll targets up-to-date (183893 jobs).\n"
+ },
+ "linea_reemplazada": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"CompanionTheory\"",
+ "fuente_sembrada": "src/BuildAid/D1.lean",
+ "sha256_fuente_original": "31929a2acb212f4ff081fcbcf3be3450265e616d41567868214ed6a4d4e36208",
+ "sha256_fuente_sembrada": "542fc12e6deb57d18fd15c03c538053d0aba95cd5ac4029c97b30165f3434ce7",
+ "conteo_run_cmd_en_el_archivo": 1,
+ "texto_skipKernelTC_en_el_archivo": false,
+ "segundos": 197.4
+}

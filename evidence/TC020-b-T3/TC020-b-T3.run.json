@@ -1,0 +1,47 @@
+{
+ "id": "TC020-b-T3",
+ "prereg": {
+  "ruta": "prereg/TC020-b-war-vigilante-y-herramientas.md",
+  "commit": "ef749692d3713f571634102944546f5af2a2ec76"
+ },
+ "repo": {
+  "commit": "3720a116547088c2851874d7b79d82fcc94ee7e6",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "bash",
+  "experiments/TC020/correr_b.sh",
+  "/home/nse/alpoge_build/lean",
+  "evidence/TC020-b-T3",
+  "/home/nse/fase-build-herramientas",
+  "T3",
+  "/home/nse/fase-build-trabajo"
+ ],
+ "entradas": {
+  "experiments/TC020/correr_b.sh": "0941228ffe5fffba52f888663368a2e391ade4d6630fca8ce380a7fc41cc4288",
+  "experiments/TC020/sembrar.py": "57de33c001a4069c8aa8f18d02623f75f979e803fb79315f3e9e59fe11ce002c",
+  "experiments/TC020/dependientes.py": "5b7e7facad08823438239882054f49dbd4924487e46c75af719b1d8f63e5f83c",
+  "experiments/TC020/resumen.py": "e7d3aea5cff8d516e0fb9851e260ff4fc029283e55ba9f7367224e5fca8e19ce",
+  "experiments/TC020/build_vigilado.py": "d625f4eacde0e3b70daa1dd242879c126a415bb6967be5493583b8cccd96507a",
+  "experiments/TC020/k3_inodos.py": "99a2998f1e665c744104b602d929a43ab2762cfde99f2f024e192d81bbb7d400",
+  "experiments/TC017/guardian_b.py": "2c7ae8e783096b0640b96ed3010ce4ba05742e57bdea4ab8e2ea84553c31dde6",
+  "experiments/TC017/axiomas-entorno-c/AxiomasEntorno.lean": "47eee2990b08dde635cb761f18ca3fe0c4a9ef84df2af9d61b3223e35a682000"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-12-01T22:33:47+00:00",
+ "duracion_s": 55655.32,
+ "fin_utc": "2026-12-02T14:01:22+00:00",
+ "codigo_salida": -15,
+ "salidas": {
+  "TC020-b-T3.out": "df1c4bc66e4a1713b9d90356c97e8bf402aeba4640cd94c279aa82fdaa491ba8",
+  "TC020-b-T3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {},
+ "resultados_faltantes": [
+  "evidence/TC020-b-T3/TC020-T3.json"
+ ]
+}

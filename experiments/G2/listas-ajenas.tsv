@@ -3,3 +3,6 @@ experiments/TC013/tamnd/parts.sha256	tamnd/riemann-lean@54f24d40
 experiments/TC013/tamnd/release.sha256	tamnd/riemann-lean@54f24d40	
 experiments/TC018/entradas-alpoge/tamnd-54f24d40-files.sha256	tamnd/riemann-lean@54f24d40	lean/src/,lean/
 evidence/TC022a-L/hashes_copias.sha256	guerra:~/tc022al/w/copias (TC022a-L, 27-nov; las copias se borraron al terminar porque el disco de guerra es escaso)	
+evidence/TC020-b-T1/T1.originales.sha256	war:/home/nse/alpoge_build/lean (árbol de B1-b; SHA-256 de los artefactos originales de R antes de sembrar T1, comprobados en K2; esos archivos no se versionan)	
+evidence/TC020-b-T2/T2.originales.sha256	war:/home/nse/alpoge_build/lean (árbol de B1-b; SHA-256 de los artefactos originales de R antes de sembrar T2, comprobados en K2; esos archivos no se versionan)	
+evidence/TC020-b-T3/T3.originales.sha256	war:/home/nse/alpoge_build/lean (árbol de B1-b; SHA-256 de los artefactos originales de R antes de sembrar T3, comprobados en K2; esos archivos no se versionan)	

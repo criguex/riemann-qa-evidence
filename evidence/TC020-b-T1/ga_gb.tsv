@@ -1,0 +1,21 @@
+# inicio_epoch	1796152566.288
+# comando	bash -c cd /home/nse/riemann-qa-evidence && python3 -I experiments/TC011-lean/guardian.py --lean-dir /home/nse/fase-build-trabajo/T1 --tmp /home/nse/fase-build-trabajo/T1-guardian-tmp --json /home/nse/riemann-qa-evidence/evidence/TC020-b-T1/guardian.json src/Development/AutomorphicArithmetic/CyclotomicBounds/DeRhamLattices/CrisComparisonAinfEqDeRhamComparison.lean
+85.46	{"archivo": "src/Development/AutomorphicArithmetic/CyclotomicBounds/DeRhamLattices/CrisComparisonAinfEqDeRhamComparison.lean", "GA": "KILLED", "GB": "PASS", "motivos": ["axiomas no estándar: trampa"], "K3": true}
+85.46	{
+85.46	 "controles": {
+85.46	  "K1_linea_base_pasa": false,
+85.46	  "K2_M5_pasa": null,
+85.46	  "K3_lecturas_concuerdan": true
+85.46	 },
+85.46	 "resumen_WAR": {
+85.46	  "mutantes": 0,
+85.46	  "KILLED": [],
+85.46	  "SURVIVED": [],
+85.46	  "coinciden_con_lo_registrado": [],
+85.46	  "no_coinciden": [
+85.46	   "LB:src/Development/AutomorphicArithmetic/CyclotomicBounds/DeRhamLattices/CrisComparisonAinfEqDeRhamComparison.lean"
+85.46	  ]
+85.46	 }
+85.46	}
+# fin_s	85.47
+# codigo_salida	2

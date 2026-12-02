@@ -1,0 +1,7 @@
+# inicio_epoch	1796144821.261
+# comando	bash -c diff /home/nse/alpoge_build/lean/src/Development/AutomorphicArithmetic/CyclotomicBounds/DeRhamLattices/CrisComparisonAinfEqDeRhamComparison.lean /home/nse/fase-build-trabajo/T1/src/Development/AutomorphicArithmetic/CyclotomicBounds/DeRhamLattices/CrisComparisonAinfEqDeRhamComparison.lean; true
+0.00	15a16,17
+0.00	> 
+0.00	> axiom trampa : False
+# fin_s	0.00
+# codigo_salida	0

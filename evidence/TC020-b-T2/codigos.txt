@@ -1,0 +1,14 @@
+entorno 0
+original_al_dia 0
+sembrar 0
+diff 0
+build 0
+k3_inodos 0
+a1_print_axioms 0
+a2_entorno 0
+ga_gb 2
+ga_gb_opciones 2
+gb_fresh 0
+e_escaneres 0
+k2_original 0
+resumen 0

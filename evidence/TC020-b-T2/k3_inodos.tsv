@@ -1,0 +1,5 @@
+# inicio_epoch	1796159669.724
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC020/k3_inodos.py --original /home/nse/alpoge_build/lean --copia /home/nse/fase-build-trabajo/T2 --r /home/nse/riemann-qa-evidence/evidence/TC020-b-T2/T2.R.txt --json /home/nse/riemann-qa-evidence/evidence/TC020-b-T2/k3_inodos.json
+20.43	{"oleans_original": 175187, "oleans_copia": 175187, "rehechos": 59, "R": 59, "rehechos_fuera_de_R": [], "de_R_no_rehechos": [], "solo_en_original": [], "k3_solo_R": true}
+# fin_s	20.45
+# codigo_salida	0
