@@ -29,7 +29,7 @@ Lista única de lo que falta, para no publicar por publicar. Actualizada el 2026
 | # | Qué | Estado |
 |---|---|---|
 | ~~C1~~ | ~~U9: puentes con el texto de Clay~~ | **Hecho (2-dic):** los 8 puentes demostrados en Lean, sin `sorry`, solo los 3 axiomas; (D) y ¬(B) **sin** la errata de la presión (la predicción decía que la necesitaban: predicción no cumplida). Rama `ns-unforced`, commits `e07a7c6` y `1993c8a` |
-| C2 | Figura 3D de esa auditoría | En curso |
+| ~~C2~~ | ~~Figura 3D de esa auditoría~~ | **Hecha (2-dic):** `scientific-qa-ns/docs/3d/explosion-sin-fuerza/` (español e inglés), commits `8f31c04` y `179cf20` (rama `ns-unforced`, local) |
 | C3 | Subir la rama `ns-unforced` (plan, resultados, recibos) | Decisión de Cristian |
 | C4 | Issue o comentario para el repo de los autores y mensaje para el Zulip | Por redactar cuando termine U9; decisión de Cristian |
 
@@ -37,7 +37,8 @@ Lista única de lo que falta, para no publicar por publicar. Actualizada el 2026
 
 | # | Qué | Dónde |
 |---|---|---|
-| D1 | Figura 3D de la auditoría de Alpöge | En curso: `docs/3d/auditoria-alpoge/` |
+| ~~D1~~ | ~~Figura 3D de la auditoría de Alpöge~~ | **Hecha (2-dic):** `docs/3d/auditoria-alpoge/` (español e inglés), commit `43d0d94` |
+| D7 | **Motor 3D:** las dos figuras usan una opción nueva del motor (`stage.mark`, para no poner ✓ donde no hubo veredicto), en un commit local `707a184` de `~/Projects/explain-in-3d` (repo público, sin subir). Decidir si se sube; sin él, al reconstruir, ⏸ y 🔑 salen como ✓ | `~/Projects/explain-in-3d` |
 | D2 | Errata en un registro previo (TC004: «h = 0,01 > w = 0,0377» debería ser «<»); no se edita, se anota | `prereg/TC004-…`, FINDINGS |
 | D3 | Un escenario Gherkin mal formado desde el original (`features/alpoge/11-axiomas.feature`, línea 87) | `features/` |
 | D4 | Las escenas animadas para niños solo están en español | `site/escenas/` |

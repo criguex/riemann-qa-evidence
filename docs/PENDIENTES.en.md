@@ -29,7 +29,7 @@ A single list of what is left, so nothing gets published just to publish it. Upd
 | # | What | Status |
 |---|---|---|
 | ~~C1~~ | ~~U9: bridges to Clay's text~~ | **Done (Dec 2):** all 8 bridges proved in Lean, no `sorry`, only the 3 axioms; (D) and ¬(B) **without** the pressure erratum (the prediction said they would need it: a missed prediction). Branch `ns-unforced`, commits `e07a7c6` and `1993c8a` |
-| C2 | 3D figure of that audit | In progress |
+| ~~C2~~ | ~~3D figure of that audit~~ | **Done (Dec 2):** `scientific-qa-ns/docs/3d/explosion-sin-fuerza/` (Spanish and English), commits `8f31c04` and `179cf20` (branch `ns-unforced`, local) |
 | C3 | Push the `ns-unforced` branch (plan, results, receipts) | Cristian's decision |
 | C4 | Issue or comment for the authors' repository and a message for the Zulip | To be drafted when U9 ends; Cristian's decision |
 
@@ -37,7 +37,8 @@ A single list of what is left, so nothing gets published just to publish it. Upd
 
 | # | What | Where |
 |---|---|---|
-| D1 | 3D figure of the Alpöge audit | In progress: `docs/3d/auditoria-alpoge/` |
+| ~~D1~~ | ~~3D figure of the Alpöge audit~~ | **Done (Dec 2):** `docs/3d/auditoria-alpoge/` (Spanish and English), commit `43d0d94` |
+| D7 | **3D engine:** both figures use a new engine option (`stage.mark`, so no ✓ is shown where there was no verdict), in a local commit `707a184` of `~/Projects/explain-in-3d` (public repository, not pushed). Decide whether to push it; without it, a rebuild shows ⏸ and 🔑 as ✓ | `~/Projects/explain-in-3d` |
 | D2 | Erratum in a pre-registration (TC004: "h = 0,01 > w = 0,0377" should be "<"); not edited, only noted | `prereg/TC004-…`, FINDINGS |
 | D3 | A Gherkin scenario malformed since the original (`features/alpoge/11-axiomas.feature`, line 87) | `features/` |
 | D4 | The animated scenes for children exist only in Spanish | `site/escenas/` |
