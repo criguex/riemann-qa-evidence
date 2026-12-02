@@ -12,7 +12,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **Hipótesis.** *Una idea que parece verdad, pero que nadie ha demostrado todavía.* Un enunciado que se propone sin prueba.
 
-**Hipótesis de Riemann (RH).** *Una regla sobre dónde están los ceros de la función zeta: todos los importantes, en la línea del ½. Saber dónde están los ceros dice cómo se reparten los primos. Nadie la había demostrado.* El enunciado de que todos los ceros no triviales de la función zeta de Riemann tienen parte real ½. En Mathlib es la definición `RiemannHypothesis`. El texto oficial del problema es la descripción de E. Bombieri para el Instituto Clay de Matemáticas ([docs/INVENTARIO.md](INVENTARIO.md)).
+**Hipótesis de Riemann (RH).** *Una regla sobre dónde están los ceros de la función zeta: todos los importantes, en la línea del ½ (hay otros ceros fáciles, en −2, −4, −6…, que no cuentan). Saber dónde están los ceros dice cómo se reparten los primos. Nadie la había demostrado.* El enunciado de que todos los ceros no triviales de la función zeta de Riemann tienen parte real ½. En Mathlib es la definición `RiemannHypothesis`. El texto oficial del problema es la descripción de E. Bombieri para el Instituto Clay de Matemáticas ([docs/INVENTARIO.md](INVENTARIO.md)).
 
 **Función zeta, ceros.** *Una máquina que recibe un número y devuelve otro; los ceros son las entradas en las que devuelve exactamente 0. No son el número 0: son los números que hacen que la respuesta sea 0.* ζ(s) = Σ n^(−s) para Re s > 1, extendida al resto del plano complejo. Los ceros «triviales» son −2, −4, −6…; los otros, los no triviales, son de los que habla la RH. En Lean, `riemannZeta` (TC023 comprueba que es la clásica).
 
@@ -42,7 +42,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **Axioma.** *Un «créeme»: algo que la prueba usa sin demostrarlo.* Un enunciado que se acepta sin prueba. Los tres axiomas estándar de Lean son `propext`, `Classical.choice` y `Quot.sound`; una prueba que use otro tiene que explicarlo.
 
-**`#print axioms`.** *Preguntarle a la tarea qué «créeme» usó.* El comando de Lean que lista los axiomas de los que depende una constante. El hallazgo 1 mostró que lee una lista guardada al compilar y no recorre la prueba; por eso TC017 recalculó los axiomas desde las pruebas con su propia herramienta, `axiomas-entorno`.
+**`#print axioms`.** *Preguntarle a la tarea qué «créeme» usó. Solo muestra los que usó: un «créeme» guardado en otra pieza, que nadie usa, no aparece. Es como unas tijeras olvidadas en un bolsillo de la maleta: quien solo revisa lo que se usó en el viaje no las ve; hay que revisar toda la maleta (todas las piezas) (hallazgo 14).* El comando de Lean que lista los axiomas de los que depende una constante. El hallazgo 1 mostró que lee una lista guardada al compilar y no recorre la prueba; por eso TC017 recalculó los axiomas desde las pruebas con su propia herramienta, `axiomas-entorno`. El hallazgo 14 (TC020-b) mostró que no ve un axioma falso compilado dentro del cierre de imports de `Main` que el teorema no usa; un recorrido de todo el entorno (`axiomas-entorno-c`) sí lo ve.
 
 **`sorry`, `sorryAx`.** *Un espacio en blanco en la tarea. En inglés, «sorry» quiere decir «perdón», como quien dice «perdón, esta parte no la hice».* `sorry` es lo que Lean usa para marcar una prueba que falta; compila, con una advertencia, y deja una dependencia del axioma `sorryAx`. Una prueba que depende de `sorryAx` no está terminada.
 
@@ -58,7 +58,7 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **nanoda.** *Un profesor de otro colegio, que aprendió por su cuenta. Importa porque, si dos profes que aprendieron distinto dicen lo mismo, es más difícil que los dos se equivoquen en lo mismo.* Un kernel para Lean escrito aparte, en Rust (`nanoda_lib` `0da9f98`). Lee el export. En TC019-a rechazó una solución mala cayéndose (`panicked … assertion failed`) en vez de con un mensaje de error.
 
-**lean4lean.** *Un profe escrito en otro idioma, que aprendió del mismo libro que el profe de Lean.* Un kernel de Lean escrito en Lean (`f38a450`, rama `arena-v4.33.0`). Su README dice que está derivado directamente de la implementación en C++, así que cuenta solo como parcialmente independiente (registro previo de TC021).
+**lean4lean.** *Un profe-programa escrito en otro lenguaje de programación, que aprendió del mismo libro que el profe de Lean.* Un kernel de Lean escrito en Lean (`f38a450`, rama `arena-v4.33.0`). Su README dice que está derivado directamente de la implementación en C++, así que cuenta solo como parcialmente independiente (registro previo de TC021).
 
 **con-leche, con-ron.** *Dos profesores más que todavía no hemos podido invitar.* Kernels verificados que Lean FRO anunció en octubre de 2026. Vienen con versiones de Lean posteriores a v4.33.1, y no se comprobó si leen este export. Terceros dicen que aceptan la prueba de Alpöge; nosotros no lo hemos medido.
 
@@ -80,9 +80,9 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **Hash, SHA-256.** *Como la huella digital de un dedo, pero de un archivo: cambias una letra y cambia casi toda la huella.* Un resumen de 256 bits de los bytes de un archivo. El repositorio lo usa para mostrar que un archivo es el que quedó registrado.
 
-**Manifiesto de Merkle, raíz de Merkle.** *Una sola huella para toda la caja de archivos, armada con las huellas de cada uno.* `tools/merkle.py` lista el SHA-256 de cada archivo bajo `evidence/`, `experiments/`, `prereg/` y `plan-externo/` (`trazabilidad/MANIFIESTO.sha256`) y los combina en una sola raíz (`trazabilidad/merkle.json`). La ruta del archivo entra en cada hoja, así que renombrar un archivo cambia la raíz.
+**Manifiesto de Merkle, raíz de Merkle.** *Una sola huella para todos los archivos juntos, armada con las huellas de cada uno.* `tools/merkle.py` lista el SHA-256 de cada archivo bajo `evidence/`, `experiments/`, `prereg/` y `plan-externo/` (`trazabilidad/MANIFIESTO.sha256`) y los combina en una sola raíz (`trazabilidad/merkle.json`). La ruta del archivo entra en cada hoja, así que renombrar un archivo cambia la raíz.
 
-**Versión de los datos, huella.** *Dos códigos cortos: qué caja de datos revisaste, y qué te dio.* `verificar.py` imprime los dos. La versión de los datos sale de los archivos de datos; la huella la combina con el resultado de los seis chequeos. Dos personas con la misma versión de los datos y la misma huella obtuvieron exactamente el mismo resultado.
+**Versión de los datos, huella.** *Dos códigos cortos: qué datos revisaste, y qué te dio.* `verificar.py` imprime los dos. La versión de los datos sale de los archivos de datos; la huella la combina con el resultado de los seis chequeos. Dos personas con la misma versión de los datos y la misma huella obtuvieron exactamente el mismo resultado.
 
 **Gherkin, historia de usuario.** *Contar cada prueba como una historia corta: dado esto, cuando pasa aquello, entonces tiene que pasar esto.* Los escenarios de `features/` usan `Dado` / `Cuando` / `Entonces` / `Pero`, con etiquetas como `@cumple` o `@falla` ([features/README.md](../features/README.md)).
 
@@ -100,4 +100,4 @@ Las palabras que se usan en este repositorio. Cada término empieza con una fras
 
 **Mac mini.** *Una computadora más pequeña, para lo que solo necesita Mathlib.* Una Apple M2 Pro con 16 GB. Allí corrieron TC017-macmini-b, TC018, TC019-a, TC022a y TC023.
 
-**Linux, WSL, swap, memoria comprometida.** *Linux es otro sistema para manejar computadoras, como Windows o el de tu celular. WSL es Linux viviendo dentro de Windows. El swap es memoria extra prestada del disco: el piso. La memoria comprometida es lo que Windows ya les prometió a los programas.* WSL es el Subsistema de Windows para Linux; su tope de memoria se fija en `.wslconfig`. El swap es espacio de disco que se usa como memoria lenta; un programa que vive en el swap puede dejar de avanzar (hallazgo 13). La memoria comprometida es la que Windows les prometió a los programas; en war, sshd cortó las conexiones cuando quedaba poca, aunque hubiera memoria física libre (FINDINGS F26).
+**Linux, WSL, swap, memoria comprometida.** *Linux es otro sistema para manejar computadoras, como Windows o el de tu celular. WSL es Linux viviendo dentro de Windows. El swap es memoria extra prestada del disco: el piso. La memoria comprometida es memoria ya prometida (apartada): la que Windows ya les prometió a los programas.* WSL es el Subsistema de Windows para Linux; su tope de memoria se fija en `.wslconfig`. El swap es espacio de disco que se usa como memoria lenta; un programa que vive en el swap puede dejar de avanzar (hallazgo 13). La memoria comprometida es la que Windows les prometió a los programas; en war, sshd cortó las conexiones cuando quedaba poca, aunque hubiera memoria física libre (FINDINGS F26).

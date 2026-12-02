@@ -134,6 +134,9 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-w
 .camino li.si .casilla { background: var(--verde-fondo); border-color: var(--verde); }
 .camino li.espera .casilla { background: var(--naranja-fondo); border-color: var(--naranja); }
 .camino li.falta .casilla { border-style: dashed; }
+/* Parcial: una parte ya tiene respuesta y otra falta (pregunta 5: trampas 1 y 2 sí, la 3 falta). */
+.camino li.parcial .casilla { background: var(--verde-fondo); border-color: var(--verde); border-style: dashed; }
+.camino .chip, .paso .cab .chip { white-space: normal; text-align: left; border-radius: 12px; }
 .camino .q { font-family: var(--f-titulo); font-weight: 700; font-size: 1.12rem; line-height: 1.2; }
 .camino .tc { font: 0.8rem var(--f-num); color: var(--tinta-suave); }
 @media (max-width: 900px) {
@@ -195,13 +198,15 @@ details.grandes { border-top: 1px dashed var(--borde); padding-top: 2px; min-wid
 details.grandes > summary { font-size: 0.92rem; color: var(--tinta-suave); }
 details.grandes p { font-size: 0.95rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 
-/* ===== Juego 2: trampas en el fondo (predicciones) ===== */
+/* ===== Juego 2: trampas en el fondo (resultados de T1 y T2; predicción de T3) ===== */
 .aviso-pred { border: 3px dashed var(--naranja); background: var(--naranja-fondo); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; }
 .aviso-pred .t { font-family: var(--f-num); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--naranja); }
 .guardias { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
 .guardias li { border: 2px dashed var(--borde); border-radius: 14px; padding: 10px 12px; display: grid; gap: 6px; background: var(--papel); align-content: start; }
 .guardias li.atrapa { border-color: var(--verde); }
 .guardias li.escapa { border-color: var(--naranja); }
+.guardias li.real { border-style: solid; }
+.guardias .acierto { font-size: 0.85rem; color: var(--tinta-suave); font-weight: 700; }
 .guardias .cara { display: flex; gap: 10px; align-items: center; }
 .guardias .cara .em { font-size: 1.7rem; line-height: 1; }
 .guardias .cara b { font-family: var(--f-titulo); font-size: 1.08rem; line-height: 1.15; }

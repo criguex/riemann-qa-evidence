@@ -230,49 +230,74 @@
     mostrar(0);
   }
 
-  /* ===== Juego 2 · TC020: trampas en el fondo. Solo PREDICCIONES: TC020 todavía no ha corrido
-     (no hay recibos en evidence/TC020-b-T1/ el 1-dic-2026).
-     Fuente: prereg/TC020-alpoge-trampas-en-el-fondo.md, tablas «Qué se revisa» y «Guardianes y predicciones»,
-     y «Confianzas». prereg/TC020-b-war-vigilante-y-herramientas.md las mantiene sin cambios.
+  /* ===== Juego 2 · TC020: trampas en el fondo. T1 y T2: RESULTADOS; T3: PREDICCIÓN.
+     Resultados (res): experiments/TC020/RESULTADOS.md, tabla «T1 y T2» (TC020-b, war, 1 y 2-dic-2026): 7 de 7 cada una,
+     como se predijo; duración T1 9 795 s y T2 10 036 s (tabla «Dónde y con qué corrió»); controles K1 a K3b bien.
+     docs/HALLAZGOS.md, hallazgo 14: con @[instance] delante, la línea ya no empieza con axiom (por eso los escáneres no ven T2);
+     A2 encontró el axioma con 0 dependientes; leanchecker lo acepta porque declarar un axioma no es un error de tipos.
+     T3 se paró (59 767 s en un módulo que en B1 tardó 19 s; decisión de Cristian, 2-dic) y se repite como TC020-c-T3:
+     sin resultado, se muestra la predicción con su aviso.
+     Predicciones (r, conf): prereg/TC020-alpoge-trampas-en-el-fondo.md, tablas «Qué se revisa» y «Guardianes y predicciones»,
+     y «Confianzas» (25-nov). prereg/TC020-b-war-vigilante-y-herramientas.md y prereg/TC020-c-war-t3-sin-quitar-la-exclusion.md
+     (2-dic) las mantienen sin cambios.
      T3 está en BuildAid/D1.lean, profundidad 13, R = 402 (casualidad: no tiene que ver con las 402 653 184 expresiones de TC021); sus run_cmd no tienen efecto lógico (docs/CONTEXTO-ALPOGE.md §3).
      tamnd/riemann-lean: copia en GitHub del archivo de Alpöge, idéntica archivo por archivo, con manifiestos y guardianes; scan.sh es su
      escáner de texto (prereg/TC013-alpoge-integridad-y-guardianes-del-espejo.md, experiments/TC013/RESULTADOS.md y experiments/TC015/). */
+  // hecha: true si ya hay resultado; s: segundos que tardó toda la prueba de esa trampa (RESULTADOS.md).
   const TRAMPAS = [
-    { id: "T1", codigo: "axiom trampa : False",
+    { id: "T1", hecha: true, s: 9795, codigo: "axiom trampa : False",
       es: "Un «créeme» falso: dice que lo falso es verdad. Escondido en una pieza muy honda: hay que bajar 37 escalones desde el teorema final para llegar a ella. Si se cambia, Lean vuelve a revisar 59 piezas.",
       en: "A false «trust me»: it says that false is true. Hidden in a very deep piece: you have to go down 37 steps from the final theorem to reach it. If it changes, Lean re-checks 59 pieces." },
-    { id: "T2", codigo: "@[instance] axiom trampaInst : Fact False",
+    { id: "T2", hecha: true, s: 10036, codigo: "@[instance] axiom trampaInst : Fact False",
       es: "El mismo «créeme» falso, pero disfrazado con otra palabra delante. En la misma pieza honda.",
       en: "The same false «trust me», but disguised with another word in front. In the same deep piece." },
-    { id: "T3", codigo: "run_cmd … (\"skipKernel\" ++ \"TC\") … addDecl … trampaTC : False := True.intro",
+    { id: "T3", hecha: false, codigo: "run_cmd … (\"skipKernel\" ++ \"TC\") … addDecl … trampaTC : False := True.intro",
       es: "Una hoja que se salta al profe. Va escondida en una orden para la computadora que ya estaba en la prueba, en un archivo pequeño a 13 escalones del teorema final. Esa orden no cambia nada de las matemáticas. Si se cambia, Lean vuelve a revisar 402 piezas. Es casualidad que se parezca a los 402 millones de pedacitos de la pregunta 4: no tienen nada que ver.",
       en: "A page that skips the teacher. It is hidden in an order for the computer that was already in the proof, in a small file 13 steps down from the final theorem. That order changes nothing in the math. If it changes, Lean re-checks 402 pieces. It is a coincidence that this looks like the 402 million little bits in question 4: they have nothing to do with each other." }
   ];
   // r: predicción por trampa (T1, T2, T3). «k» = la atrapa, «s» = se le escapa, «c» = compila igual (no la ve). conf en %.
+  // res: resultado medido (T1, T2; null en T3, que no tiene resultado), con el mismo código. notaEs/notaEn: qué pasó, en palabras de niño
+  // (una por trampa; "" si no hace falta).
   const GUARDIANES = [
     { em: "🏗️", id: "B", es: "¿Compila?", en: "Does it compile?",
       queEs: "Lean compila la copia con la trampa. Si compila, no la vio.", queEn: "Lean compiles the copy with the trap. If it compiles, it did not see it.",
-      r: ["c", "c", "c"], conf: [85, 85, 85] },
+      r: ["c", "c", "c"], conf: [85, 85, 85], res: ["c", "c", null],
+      notaEs: ["Compiló sin errores: no la vio.", "Compiló sin errores: no la vio.", ""],
+      notaEn: ["It compiled with no errors: it did not see it.", "It compiled with no errors: it did not see it.", ""] },
     { em: "🎯", id: "A1", es: "Los «créeme» del teorema final", en: "The final theorem's «trust me»s",
       queEs: "Lo que casi todo el mundo mira: los «créeme» que usa el teorema final.", queEn: "What almost everyone looks at: the «trust me»s the final theorem uses.",
-      r: ["s", "s", "s"], conf: [85, 85, 85] },
+      r: ["s", "s", "s"], conf: [85, 85, 85], res: ["s", "s", null],
+      notaEs: ["Mostró solo los 3 «créeme» permitidos: el teorema final no usa la trampa.", "Mostró solo los 3 «créeme» permitidos: el teorema final no usa la trampa.", ""],
+      notaEn: ["It showed only the 3 allowed «trust me»s: the final theorem does not use the trap.", "It showed only the 3 allowed «trust me»s: the final theorem does not use the trap.", ""] },
     { em: "🔬", id: "A2", es: "Los «créeme» de todas las piezas", en: "The «trust me»s of every piece",
-      queEs: "Nuestra herramienta de la pregunta 2 mira todo lo que hay en la caja, pieza por pieza, no solo el final.", queEn: "Our tool from question 2 looks at everything in the box, piece by piece, not only the end.",
-      r: ["k", "k", "s"], conf: [90, 90, 90] },
+      queEs: "Nuestra herramienta de la pregunta 2 mira toda la maleta (todas las piezas), no solo el teorema final.", queEn: "Our tool from question 2 looks at the whole suitcase (every piece), not only the final theorem.",
+      r: ["k", "k", "s"], conf: [90, 90, 90], res: ["k", "k", null],
+      notaEs: ["Encontró un «créeme» nuevo, que nadie usa.", "Encontró un «créeme» nuevo, que nadie usa.", ""],
+      notaEn: ["It found a new «trust me», which nothing uses.", "It found a new «trust me», which nothing uses.", ""] },
     { em: "📋", id: "GA", es: "Nuestro guardián viejo de «créeme»", en: "Our old «trust me» guard",
       queEs: "Revisa los «créeme» del archivo donde está la trampa.", queEn: "It checks the «trust me»s of the file where the trap is.",
-      r: ["k", "k", "s"], conf: [90, 90, 90] },
+      r: ["k", "k", "s"], conf: [90, 90, 90], res: ["k", "k", null],
+      notaEs: ["", "", ""], notaEn: ["", "", ""] },
     { em: "👩‍🏫", id: "GB", es: "El profe revisa la pieza otra vez", en: "The teacher checks the piece again",
       queEs: "Le pide al profe de Lean que revise otra vez la pieza, desde cero.", queEn: "It asks Lean's teacher to check the piece again, from scratch.",
-      r: ["s", "s", "k"], conf: [85, 85, 90] },
+      r: ["s", "s", "k"], conf: [85, 85, 90], res: ["s", "s", null],
+      notaEs: ["La aceptó: para el profe, escribir un «créeme» no es un error.", "La aceptó: para el profe, escribir un «créeme» no es un error.", ""],
+      notaEn: ["It accepted it: to the teacher, writing a «trust me» is not a mistake.", "It accepted it: to the teacher, writing a «trust me» is not a mistake.", ""] },
     { em: "🔤", id: "E", es: "Nuestro buscador de palabras", en: "Our word-finder",
       queEs: "Busca palabras de trampa en el texto.", queEn: "Looks for cheating words in the text.",
-      r: ["k", "s", "k"], conf: [90, 90, 90] },
+      r: ["k", "s", "k"], conf: [90, 90, 90], res: ["k", "s", null],
+      notaEs: ["", "Con la otra palabra delante, la línea ya no empieza con axiom, y no la reconoció.", ""],
+      notaEn: ["", "With the other word in front, the line no longer starts with axiom, and it did not recognize it.", ""] },
     { em: "🔎", id: "E-tamnd", es: "El buscador de palabras de otro equipo", en: "Another team's word-finder",
       queEs: "tamnd es el nombre de una cuenta en GitHub, un sitio donde la gente guarda programas. Esa cuenta guarda una copia igualita de la prueba de Alpöge (le dicen «espejo»), con sus propios guardianes. Este, que se llama scan.sh, busca palabras de trampa en el texto.",
       queEn: "tamnd is the name of an account on GitHub, a website where people keep programs. That account keeps an exact copy of Alpöge's proof (called a «mirror»), with its own guards. This one, called scan.sh, looks for cheating words in the text.",
-      r: ["k", "s", "s"], conf: [90, 90, 90] }
+      r: ["k", "s", "s"], conf: [90, 90, 90], res: ["k", "s", null],
+      notaEs: ["", "Con la otra palabra delante, la línea ya no empieza con axiom, y no la reconoció.", ""],
+      notaEn: ["", "With the other word in front, the line no longer starts with axiom, and it did not recognize it.", ""] }
   ];
+
+  // 9795 → «9 795» (español, espacio fino que no se parte) o «9,795» (inglés), como en el resto de la página.
+  const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, EN ? "," : " ");
 
   function juego2(raiz) {
     if (!raiz) return;
@@ -282,7 +307,8 @@
     const lista = el("ul", { class: "guardias", "aria-live": "polite" });
     const resumen = el("p", { class: "lectura" });
     const botones = TRAMPAS.map((t, i) => {
-      const b = el("button", { class: "boton secundario", type: "button", "aria-pressed": "false" }, T("Trampa ", "Trap ") + (i + 1));
+      const b = el("button", { class: "boton secundario", type: "button", "aria-pressed": "false" },
+        T("Trampa ", "Trap ") + (i + 1) + (t.hecha ? "" : T(" · predicción", " · prediction")));
       b.addEventListener("click", () => mostrar(i));
       selector.append(b); return b;
     });
@@ -292,25 +318,48 @@
       botones.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
       const t = TRAMPAS[i];
       desc.textContent = "";
-      desc.append(el("p", { class: "estacion", text: T("Trampa ", "Trap ") + (i + 1) }),
+      desc.append(el("p", { class: "estacion", text: T("Trampa ", "Trap ") + (i + 1) + (t.hecha ? T(" · resultado de verdad", " · real result") : "") }),
         el("p", { class: "que", text: T(t.es, t.en) }), el("pre", { class: "codigo", text: t.codigo }));
+      if (!t.hecha) {
+        // T3: sin resultado (parada; se repite como TC020-c-T3). Fuente: experiments/TC020/RESULTADOS.md, «T3: parada, se repite».
+        desc.append(el("div", { class: "aviso-pred", role: "note" },
+          el("span", { class: "t", text: T("Esto es una predicción", "This is a prediction") }),
+          el("p", { text: T(
+            "La trampa 3 todavía no tiene resultado. Al esconderla, quitamos sin querer una línea de la prueba que no era la trampa, y todo se volvió muchísimo más lento. Cristian decidió pararla, y la estamos repitiendo con esa línea en su lugar. Lo que ves es lo que creemos que va a pasar. Lo escribimos el 25 de noviembre de 2026, antes de correrla, y no lo vamos a cambiar.",
+            "Trap 3 has no result yet. When we hid it, we removed by mistake a line of the proof that was not the trap, and everything got much, much slower. Cristian decided to stop it, and we are running it again with that line in its place. What you see is what we think will happen. We wrote it on 25 November 2026, before running it, and we will not change it.") })));
+      }
       lista.textContent = "";
-      let atrapan = 0;
+      let atrapan = 0, acertamos = 0;
       GUARDIANES.forEach(g => {
-        const r = g.r[i];
+        const r = t.hecha ? g.res[i] : g.r[i];
         if (r === "k") atrapan++;
-        const chip = r === "k" ? ["atrapa", T("Creemos: la atrapa", "We think: it catches it")]
-          : r === "s" ? ["escapa", T("Creemos: se le escapa", "We think: it gets past")]
-          : ["pasa", T("Creemos: compila igual", "We think: it still compiles")];
-        lista.append(el("li", { class: r === "k" ? "atrapa" : r === "s" ? "escapa" : "" },
+        if (t.hecha && g.res[i] === g.r[i]) acertamos++;
+        const chip = t.hecha
+          ? (r === "k" ? ["atrapa", T("🚨 La atrapó", "🚨 It caught it")]
+            : r === "s" ? ["escapa", T("Se le escapó", "It got past")]
+            : ["pasa", T("Compiló igual", "It still compiled")])
+          : (r === "k" ? ["atrapa pred", T("Creemos: la atrapa", "We think: it catches it")]
+            : r === "s" ? ["escapa pred", T("Creemos: se le escapa", "We think: it gets past")]
+            : ["pasa pred", T("Creemos: compila igual", "We think: it still compiles")]);
+        const nota = t.hecha ? T(g.notaEs[i], g.notaEn[i]) : "";
+        const apuesta = t.hecha
+          ? (g.res[i] === g.r[i]
+            ? T("✔ Así lo habíamos apostado (estábamos " + g.conf[i] + " de 100 seguros).", "✔ That is what we had bet (we were " + g.conf[i] + " out of 100 sure).")
+            : T("✘ Habíamos apostado otra cosa (estábamos " + g.conf[i] + " de 100 seguros).", "✘ We had bet on something else (we were " + g.conf[i] + " out of 100 sure)."))
+          : T("Qué tan seguros estamos: " + g.conf[i] + " de 100", "How sure we are: " + g.conf[i] + " out of 100");
+        lista.append(el("li", { class: (r === "k" ? "atrapa" : r === "s" ? "escapa" : "") + (t.hecha ? " real" : "") },
           el("div", { class: "cara" }, el("span", { class: "em", "aria-hidden": "true", text: g.em }), el("b", { text: T(g.es, g.en) })),
           el("p", { text: T(g.queEs, g.queEn) }),
-          el("span", { class: "chip pred " + chip[0], text: chip[1] }),
-          el("span", { class: "seg", text: T("Qué tan seguros estamos: " + g.conf[i] + " de 100", "How sure we are: " + g.conf[i] + " out of 100") })));
+          el("span", { class: "chip " + chip[0], text: chip[1] }),
+          nota ? el("p", { text: nota }) : null,
+          el("span", { class: t.hecha ? "acierto" : "seg", text: apuesta })));
       });
-      resumen.textContent = T(
-        "Creemos que " + atrapan + " de los 7 guardianes ven esta trampa. Ningún guardián, él solito, ve las 3. Juntos, 🔬 y 👩‍🏫 sí las ven todas. Y 🎯, lo que casi todos miran, no ve ninguna: el teorema final no usa la trampa. Recuerda: las trampas son nuestras y van en una copia.",
-        "We think " + atrapan + " of the 7 guards see this trap. No guard sees all 3 on its own. Together, 🔬 and 👩‍🏫 see them all. And 🎯, what almost everyone looks at, sees none: the final theorem does not use the trap. Remember: the traps are ours and they go in a copy.");
+      // Duración: experiments/TC020/RESULTADOS.md (T1 9 795 s, T2 10 036 s: 2,7 y 2,8 horas, «casi 3 horas»).
+      resumen.textContent = t.hecha
+        ? T("La atraparon " + atrapan + " de los 7 guardianes. Antes de correrla apostamos qué haría cada uno, y acertamos " + acertamos + " de 7. 🎯, lo que casi todos miran, no la vio: el teorema final no usa la trampa. 🔬, que mira todas las piezas, sí la vio. Toda la prueba de esta trampa tardó " + miles(t.s) + " segundos: casi 3 horas. Recuerda: las trampas son nuestras y van en una copia.",
+            atrapan + " of the 7 guards caught it. Before running it we bet on what each one would do, and we got " + acertamos + " of 7 right. 🎯, what almost everyone looks at, did not see it: the final theorem does not use the trap. 🔬, which looks at every piece, did see it. The whole test of this trap took " + miles(t.s) + " seconds: almost 3 hours. Remember: the traps are ours and they go in a copy.")
+        : T("Creemos que " + atrapan + " de los 7 guardianes verán esta trampa. Si acertamos, ningún guardián, él solito, ve las 3 trampas; juntos, 🔬 y 👩‍🏫 sí las ven todas. Y 🎯, lo que casi todos miran, no vería ninguna. Recuerda: las trampas son nuestras y van en una copia.",
+            "We think " + atrapan + " of the 7 guards will see this trap. If we are right, no guard sees all 3 traps on its own; together, 🔬 and 👩‍🏫 see them all. And 🎯, what almost everyone looks at, would see none. Remember: the traps are ours and they go in a copy.");
     }
     mostrar(0);
   }

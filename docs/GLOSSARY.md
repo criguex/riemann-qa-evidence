@@ -12,7 +12,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **Hypothesis.** *An idea that looks true, but that nobody has proved yet.* A statement put forward without proof.
 
-**Riemann hypothesis (RH).** *A rule about where the zeros of the zeta function are: all the important ones on the ½ line. Knowing where the zeros are tells you how the primes are spread out. Nobody had proved it.* The statement that every non-trivial zero of the Riemann zeta function has real part ½. In Mathlib it is the definition `RiemannHypothesis`. The official text of the problem is E. Bombieri's description for the Clay Mathematics Institute ([docs/INVENTARIO.md](INVENTARIO.md)).
+**Riemann hypothesis (RH).** *A rule about where the zeros of the zeta function are: all the important ones on the ½ line (there are other, easy zeros, at −2, −4, −6…, that don't count). Knowing where the zeros are tells you how the primes are spread out. Nobody had proved it.* The statement that every non-trivial zero of the Riemann zeta function has real part ½. In Mathlib it is the definition `RiemannHypothesis`. The official text of the problem is E. Bombieri's description for the Clay Mathematics Institute ([docs/INVENTARIO.md](INVENTARIO.md)).
 
 **Zeta function, zeros.** *A machine that takes a number and gives back another; the zeros are the inputs where it gives back exactly 0. They are not the number 0: they are the numbers that make the answer 0.* ζ(s) = Σ n^(−s) for Re s > 1, extended to the rest of the complex plane. The "trivial" zeros are −2, −4, −6…; the others, the non-trivial ones, are the ones RH talks about. In Lean, `riemannZeta` (TC023 checks that it is the classical one).
 
@@ -42,7 +42,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **Axiom.** *A "trust me": something the proof uses without proving it.* A statement accepted without proof. Lean's three standard axioms are `propext`, `Classical.choice` and `Quot.sound`; a proof that uses any other has to be explained.
 
-**`#print axioms`.** *Asking the homework which "trust me" steps it used.* The Lean command that lists the axioms a constant depends on. Finding 1 showed that it reads a list stored when compiling and does not walk through the proof; that is why TC017 recomputed the axioms from the proofs with its own tool, `axiomas-entorno`.
+**`#print axioms`.** *Asking the homework which "trust me" steps it used. It only shows the ones it used: a "trust me" kept in another piece, which nothing uses, does not show up. It is like a pair of scissors forgotten in a pocket of the suitcase: someone who only checks what was used on the trip does not see them; you have to check the whole suitcase (every piece) (finding 14).* The Lean command that lists the axioms a constant depends on. Finding 1 showed that it reads a list stored when compiling and does not walk through the proof; that is why TC017 recomputed the axioms from the proofs with its own tool, `axiomas-entorno`. Finding 14 (TC020-b) showed that it does not see a false axiom compiled inside `Main`'s import closure that the theorem does not use; a walk over the whole environment (`axiomas-entorno-c`) does.
 
 **`sorry`, `sorryAx`.** *A blank space in the homework. The name is like saying "sorry, I didn't do this part".* `sorry` is Lean's placeholder for a missing proof; it compiles, with a warning, and leaves a dependency on the axiom `sorryAx`. A proof that depends on `sorryAx` is not finished.
 
@@ -58,7 +58,7 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **nanoda.** *A teacher from another school, who learned on their own. It matters because if two teachers who learned in different ways say the same thing, it is harder for both of them to get the same thing wrong.* A kernel for Lean written separately in Rust (`nanoda_lib` `0da9f98`). It reads the export. In TC019-a it refused a bad solution by crashing (`panicked … assertion failed`) instead of with an error message.
 
-**lean4lean.** *A teacher written in another language, who learned from the same book as Lean's teacher.* A Lean kernel written in Lean (`f38a450`, branch `arena-v4.33.0`). Its README says it is derived directly from the C++ implementation, so it counts only as partly independent (TC021 pre-registration).
+**lean4lean.** *A teacher-program written in another programming language, who learned from the same book as Lean's teacher.* A Lean kernel written in Lean (`f38a450`, branch `arena-v4.33.0`). Its README says it is derived directly from the C++ implementation, so it counts only as partly independent (TC021 pre-registration).
 
 **con-leche, con-ron.** *Two more teachers we have not been able to invite yet.* Verified kernels that Lean FRO announced in October 2026. They come with Lean versions later than v4.33.1, and it was not checked whether they read this export. Third parties say they accept Alpöge's proof; we have not measured it.
 
@@ -80,9 +80,9 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **Hash, SHA-256.** *Like the fingerprint of a finger, but for a file: change one letter and almost the whole fingerprint changes.* A 256-bit digest of a file's bytes. The repository uses it to show that a file is the one that was recorded.
 
-**Merkle manifest, Merkle root.** *One fingerprint for the whole box of files, built from the fingerprints of each one.* `tools/merkle.py` lists the SHA-256 of every file under `evidence/`, `experiments/`, `prereg/` and `plan-externo/` (`trazabilidad/MANIFIESTO.sha256`) and combines them into a single root (`trazabilidad/merkle.json`). The file path enters each leaf, so renaming a file changes the root.
+**Merkle manifest, Merkle root.** *One fingerprint for all the files together, built from the fingerprints of each one.* `tools/merkle.py` lists the SHA-256 of every file under `evidence/`, `experiments/`, `prereg/` and `plan-externo/` (`trazabilidad/MANIFIESTO.sha256`) and combines them into a single root (`trazabilidad/merkle.json`). The file path enters each leaf, so renaming a file changes the root.
 
-**Data version, fingerprint (huella).** *Two short codes: which box of data you checked, and what you got.* `verificar.py` prints both. The data version comes from the data files; the fingerprint combines it with the result of the six checks. Two people with the same data version and the same fingerprint got exactly the same result.
+**Data version, fingerprint (huella).** *Two short codes: which data you checked, and what you got.* `verificar.py` prints both. The data version comes from the data files; the fingerprint combines it with the result of the six checks. Two people with the same data version and the same fingerprint got exactly the same result.
 
 **Gherkin, user story.** *Telling each test as a short story: given this, when that, then this must happen.* The scenarios in `features/` use `Dado` / `Cuando` / `Entonces` / `Pero` (Given / When / Then / But), with tags such as `@cumple` or `@falla` ([features/README.en.md](../features/README.en.md)).
 
@@ -100,4 +100,4 @@ The words used in this repository. Each term starts with a sentence a 10-year-ol
 
 **Mac mini.** *A smaller computer, for the work that only needs Mathlib.* An Apple M2 Pro with 16 GB. TC017-macmini-b, TC018, TC019-a, TC022a and TC023 ran there.
 
-**Linux, WSL, swap, committed memory.** *Linux is another system for running computers, like Windows or the one on your phone. WSL is Linux living inside Windows. Swap is extra memory borrowed from the disk: the floor. Committed memory is what Windows has already promised to programs.* WSL is the Windows Subsystem for Linux; its memory cap is set in `.wslconfig`. Swap is disk space used as slow memory; a program that lives in swap can stop making progress (finding 13). Committed memory is what Windows has promised to programs; on war, sshd dropped connections when it ran low, even with free physical memory (FINDINGS F26).
+**Linux, WSL, swap, committed memory.** *Linux is another system for running computers, like Windows or the one on your phone. WSL is Linux living inside Windows. Swap is extra memory borrowed from the disk: the floor. Committed memory is memory already promised (set aside): what Windows has already promised to programs.* WSL is the Windows Subsystem for Linux; its memory cap is set in `.wslconfig`. Swap is disk space used as slow memory; a program that lives in swap can stop making progress (finding 13). Committed memory is what Windows has promised to programs; on war, sshd dropped connections when it ran low, even with free physical memory (FINDINGS F26).

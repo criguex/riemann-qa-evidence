@@ -25,10 +25,10 @@
   - Step 2: experiments/TC017/RESULTADOS.md (TC017-c) and docs/HALLAZGOS.md (findings 1 and 11).
   - Step 3: experiments/TC019/RESULTADOS.md (TC019-a and TC019-b2) and docs/HALLAZGOS.md (findings 2 and 12).
   - Step 4: experiments/TC021/RESULTADOS.md and docs/HALLAZGOS.md (finding 13).
-  - Step 5 and game 2: prereg/TC020-alpoge-trampas-en-el-fondo.md and prereg/TC020-b-war-vigilante-y-herramientas.md.
+  - Step 5 and game 2: prereg/TC020-alpoge-trampas-en-el-fondo.md and prereg/TC020-b-war-vigilante-y-herramientas.md (predictions); results of T1 and T2 in experiments/TC020/RESULTADOS.md (fourth round).
   - Game 1: experiments/TC019/RESULTADOS.md (TC019-a table); the data is in ../prueba-gigante/juego.js with its path.
-  - Findings 1 to 13: docs/HALLAZGOS.md (updated 2026-12-01).
-  - 27 of our own mistakes (F1 to F27) and F22 «would have taken a month»: FINDINGS.md («Errores de proceso»).
+  - Findings 1 to 14: docs/HALLAZGOS.md (finding 14 added on 2026-12-02).
+  - 29 of our own mistakes (F1 to F29; 27 until the third round) and F22 «would have taken a month»: FINDINGS.md («Errores de proceso»).
   Revision of 1-Dec-2026 (branch explicacion-10-anos, on top of 93f6fa3), after a 10-year-old test reader read it:
   - Main.lean: 12 lines and 5 theorems; the first is riemannHypothesis: docs/CONTEXTO-ALPOGE.md §2.
   - 1,905,921 project constants (names): experiments/TC017/RESULTADOS.md (TC017-c, «Tamaño»).
@@ -58,6 +58,16 @@
   - In the tiny test the checkers used «de 2 a 5,5 veces el tamaño del export»: experiments/TC021/RESULTADOS.md («Qué hace falta»).
   - Lock «of the size used today»: 2048-bit RSA (experiments/TC024/RESULTADOS.md); the external plan talks about RSA-2048 (plan-externo/v1.0/riemann_hypothesis_test_suite.md) and TC025 makes 2048-bit keys with the steps of FIPS 186-5 A.1.3 (experiments/TC025/RESULTADOS.md).
   - Comparator «checks that the answer is to the exact question and calls two teachers» (Lean's kernel and nanoda): prereg/TC019-alpoge-comparator.md.
+  Fourth round (2-Dec-2026, branch explicacion-10-anos-r4, on c27476b):
+  - Question 5, game 2 and finding 14 with results: experiments/TC020/RESULTADOS.md (TC020-b, 1 and 2 Dec) and docs/HALLAZGOS.md (finding 14).
+    T1 and T2: 7 of 7 each, as predicted. A1 (#print axioms of Main's 5 theorems) SURVIVED: [propext, Classical.choice, Quot.sound]; A2 (axiomas-entorno-c) KILLED, 0 dependents; GA KILLED; GB (leanchecker --fresh) SURVIVED, exit code 0; B compiles; E-nuestro and E-tamnd KILLED on T1 and SURVIVED on T2.
+    Duration of each trap: T1 9,795 s, T2 10,036 s (almost 3 hours each). Controls: only the 59 modules of R were rebuilt and the 413 original artifacts stayed the same.
+    T3 stopped by hand on 2026-12-02 by Cristian's decision: it removed the run_cmd line of BuildAid/D1.lean; a module that took 19 s in B1 had been running for 59,767 s (more than 16 h); it is being repeated as TC020-c-T3.
+  - «37 steps»: depth 37 of the seeded file: prereg/TC020-alpoge-trampas-en-el-fondo.md («Cómo se siembra»).
+  - 29 mistakes of our own (F1 to F29): FINDINGS.md («Errores de proceso»).
+  - B1-b finished with 48 GB; between 22:55 and 23:00 UTC on 28 Nov, with 4.3 GB free in Windows, war's ssh server dropped the connections: prereg/B1-c-build-con-40gb-y-9-hilos.md and docs/TRASPASO.md («pasó con 48 GB»).
+  - «Easy» zeros at −2, −4, −6…: docs/GLOSSARY.md («Zeta function, zeros»: the trivial zeros).
+  - «With trust me that 1 = 2 you can prove 2 = 3»: arithmetic done here (1 = 2, adding 1 to both sides, gives 2 = 3). Not a number from the repository.
 -->
 <a class="saltar" href="#contenido">Skip to content</a>
 <header class="barra envoltura">
@@ -67,7 +77,7 @@
 
 <main id="contenido" class="envoltura">
   <section class="heroe">
-    <p class="estacion">For curious people aged 10 and up · updated 1 December 2026</p>
+    <p class="estacion">For curious people aged 10 and up · updated 2 December 2026</p>
     <h1>How did we check the <span class="resaltado">giant proof</span>?</h1>
     <p class="entrada lectura">In November 2026, the mathematician Levent Alpöge published a very, very long proof. He says it solves a famous problem that nobody had managed to solve. A proof is not a test at school: it is an explanation, step by step, of why something is true. Here we tell you how we checked it, step by step. And also what we still don't know.</p>
   </section>
@@ -99,7 +109,7 @@
       <p>The zeta function is like a machine: you give it a number and it gives you back another one. The <strong>zeros</strong> are the numbers for which the machine answers 0. They are not the number 0: they are the numbers that make the answer 0.</p>
     </aside>
     <!-- The ½ line as a red string: site/paisaje.html («The red line is the tightrope: σ = ½»). Zeros → waves → prime staircase: site/musica.html. -->
-    <p class="lectura">Riemann's rule says where the zeros are: all the important ones sit on the same line, the ½ line. The numbers you give this machine are special: each one is made of two numbers, like the <i lang="es">calle</i> (street) and the <i lang="es">carrera</i> (avenue) of an address in Medellín, Colombia. That is why they can be drawn as points on a map. The ½ line is all the points on «calle ½»: a straight line on that map. In the <a href="../paisaje.html#en">zeta landscape</a> you see it as a red string.</p>
+    <p class="lectura">Riemann's rule says where the zeros are: all the important ones sit on the same line, the ½ line (there are other, easy zeros, at −2, −4, −6…, that don't count). The numbers you give this machine are special: each one is made of two numbers, like the <i lang="es">calle</i> (street) and the <i lang="es">carrera</i> (avenue) of an address in Medellín, Colombia. That is why they can be drawn as points on a map. The ½ line is all the points on «calle ½»: a straight line on that map. In the <a href="../paisaje.html#en">zeta landscape</a> you see it as a red string.</p>
     <p class="lectura">And what does that have to do with the primes? Knowing where the zeros are tells you how the primes are spread out. You can hear it in <a href="../musica.html#en">The music of the primes</a>: each zero is a wave, and adding up waves gives the prime staircase. Alpöge says he proved Riemann's rule.</p>
     <aside class="quees" aria-label="What is Lean?">
       <span class="t">What is it?</span>
@@ -139,7 +149,7 @@
     </aside>
     <p class="lectura">The problem is that there are ways Lean <strong>lets through</strong> without doing all the work. The homework still gets handed in. These are the ones we look for:</p>
     <ul class="atajos">
-      <li><span class="em" aria-hidden="true">🤞</span><h3>A «trust me»</h3><p>Writing <code>axiom</code>: «this is true because I say so». If the «trust me» is false, you can «prove» anything with it.</p></li>
+      <li><span class="em" aria-hidden="true">🤞</span><h3>A «trust me»</h3><p>Writing <code>axiom</code>: «this is true because I say so». If the «trust me» is false, you can «prove» anything with it. For example, with «trust me that 1 = 2» you can «prove» that 2 = 3, by adding 1 to both sides.</p></li>
       <li><span class="em" aria-hidden="true">⬜</span><h3>A blank space</h3><p>Writing <code>sorry</code>: «I'll do it later». Lean only gives a warning.</p></li>
       <li><span class="em" aria-hidden="true">🧮</span><h3>Calculator, no steps</h3><p>Writing <code>native_decide</code>: the computer does a sum and the teacher does not check it.</p></li>
       <li><span class="em" aria-hidden="true">🚪</span><h3>Skipping the teacher</h3><p>A trick to slip a page in without the kernel looking at it. In Lean it is called <code>skipKernelTC</code>.</p></li>
@@ -171,14 +181,15 @@
         <li class="si"><a href="#paso-2"><span class="casilla" aria-hidden="true">✅</span><span class="q">2. Any hidden «trust me»s?</span><span class="tc">TC017-c</span><span class="chip si">None found</span></a></li>
         <li class="espera"><a href="#paso-3"><span class="casilla" aria-hidden="true">⏸️</span><span class="q">3. Does it answer the exact question?</span><span class="tc">TC019</span><span class="chip espera">No answer yet</span></a></li>
         <li class="espera"><a href="#paso-4"><span class="casilla" aria-hidden="true">⏸️</span><span class="q">4. Does another teacher accept it?</span><span class="tc">TC021</span><span class="chip espera">No answer yet</span></a></li>
-        <li class="falta"><a href="#paso-5"><span class="casilla" aria-hidden="true">⏳</span><span class="q">5. Would a deep trap show up?</span><span class="tc">TC020</span><span class="chip falta">To do</span></a></li>
+        <!-- Step 5: experiments/TC020/RESULTADOS.md (T1 and T2, 7 of 7 each; T3 stopped, being repeated as TC020-c-T3). -->
+        <li class="parcial"><a href="#paso-5"><span class="casilla" aria-hidden="true">🌓</span><span class="q">5. Would a deep trap show up?</span><span class="tc">TC020</span><span class="chip si">Traps 1 and 2: what we thought happened; 3 is still to do</span></a></li>
       </ol>
-      <p class="nota leyenda">✅ = done · ⏸️ = we tried and it did not fit in memory · ⏳ = not run yet · Codes like B1-b are the names of the tests, for grown-ups.</p>
+      <p class="nota leyenda">✅ = done · 🌓 = one part has an answer and another is still to do · ⏸️ = we tried and it did not fit in memory · Codes like B1-b are the names of the tests, for grown-ups.</p>
       <p class="lectura"><strong>Why so many questions, if Lean's teacher already said yes when compiling?</strong> Because Lean's teacher is a program too, and it could have a mistake. Or someone could slip a page in without it looking (the 🚪 trick). That is why we want other teachers, made by other people. If two teachers who learned in different ways say the same thing, it is harder for both of them to get the same thing wrong. That check is question 4. Neither question 3 nor question 4 fit in memory.</p>
       <aside class="quees" aria-label="What is memory?">
         <span class="t">What is it?</span>
         <b>Memory (and war)</b>
-        <p>Memory is not the space for photos on a phone: it is the table where the computer is working right now. If the table fills up, it keeps things on the floor (the disk), and everything gets very, very slow.</p>
+        <p>Memory is not the space for photos on a phone: it is the table where the computer is working right now. If the table fills up, it keeps things on the floor (the disk, where things like photos are kept), and everything gets very, very slow.</p>
         <p>Our big computer is called <strong>war</strong>. war has 64 GB of memory. We leave 40 GB to the part where Lean runs: that is the table. Why not all 64? Because Windows, which runs the computer, needs its share too. If it runs out, the connection we use to give war orders from another computer gets cut. The floor (the disk) lends another 64 GB, but it is very slow. A GB is a measure of how much fits: roughly a billion letters.</p>
         <!-- experiments/TC021/RESULTADOS.md: war, WSL2, memory=40GB, swap=64GB; «war tiene 64 GB físicos». Why not more: prereg/B1-c-build-con-40gb-y-9-hilos.md (with 48 GB, Windows had 4.3 GB free and the ssh server dropped the connections) and docs/TRASPASO.md. One byte = one letter or sign, as in question 3 (23 GB = 23 billion letters and signs). -->
       </aside>
@@ -190,7 +201,7 @@
         <div class="cab"><span class="estacion">Question 1 · B1-b</span><span class="chip si">✅ Yes</span></div>
         <h3 id="t-p1">Does Lean accept all 175,187 pieces?</h3>
         <div class="tres">
-          <div><h3>What we found</h3><p>We had Lean check everything on war. In total it took about 81 hours: more than 3 days. It finished without a single error.</p><p>We had to do it twice. The first time, war stopped responding at piece 160,830, most likely because it ran out of memory. The second time we gave it a bigger table, and it carried on from piece 160,830. That time it finished.</p><p>Afterwards we set the table back to 40 GB, today's table: with the bigger table, Windows had very little left and the connection to war got cut.</p><details class="grandes"><summary>For grown-ups</summary><p>The first run (B1) had 30 GB, with no <code>.wslconfig</code>; the second (B1-b), 48 GB. With 48 GB, Windows had 4.3 GB free and war's ssh server dropped the connections. That is why the cap went back to 40 GB.</p></details></div>
+          <div><h3>What we found</h3><p>We had Lean check everything on war. In total it took about 81 hours: more than 3 days. It finished without a single error.</p><p>We had to do it twice. The first time, war stopped responding at piece 160,830, most likely because it ran out of memory. The second time we gave it a bigger table, and it carried on from piece 160,830. That time it finished.</p><p>It finished, but with the bigger table Windows had very little left, and the connection to war got cut now and then. That is why afterwards we set the table back to 40 GB, today's table.</p><details class="grandes"><summary>For grown-ups</summary><p>The first run (B1) had 30 GB, with no <code>.wslconfig</code>; the second (B1-b), 48 GB. With 48 GB, Windows had 4.3 GB free, and between 22:55 and 23:00 UTC on 28 November war's ssh server dropped the connections. B1-b kept going and finished. That is why the cap went back to 40 GB.</p></details></div>
           <div><h3>What it means</h3><p>Lean accepts every piece exactly as written. Now everything is compiled for the next questions.</p></div>
           <div class="no"><h3>What it does NOT mean</h3><p>That the proof is right. There could be hidden «trust me»s or blank spaces. That is question 2.</p></div>
         </div>
@@ -203,8 +214,8 @@
         <h3 id="t-p2">Does it use any hidden «trust me»?</h3>
         <div class="tres">
           <div><h3>What we found</h3><p>Inside the 175,187 files there are 1,905,921 names: theorems, definitions and other things. We looked at every name. They only use the 3 «trust me»s that come with Lean and that almost everyone accepts. Not one <code>sorry</code>, no invented axiom, no calculator without steps.</p><p>We did not believe the list Lean keeps: we worked it out again, because we found out it is sometimes incomplete (finding 1).</p></div>
-          <div><h3>What it means</h3><p>When the note says «no assumptions» (no extra «trust me»s), it matches what we measured.</p></div>
-          <div class="no"><h3>What it does NOT mean</h3><p>That the teacher checked every step correctly (question 4). We also don't know yet whether a very well hidden trap would show up (question 5).</p></div>
+          <div><h3>What it means</h3><p>When the note says «no assumptions» (no extra «trust me»s), it matches what we measured.</p><p>We looked at every piece, not only the final theorem. In question 5 you will see why that matters.</p></div>
+          <div class="no"><h3>What it does NOT mean</h3><p>That the teacher checked every step correctly (question 4).</p></div>
         </div>
         <p class="evid">Evidence: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC017/RESULTADOS.md">experiments/TC017/RESULTADOS.md</a> (in Spanish)</p>
       </article>
@@ -219,7 +230,7 @@
           <p>A program made by the Lean team. It checks that the answer is to the exact question and calls two teachers to check it. It also looks at the «trust me»s.</p>
         </aside>
         <div class="tres">
-          <div><h3>What we found</h3><p>First we tried it with 9 homeworks of our own: 8 with a trap and 1 clean. It caught all 8 and let the clean one through. You can play it below.</p><p>With the giant proof it could not do it. Comparator makes a copy of the proof and keeps it on the table. The copy went past 23 billion letters and signs (23 GB) without finishing.</p><p>Kept on the table, the copy took up more space than written out in the file. We don't know exactly why; we measured it. And the program making the copy needed its share too. Between what the kept copy took up and what the copying program used, the table and the floor filled up. We stopped it after 3 hours.</p><details class="grandes"><summary>For grown-ups</summary><p>Measured in TC019-b2: Comparator kept the 23.04 GB of copy in 55.3 GB of memory, about 2.4 times the text. lean4export, when it was stopped, used another ~32 GB of its own (20.3 in RAM and 11.7 in swap), plus ~11 GB of mapped <code>.olean</code> files. According to systemd-run, the peaks of the whole run were 36.3 GB of memory and 63.9 GB of swap (the swap is 64 GB).</p></details></div>
+          <div><h3>What we found</h3><p>First we tried it with 9 homeworks of our own: 8 with a trap and 1 clean. It caught all 8 and let the clean one through. You can play it below.</p><p>With the giant proof it could not do it. Comparator makes a copy of the proof and keeps it on the table. The copy went past 23 billion letters and signs (23 GB) without finishing.</p><p>Kept on the table, the copy took up more space than written out in the file. We don't know exactly why it happens; we only measured that it happens. And the program making the copy needed its share too. Between what the kept copy took up and what the copying program used, the table and the floor filled up. We stopped it after 3 hours.</p><details class="grandes"><summary>For grown-ups</summary><p>Measured in TC019-b2: Comparator kept the 23.04 GB of copy in 55.3 GB of memory, about 2.4 times the text. lean4export, when it was stopped, used another ~32 GB of its own (20.3 in RAM and 11.7 in swap), plus ~11 GB of mapped <code>.olean</code> files. According to systemd-run, the peaks of the whole run were 36.3 GB of memory and 63.9 GB of swap (the swap is 64 GB).</p></details></div>
           <div><h3>What it means</h3><p>We still don't know if it answers the exact question. It needs a computer with much more memory.</p></div>
           <div class="no"><h3>What it does NOT mean</h3><p>That it rejected the proof. Comparator never got to compare anything. It is a «didn't fit», not a «this is wrong».</p></div>
         </div>
@@ -231,23 +242,23 @@
         <div class="cab"><span class="estacion">Question 4 · TC021</span><span class="chip espera">⏸️ No answer yet</span></div>
         <h3 id="t-p4">Do other teachers, written by other people, accept it?</h3>
         <div class="tres">
-          <div><h3>What we found</h3><p>We tried 3 teachers that read a copy of the proof: nanoda and lean4lean, made by other people, and Lean's own teacher, as a control. First we gave them a tiny test: all 3 accepted a good homework and rejected a broken one.</p><p>For them to read the giant proof, it has to be copied into a file. At first, the copying program wrote very fast. Then it got slower and slower: it reached 23 billion letters at 2 hours, and there it stood still.</p><p>Why? The program writes down in a list every little bit of formula it has already copied. When the list is almost full (3 of every 4 places taken), it has to make a list twice as big and move everything over. That happened at little bit number 402,653,184. Moving everything to the new list, with the table full, was so slow that it made no more progress. We stopped it after 3 hours and 16 minutes.</p><details class="grandes"><summary>For grown-ups</summary><p>Measured in TC021: lean4export wrote 18.2 GB in 31 min, 21.4 GB after an hour and 23.0 GB at ~2 h; after that it wrote nothing more. It stalled at 23,040,806,912 bytes. Its table has 2²⁹ slots and doubles at 75&nbsp;%: 0.75 × 2²⁹ = 402,653,184.</p></details></div>
+          <div><h3>What we found</h3><p>We tried 3 teachers that read a copy of the proof: nanoda and lean4lean, made by other people, and Lean's own teacher, as a control. First we gave them a tiny test: all 3 accepted a good homework and rejected a broken one.</p><p>For them to read the giant proof, it has to be copied into a file. At first, the copying program wrote very fast. Then it got slower and slower: it reached 23 billion letters at 2 hours, and there it stood still.</p><p>Why? The program writes down in a list every little bit of formula it has already copied. When its list of what it had already copied filled up, it had to make a list twice as big and move everything over. With the table full, that was so slow that it stood still. We stopped it after 3 hours and 16 minutes.</p><details class="grandes"><summary>For grown-ups</summary><p>Measured in TC021: lean4export wrote 18.2 GB in 31 min, 21.4 GB after an hour and 23.0 GB at ~2 h; after that it wrote nothing more. It stalled at 23,040,806,912 bytes. Its table has 2²⁹ slots and doubles when it reaches 75&nbsp;% (3 of every 4 slots taken): that happened at expression number 0.75 × 2²⁹ = 402,653,184.</p></details></div>
           <div><h3>What it means</h3><p>What the 5 final theorems use has more than 402 million little bits of formulas. It doesn't fit on war. It needs more memory, or a change to the copying program.</p></div>
           <div class="no"><h3>What it does NOT mean</h3><p>That they rejected it. No teacher got to read it.</p></div>
         </div>
         <p class="evid">Evidence: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC021/RESULTADOS.md">experiments/TC021/RESULTADOS.md</a> (in Spanish)</p>
       </article>
 
-      <!-- Step 5 · prereg/TC020-alpoge-trampas-en-el-fondo.md (registered 2026-11-25) and prereg/TC020-b-war-vigilante-y-herramientas.md (2026-11-30): runs after TC021. No receipts in evidence/TC020-b-T1/ on 2026-12-01. -->
+      <!-- Step 5 · experiments/TC020/RESULTADOS.md (TC020-b, war, 1 and 2 Dec 2026) and docs/HALLAZGOS.md (finding 14): T1 and T2, 7 of 7 each, as predicted; A1 (#print axioms of Main's 5 theorems) does not see them; A2 (axiomas-entorno-c, 🔬) and GA do. T3 stopped by Cristian's decision (a module that took 19 s in B1 had been running for 59,767 s), being repeated as TC020-c-T3. 37 steps = depth 37: prereg/TC020-alpoge-trampas-en-el-fondo.md. That whole-environment check was already done on Alpöge's proof in TC017-c (experiments/TC020/RESULTADOS.md, «Qué dice y qué no»). -->
       <article class="ficha paso" id="paso-5" aria-labelledby="t-p5">
-        <div class="cab"><span class="estacion">Question 5 · TC020</span><span class="chip falta">⏳ To do</span></div>
+        <div class="cab"><span class="estacion">Question 5 · TC020</span><span class="chip si">🌓 Traps 1 and 2: what we thought happened; 3 is still to do</span></div>
         <h3 id="t-p5">If someone hid a trap very deep down, would it show up?</h3>
         <div class="tres">
-          <div><h3>What we will do</h3><p>The traps are <strong>ours</strong>, and they go in a <strong>copy</strong>: Alpöge's archive is not touched. We will hide traps in a copy of the proof, inside a very deep piece. The final theorem needs that piece, but it does not use the trap. It is like a suitcase: the trip needs the suitcase, but nobody uses the forbidden jar hidden in a pocket. Someone who only checks what was used on the trip does not see the jar. We think that if we only look at the final theorem's «trust me»s, we won't see the trap.</p><p>At the airport they check the whole suitcase, not only what you used on the trip. We want to know which guards check the whole box, so we know which ones to trust.</p><p>We already wrote down what we think will happen. You can see it in game 2, below.</p></div>
-          <div><h3>What it would mean</h3><p>If what we think happens, looking only at the final theorem's «trust me»s is not enough: it doesn't see what the theorem doesn't use, even if it is kept in the same box as the proof.</p></div>
-          <div class="no"><h3>What it would NOT mean</h3><p>Anything about Alpöge's proof. It is not that we suspect it: we plant the traps ourselves, to test the guards.</p></div>
+          <div><h3>What we found</h3><p>The traps are <strong>ours</strong>, and they go in a <strong>copy</strong>: Alpöge's archive is not touched.</p><p>We hid 2 traps of our own in a copy, in a piece 37 steps down from the final theorem. Looking only at the final theorem's «trust me»s did not see them. Our 🔬 tool, which looks at every piece, did. What we had bet on beforehand is what happened. Trap 3 was stopped and is being run again.</p><p>It is like a suitcase: the trip needs the suitcase, but nobody uses a pair of scissors forgotten in a pocket of the suitcase. Someone who only checks what was used on the trip does not see the scissors. At the airport they check the whole suitcase (every piece), and there they do see them and take them out.</p><p>Why was trap 3 stopped? When we hid it, we removed by mistake a line of the proof that was not the trap. Without that line, a piece that took 19 seconds before had been running for more than 16 hours and was not finishing. We still don't really know why. Cristian decided to stop it, and we are running it again with that line in its place.</p><details class="grandes"><summary>For grown-ups</summary><p>TC020-b, on war, 1 and 2 December. T1 (<code>axiom trampa : False</code>) and T2 (<code>@[instance] axiom trampaInst : Fact False</code>) go in <code>…CrisComparisonAinfEqDeRhamComparison</code>, at depth 37 from <code>Main</code> (R = 59 modules). 7 of 7 as predicted on each: <code>#print axioms</code> of <code>Main</code>'s 5 theorems still gave <code>[propext, Classical.choice, Quot.sound]</code>; <code>axiomas-entorno-c</code> and the file guard saw them; <code>leanchecker --fresh</code> accepted them (exit code 0); the text scanners saw T1 but not T2. T3 replaced the <code>run_cmd</code> of <code>BuildAid/D1.lean</code>, which adds <code>CompanionTheory</code> to a Lean exclusion list; a module that took 19 s in B1 had been running for 59,767 s. It is being repeated as TC020-c-T3.</p></details></div>
+          <div><h3>What it means</h3><p>Looking only at the final theorem's «trust me»s is not enough: it doesn't see what the theorem doesn't use, even if it is in the same suitcase as the proof. You have to look at every piece, as we did in question 2.</p></div>
+          <div class="no"><h3>What it does NOT mean</h3><p>Anything about Alpöge's proof. It is not that we suspect it: we planted the traps ourselves, in copies, to test the guards.</p></div>
         </div>
-        <p class="evid">Plan written before running: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/prereg/TC020-alpoge-trampas-en-el-fondo.md">prereg/TC020-alpoge-trampas-en-el-fondo.md</a> (in Spanish)</p>
+        <p class="evid">Evidence: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC020/RESULTADOS.en.md">experiments/TC020/RESULTADOS.en.md</a> · Plan written before running: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/prereg/TC020-alpoge-trampas-en-el-fondo.md">prereg/TC020-alpoge-trampas-en-el-fondo.md</a> (in Spanish)</p>
       </article>
     </div>
   </section>
@@ -268,22 +279,19 @@
     </div>
   </section>
 
-  <!-- ===== 5. Game 2 (predictions) ===== -->
+  <!-- ===== 5. Game 2 (results of T1 and T2; prediction for T3) ===== -->
   <section class="ficha" aria-labelledby="t-juego2">
-    <!-- Game 2 = TC020 predictions (prereg/TC020-alpoge-trampas-en-el-fondo.md). -->
-    <p class="estacion">Game 2 · not played for real yet</p>
-    <h2 id="t-juego2">Traps deep down: who would see them?</h2>
-    <div class="aviso-pred" role="note">
-      <span class="t">This is a prediction</span>
-      <p>This test (question 5) has not run yet: there are no results. What you see is what we <strong>think</strong> will happen. We wrote it on 25 November 2026, before running it, and we will not change it. When it runs, we will tell you if we were right.</p>
-    </div>
-    <p class="lectura">Pick a trap and see what we think each guard will do.</p>
+    <!-- Game 2 = TC020. T1 and T2: results of TC020-b (experiments/TC020/RESULTADOS.md, 1 and 2 Dec 2026). T3: prediction from prereg/TC020-alpoge-trampas-en-el-fondo.md (25 Nov), no result: being repeated as TC020-c-T3. -->
+    <p class="estacion">Game 2 · traps 1 and 2: real results · trap 3: prediction</p>
+    <h2 id="t-juego2">Traps deep down: who saw them?</h2>
+    <p class="lectura">Traps 1 and 2 have already run, on 1 and 2 December 2026. For them you see what each guard really did, and whether what we had bet on was right. Trap 3 was stopped and is being run again: for it you only see what we <strong>think</strong> will happen, with a warning.</p>
+    <p class="lectura">Pick a trap and see what each guard did.</p>
     <div class="juego" id="juego2">
-      <noscript><p>This game needs JavaScript. The predictions are in <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/prereg/TC020-alpoge-trampas-en-el-fondo.md">prereg/TC020-alpoge-trampas-en-el-fondo.md</a>.</p></noscript>
+      <noscript><p>This game needs JavaScript. The results are in <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC020/RESULTADOS.en.md">experiments/TC020/RESULTADOS.en.md</a> and the predictions in <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/prereg/TC020-alpoge-trampas-en-el-fondo.md">prereg/TC020-alpoge-trampas-en-el-fondo.md</a> (in Spanish).</p></noscript>
     </div>
   </section>
 
-  <!-- ===== 6. What we found out (docs/HALLAZGOS.md, findings 1 to 13) ===== -->
+  <!-- ===== 6. What we found out (docs/HALLAZGOS.md, findings 1 to 14) ===== -->
   <section aria-labelledby="t-hallazgos">
     <div class="ficha">
       <p class="estacion">Part 4</p>
@@ -313,6 +321,8 @@
       <li><span class="n"><b>12</b> 30 November</span><h3>Comparator did not fit on our computer</h3><p>The copy of the proof went past 23 billion letters and did not finish. It is question 3 on the path.</p><p class="no"><b>This does NOT mean</b> it rejected it.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC019/RESULTADOS.md">See the evidence</a></li>
       <!-- Finding 13 · experiments/TC021/RESULTADOS.md. -->
       <li><span class="n"><b>13</b> 1 December</span><h3>The program that copies the proof got stuck at 23 billion</h3><p>Its list had to double in size and did not fit on the table. It is question 4 on the path.</p><p class="no"><b>This does NOT mean</b> another teacher rejected it: none of them got to read it.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC021/RESULTADOS.md">See the evidence</a></li>
+      <!-- Finding 14 · experiments/TC020/RESULTADOS.md and docs/HALLAZGOS.md (finding 14, TC020-b, 1 and 2 Dec). -->
+      <li><span class="n"><b>14</b> 1 and 2 December</span><h3>A deep trap doesn't show if you only look at the final theorem; if you look at every piece, it does</h3><p>We hid 2 traps of our own in copies, in a deep piece. The final theorem's «trust me»s did not show them. Our 🔬 tool, which looks at every piece, saw them. The word-finders saw trap 1, but not trap 2, which was in disguise. Trap 3 was stopped and is being run again. It is question 5 on the path.</p><p class="no"><b>This does NOT mean</b> anything about Alpöge's proof: the traps are ours and they go in copies.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC020/RESULTADOS.en.md">See the evidence</a></li>
     </ol>
     <div class="ficha" id="candados">
       <h3>Another experiment of ours, which has nothing to do with Alpöge's proof: computer locks</h3>
@@ -332,10 +342,10 @@
     <h2 id="t-metodo">How we work</h2>
     <ul class="metodo">
       <li><span class="em" aria-hidden="true">📝</span><h3>First we place a bet</h3><p>Before each test we write down what we think will happen and how sure we are (for example, 85 out of 100). We save it with a date in the <code>prereg/</code> folder. After that it cannot be changed.</p></li>
-      <li><span class="em" aria-hidden="true">🧾</span><h3>We keep receipts</h3><p>Every time we run something, a program keeps a receipt: what ran, how long it took and the <a href="../huella.html#en">fingerprint</a> of each file. That way you can tell if someone changes something later.</p></li>
+      <li><span class="em" aria-hidden="true">🧾</span><h3>We keep receipts</h3><p>Every time we run something, a program keeps a receipt: what ran, how long it took and the <a href="../huella.html#en">fingerprint</a> of each file (like the fingerprint of a finger, but for a file). That way you can tell if someone changes something later.</p></li>
       <li><span class="em" aria-hidden="true">🪤</span><h3>We set traps on purpose</h3><p>We hide mistakes to see if the guards notice. And we always add one clean homework: if the guard rejects it, we don't trust it.</p></li>
-      <!-- FINDINGS.md, «Errores de proceso (nuestros)»: F1 to F27. F22: «habría tardado un mes». -->
-      <li><span class="em" aria-hidden="true">🙋</span><h3>We tell you our mistakes</h3><p>We have published 27 of our own mistakes. For example, one of our programs was so slow that with the giant proof it would have taken a month. When one of our predictions fails, we say so too.</p></li>
+      <!-- FINDINGS.md, «Errores de proceso (nuestros)»: F1 to F29 (checked on 2026-12-02). F22: «habría tardado un mes». -->
+      <li><span class="em" aria-hidden="true">🙋</span><h3>We tell you our mistakes</h3><p>We have published 29 of our own mistakes. For example, one of our programs was so slow that with the giant proof it would have taken a month. When one of our predictions fails, we say so too.</p></li>
       <li><span class="em" aria-hidden="true">🧑‍💻</span><h3>Cristian decides</h3><p>The AI suggests and runs the tests. Cristian makes the important decisions, and they are written down. For example, stopping the program that got stuck.</p></li>
     </ul>
   </section>
@@ -367,17 +377,17 @@
       <!-- Q1 · docs/CONTEXTO-ALPOGE.md §3 (skipKernelTC: 0 files in the text); experiments/TC015/RESULTADOS.md (M8: built in pieces, the scanners miss it); experiments/TC021/RESULTADOS.md. -->
       <li><h3>If the teacher already checked every step, what could be wrong?</h3><p>Lean's teacher is a program too, and programs can have mistakes. Also, there is a trick to slip a page in without the teacher looking at it (the 🚪). We searched the proof's text for its name and it is not there, but it can be disguised. With homework of our own, Comparator did catch that trick (see homework 8 in game 1). That is why we want other teachers, made by other people, to check the giant proof too. That is question 4, and it has no answer yet.</p></li>
       <!-- Q2 · site/musica.html and site/paisaje.html. -->
-      <li><h3>What are the zeros, and what do they have to do with the primes?</h3><p>The zeta function is a machine: you give it a number and it gives you back another one. The zeros are the numbers for which it answers 0. Riemann's rule says where they are: all the important ones, on the ½ line. And knowing where the zeros are tells you how the primes are spread out. See it in <a href="../musica.html#en">The music of the primes</a> and in the <a href="../paisaje.html#en">zeta landscape</a>.</p></li>
+      <li><h3>What are the zeros, and what do they have to do with the primes?</h3><p>The zeta function is a machine: you give it a number and it gives you back another one. The zeros are the numbers for which it answers 0. Riemann's rule says where they are: all the important ones, on the ½ line (there are other, easy zeros, at −2, −4, −6…, that don't count). And knowing where the zeros are tells you how the primes are spread out. See it in <a href="../musica.html#en">The music of the primes</a> and in the <a href="../paisaje.html#en">zeta landscape</a>.</p></li>
       <!-- Q3 · prereg/TC020-alpoge-trampas-en-el-fondo.md («Qué NO dice»: the traps are ours; one copy per trap) and experiments/TC019/RESULTADOS.md (TC019-a: our own homeworks). -->
       <li><h3>Are the traps yours, or do you suspect Alpöge?</h3><p>They are ours. We put them in copies or in homeworks of our own, never in Alpöge's archive. It is like the cook who adds too much salt to the soup on purpose: he does not think the soup is bad; he wants to know whether the taster notices.</p></li>
-      <!-- Q4 · prereg/TC020-alpoge-trampas-en-el-fondo.md: A1 (#print axioms of Main) is «what almost everyone runs»; «eso es lo que este caso enseña: mirar solo los axiomas del teorema final no ve lo que el teorema no usa, aunque esté compilado en el mismo build»; A2 (axiomas-entorno, 🔬 in game 2) looks at Main's whole environment. -->
-      <li><h3>If the trap is where the theorem doesn't use it, why does it matter?</h3><p>Think of the suitcase: the trip needs it, but nobody uses the forbidden jar hidden in a pocket. Someone who only checks what was used on the trip does not see the jar, even though it is in the suitcase. That is why at the airport they check the whole suitcase.</p><p>Almost everyone checks only the «trust me»s that the final theorem uses. If a trap can be kept in the same box as the proof without that check seeing it, we want to know. That is why our 🔬 tool looks at everything in the box, not only what the final theorem uses. And we want to know which guards do see the trap, so we know which ones to trust.</p></li>
+      <!-- Q4 · prereg/TC020-alpoge-trampas-en-el-fondo.md: A1 (#print axioms of Main) is «what almost everyone runs»; «eso es lo que este caso enseña: mirar solo los axiomas del teorema final no ve lo que el teorema no usa, aunque esté compilado en el mismo build»; A2 (axiomas-entorno, 🔬 in game 2) looks at Main's whole environment. Result for T1 and T2: experiments/TC020/RESULTADOS.md (A1 SURVIVED, A2 KILLED). -->
+      <li><h3>If the trap is where the theorem doesn't use it, why does it matter?</h3><p>Think of the suitcase: the trip needs it, but nobody uses a pair of scissors forgotten in a pocket of the suitcase. Someone who only checks what was used on the trip does not see the scissors, even though they are in the suitcase. That is why at the airport they check the whole suitcase, and there they take them out.</p><p>Almost everyone checks only the «trust me»s that the final theorem uses. With traps of our own, we saw that this check does not see a trap kept in the same suitcase as the proof (question 5). Our 🔬 tool looks at the whole suitcase (every piece), not only what the final theorem uses, and it did see it. That is why we want to know which guards look at the whole suitcase: that way we know which ones to trust.</p></li>
       <!-- Q5 · prereg/TC019-alpoge-comparator.md (allowed axioms: propext, Quot.sound and Classical.choice); experiments/TC017/RESULTADOS.md (Mathlib and Lean use them). -->
       <li><h3>Why are 3 «trust me»s allowed, and who decides?</h3><p>They are 3 basic rules that almost all of mathematics accepts. Lean comes with them, Mathlib uses them and Comparator allows them. Nobody invented them for this proof. A proof that used another «trust me» would have to explain why.</p></li>
       <!-- Q6 · docs/CONTEXTO-ALPOGE.md §1 (Alpöge, with Claude) and README.md («It is not an independent review»). -->
       <li><h3>The same AI helped Alpöge and helped check. Does that matter?</h3><p>Yes, it matters, and that is why we say it. It does not change what the machines measure: anyone can run the same programs and see the same thing. But it is not an independent review. Other people need to repeat it, on their own computers.</p></li>
       <!-- Q7 · experiments/TC021/RESULTADOS.md («Qué hace falta»): raise WSL's memory (war has 64 GB physical) or a machine with more RAM; the checkers used 2 to 5.5 times the export's size; or a lean4export with a final-size table. experiments/TC019/RESULTADOS.md: Comparator keeps the whole export in memory. -->
-      <li><h3>What would it take to finish the missing checks?</h3><p>More memory: a bigger table for Lean on war (war has 64 GB and today we give it 40), or a bigger computer. The other teachers need even more: in the tiny test they used several times the size of the copy. Another way is to change the programs so they don't keep everything on the table, or so the copying program makes its list the final size from the start.</p></li>
+      <li><h3>What would it take to finish the missing checks?</h3><p>More memory: a bigger table for Lean on war (war has 64 GB and today we give it 40), or a bigger computer. The other teachers need even more: in the tiny test they needed a table several times bigger than the copy. Another way is to change the programs so they don't keep everything on the table, or so the copying program makes its list the final size from the start.</p></li>
       <!-- Q8 · README.md (Cristian Guerra Gómez, QA automation engineer, Medellín; «I am a software tester, not a mathematician»; «AI use»). -->
       <li><h3>Who is Cristian, and what is a software tester?</h3><p>Cristian Guerra Gómez lives in Medellín, Colombia. He is a software tester: his job is to look for mistakes in programs before people use them. He is not a mathematician. That is why he doesn't check the math: he checks the programs that check it. He asked for this work and made the decisions. An AI (Claude) designed and ran the tests.</p></li>
       <!-- Q9 · docs/CONTEXTO-ALPOGE.md §4 (what third parties claim, not measured). -->
@@ -394,7 +404,7 @@
       <li>Status of each question and findings: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/docs/HALLAZGOS.md">docs/HALLAZGOS.md</a>.</li>
       <li>What Alpöge's archive contains: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/docs/CONTEXTO-ALPOGE.md">docs/CONTEXTO-ALPOGE.md</a>. Review of his note: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/docs/alpoge/REVISION-remark.md">docs/alpoge/REVISION-remark.md</a>.</li>
       <li>Our own mistakes and failed predictions: <a href="https://github.com/criguex/riemann-qa-evidence/blob/main/FINDINGS.md">FINDINGS.md</a>.</li>
-      <li>The «3 allowed trust me»s are <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The guards in game 2 are B, A1, A2, GA, GB, E-nuestro and E-tamnd from the TC020 pre-registration.</li>
+      <li>The «3 allowed trust me»s are <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The guards in game 2 are B, A1, A2, GA, GB, E-nuestro and E-tamnd from the TC020 pre-registration. The results for traps 1 and 2 are from TC020-b (<a href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC020/RESULTADOS.en.md">experiments/TC020/RESULTADOS.en.md</a>); trap 3 is being repeated as TC020-c-T3.</li>
       <li>The homeworks in game 1 are S1 to S9 of TC019-a. What the game calls «our old guard» is GA and GB of TC011-lean; «another team's word-finder» is <code>scan.sh</code> from the <code>tamnd/riemann-lean</code> mirror (TC013 and TC015).</li>
       <li>The links point to the repository's <code>main</code> branch.</li>
     </ul>
