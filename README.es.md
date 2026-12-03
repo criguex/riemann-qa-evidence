@@ -37,13 +37,17 @@ Antes de la prueba de Alpöge, el proyecto ya había comparado el enunciado form
 
 | Medido, y coincide | Todavía falta |
 | --- | --- |
-| El enunciado es la hipótesis de Riemann de verdad (TC018, TC023) | Comparator, nanoda y lean4lean sobre `Main`: sin veredicto, no cupieron en la memoria (TC019-b2, TC021) |
-| La prueba compila entera: 175 187 módulos, exit 0 (B1-b) | Una revisión de personas que no seamos nosotros |
+| El enunciado es la hipótesis de Riemann de verdad (TC018, TC023) | Comparator, nanoda y lean4lean sobre `Main`, en nuestra máquina: sin veredicto, no cupieron en la memoria (TC019-b2, TC021) |
+| La prueba compila entera: 175 187 módulos, exit 0 (B1-b) | Que personas que no seamos nosotros repitan *nuestras* corridas (la prueba misma ya la verificó la comunidad: ver la nota de abajo) |
 | Solo los tres axiomas estándar (TC017-c) | |
 | Comparator mata 8 de 8 trampas sembradas (TC019-a) | |
 | Una trampa honda se ve con dos guardianes juntos (TC020) | |
 | Otro revisor, con-leche, acepta los 5 teoremas de `Main`: 1 468 414 declaraciones (TC021-c2) | |
 | con-leche confirma que `Main` demuestra exactamente los 5 enunciados, y rechaza un enunciado cambiado (TC021-c3) | |
+
+> [!NOTE]
+> **La comunidad de Lean verificó esta prueba primero.** Entre el 20 y el 24 de noviembre de 2026, las comunidades de Lean y Mathlib revisaron la prueba de Alpöge con muchas más máquinas y revisores que los nuestros: el kernel de Lean, comparator, nanoda, lean4lean, con-leche y con-ron con `--compare`, con-agua y varios revisores independientes, además de formas equivalentes de RH y GRH. El 21 de noviembre publicaron una [declaración conjunta](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) que certifica el enunciado y la prueba. El resumen está en [math.mit.edu/~drew/grh](https://math.mit.edu/~drew/grh/) y la discusión, en el [Zulip de Lean](https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642355040).
+> Nuestras corridas vinieron después, en una sola máquina de casa (12 hilos, 40 GB de RAM), desde nuestra propia build, y coinciden. Lo que aporta este repositorio no es un veredicto nuevo sino un **método de pruebas de software**: casos registrados antes de correrlos, con predicciones; trampas sembradas para probar a los guardianes; recibos sellados que cualquiera puede recalcular; y nuestros propios errores, escritos.
 
 > [!IMPORTANT]
 > **Qué no es.**

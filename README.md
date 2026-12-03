@@ -37,13 +37,17 @@ Before Alpöge's proof, the project had already checked the formal statement aga
 
 | Measured, and it matches | Still missing |
 | --- | --- |
-| The statement is the real Riemann hypothesis (TC018, TC023) | Comparator, nanoda and lean4lean on `Main`: no verdict, they did not fit in memory (TC019-b2, TC021) |
-| The whole proof builds: 175,187 modules, exit 0 (B1-b) | A review by people who are not us |
+| The statement is the real Riemann hypothesis (TC018, TC023) | Comparator, nanoda and lean4lean on `Main`, on our machine: no verdict, they did not fit in memory (TC019-b2, TC021) |
+| The whole proof builds: 175,187 modules, exit 0 (B1-b) | People who are not us repeating *our* runs (the proof itself was already verified by the community: see the note below) |
 | Only the three standard axioms (TC017-c) | |
 | Comparator kills 8 of 8 planted traps (TC019-a) | |
 | A deep trap shows up to two guards together (TC020) | |
 | Another checker, con-leche, accepts the 5 theorems of `Main`: 1,468,414 declarations (TC021-c2) | |
 | con-leche confirms that `Main` proves exactly the 5 statements, and refuses a changed statement (TC021-c3) | |
+
+> [!NOTE]
+> **The Lean community verified this proof first.** Between 20 and 24 November 2026, the Lean and Mathlib communities checked Alpöge's proof with far more machines and checkers than we have: Lean's kernel, comparator, nanoda, lean4lean, con-leche and con-ron with `--compare`, con-agua and several independent checkers, plus equivalent forms of RH and GRH. On 21 November they published a [joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) certifying the statement and the proof. The overview is at [math.mit.edu/~drew/grh](https://math.mit.edu/~drew/grh/) and the discussion is on the [Lean Zulip](https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis/near/642355040).
+> Our runs came later, on one home machine (12 threads, 40 GB of RAM), from our own build, and they agree. What this repository adds is not a new verdict but a **method from software testing**: tests registered before running them, with predictions; planted traps that test the guards; sealed receipts anyone can recompute; and our own mistakes written down.
 
 > [!IMPORTANT]
 > **What this is not.**
