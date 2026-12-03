@@ -12,7 +12,7 @@ El proyecto se escribió en español. Cuando un documento tiene dos versiones, a
 | [GLOSSARY.es.md](GLOSSARY.es.md) · [GLOSSARY.md](GLOSSARY.md) | Cada término, primero en palabras de niño y después en palabras técnicas |
 | [HALLAZGOS.md](HALLAZGOS.md) · [HALLAZGOS.en.md](HALLAZGOS.en.md) | Lo que encontramos sobre la prueba de Alpöge, qué implica y qué no, en lenguaje claro. Se actualiza con cada resultado |
 | [Páginas para niños](../site/index.html) | Nueve páginas en español e inglés: la portada y 8 estaciones ([cómo abrirlas](../README.es.md#para-niños-las-estaciones)) |
-| [Escenas para niños](../site/escenas/index.html) | Seis dibujos animados de 12 segundos; GIF y MP4 en [`assets/escenas/`](assets/escenas/) |
+| [Escenas para niños](../site/escenas/index.html) ([en inglés](../site/escenas/en/index.html)) | Seis dibujos animados de 12 segundos; GIF y MP4 en [`assets/escenas/`](assets/escenas/) |
 | [site/prueba-gigante/](../site/prueba-gigante/) · [site/giant-proof/](../site/giant-proof/) | La prueba gigante explicada para niños, en español e inglés (la está haciendo otro agente) |
 
 ## Quiero revisar las afirmaciones
@@ -20,7 +20,7 @@ El proyecto se escribió en español. Cuando un documento tiene dos versiones, a
 | Documento | Qué es |
 |---|---|
 | [CLAIMS.md](../CLAIMS.md) · [CLAIMS.en.md](../CLAIMS.en.md) | Cada afirmación, el archivo que la sostiene y su límite |
-| [FINDINGS.md](../FINDINGS.md) · [FINDINGS.en.md](../FINDINGS.en.md) | Nuestros errores (F1 a F27), las predicciones que fallaron y las decisiones de Cristian |
+| [FINDINGS.md](../FINDINGS.md) · [FINDINGS.en.md](../FINDINGS.en.md) | Nuestros errores (F1 a F30), las predicciones que fallaron y las decisiones de Cristian |
 | [TRAZABILIDAD.md](../TRAZABILIDAD.md) · [TRAZABILIDAD.en.md](../TRAZABILIDAD.en.md) | Requisito → historia → criterio → prueba → registro previo, script, recibos y veredicto. El archivo en español lo genera `tools/trazabilidad.py` |
 | [alpoge/REVISION-remark.md](alpoge/REVISION-remark.md) | Las 25 afirmaciones de la nota de Alpöge: medidas, pendientes y no comprobables |
 | [alpoge/remark.es.md](alpoge/remark.es.md) | Traducción no oficial al español de la nota de Alpöge |

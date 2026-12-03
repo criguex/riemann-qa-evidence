@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Scenes for kids</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Six short looping cartoons to help primary-school children understand the Riemann hypothesis and the check of Alpöge&#x27;s proof.">
+<link rel="alternate" hreflang="es" href="../index.html">
+<!-- Índice de las escenas. Página sola, sin dependencias externas. Las preguntas salen de una lectura hecha por una IA que hizo de niño de 10 años
+     (no es una prueba con niños de verdad). Las cifras de cada escena y su ruta están en un comentario al principio de cada página. -->
+<style>
+/* ===== Base: los mismos colores y la misma idea de las estaciones de site/ (cuaderno cuadriculado en claro, tablero de tiza en oscuro) ===== */
+:root {
+  --papel: #f7faff; --cuadricula: #e0e9f4; --ficha: #ffffff; --borde: #c3d1e4;
+  --tinta: #1b2a49; --tinta-suave: #475775; --rojo: #c8203a; --amarillo: #ffd23f; --sobre-amarillo: #1b2a49;
+  --verde: #16734a; --naranja: #9e4a08; --gris: #5b6780; --foco: #1f5fd1;
+  --galleta: #e3a857; --galleta-borde: #8a5a1c; --chispa: #5a3412; --sal: #ffffff;
+  --verde-suave: #dff3e8; --amarillo-suave: #fff4c7; --gris-suave: #e9edf3; --rojo-suave: #fde3e7; --naranja-suave: #fbe7d6;
+  --f-titulo: "Baloo 2", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Trebuchet MS", "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+  --f-num: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+    --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a; --sobre-amarillo: #11272a;
+    --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+    --galleta: #d39a4c; --galleta-borde: #f0c890; --chispa: #4a2a0e; --sal: #ffffff;
+    --verde-suave: #1d4a3a; --amarillo-suave: #4a4320; --gris-suave: #243c3f; --rojo-suave: #4d2530; --naranja-suave: #4a3320;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+  --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a; --sobre-amarillo: #11272a;
+  --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+  --galleta: #d39a4c; --galleta-borde: #f0c890; --chispa: #4a2a0e; --sal: #ffffff;
+  --verde-suave: #1d4a3a; --amarillo-suave: #4a4320; --gris-suave: #243c3f; --rojo-suave: #4d2530; --naranja-suave: #4a3320;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background-color: var(--papel);
+  background-image: linear-gradient(var(--cuadricula) 1px, transparent 1px), linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 26px 26px; color: var(--tinta); font-family: var(--f-texto); font-size: 1.25rem; line-height: 1.55;
+}
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+h1, h2 { font-family: var(--f-titulo); line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6.5vw, 3rem); font-weight: 800; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); font-weight: 800; }
+p { margin: 0; overflow-wrap: break-word; }
+.envoltura { max-width: 900px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
+.barra a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.barra a:hover { text-decoration: underline; }
+.derecha { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.etiqueta { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
+main { display: grid; gap: 1.6rem; padding-bottom: 2rem; }
+.pregunta { font-size: clamp(1.2rem, 3.6vw, 1.45rem); color: var(--tinta-suave); }
+.pregunta strong { color: var(--tinta); }
+.escenario { margin: 0; display: grid; gap: 10px; }
+.escenario svg { width: 100%; height: auto; display: block; background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.boton {
+  font: 700 1.05rem/1.2 var(--f-texto); min-height: 48px; padding: 0.55em 1.05em; border-radius: 14px; border: 2px solid var(--tinta);
+  background: var(--amarillo); color: var(--sobre-amarillo); box-shadow: 0 3px 0 var(--tinta); cursor: pointer; touch-action: manipulation;
+}
+.boton.secundario { background: var(--ficha); color: var(--tinta); }
+.boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
+.ficha { background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: clamp(14px, 3vw, 24px); display: grid; gap: 0.8rem; }
+.ficha ol, .ficha ul { margin: 0; padding-left: 1.3em; display: grid; gap: 0.4rem; }
+.ojo { background: var(--amarillo); color: var(--sobre-amarillo); border-radius: 6px 18px 18px 18px; padding: 16px 18px; display: grid; gap: 0.4rem; }
+.ojo strong:first-child { font-family: var(--f-titulo); font-size: 1.3rem; }
+details { background: var(--ficha); border: 2px dashed var(--borde); border-radius: 14px; padding: 6px 16px; font-size: 1rem; }
+details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+details ul { margin: 0 0 12px; padding-left: 1.3em; display: grid; gap: 0.35rem; }
+code, .num { font-family: var(--f-num); font-size: 0.92em; overflow-wrap: anywhere; }
+.pie { border-top: 2px dashed var(--borde); padding-block: 1.4rem 2rem; display: grid; gap: 0.8rem; font-size: 1rem; }
+.pie nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.pie nav a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.ia { font-weight: 700; }
+/* En pantallas angostas el dibujo se achica: la frase del cartel se repite aquí, en letra grande. */
+.subtitulo { display: none; min-height: 3.2em; background: var(--amarillo); color: var(--sobre-amarillo); border: 2px solid var(--tinta); border-radius: 14px; padding: 8px 14px; font-weight: 700; font-size: 1.2rem; line-height: 1.35; }
+@media (max-width: 600px) { .subtitulo:not(:empty) { display: block; } }
+
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.lista a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; text-decoration: none; background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: 16px; }
+.lista a:hover { border-color: var(--tinta); }
+.numero { font: 800 1.6rem/1 var(--f-titulo); background: var(--amarillo); color: var(--sobre-amarillo); border: 2px solid var(--tinta); border-radius: 50%; width: 2.2em; height: 2.2em; display: grid; place-items: center; }
+.texto { display: grid; gap: 6px; min-width: 0; }
+.pide { color: var(--tinta-suave); }
+.nombre { font: 800 1.45rem/1.15 var(--f-titulo); }
+.casa { font-size: 1.05rem; }
+.ir { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+</style>
+<body>
+<header class="barra envoltura">
+  <a href="../../index.html#en">← Site home</a>
+  <span class="derecha"><span class="etiqueta">6 scenes</span><a class="idioma" href="../index.html" lang="es" hreflang="es">Español</a></span>
+</header>
+<main class="envoltura" id="contenido">
+  <h1>Scenes for kids</h1>
+  <p class="pregunta">Six short cartoons that play in a loop. Each one answers a child's question.</p>
+  <ol class="lista">
+    <li><a href="galletas.html"><span class="numero" aria-hidden="true">1</span><span class="texto">
+      <span class="pide">A child asks: «What is a prime number?»</span>
+      <strong class="nombre">The cookies that will not be shared out</strong>
+      <span class="casa"><b>At home or in class:</b> Take 12 bottle caps and share them out evenly among 2, 3, 4 and 6 people. Then try with 7, with 11 and with 13. Which ones always leave some over?</span>
+      <span class="ir">See scene 1 →</span></span></a></li>
+    <li><a href="monedas.html"><span class="numero" aria-hidden="true">2</span><span class="texto">
+      <span class="pide">A child asks: «What does Riemann&#x27;s rule say?»</span>
+      <strong class="nombre">The well-balanced coin</strong>
+      <span class="casa"><b>At home or in class:</b> Toss 10 coins and write down how many heads you get. Do it 5 times. How many times did you get exactly 5 heads? Did you ever get 0 or 10?</span>
+      <span class="ir">See scene 2 →</span></span></a></li>
+    <li><a href="equilibristas.html"><span class="numero" aria-hidden="true">3</span><span class="texto">
+      <span class="pide">A child asks: «What are the zeros, and why at ½?»</span>
+      <strong class="nombre">The tightrope walkers on the ½ rope</strong>
+      <span class="casa"><b>At home or in class:</b> Draw a line on the floor with chalk or tape. Walk along it with your arms out, one behind the other. Does anyone step off? In Riemann&#x27;s rule, nobody can step off.</span>
+      <span class="ir">See scene 3 →</span></span></a></li>
+    <li><a href="dominos.html"><span class="numero" aria-hidden="true">4</span><span class="texto">
+      <span class="pide">A child asks: «How does the computer check a proof?»</span>
+      <strong class="nombre">Lean&#x27;s row of dominoes</strong>
+      <span class="casa"><b>At home or in class:</b> Set up a row of dominoes or of books standing up. Push the first one. Then take one out of the middle and try again: how far does it get?</span>
+      <span class="ir">See scene 4 →</span></span></a></li>
+    <li><a href="cocinero.html"><span class="numero" aria-hidden="true">5</span><span class="texto">
+      <span class="pide">A child asks: «How do we know the checkers do not fall asleep?»</span>
+      <strong class="nombre">The cook who adds salt on purpose</strong>
+      <span class="casa"><b>At home or in class:</b> Get 10 glasses of water. In 3 of them, without anyone seeing, put a little salt. Can your family find the 3? And if two people taste?</span>
+      <span class="ir">See scene 5 →</span></span></a></li>
+    <li><a href="demostrado.html"><span class="numero" aria-hidden="true">6</span><span class="texto">
+      <span class="pide">A child asks: «So is it proved now?»</span>
+      <strong class="nombre">The traffic light of the giant proof</strong>
+      <span class="casa"><b>At home or in class:</b> Do a jigsaw puzzle in pairs: one puts it together and the other checks each piece. Count how many you have every 5 minutes and work out how much is left.</span>
+      <span class="ir">See scene 6 →</span></span></a></li>
+  </ol>
+  <section class="ojo" aria-label="Before you start">
+    <strong>Before you start</strong>
+    <p>Someone says they proved Riemann's rule. It is still being checked. These drawings do not say whether the proof is right or wrong.</p>
+  </section>
+  <p class="pregunta" style="font-size:1rem">The questions come from a reading in which an AI pretended to be a 10-year-old child. It is not a test with real children.</p>
+</main>
+<footer class="pie envoltura">
+  <nav aria-label="Site"><a href="../../index.html#en">← Site home</a><a href="galletas.html">Start with scene 1 →</a></nav>
+  <p class="ia">Drawings made by an AI (Claude) at Cristian Guerra's request. They do not replace real mathematicians.</p>
+</footer>
+</html>

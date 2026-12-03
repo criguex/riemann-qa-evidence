@@ -28,7 +28,7 @@
   - Step 5 and game 2: prereg/TC020-alpoge-trampas-en-el-fondo.md and prereg/TC020-b-war-vigilante-y-herramientas.md (predictions); results of T1 and T2 in experiments/TC020/RESULTADOS.md (fourth round).
   - Game 1: experiments/TC019/RESULTADOS.md (TC019-a table); the data is in ../prueba-gigante/juego.js with its path.
   - Findings 1 to 14: docs/HALLAZGOS.md (finding 14 added on 2026-12-02).
-  - 29 of our own mistakes (F1 to F29; 27 until the third round) and F22 «would have taken a month»: FINDINGS.md («Errores de proceso»).
+  - 30 of our own mistakes (F1 to F30; 27 until the third round and 29 until the Dec 2 cleanup) and F22 «would have taken a month»: FINDINGS.md («Errores de proceso»).
   Revision of 1-Dec-2026 (branch explicacion-10-anos, on top of 93f6fa3), after a 10-year-old test reader read it:
   - Main.lean: 12 lines and 5 theorems; the first is riemannHypothesis: docs/CONTEXTO-ALPOGE.md §2.
   - 1,905,921 project constants (names): experiments/TC017/RESULTADOS.md (TC017-c, «Tamaño»).
@@ -56,7 +56,8 @@
   - TC019-b2 peaks (systemd-run): «Memory peak: 36.3G», «Memory swap peak: 63.9G»: experiments/TC019/RESULTADOS.md.
   - lean4export: 18.2 GB in 31 min, 21.4 GB after an hour, 23.0 GB at ~2 h and nothing more after that: experiments/TC021/RESULTADOS.md.
   - In the tiny test the checkers used «de 2 a 5,5 veces el tamaño del export»: experiments/TC021/RESULTADOS.md («Qué hace falta»).
-  - Lock «of the size used today»: 2048-bit RSA (experiments/TC024/RESULTADOS.md); the external plan talks about RSA-2048 (plan-externo/v1.0/riemann_hypothesis_test_suite.md) and TC025 makes 2048-bit keys with the steps of FIPS 186-5 A.1.3 (experiments/TC025/RESULTADOS.md).
+  - «Big, well-made» lock: 2048-bit RSA (experiments/TC024/RESULTADOS.md, H2 and H3); the external plan talks about RSA-2048 (plan-externo/v1.0/riemann_hypothesis_test_suite.md) and TC025 makes 2048-bit keys with the steps of FIPS 186-5 A.1.3 (experiments/TC025/RESULTADOS.md).
+    It used to say «of the size used today»; no file in the repository says that, and it was removed on Dec 2 (D6 in docs/PENDIENTES.md).
   - Comparator «checks that the answer is to the exact question and calls two teachers» (Lean's kernel and nanoda): prereg/TC019-alpoge-comparator.md.
   Fourth round (2-Dec-2026, branch explicacion-10-anos-r4, on c27476b):
   - Question 5, game 2 and finding 14 with results: experiments/TC020/RESULTADOS.md (TC020-b, 1 and 2 Dec) and docs/HALLAZGOS.md (finding 14).
@@ -64,7 +65,7 @@
     Duration of each trap: T1 9,795 s, T2 10,036 s (almost 3 hours each). Controls: only the 59 modules of R were rebuilt and the 413 original artifacts stayed the same.
     T3 stopped by hand on 2026-12-02 by Cristian's decision: it removed the run_cmd line of BuildAid/D1.lean; a module that took 19 s in B1 had been running for 59,767 s (more than 16 h); it is being repeated as TC020-c-T3.
   - «37 steps»: depth 37 of the seeded file: prereg/TC020-alpoge-trampas-en-el-fondo.md («Cómo se siembra»).
-  - 29 mistakes of our own (F1 to F29): FINDINGS.md («Errores de proceso»).
+  - 30 mistakes of our own (F1 to F30): FINDINGS.md («Errores de proceso»).
   - B1-b finished with 48 GB; between 22:55 and 23:00 UTC on 28 Nov, with 4.3 GB free in Windows, war's ssh server dropped the connections: prereg/B1-c-build-con-40gb-y-9-hilos.md and docs/TRASPASO.md («pasó con 48 GB»).
   - «Easy» zeros at −2, −4, −6…: docs/GLOSSARY.md («Zeta function, zeros»: the trivial zeros).
   - «With trust me that 1 = 2 you can prove 2 = 3»: arithmetic done here (1 = 2, adding 1 to both sides, gives 2 = 3). Not a number from the repository.
@@ -339,7 +340,7 @@
     </div>
     <ol class="hallazgos">
       <!-- Finding 8 · experiments/TC024/RESULTADOS.md (aside from Alpöge). -->
-      <li class="aparte"><span class="n"><b>8</b> Locks</span><h3>A well-made lock doesn't open; a badly made one does</h3><p>Opening a well-made lock, of the size used today, would take longer than the age of the universe with our methods (it is an estimate). Four badly made locks of the same size open in seconds or less. See it in <a href="../candados.html#en">station 6</a>.</p><details class="grandes"><summary>For grown-ups</summary><p>They are 2048-bit RSA locks. The estimate is for our methods on a single core, not for the best method there is.</p></details><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC024/RESULTADOS.md">See the evidence</a></li>
+      <li class="aparte"><span class="n"><b>8</b> Locks</span><h3>A well-made lock doesn't open; a badly made one does</h3><p>Opening a big, well-made lock would take longer than the age of the universe with our methods (it is an estimate). Four badly made locks of the same size open in seconds or less. See it in <a href="../candados.html#en">station 6</a>.</p><details class="grandes"><summary>For grown-ups</summary><p>They are 2048-bit RSA locks: the size of RSA-2048 in the external plan and of the keys TC025 makes with the steps of FIPS 186-5 A.1.3. The estimate is for our methods on a single core, not for the best method there is.</p></details><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC024/RESULTADOS.md">See the evidence</a></li>
       <!-- Finding 9 · experiments/TC025/RESULTADOS.md (aside from Alpöge): G1 let 2 through; G3 rejects them, 0 false alarms in 5,000 keys. -->
       <li class="aparte"><span class="n"><b>9</b> Locks</span><h3>The old lock guard let 2 weak ones through; the new one catches them</h3><p>And it gave not a single false alarm with 5,000 good locks. It still lets 2 cases through, as we predicted.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC025/RESULTADOS.md">See the evidence</a></li>
     </ol>
@@ -353,8 +354,8 @@
       <li><span class="em" aria-hidden="true">📝</span><h3>First we place a bet</h3><p>Before each test we write down what we think will happen and how sure we are (for example, 85 out of 100). We save it with a date in the <code>prereg/</code> folder. After that it cannot be changed.</p></li>
       <li><span class="em" aria-hidden="true">🧾</span><h3>We keep receipts</h3><p>Every time we run something, a program keeps a receipt: what ran, how long it took and the <a href="../huella.html#en">fingerprint</a> of each file (like the fingerprint of a finger, but for a file). That way you can tell if someone changes something later.</p></li>
       <li><span class="em" aria-hidden="true">🪤</span><h3>We set traps on purpose</h3><p>We hide mistakes to see if the guards notice. And we always add one clean homework: if the guard rejects it, we don't trust it.</p></li>
-      <!-- FINDINGS.md, «Errores de proceso (nuestros)»: F1 to F29 (checked on 2026-12-02). F22: «habría tardado un mes». -->
-      <li><span class="em" aria-hidden="true">🙋</span><h3>We tell you our mistakes</h3><p>We have published 29 of our own mistakes. For example, one of our programs was so slow that with the giant proof it would have taken a month. When one of our predictions fails, we say so too.</p></li>
+      <!-- FINDINGS.md, «Errores de proceso (nuestros)»: F1 to F30 (checked on 2026-12-02). F22: «habría tardado un mes». -->
+      <li><span class="em" aria-hidden="true">🙋</span><h3>We tell you our mistakes</h3><p>We have published 30 of our own mistakes. For example, one of our programs was so slow that with the giant proof it would have taken a month. When one of our predictions fails, we say so too.</p></li>
       <li><span class="em" aria-hidden="true">🧑‍💻</span><h3>Cristian decides</h3><p>The AI suggests and runs the tests. Cristian makes the important decisions, and they are written down. For example, stopping the program that got stuck.</p></li>
     </ul>
   </section>

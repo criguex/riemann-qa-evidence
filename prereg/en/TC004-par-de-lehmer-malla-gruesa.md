@@ -40,7 +40,7 @@ A pair of zeros separated by w = 0.0377 is **lost** by a mesh of step h if and o
 | 0.2 | j = 0 … 6 and 11 … 19 (16) |
 | 0.5 | j = 0, 1, 2 and 5 … 19 (18) |
 
-(With h = 0.01 > w = 0.0377 no cell with both zeros fits; the fraction of offsets that lose the pair is ≈ 1 − w/h when h > w.)
+(With h = 0.01 > w = 0.0377 no cell with both zeros fits; the fraction of offsets that lose the pair is ≈ 1 − w/h when h > w.)[^f30]
 
 ## Hypotheses
 
@@ -79,3 +79,5 @@ Each mutant is run in isolation, in the main window with h = 0.01 and j = 0 (bas
 ## Evidence kept
 
 `evidence/TC004/`: one receipt from `tools/evidencia.py` per run (main window, control window, baseline and each mutant), with the JSON output of each configuration.
+
+[^f30]: Erratum, noted after registration: the Spanish original says «h = 0,01 > w = 0,0377» and this translation keeps it; it should be «<» (0.01 is smaller than 0.0377, which is why no cell holds both zeros). The original is not edited. See F30 in [FINDINGS.md](../../FINDINGS.md) ([English](../../FINDINGS.en.md)).

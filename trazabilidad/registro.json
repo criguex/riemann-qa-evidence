@@ -331,7 +331,7 @@
  "aparte": [
   {
    "titulo": "Prueba de Alpöge (fuera del plan externo)",
-   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1, que terminó en B1-b el 29-nov): ya tienen registro previo, `.feature` y scripts (plan en `docs/PLAN-fase-build.md`); TC017 está hecha (war, TC017-c, 30-nov; y la parte de la Mac mini), de TC019 está hecha TC019-a, y lo demás espera su corrida en war sobre ese build; de TC022 está hecha la primera parte (TC022a, solo Mathlib, y TC022a-L, los mismos módulos en Linux).",
+   "nota": "Estas pruebas no vienen del plan externo: no tienen requisito REQ-RH, historia US ni caso TC-0xx del plan, y aquí no se les inventa ninguno. Ponen a prueba la prueba formal de Alpöge (20-nov-2026) y su espejo `tamnd/riemann-lean`. La columna «Versión en Gherkin» sale de las cabeceras «# Registro previo:» de `features/` y de sus etiquetas `@HU`, que son de esos archivos, no del plan. TC017 y TC019 a TC021 dependen del build completo (B1, que terminó en B1-b el 29-nov): ya tienen registro previo, `.feature` y scripts (plan en `docs/PLAN-fase-build.md`); TC017 está hecha (war, TC017-c, 30-nov; y la parte de la Mac mini) y TC020 también (war, TC020-b y TC020-c, 1 y 2-dic); de TC019 está hecha TC019-a, y TC019-b/b2 y TC021 corrieron en war pero quedaron sin veredicto por memoria (el export del cierre de `Main` pasa de 23 GB y no cupo con 40 GB para WSL); de TC022 está hecha la primera parte (TC022a, solo Mathlib, y TC022a-L, los mismos módulos en Linux).",
    "pruebas": {
     "B0": {
      "titulo": "Piloto del build en war (y su análisis posterior)",
@@ -416,21 +416,29 @@
     },
     "TC019": {
      "titulo": "Comparator: desafío de `Statements.lean` contra `Main`, mutantes, controles y las trampas de TC011-lean",
-     "estado_manual": "parcial: hecha TC019-a (Mac mini, trampas S1 a S9, sin sandbox); TC019-b pendiente de B1 en war",
-     "veredicto": "TC019-a: 9 de 9 como se predijo. Comparator mató las 8 trampas en la etapa predicha (S1, S2, S3, S6 en axiomas; S4, S7, S9 en el enunciado; S8 en los kernels, con nanoda caído por un assert) y aceptó el control S5. Atrapa M7 de TC011-lean (S7) y la `notation` de TC015 (S9). Sin sandbox (`fake-landrun.sh`). TC019-b (base, M1 a M5, C1, C2 contra `Main`): pendiente de B1.",
+     "estado_manual": "parcial: TC019-a con resultados (Mac mini, trampas S1 a S9, sin sandbox); TC019-b y TC019-b2 (war, contra `Main`) sin veredicto por memoria",
+     "veredicto": "TC019-a: 9 de 9 como se predijo. Comparator mató las 8 trampas en la etapa predicha (S1, S2, S3, S6 en axiomas; S4, S7, S9 en el enunciado; S8 en los kernels, con nanoda caído por un assert) y aceptó el control S5. Atrapa M7 de TC011-lean (S7) y la `notation` de TC015 (S9). Sin sandbox (`fake-landrun.sh`). TC019-b (war, 30-nov): Comparator no llegó a correr, por un PATH sin comillas en el script (FINDINGS F25). TC019-b2: `base` exportó 23,04 GB del cierre de `Main`, llenó el swap (64 GB) y quedó sin avanzar; se paró a las 3,1 h (INFRA, memoria). M1 a M5, C1 y C2 no corrieron (decisión de Cristian). Sin veredicto contra `Main`: con WSL en 40 GB, Comparator no puede revisarlo.",
      "evidencia_extra": [
-      "TC019-a"
+      "TC019-a",
+      "TC019-b",
+      "TC019-b2"
      ]
     },
     "TC020": {
      "titulo": "Trampas sembradas en el fondo del cierre (en una copia que solo recompila el cierre inverso)",
-     "estado_manual": "registrado, pendiente de B1",
-     "veredicto": "pendiente"
+     "estado_manual": "con resultados (cuentan TC020-b-T1, TC020-b-T2 y TC020-c-T3; TC020-b-T3 se paró y se repitió)",
+     "veredicto": "21 de 21 como se predijo, 7 de 7 en cada trampa. T1 (`axiom trampa : False`) y T2 (`@[instance] axiom trampaInst : Fact False`), en una copia del árbol, compilan y `#print axioms` de los 5 teoremas de `Main` no las ve (SURVIVED); `axiomas-entorno-c` y el guardián del archivo, sí (KILLED); `leanchecker --fresh` las acepta. T3 (`trampaTC : False := True.intro`, agregada sin pasar por el kernel) no la ve ninguna herramienta de axiomas; `leanchecker --fresh BuildAid.D1` la rechaza (código 1, «declaration type mismatch»). Ningún guardián solo atrapa las tres; `axiomas-entorno-c` y `leanchecker` juntos, sí. La primera T3 (TC020-b-T3) quitaba una exclusión de `BuildAid/D1.lean` y un módulo pasó de 19 s a más de 16 h: se paró (FINDINGS F29) y se repitió como TC020-c-T3 conservándola (ese módulo, 44 s). Las trampas son nuestras, en copias: no dice nada sobre la prueba de Alpöge.",
+     "evidencia_extra": [
+      "TC020-b-T1",
+      "TC020-b-T2",
+      "TC020-b-T3",
+      "TC020-c-T3"
+     ]
     },
     "TC021": {
      "titulo": "Export y replay en nanoda, lean4lean y el kernel de Lean, con controles de export mutado",
-     "estado_manual": "registrado, pendiente de B1",
-     "veredicto": "pendiente"
+     "estado_manual": "parcial: K0 con resultados; X (export de `Main`) sin terminar por memoria; sin veredicto de los kernels",
+     "veredicto": "K0 vale: nanoda, lean4lean y el kernel de Lean aceptan la base del fixture y rechazan el mutante. X no terminó: `lean4export` escribió 23 040 806 912 bytes del cierre de los 5 teoremas de `Main` y se atascó cuando su tabla de expresiones tuvo que duplicarse (0,75 × 2²⁹ = 402 653 184 entradas) con todo en swap; se paró a las 3 h 16 min (decisión de Cristian). X-tam (más de 23 GB) y F-X se cumplen; R no. K1, H1 a H4 y F no corrieron. Ningún kernel revisó el export de `Main`: no hay veredicto sobre la prueba de Alpöge, y no es un rechazo."
     }
    }
   },

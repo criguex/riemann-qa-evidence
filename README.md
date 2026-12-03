@@ -129,29 +129,29 @@ Nine pages for primary-school children, in Spanish and English, in [`site/`](sit
 
 ## Scenes for children
 
-Six 12-second cartoons, looping, for primary-school children. Each one answers a child's question and states the idea in one sentence at the end. The pages are in [`site/escenas/`](site/escenas/index.html), in Spanish; they work offline and respect dark mode and "reduced motion". The numbers come from files in this repository, with the path in a comment in each page. They do not say whether Alpöge's proof is right or wrong: it is still being checked. The drawings were made by an AI (Claude) at Cristian Guerra's request; they do not replace real mathematicians.
+Six 12-second cartoons, looping, for primary-school children. Each one answers a child's question and states the idea in one sentence at the end. The pages are in [`site/escenas/en/`](site/escenas/en/index.html) (English) and [`site/escenas/`](site/escenas/index.html) (Spanish); they work offline and respect dark mode and "reduced motion". The numbers come from files in this repository, with the path in a comment in each page. They do not say whether Alpöge's proof is right or wrong: it is still being checked. The drawings were made by an AI (Claude) at Cristian Guerra's request; they do not replace real mathematicians. The GIFs and MP4s below were recorded from the Spanish pages, so their text is in Spanish.
 
-**1. "What is a prime number?"** The cookies that will not be shared out. [Page](site/escenas/galletas.html) · [MP4](docs/assets/escenas/galletas.mp4)
+**1. "What is a prime number?"** The cookies that will not be shared out. [Page](site/escenas/en/galletas.html) · [Spanish page](site/escenas/galletas.html) · [MP4](docs/assets/escenas/galletas.mp4)
 
 ![The cookies that will not be shared out](docs/assets/escenas/galletas.gif)
 
-**2. "What does Riemann's rule say?"** The well-balanced coin (a simulation, not data about primes). [Page](site/escenas/monedas.html) · [MP4](docs/assets/escenas/monedas.mp4)
+**2. "What does Riemann's rule say?"** The well-balanced coin (a simulation, not data about primes). [Page](site/escenas/en/monedas.html) · [Spanish page](site/escenas/monedas.html) · [MP4](docs/assets/escenas/monedas.mp4)
 
 ![The well-balanced coin (a simulation, not data about primes)](docs/assets/escenas/monedas.gif)
 
-**3. "What are the zeros, and why at ½?"** The tightrope walkers on the ½ rope. [Page](site/escenas/equilibristas.html) · [MP4](docs/assets/escenas/equilibristas.mp4)
+**3. "What are the zeros, and why at ½?"** The tightrope walkers on the ½ rope. [Page](site/escenas/en/equilibristas.html) · [Spanish page](site/escenas/equilibristas.html) · [MP4](docs/assets/escenas/equilibristas.mp4)
 
 ![The tightrope walkers on the ½ rope](docs/assets/escenas/equilibristas.gif)
 
-**4. "How does the computer check a proof?"** Lean's row of dominoes. [Page](site/escenas/dominos.html) · [MP4](docs/assets/escenas/dominos.mp4)
+**4. "How does the computer check a proof?"** Lean's row of dominoes. [Page](site/escenas/en/dominos.html) · [Spanish page](site/escenas/dominos.html) · [MP4](docs/assets/escenas/dominos.mp4)
 
 ![Lean's row of dominoes](docs/assets/escenas/dominos.gif)
 
-**5. "How do we know the checkers do not fall asleep?"** The cook who adds salt on purpose (TC015: 3 of 10 traps got through). [Page](site/escenas/cocinero.html) · [MP4](docs/assets/escenas/cocinero.mp4)
+**5. "How do we know the checkers do not fall asleep?"** The cook who adds salt on purpose (TC015: 3 of 10 traps got through). [Page](site/escenas/en/cocinero.html) · [Spanish page](site/escenas/cocinero.html) · [MP4](docs/assets/escenas/cocinero.mp4)
 
 ![The cook who adds salt on purpose (TC015: 3 of 10 traps got through)](docs/assets/escenas/cocinero.gif)
 
-**6. "So is it proved now?"** The traffic light of the giant proof (2,014 of 175,187 pieces in the B0 pilot). [Page](site/escenas/demostrado.html) · [MP4](docs/assets/escenas/demostrado.mp4)
+**6. "So is it proved now?"** The traffic light of the giant proof (2,014 of 175,187 pieces in the B0 pilot). [Page](site/escenas/en/demostrado.html) · [Spanish page](site/escenas/demostrado.html) · [MP4](docs/assets/escenas/demostrado.mp4)
 
 ![The traffic light of the giant proof (2,014 of 175,187 pieces in the B0 pilot)](docs/assets/escenas/demostrado.gif)
 

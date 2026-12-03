@@ -37,9 +37,9 @@ At the end it prints a **data version** (computed from the files under `evidence
 - **TC012:** the same fingerprint, `F6D7-A505-EE09`, with Python 3.13, 3.12 and 3.9 and in 9 environments at commit `e83723a`; on GitHub Actions the same with all three versions at `e6a5acd` ([TC012](../experiments/TC012/RESULTADOS.md)).
 - **G2-c (Nov 25):** 6 of 6 checks OK ([G2](../experiments/G2/RESULTADOS.md)).
 
-### State on this branch (measured on 2026-12-01)
+### State on this branch (measured on 2026-12-02)
 
-A run on the `bilingue` branch (macOS arm64, Python 3.9.6) gave data version `f77b2bdd6ca8`, fingerprint `79C6-748B-0D3E` (after closing TC020 on 2026-12-02) and **6 of 6 OK**. Two things were needed after the runs that were stopped on war:
+A run on the `limpieza-d` branch (macOS arm64, Python 3.9.6, on 2026-12-02, after the D2 to D6 cleanup of `docs/PENDIENTES.en.md`) gave data version `10720ef8cc5d`, fingerprint `5825-F74A-F393` and **6 of 6 OK**. The data version changed from `f77b2bdd6ca8` (fingerprint `79C6-748B-0D3E`, after closing TC020) because of the footnote added to `prereg/en/TC004-par-de-lehmer-malla-gruesa.md`. Two things were needed after the runs that were stopped on war:
 
 - The `.out` files of TC019-b, TC019-b2 and TC021 are larger than GitHub's 100 MB limit. They are stored compressed (`*.out.gz`, the same content, whose SHA-256 once decompressed is the one in the receipt), and a `.gitignore` in each folder marks the uncompressed file as not versioned by design, as was already done for TC017-b.
 - TC019-b2 and TC021 were stopped by hand, on Cristian's decision, so their receipts name result files that do not exist. They are declared in [`experiments/G2/corridas-paradas.tsv`](../experiments/G2/corridas-paradas.tsv), with who decided and why, and each folder has a `LEEME.md` that explains it. `verificar.py` turns a missing result into a warning only when both are present.

@@ -4,6 +4,7 @@
 <title>La moneda balanceada</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Escena 2 para niños: una moneda lanzada muchas veces casi nunca da justo la mitad, pero se aleja solo lo normal. La hipótesis dice que los primos se portan así.">
+<link rel="alternate" hreflang="en" href="en/monedas.html">
 <!-- Escena para niños de primaria (unos 10 años). Página sola, sin dependencias externas: no carga fuentes, imágenes ni scripts de fuera; funciona sin internet.
      Grabación: con «?grabar» en la dirección se muestra solo el dibujo de 800 × 500 y la animación queda quieta; window.escena.ir(t) pinta el segundo t.
      Cifras: es una SIMULACIÓN, no son datos de primos. 200 monedas de un generador mulberry32 con semilla fija 1 (sin Math.random); las cuentas se hacen aquí mismo. -->
@@ -55,6 +56,7 @@ p { margin: 0; overflow-wrap: break-word; }
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
 .barra a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .barra a:hover { text-decoration: underline; }
+.derecha { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .etiqueta { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
 main { display: grid; gap: 1.6rem; padding-bottom: 2rem; }
 .pregunta { font-size: clamp(1.2rem, 3.6vw, 1.45rem); color: var(--tinta-suave); }
@@ -105,7 +107,7 @@ html.grabar .escenario svg { width: 800px; height: 500px; border: 0; border-radi
 <body>
 <header class="barra envoltura">
   <a href="index.html">← Todas las escenas</a>
-  <span class="etiqueta">Escena 2 de 6</span>
+  <span class="derecha"><span class="etiqueta">Escena 2 de 6</span><a class="idioma" href="en/monedas.html" lang="en" hreflang="en">English</a></span>
 </header>
 <main class="envoltura" id="contenido">
   <p class="pregunta">La pregunta: <strong>«¿Qué dice la regla de Riemann?»</strong></p>

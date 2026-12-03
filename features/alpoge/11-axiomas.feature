@@ -83,8 +83,7 @@ Característica: La prueba de Alpöge usa solo los tres axiomas estándar, y nad
     # NO compila (línea 862, "Application type mismatch" en norm_nonneg) y por ese error 4 declaraciones …Cpt salen con
     # sorryAx; GB no corre. B1-b compiló ese archivo sin errores: guardian.py elabora con "lake env lean", que no aplica las
     # leanOptions del lakefile de Alpöge (maxSynthPendingDepth = 3, entre otras). Ver CA-ALP11.7b.
-    Pero el sorryAx es del guardián que elabora sin las opciones del proyecto, no de la prueba compilada: en el .olean de B1-b
-    las 82 constantes de CutMainCpt usan solo los tres axiomas (CA-ALP11.5)
+    Pero el sorryAx es del guardián que elabora sin las opciones del proyecto, no de la prueba compilada: en el .olean de B1-b las 82 constantes de CutMainCpt usan solo los tres axiomas (CA-ALP11.5)
 
   @CA-ALP11.7b @TC017-c @cumple
   Escenario: El mismo guardián, con las opciones del lakefile de Alpöge

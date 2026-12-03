@@ -1,10 +1,25 @@
 #!/usr/bin/env python3
-"""Arma site/escenas/*.html a partir de base.html y js/<slug>.js. Uso: python3 armar.py <carpeta destino>"""
-import html, pathlib, sys
+"""Arma site/escenas/*.html a partir de base.plantilla y js/<slug>.js.
+Uso: python3 armar.py <carpeta destino> [es|en]
+  español (por omisión): python3 armar.py site/escenas
+  inglés:                python3 armar.py site/escenas/en en   (textos en en.py; el dibujo es el mismo js/<slug>.js)"""
+import html, importlib.util, pathlib, sys
 
 AQUI = pathlib.Path(__file__).parent
 DEST = pathlib.Path(sys.argv[1])
+IDIOMA = sys.argv[2] if len(sys.argv) > 2 else "es"
+assert IDIOMA in ("es", "en"), IDIOMA
 BASE = (AQUI / "base.plantilla").read_text()
+_spec = importlib.util.spec_from_file_location("escenas_en", AQUI / "en.py")
+EN = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(EN)
+
+
+def cambiar(texto, pares, donde):
+    """Cambia cada texto en español por su versión en inglés; falla si alguno ya no está (para que el inglés no quede atrás)."""
+    for es, en in pares:
+        assert es in texto, f"{donde}: no está {es!r}"
+        texto = texto.replace(es, en)
+    return texto
 
 ESCENAS = [
     dict(
@@ -151,17 +166,36 @@ ESCENAS = [
     ),
 ]
 
-NAV_INDICE = '<a href="index.html">← Todas las escenas</a>'
+if IDIOMA == "en":
+    for e in ESCENAS:
+        e.update(EN.ESCENAS[e["slug"]])   # «fuentes» (el comentario con las rutas) queda en español
+    BASE = cambiar(BASE, EN.BASE, "base.plantilla")
+    TODAS_ATRAS, TODAS_ADELANTE = EN.TODAS_ATRAS, EN.TODAS_ADELANTE
+else:
+    TODAS_ATRAS, TODAS_ADELANTE = "← Todas las escenas", "Todas las escenas →"
+NAV_INDICE = f'<a href="index.html">{TODAS_ATRAS}</a>'
+
+
+def idioma(slug):
+    """Enlace a la misma página en el otro idioma (como prueba-gigante y giant-proof)."""
+    if IDIOMA == "en":
+        return (f'<link rel="alternate" hreflang="es" href="../{slug}">',
+                f'<a class="idioma" href="../{slug}" lang="es" hreflang="es">Español</a>')
+    return (f'<link rel="alternate" hreflang="en" href="en/{slug}">',
+            f'<a class="idioma" href="en/{slug}" lang="en" hreflang="en">English</a>')
 
 
 def armar(i, e):
     prev = ESCENAS[i - 1] if i > 0 else None
     sig = ESCENAS[i + 1] if i + 1 < len(ESCENAS) else None
     nav = (f'<a href="{prev["slug"]}.html">← {html.escape(prev["titulo"])}</a>' if prev else NAV_INDICE) + \
-          (f'<a href="{sig["slug"]}.html">{html.escape(sig["titulo"])} →</a>' if sig else '<a href="index.html">Todas las escenas →</a>')
+          (f'<a href="{sig["slug"]}.html">{html.escape(sig["titulo"])} →</a>' if sig else f'<a href="index.html">{TODAS_ADELANTE}</a>')
     texto = "    <ul>\n" + "".join(f"      <li>{l}</li>\n" for l in e["texto"]) + "    </ul>"
     grandes = "    <ul>\n" + "".join(f"      <li>{l}</li>\n" for l in e["grandes"]) + "    </ul>"
     js = (AQUI / "js" / f'{e["slug"]}.js').read_text().rstrip()
+    if IDIOMA == "en":
+        js = cambiar(js, EN.JS[e["slug"]], f'js/{e["slug"]}.js')
+    alterno, enlace = idioma(f'{e["slug"]}.html')
     out = BASE
     for k, v in {
         "__TITULO__": html.escape(e["titulo"]), "__DESCRIPCION__": html.escape(e["descripcion"], quote=True),
@@ -169,13 +203,15 @@ def armar(i, e):
         "__PREGUNTA__": html.escape(e["pregunta"]), "__H1__": html.escape(e["h1"]),
         "__ARIA__": html.escape(e["aria"], quote=True), "__TEXTO__": texto, "__ACTIVIDAD__": html.escape(e["actividad"]),
         "__GRANDES__": grandes, "__NAV__": nav, "__ESCENA__": js,
+        "__ALTERNO__": alterno, "__IDIOMA__": enlace,
     }.items():
         out = out.replace(k, v)
     assert "__" not in out.replace("__listo", ""), [l for l in out.splitlines() if "__" in l][:3]
     (DEST / f'{e["slug"]}.html').write_text(out)
 
 
-DEST.mkdir(parents=True, exist_ok=True)
-for i, e in enumerate(ESCENAS):
-    armar(i, e)
-print("listo:", ", ".join(e["slug"] for e in ESCENAS))
+if __name__ == "__main__":
+    DEST.mkdir(parents=True, exist_ok=True)
+    for i, e in enumerate(ESCENAS):
+        armar(i, e)
+    print("listo:", ", ".join(e["slug"] for e in ESCENAS))
