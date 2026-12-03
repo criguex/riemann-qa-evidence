@@ -48,7 +48,7 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
 - **war:** `ssh criguex@war` (Windows), y `wsl -u nse -e bash -s < script` (los comandos con `|` o `$` van por stdin, porque `cmd` los rompe). PowerShell: `powershell -NoProfile -Command -` por stdin, **una instrucción por línea**.
   - Si Windows queda con menos de unos 5 GB libres, sshd corta las conexiones (pasó con 48 GB). Windows Update está en pausa hasta el 2026-12-04.
 - **guerra:** `ssh criguex@guerra`, WSL con el usuario `cris`. C: tiene unos 10 GB libres y su disco de WSL no se encoge.
-- **Mac mini:** `ssh cris@100.100.36.82`.
+- **Mac mini:** `ssh cris@<mac-mini>`.
   - Por ssh, `claude` no tiene la sesión iniciada (llavero). Para abrir una sesión allá: copiar un `.command` y hacer `open ~/x.command`, que la abre en la sesión gráfica.
   - Herramientas de la fase final en `~/Projects/fase-build-herramientas`, Mathlib propio en `~/Projects/tc022a-lean/B`.
   - Sesiones con Remote Control abiertas el 29-nov: «EVA · comentarios de Santiago» y «Mac mini · gestión».
