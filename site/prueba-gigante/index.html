@@ -28,7 +28,7 @@
   - Paso 5 y juego 2: prereg/TC020-alpoge-trampas-en-el-fondo.md y prereg/TC020-b-war-vigilante-y-herramientas.md (predicciones); resultados de T1 y T2 en experiments/TC020/RESULTADOS.md (cuarta ronda).
   - Juego 1: experiments/TC019/RESULTADOS.md (tabla de TC019-a); los datos están en juego.js con su ruta.
   - Hallazgos 1 a 14: docs/HALLAZGOS.md (hallazgo 14 agregado el 2026-12-02).
-  - 29 errores propios (F1 a F29; eran 27 hasta la tercera ronda) y F22 «habría tardado un mes»: FINDINGS.md («Errores de proceso»).
+  - 30 errores propios (F1 a F30; eran 27 hasta la tercera ronda y 29 hasta la limpieza del 2-dic) y F22 «habría tardado un mes»: FINDINGS.md («Errores de proceso»).
   Revisión del 1-dic-2026 (rama explicacion-10-anos, sobre 93f6fa3), después de que un lector de prueba de 10 años la leyera:
   - Main.lean: 12 líneas y 5 teoremas; el primero es riemannHypothesis: docs/CONTEXTO-ALPOGE.md §2.
   - 1 905 921 constantes (nombres) del proyecto: experiments/TC017/RESULTADOS.md (TC017-c, «Tamaño»).
@@ -64,7 +64,7 @@
     Duración de cada trampa: T1 9 795 s, T2 10 036 s (casi 3 horas cada una). Controles: solo se rehicieron los 59 módulos de R y los 413 artefactos originales quedaron iguales.
     T3 parada a mano el 2026-12-02 por decisión de Cristian: quitaba la línea run_cmd de BuildAid/D1.lean; un módulo que en B1 tardó 19 s llevaba 59 767 s (más de 16 h); se repite como TC020-c-T3.
   - «37 escalones»: profundidad 37 del archivo sembrado: prereg/TC020-alpoge-trampas-en-el-fondo.md («Cómo se siembra»).
-  - 29 errores propios (F1 a F29): FINDINGS.md («Errores de proceso»).
+  - 30 errores propios (F1 a F30): FINDINGS.md («Errores de proceso»).
   - B1-b terminó con 48 GB; entre las 22:55 y las 23:00 UTC del 28-nov, con 4,3 GB libres en Windows, el servidor ssh de war cortaba las conexiones: prereg/B1-c-build-con-40gb-y-9-hilos.md y docs/TRASPASO.md («pasó con 48 GB»).
   - Ceros «fáciles» en −2, −4, −6…: docs/GLOSSARY.es.md («Función zeta, ceros»: los ceros triviales).
   - «Con créeme que 1 = 2 se demuestra que 2 = 3»: cuenta hecha aquí (1 = 2, sumando 1 a los dos lados, da 2 = 3). No es una cifra del repositorio.
@@ -353,8 +353,8 @@
       <li><span class="em" aria-hidden="true">📝</span><h3>Primero apostamos</h3><p>Antes de cada prueba escribimos qué creemos que va a pasar y qué tan seguros estamos (por ejemplo, 85 de 100). Lo guardamos con fecha en la carpeta <code>prereg/</code>. Después no se puede cambiar.</p></li>
       <li><span class="em" aria-hidden="true">🧾</span><h3>Guardamos recibos</h3><p>Cada vez que corremos algo, un programa guarda un recibo: qué se corrió, cuánto tardó y la <a href="../huella.html#es">huella</a> de cada archivo (como la huella digital de un dedo, pero de un archivo). Así se nota si alguien cambia algo después.</p></li>
       <li><span class="em" aria-hidden="true">🪤</span><h3>Ponemos trampas a propósito</h3><p>Escondemos errores para ver si los guardianes los notan. Y siempre ponemos una tarea limpia: si el guardián la rechaza, no le creemos.</p></li>
-      <!-- FINDINGS.md, «Errores de proceso (nuestros)»: F1 a F29 (revisado el 2026-12-02). F22: «habría tardado un mes». -->
-      <li><span class="em" aria-hidden="true">🙋</span><h3>Contamos nuestros errores</h3><p>Ya publicamos 29 errores nuestros. Por ejemplo, un programa nuestro era tan lento que con la prueba gigante habría tardado un mes. Cuando una predicción nos falla, también lo contamos.</p></li>
+      <!-- FINDINGS.md, «Errores de proceso (nuestros)»: F1 a F30 (revisado el 2026-12-02). F22: «habría tardado un mes». -->
+      <li><span class="em" aria-hidden="true">🙋</span><h3>Contamos nuestros errores</h3><p>Ya publicamos 30 errores nuestros. Por ejemplo, un programa nuestro era tan lento que con la prueba gigante habría tardado un mes. Cuando una predicción nos falla, también lo contamos.</p></li>
       <li><span class="em" aria-hidden="true">🧑‍💻</span><h3>Cristian decide</h3><p>La IA propone y corre las pruebas. Las decisiones importantes las toma Cristian, y quedan escritas. Por ejemplo, parar el programa que se trabó.</p></li>
     </ul>
   </section>

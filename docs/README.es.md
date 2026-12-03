@@ -20,7 +20,7 @@ El proyecto se escribió en español. Cuando un documento tiene dos versiones, a
 | Documento | Qué es |
 |---|---|
 | [CLAIMS.md](../CLAIMS.md) · [CLAIMS.en.md](../CLAIMS.en.md) | Cada afirmación, el archivo que la sostiene y su límite |
-| [FINDINGS.md](../FINDINGS.md) · [FINDINGS.en.md](../FINDINGS.en.md) | Nuestros errores (F1 a F27), las predicciones que fallaron y las decisiones de Cristian |
+| [FINDINGS.md](../FINDINGS.md) · [FINDINGS.en.md](../FINDINGS.en.md) | Nuestros errores (F1 a F30), las predicciones que fallaron y las decisiones de Cristian |
 | [TRAZABILIDAD.md](../TRAZABILIDAD.md) · [TRAZABILIDAD.en.md](../TRAZABILIDAD.en.md) | Requisito → historia → criterio → prueba → registro previo, script, recibos y veredicto. El archivo en español lo genera `tools/trazabilidad.py` |
 | [alpoge/REVISION-remark.md](alpoge/REVISION-remark.md) | Las 25 afirmaciones de la nota de Alpöge: medidas, pendientes y no comprobables |
 | [alpoge/remark.es.md](alpoge/remark.es.md) | Traducción no oficial al español de la nota de Alpöge |
