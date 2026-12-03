@@ -274,4 +274,4 @@ The original plan is in [PLAN.en.md](PLAN.en.md). The method is the same as in t
 - **AI use:** AI assistants (Claude Code, from Anthropic) designed, wrote and ran the tests, wrote the documents and made the children's pages, at Cristian's request. Each result says so. That is why none of this is an independent review or reproduction.
 - **Original work:** Levent Alpöge, [remark.pdf](https://alpo.ge/remark.pdf) and the Lean archive at alpo.ge (hashes in [docs/CONTEXTO-ALPOGE.en.md](docs/CONTEXTO-ALPOGE.en.md)). Problem statement: E. Bombieri, [Problems of the Millennium: the Riemann Hypothesis](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf), Clay Mathematics Institute.
 - **Cite:** see [CITATION.cff](CITATION.cff). There is no DOI yet.
-- **License:** none has been chosen yet.
+- **License:** code (Python, Lean, shell, JavaScript and the GitHub workflows) is under [Apache-2.0](LICENSE); text, data, figures, pages, animations and videos are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Third-party material (Alpöge's proof, Odlyzko's table, the Clay statement and the cited tools) keeps its own terms: see [LICENSE_STATUS.md](LICENSE_STATUS.md).

@@ -1,6 +1,6 @@
 # Revisión de la nota de Alpöge (`remark.pdf`): qué afirma y qué podemos comprobar
 
-> **Quién la hizo:** una IA (Claude Code, Opus 5.5), a pedido de Cristian Guerra, el 2026-11-25. **No es una revisión por pares ni una reproducción independiente.** No juzga las matemáticas de la nota: solo separa lo que ya medimos, lo que falta medir y lo que no está a nuestro alcance.
+> **Quién la hizo:** una IA (Claude Code, Opus 5.5), a pedido de Cristian Guerra, el 2026-11-25, y puesta al día el 2026-12-03 con con-leche (TC021-c2 y TC021-c3). **No es una revisión por pares ni una reproducción independiente.** No juzga las matemáticas de la nota: solo separa lo que ya medimos, lo que falta medir y lo que no está a nuestro alcance.
 
 - **Original:** https://alpo.ge/remark.pdf, SHA-256 `3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d`, 245 114 bytes, 4 páginas. El hash del archivo bajado coincide con el de [`docs/CONTEXTO-ALPOGE.md`](../CONTEXTO-ALPOGE.md).
 - **Traducción no oficial:** [`remark.es.md`](remark.es.md). La licencia está explicada ahí: **la nota no trae licencia ni aviso de derechos**.
@@ -8,13 +8,13 @@
 
 ## En una frase
 
-La nota hace **25 afirmaciones**. Medimos 6, y las 6 coinciden con lo que dice la nota. Ninguna choca con lo medido en el repo. Hay 2 pendientes de los casos que vienen después del build. Las otras 17 no las podemos comprobar nosotros: son matemáticas de fondo, opiniones o cosas del proceso con Claude. (Hasta el 30-nov eran 4 medidas y 4 pendientes; A7 y A12 se midieron con B1-b y TC017.)
+La nota hace **25 afirmaciones**. Medimos 8, y las 8 coinciden con lo que dice la nota. Ninguna choca con lo medido en el repo. No queda ninguna pendiente. Las otras 17 no las podemos comprobar nosotros: son matemáticas de fondo, opiniones o cosas del proceso con Claude. (Hasta el 30-nov eran 4 medidas y 4 pendientes: A7 y A12 se midieron con B1-b y TC017, y el 3-dic A4 y A5 con con-leche, TC021-c2 y TC021-c3.) «Medida» en A4 y A5 quiere decir que la prueba escrita en Lean pasa dos revisores y demuestra los enunciados de `Statements.lean`; que la matemática sea correcta lo tienen que revisar personas.
 
 | Estado | Cuántas | Cuáles |
 |---|---|---|
-| **Medida** (y coincide) | 6 | A2, A3, A7, A11, A12, A15 |
+| **Medida** (y coincide) | 8 | A2, A3, A4, A5, A7, A11, A12, A15 |
 | **Contradicha** | 0 | ninguna |
-| **Pendiente** de TC019 a TC022 | 2 | A4, A5 |
+| **Pendiente** | 0 | ninguna (A4 y A5 se midieron el 3-dic) |
 | **No comprobable por nosotros** | 17 | A1, A6, A8, A9, A10, A13, A14, A16 a A25 |
 
 ## Cómo se leyó
@@ -68,6 +68,14 @@ La nota hace **25 afirmaciones**. Medimos 6, y las 6 coinciden con lo que dice l
   - El kernel v4.33.1 trae los parches de solidez conocidos, pero todavía tiene la reducción nativa dentro del kernel (TC016).
 - **Lo que falta:** B1 (el build completo, en curso, `prereg/B1-build-completo-alpoge-war.md`), TC017 (axiomas), TC021 (kernel independiente), TC022 (caché envenenada) y TC019 (Comparator).
 - **Estado:** **pendiente de B1, TC017, TC019, TC021 y TC022.**
+- **Nota del 2026-12-03 (B1-b, TC017-c, TC020, TC021-c2 y TC021-c3, en war):**
+  - **Lean la acepta entera:** B1-b compiló los 175 187 módulos con exit 0 y 0 líneas `error:` (`experiments/B1/RESULTADOS.md`).
+  - **Solo los axiomas estándar:** `propext`, `Classical.choice` y `Quot.sound`, recalculados desde las pruebas en los 5 teoremas y en todo el proyecto (TC017-c; ver A7). TC020 sembró 3 trampas en el fondo del cierre y mostró que `#print axioms` del teorema final no las ve, pero `axiomas-entorno-c` y `leanchecker` juntos sí: 21 de 21 como se predijo (`experiments/TC020/RESULTADOS.md`).
+  - **Otro revisor la acepta:** con-leche, escrito aparte del kernel de Lean y con su propio lector de `.olean`, revisó en un solo proceso los 5 teoremas de `Main` y todo lo que usan: **1 468 414 declaraciones aceptadas**, código 0, 35 min 46 s, 23,7 GiB de pico. En la misma corrida aceptó el control bueno y rechazó el mutante y la declaración que se saltó el kernel (TC021-c2, `experiments/TC021-c/RESULTADOS-c2.md`, `evidence/TC021-c2/`).
+  - **Demuestra exactamente los enunciados:** con `--compare`, con-leche comprobó que cada uno de los 5 teoremas del desafío (los enunciados de `Statements.lean` con `sorry`) tiene en `Main` un teorema con el mismo nombre y **el mismo tipo**: «5 axioms justified by the solution Main (2660201 declarations accepted)», código 0. Con el mutante M1 (`1 / 2` → `1 / 3`) lo rechazó con código 1. 4 de 4 como se predijo (TC021-c3, `experiments/TC021-c/RESULTADOS-c3.md`, `evidence/TC021-c3/`).
+  - **Lo que no se pudo:** Comparator (TC019-b2) y nanoda, lean4lean y el kernel de Lean sobre el export (TC021) siguen **sin veredicto**: el export de `Main` no cabe en la memoria de war. Eso es «no cupo», no «está mal».
+  - **La caché:** se usó la caché oficial de Mathlib, como decidió Cristian. TC022a mostró que sus 8 691 `.olean` públicos son idénticos byte a byte a compilar Mathlib desde la fuente, y que 10 `.olean.private` difieren en lemas auxiliares (hallazgos 4 y 7). La caché envenenada a propósito (el resto de TC022) no se corrió.
+  - **Estado desde el 3-dic: medida, y coincide.** Lo que no dice: que la matemática sea correcta. Un revisor que acepta dice que la prueba escrita en Lean pasa sus reglas, no que la idea sea buena; con-leche puede tener errores, y todo lo corrió una IA en la máquina de Cristian. Hace falta que otras personas lo repitan.
 
 ### A5 · El método resuelve la hipótesis de Riemann generalizada (GRH)
 
@@ -80,6 +88,7 @@ La nota hace **25 afirmaciones**. Medimos 6, y las 6 coinciden con lo que dice l
   - No se probó el mutante `0 ≤ s.re` sobre `PrimitiveDirichletLZerosOnLine` (TC018, «Qué NO dice»).
 - **Precisión, no contradicción:** la nota dice «GRH» sin más. Lo que está en Lean es GRH para funciones L de Dirichlet. Ninguno de los cinco teoremas de `Main.lean` habla de otras funciones L.
 - **Estado:** **pendiente de B1, TC017, TC019, TC021 y TC022.**
+- **Nota del 2026-12-03:** los tres teoremas de Dirichlet de `Main.lean` (`LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re` y `LFunction_eq_zero_re_of_isPrimitive`) están entre los 5 que midió A4: compilan en B1-b, usan solo los tres axiomas estándar (TC017-c), con-leche los acepta (TC021-c2) y demuestran exactamente los enunciados de `Statements.lean` (TC021-c3). **Estado desde el 3-dic: medida, y coincide**, con dos precisiones: lo demostrado es GRH **para funciones L de Dirichlet**, en las definiciones del autor (no otras funciones L), y vale todo lo que A4 dice que no dice.
 
 ### A6 · Con más tiempo, espera también la hipótesis de Riemann extendida
 
@@ -219,7 +228,7 @@ Todos son matemática de fondo con una fecha. Ninguno se puede medir con lo que 
 
 ### A24 · «El Lean debería bastar para aclararlo todo» (nota 4)
 
-- **¿Comprobable?** Que Lean **establezca** el resultado es A4 y está pendiente. Que **aclare** el argumento a quien lo lee no se puede medir: 17 374 215 líneas (TC014) no son una explicación.
+- **¿Comprobable?** Que Lean **establezca** el resultado es A4 (medida el 3-dic). Que **aclare** el argumento a quien lo lee no se puede medir: 17 374 215 líneas (TC014) no son una explicación.
 - **Estado:** **no comprobable por nosotros.**
 
 ### A25 · El debilitamiento de Vandiver sigue siendo fuerte: implicaría la anulación de varios grupos K de ℤ y quizá la ciclicidad «hasta 100 más o menos» (nota 6)
@@ -235,13 +244,15 @@ Todos son matemática de fondo con una fecha. Ninguno se puede medir con lo que 
 2. **«Sin suposiciones» ya está medido (30-nov) y coincide.** La búsqueda de texto daba 0 atajos, pero dejaba pasar 3 de 10 trampas, y `CutCptCopy` crea declaraciones que no están en el texto. TC017 recalculó los axiomas de todo el entorno compilado, también de esas declaraciones: solo los tres estándar (A7).
 3. **La cronología no va en orden de fecha** y el autor avisa que es aproximada. Las fechas cuadran con el calendario: el domingo del anuncio interno es el 15-nov, y «GRH» el lunes 16 (A14 y A22).
 
-## Las tres más importantes que siguen sin comprobar
+## Las tres más importantes: qué se midió y qué falta
 
-| | Afirmación | Qué la comprobaría |
-|---|---|---|
-| 1 | **A4 · Es una prueba:** Lean acepta los 175 187 módulos | B1 (build completo) y, sobre él, TC021 (kernel independiente: nanoda y lean4lean, con un control de export mutado) y TC022 (la caché de Mathlib frente a compilar desde la fuente) |
-| 2 | **A7 · Sin suposiciones** | **Medida el 30-nov (TC017-c):** solo `propext`, `Classical.choice` y `Quot.sound`, en los 5 teoremas y en todo el proyecto. Falta TC020, que siembra trampas en el fondo para probar que eso se vería |
-| 3 | **A5 · GRH** | Lo mismo que A4 y A7 para los tres teoremas de Dirichlet, más TC019 (Comparator con `Statements.lean` como desafío). El caso N ≥ 2 de M3 de TC018 ya se cerró en Lean (TC018-m3, 25-nov) |
+Hasta el 30-nov esta tabla se llamaba «Las tres más importantes que siguen sin comprobar». Desde el 3-dic las tres están medidas; queda lo que no cupo en war y lo que tienen que hacer personas.
+
+| | Afirmación | Qué se midió | Qué falta |
+|---|---|---|---|
+| 1 | **A4 · Es una prueba:** Lean acepta los 175 187 módulos | B1-b (los 175 187, 0 errores, 29-nov) y con-leche como revisor aparte (1 468 414 declaraciones aceptadas, TC021-c2, 3-dic) | nanoda, lean4lean y Comparator, sin veredicto por memoria (TC021, TC019-b2); la caché envenenada de TC022; que otras personas lo repitan |
+| 2 | **A7 · Sin suposiciones** | Solo `propext`, `Classical.choice` y `Quot.sound`, en los 5 teoremas y en todo el proyecto (TC017-c, 30-nov); TC020 mostró que una trampa en el fondo se vería con `axiomas-entorno-c` y `leanchecker` juntos (2-dic) | Nada de lo planeado |
+| 3 | **A5 · GRH** | Los tres teoremas de Dirichlet: lo mismo que A4 y A7, y `Main` demuestra exactamente sus enunciados de `Statements.lean` (con-leche `--compare`, TC021-c3, 3-dic). El caso N ≥ 2 de M3 de TC018 se cerró en Lean (TC018-m3, 25-nov) | Lo mismo que A4. Y que «GRH» en la nota sea solo esto (pregunta 2 para el autor) |
 
 ## Preguntas abiertas para el autor
 

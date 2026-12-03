@@ -2,15 +2,15 @@ Español: [PENDIENTES.md](PENDIENTES.md) (original). If they differ, the Spanish
 
 # Pending items, in order
 
-A single list of what is left, so nothing gets published just to publish it. Updated on 2026-12-02. Each item says who decides, what is needed and where the related material is. When something is closed, it is crossed out here and noted in `docs/TRASPASO.md`.
+A single list of what is left, so nothing gets published just to publish it. Updated on 2026-12-03. Each item says who decides, what is needed and where the related material is. When something is closed, it is crossed out here and noted in `docs/TRASPASO.md`.
 
 ## A. Cristian's decisions before publishing
 
 | # | What | Why it matters | Where |
 |---|---|---|---|
-| A1 | **License** of the repository (the Navier–Stokes one uses CC-BY 4.0) | Without a license nobody can legally reuse the work | Repository root |
-| A2 | **Remove home-network details** before going public: the Mac mini's Tailscale IP appears in `docs/PLAN-fase-build.md`, its translation and `docs/TRASPASO.md` (not in the evidence) | Privacy and security | Those three files |
-| A3 | **Merge PR #2** (`alpoge-negativos` → `main`) and update its description (PR #1 is already merged, not "superseded") | The pages link to `main`; those links give 404 today | GitHub, PR #2 |
+| ~~A1~~ | ~~**License** of the repository~~ | **Done (Dec 3):** Apache-2.0 for code and CC BY 4.0 for text and data (`113102e`); the READMEs say so and room 7 of the 3D figure shows it green | `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `LICENSE_STATUS*.md` |
+| ~~A2~~ | ~~**Remove home-network details**~~ | **Done (Dec 3):** the Mac mini's Tailscale IP was removed from the files (`3f54f5c`); it is still in old commits and Cristian decided to leave the history as it is | `docs/PLAN-fase-build.md`, its translation and `docs/TRASPASO.md` |
+| A3 | **Bring the latest of `alpoge-negativos` into `main`**: PR #2 was merged on Dec 3 at 01:23 UTC, but the branch has 33 more commits (con-leche, license, scenes, 3D figure). A new PR is needed | The pages link to `main` | GitHub |
 | A4 | **Make the repository public** and turn on GitHub Pages (`.github/workflows/pages.yml` is ready) | So others can see and repeat it | Repository settings |
 | A5 | **Publish or not** the drafts: two tool issues (lean4export and Comparator) and two messages for the Lean Zulip (the Riemann hypothesis thread and the con-leche thread), up to date with TC021-c2 and TC021-c3 | A useful, concrete contribution to the community: the con-leche result on a modest machine | `docs/borradores/` |
 

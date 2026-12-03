@@ -43,6 +43,8 @@ En la Mac mini (no en la MacBook, que estaba justa de memoria), con Playwright 1
 
 Puesta al día del 3-dic-2026 (con-leche en las salas 5 y 6, semáforo de la sala 7), verificada en la Mac mini con Playwright 1.63: la línea y las salas 5, 6 y 7 a 1440 × 880 y 390 × 844, y el flujo completo a ×8 hasta «Fin del hilo», en las dos versiones. Consola: 0 errores y 0 avisos; sin desborde horizontal.
 
+Puesta al día del 3-dic-2026 (licencia en verde en la sala 7): solo cambiaron los datos de esa sala en `datos.js` y `datos-en.js`; las dos figuras se reconstruyeron con el motor en `707a184`, y el cambio de cada HTML es solo la línea de los datos. **No se abrió en el navegador**: la MacBook estaba con presión de memoria y no había corrida de Playwright en la Mac mini. Falta verla.
+
 ## Qué es ilustrativo y qué no está medido
 
 - **Ilustrativo** (lo dice el texto de cada pieza): la escala del tablero de piezas (77 cuadritos), la esfera de 100 h del reloj, el número de cajas en la mesa y de casillas en la lista.

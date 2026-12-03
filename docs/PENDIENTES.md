@@ -2,15 +2,15 @@ English: [PENDIENTES.en.md](PENDIENTES.en.md)
 
 # Pendientes, en orden
 
-Lista única de lo que falta, para no publicar por publicar. Actualizada el 2026-12-02. Cada punto dice quién decide, qué hace falta y dónde está lo relacionado. Cuando algo se cierra, se tacha aquí y se anota en `docs/TRASPASO.md`.
+Lista única de lo que falta, para no publicar por publicar. Actualizada el 2026-12-03. Cada punto dice quién decide, qué hace falta y dónde está lo relacionado. Cuando algo se cierra, se tacha aquí y se anota en `docs/TRASPASO.md`.
 
 ## A. Decisiones de Cristian antes de publicar
 
 | # | Qué | Por qué importa | Dónde |
 |---|---|---|---|
-| A1 | **Licencia** del repo (el de Navier-Stokes usa CC-BY 4.0) | Sin licencia, nadie puede reusar el trabajo legalmente | Raíz del repo |
-| A2 | **Quitar datos de la red de casa** antes de hacer público: la IP de Tailscale de la Mac mini aparece en `docs/PLAN-fase-build.md`, su traducción y `docs/TRASPASO.md` (no en la evidencia) | Privacidad y seguridad | Esos tres archivos |
-| A3 | **Fusionar el PR #2** (`alpoge-negativos` → `main`) y actualizar su descripción (el PR #1 ya está fusionado, no «superado») | Las páginas enlazan a `main`; hoy esos enlaces dan 404 | GitHub, PR #2 |
+| ~~A1~~ | ~~**Licencia** del repo~~ | **Hecho (3-dic):** Apache-2.0 para el código y CC BY 4.0 para textos y datos (`113102e`); los README lo dicen y la sala 7 de la figura 3D la pone en verde | `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `LICENSE_STATUS*.md` |
+| ~~A2~~ | ~~**Quitar datos de la red de casa**~~ | **Hecho (3-dic):** la IP de Tailscale de la Mac mini salió de los archivos (`3f54f5c`); sigue en commits viejos y Cristian decidió dejar el historial como está | `docs/PLAN-fase-build.md`, su traducción y `docs/TRASPASO.md` |
+| A3 | **Unir en `main` lo último de `alpoge-negativos`**: el PR #2 se fusionó el 3-dic a la 01:23 UTC, pero la rama lleva 33 commits más (con-leche, licencia, escenas, figura 3D). Hace falta un PR nuevo | Las páginas enlazan a `main` | GitHub |
 | A4 | **Hacer público el repo** y activar GitHub Pages (`.github/workflows/pages.yml` ya está) | Para que otros lo vean y lo repitan | Configuración del repo |
 | A5 | **Publicar o no** los borradores: dos issues de herramientas (lean4export y Comparator) y dos mensajes para el Zulip de Lean (hilo de la hipótesis de Riemann e hilo de con-leche), al día con TC021-c2 y TC021-c3 | Aporte útil y concreto a la comunidad: el resultado de con-leche en una máquina modesta | `docs/borradores/` |
 
