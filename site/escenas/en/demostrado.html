@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Is it proved yet?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Scene 6 for kids: what has already been checked in Alpöge&#x27;s proof, what is still missing (a jigsaw puzzle of 175,187 pieces) and what only people check.">
+<link rel="alternate" hreflang="es" href="../demostrado.html">
+<!-- Escena para niños de primaria (unos 10 años). Página sola, sin dependencias externas: no carga fuentes, imágenes ni scripts de fuera; funciona sin internet.
+     Grabación: con «?grabar» en la dirección se muestra solo el dibujo de 800 × 500 y la animación queda quieta; window.escena.ir(t) pinta el segundo t.
+     Cifras: 175 187 piezas = módulos .lean de la prueba (experiments/TC014/RESULTADOS.md, H1; prereg/B1-build-completo-alpoge-war.md, H2).
+     2 014 armadas sin errores en media hora: experiments/B0/RESULTADOS.md (M1 y H3).
+     42 a 47 horas: experiments/B0/RESULTADOS.md (M2, estimación). B1 está en curso y no tiene resultados en evidence/.
+     Luz verde: experiments/TC018/RESULTADOS.md (el enunciado) y experiments/TC023/RESULTADOS.md (la zeta de verdad).
+     Alpöge con Claude, 20-nov-2026: docs/CONTEXTO-ALPOGE.md. -->
+<style>
+/* ===== Base: los mismos colores y la misma idea de las estaciones de site/ (cuaderno cuadriculado en claro, tablero de tiza en oscuro) ===== */
+:root {
+  --papel: #f7faff; --cuadricula: #e0e9f4; --ficha: #ffffff; --borde: #c3d1e4;
+  --tinta: #1b2a49; --tinta-suave: #475775; --rojo: #c8203a; --amarillo: #ffd23f; --sobre-amarillo: #1b2a49;
+  --verde: #16734a; --naranja: #9e4a08; --gris: #5b6780; --foco: #1f5fd1;
+  --galleta: #e3a857; --galleta-borde: #8a5a1c; --chispa: #5a3412; --sal: #ffffff;
+  --verde-suave: #dff3e8; --amarillo-suave: #fff4c7; --gris-suave: #e9edf3; --rojo-suave: #fde3e7; --naranja-suave: #fbe7d6;
+  --f-titulo: "Baloo 2", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Trebuchet MS", "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+  --f-num: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+    --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a; --sobre-amarillo: #11272a;
+    --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+    --galleta: #d39a4c; --galleta-borde: #f0c890; --chispa: #4a2a0e; --sal: #ffffff;
+    --verde-suave: #1d4a3a; --amarillo-suave: #4a4320; --gris-suave: #243c3f; --rojo-suave: #4d2530; --naranja-suave: #4a3320;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+  --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a; --sobre-amarillo: #11272a;
+  --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+  --galleta: #d39a4c; --galleta-borde: #f0c890; --chispa: #4a2a0e; --sal: #ffffff;
+  --verde-suave: #1d4a3a; --amarillo-suave: #4a4320; --gris-suave: #243c3f; --rojo-suave: #4d2530; --naranja-suave: #4a3320;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background-color: var(--papel);
+  background-image: linear-gradient(var(--cuadricula) 1px, transparent 1px), linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 26px 26px; color: var(--tinta); font-family: var(--f-texto); font-size: 1.25rem; line-height: 1.55;
+}
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+h1, h2 { font-family: var(--f-titulo); line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6.5vw, 3rem); font-weight: 800; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); font-weight: 800; }
+p { margin: 0; overflow-wrap: break-word; }
+.envoltura { max-width: 900px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
+.barra a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.barra a:hover { text-decoration: underline; }
+.derecha { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.etiqueta { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
+main { display: grid; gap: 1.6rem; padding-bottom: 2rem; }
+.pregunta { font-size: clamp(1.2rem, 3.6vw, 1.45rem); color: var(--tinta-suave); }
+.pregunta strong { color: var(--tinta); }
+.escenario { margin: 0; display: grid; gap: 10px; }
+.escenario svg { width: 100%; height: auto; display: block; background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.boton {
+  font: 700 1.05rem/1.2 var(--f-texto); min-height: 48px; padding: 0.55em 1.05em; border-radius: 14px; border: 2px solid var(--tinta);
+  background: var(--amarillo); color: var(--sobre-amarillo); box-shadow: 0 3px 0 var(--tinta); cursor: pointer; touch-action: manipulation;
+}
+.boton.secundario { background: var(--ficha); color: var(--tinta); }
+.boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
+.ficha { background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: clamp(14px, 3vw, 24px); display: grid; gap: 0.8rem; }
+.ficha ol, .ficha ul { margin: 0; padding-left: 1.3em; display: grid; gap: 0.4rem; }
+.ojo { background: var(--amarillo); color: var(--sobre-amarillo); border-radius: 6px 18px 18px 18px; padding: 16px 18px; display: grid; gap: 0.4rem; }
+.ojo strong:first-child { font-family: var(--f-titulo); font-size: 1.3rem; }
+details { background: var(--ficha); border: 2px dashed var(--borde); border-radius: 14px; padding: 6px 16px; font-size: 1rem; }
+details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+details ul { margin: 0 0 12px; padding-left: 1.3em; display: grid; gap: 0.35rem; }
+code, .num { font-family: var(--f-num); font-size: 0.92em; overflow-wrap: anywhere; }
+.pie { border-top: 2px dashed var(--borde); padding-block: 1.4rem 2rem; display: grid; gap: 0.8rem; font-size: 1rem; }
+.pie nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.pie nav a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.ia { font-weight: 700; }
+/* En pantallas angostas el dibujo se achica: la frase del cartel se repite aquí, en letra grande. */
+.subtitulo { display: none; min-height: 3.2em; background: var(--amarillo); color: var(--sobre-amarillo); border: 2px solid var(--tinta); border-radius: 14px; padding: 8px 14px; font-weight: 700; font-size: 1.2rem; line-height: 1.35; }
+@media (max-width: 600px) { .subtitulo:not(:empty) { display: block; } }
+/* SVG del dibujo */
+svg text { font-family: var(--f-texto); fill: var(--tinta); }
+svg .titulo { font-family: var(--f-titulo); font-weight: 800; }
+svg .suave { fill: var(--tinta-suave); }
+svg .f-verde { fill: var(--verde); } svg .f-rojo { fill: var(--rojo); } svg .f-naranja { fill: var(--naranja); } svg .f-gris { fill: var(--gris); }
+svg .fondo { fill: var(--ficha); }
+svg .cartel { fill: var(--amarillo); stroke: var(--tinta); stroke-width: 2.5; }
+svg .t-cartel { fill: var(--sobre-amarillo); font-weight: 700; }
+svg .linea { stroke: var(--tinta); fill: none; }
+svg .galleta { fill: var(--galleta); stroke: var(--galleta-borde); stroke-width: 2.5; }
+svg .chispa { fill: var(--chispa); }
+/* Modo grabación: solo el dibujo, del tamaño exacto */
+html.grabar body { background: var(--ficha); }
+html.grabar body > *:not(main), html.grabar main > *:not(.escenario), html.grabar .escenario > *:not(svg) { display: none !important; }
+html.grabar main, html.grabar .envoltura { padding: 0; margin: 0; max-width: none; display: block; }
+html.grabar .escenario svg { width: 800px; height: 500px; border: 0; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+</style>
+<body>
+<header class="barra envoltura">
+  <a href="index.html">← All the scenes</a>
+  <span class="derecha"><span class="etiqueta">Scene 6 of 6</span><a class="idioma" href="../demostrado.html" lang="es" hreflang="es">Español</a></span>
+</header>
+<main class="envoltura" id="contenido">
+  <p class="pregunta">The question: <strong>«So is it proved now?»</strong></p>
+  <h1>The traffic light of the giant proof</h1>
+  <figure class="escenario">
+    <svg id="lienzo" viewBox="0 0 800 500" role="img" aria-label="Animation of a traffic light with three lights. Green: it has already been checked that the question is written correctly and that the zeta is the real one. Yellow: a jigsaw puzzle of 175,187 pieces still has to be put together; in the pilot test 2,014 were put together without errors and the rest is in progress. Gray: the deep mathematics is checked by people. It is still being checked." aria-describedby="texto-escena"></svg>
+    <p class="subtitulo" id="subtitulo" aria-hidden="true"></p>
+    <div class="botones">
+      <button class="boton" id="pausa" type="button" aria-pressed="false">Pause</button>
+      <button class="boton secundario" id="otra-vez" type="button">From the start</button>
+    </div>
+    <p class="etiqueta" id="aviso-quieto" hidden>Your device asks for less motion: the drawing is still. Tap «Play» to see it move.</p>
+  </figure>
+  <section class="ficha" id="texto-escena" aria-labelledby="t-texto">
+    <h2 id="t-texto">What happens in the drawing</h2>
+    <ul>
+      <li>In November 2026, the mathematician Levent Alpöge published a proof written for Lean.</li>
+      <li>He made it with help from Claude, an AI.</li>
+      <li><strong>Green light, already checked:</strong> the question is the real Riemann rule, with the real zeta.</li>
+      <li><strong>Yellow light, still missing:</strong> the proof is a jigsaw puzzle of 175,187 pieces.</li>
+      <li>In a half-hour pilot test, Lean checked 2,014 of them, without errors.</li>
+      <li>Now it is checking all of them. We estimate 42 to 47 hours.</li>
+      <li>Then we have to ask it which «trust me»s it used.</li>
+      <li><strong>Gray light, only people:</strong> understanding the deep mathematics. Mathematicians do that.</li>
+      <li>Careful: Claude helped Alpöge, and Claude also made this drawing. This is not an independent check.</li>
+      <li>Answer: it is still being checked. We do not say whether it is right or wrong.</li>
+    </ul>
+  </section>
+  <section class="ojo" aria-label="To do at home or in class">
+    <strong>To do at home or in class</strong>
+    <p>Do a jigsaw puzzle in pairs: one puts it together and the other checks each piece. Count how many you have every 5 minutes and work out how much is left.</p>
+  </section>
+  <details>
+    <summary>For grown-ups: where each thing comes from</summary>
+    <ul>
+      <li>Green: TC018 changed the statement on purpose (for example, ½ → ⅓) and checked that each change gives a different question: 14 of 14 rows came out as predicted; TC023 checked in Lean that Mathlib's <code>riemannZeta</code> is the only function that matches the series Σ n<sup>−s</sup>. That measures the statement, not the proof.</li>
+      <li>Yellow: 175,187 modules (<code>experiments/TC014/RESULTADOS.md</code>); 2,014 compiled without a single <code>error:</code> line in the 30 minutes of the B0 pilot (<code>experiments/B0/RESULTADOS.md</code>). B1 (the full build) is in progress. After it come TC017 (axioms), TC019, TC021 and TC022.</li>
+      <li>Gray: <code>docs/alpoge/REVISION-remark.md</code> separates what we can measure from what we cannot. This is not peer review.</li>
+    </ul>
+  </details>
+</main>
+<footer class="pie envoltura">
+  <nav aria-label="Scenes"><a href="cocinero.html">← The cook and the salt</a><a href="index.html">All the scenes →</a></nav>
+  <p class="ia">Drawing made by an AI (Claude) at Cristian Guerra's request. It does not replace real mathematicians.</p>
+</footer>
+<script>
+"use strict";
+/* ===== Motor común de las escenas: el dibujo es una función del tiempo t (en segundos), en bucle ===== */
+const lienzo = document.getElementById("lienzo");
+const E = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const fase = (t, a, b) => cl((t - a) / (b - a));
+const suave = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const mezcla = (a, b, f) => a + (b - a) * f;
+/* Texto. o: {c: clase, a: ancla, f: tamaño, w: peso, op: opacidad, max: ancho máximo (se encoge si no cabe)} */
+function texto(x, y, s, o = {}) {
+  return '<text x="' + x + '" y="' + y + '" class="' + (o.c || "") + '" text-anchor="' + (o.a || "middle") + '" font-size="' + (o.f || 28) + '"' +
+    (o.w ? ' font-weight="' + o.w + '"' : "") + (o.op != null ? ' opacity="' + o.op.toFixed(3) + '"' : "") +
+    ' data-max="' + (o.max || 760) + '">' + E(s) + "</text>";
+}
+/* Cartel amarillo de abajo, con una o dos líneas. */
+let ultimoCartel = "";
+function cartel(lineas, op = 1) {
+  if (op > 0.5) ultimoCartel = lineas.join(" ");
+  if (op <= 0.001) return "";
+  const h = lineas.length === 1 ? 62 : 86, y = 492 - h;
+  let s = '<g opacity="' + op.toFixed(3) + '"><rect class="cartel" x="24" y="' + y + '" width="752" height="' + h + '" rx="18"/>';
+  lineas.forEach((l, i) => { s += texto(400, y + (lineas.length === 1 ? 41 : 37 + i * 32), l, { c: "t-cartel", f: lineas.length === 1 ? 29 : 26, max: 720 }); });
+  return s + "</g>";
+}
+function titulo(s, op = 1) { return texto(400, 46, s, { c: "titulo", f: 34, op, max: 740 }); }
+/* Si un texto no cabe en su ancho, se achica. */
+function ajustar() {
+  lienzo.querySelectorAll("text[data-max]").forEach(n => {
+    const max = +n.getAttribute("data-max");
+    let w = 0; try { w = n.getComputedTextLength(); } catch (e) {}
+    if (w > max) n.setAttribute("font-size", (parseFloat(n.getAttribute("font-size")) * max / w).toFixed(1));
+  });
+}
+const subtitulo = document.getElementById("subtitulo");
+function pintar(t) {
+  ultimoCartel = "";
+  lienzo.innerHTML = '<rect class="fondo" x="0" y="0" width="800" height="500"/>' + dibujar(t);
+  ajustar();
+  if (subtitulo.textContent !== ultimoCartel) subtitulo.textContent = ultimoCartel;
+}
+
+/* ===== Esta escena ===== */
+/* ¿Ya está demostrado? Semáforo de tres luces.
+   Verde: TC018 (el enunciado es el correcto: experiments/TC018/RESULTADOS.md) y TC023 (la zeta es la de verdad: experiments/TC023/RESULTADOS.md).
+   Amarillo: 175 187 piezas = módulos .lean de la prueba (experiments/TC014/RESULTADOS.md, H1; prereg/B1-build-completo-alpoge-war.md, H2).
+             2 014 compiladas sin errores en el piloto B0 (experiments/B0/RESULTADOS.md, M1 y H3: 0 líneas «error:»).
+             42 a 47 horas: estimación de B0 (experiments/B0/RESULTADOS.md, M2). B1 sigue corriendo y no tiene resultados en evidence/.
+             «Qué créeme usa» = TC017 (prereg/B1-build-completo-alpoge-war.md, «Qué NO dice»).
+   Gris: las matemáticas de fondo las revisan personas (docs/alpoge/REVISION-remark.md). */
+const DUR = 12, T_QUIETO = 11.4;
+const PIEZAS = 175187, ARMADAS = 2014;
+const fmtN = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const BX = 140, BW = 616, BY = 240, BH = 28;
+function luz(y, color, on) {
+  return '<circle cx="65" cy="' + y + '" r="27" fill="' + (on > 0 ? color : "var(--borde)") + '" stroke="var(--tinta)" stroke-width="2.5" opacity="' + (0.35 + 0.65 * on).toFixed(3) + '"/>';
+}
+function caja(y, h, fondo, borde, op) {
+  return '<rect x="122" y="' + y + '" width="654" height="' + h + '" rx="16" fill="' + fondo + '" stroke="' + borde + '" stroke-width="2.5" opacity="' + op.toFixed(3) + '"/>';
+}
+function dibujar(t) {
+  let s = titulo("Is it proved yet?");
+  const o1 = suave(fase(t, 0.4, 0.9)), o2 = suave(fase(t, 2.8, 3.3)), o3 = suave(fase(t, 7.8, 8.3));
+  s += '<rect x="30" y="66" width="70" height="356" rx="20" fill="var(--gris-suave)" stroke="var(--tinta)" stroke-width="2.5"/>';
+  s += luz(110, "var(--verde)", o1) + luz(246, "var(--amarillo)", o2) + luz(380, "var(--gris)", o3);
+  // Verde
+  s += caja(68, 86, "var(--verde-suave)", "var(--verde)", o1);
+  s += texto(142, 102, "Already checked ✓", { a: "start", f: 26, w: 800, op: o1 });
+  s += texto(142, 136, "The question is written right, and the zeta is the real one.", { a: "start", f: 21, op: o1, max: 620 });
+  // Amarillo
+  s += caja(164, 160, "var(--amarillo-suave)", "var(--naranja)", o2);
+  s += texto(142, 198, "Still missing: putting the puzzle together", { a: "start", f: 26, w: 800, op: o2 });
+  s += texto(142, 226, "It has " + fmtN(PIEZAS) + " pieces. Lean checks each one.", { a: "start", f: 21, op: o2, max: 620 });
+  if (o2 > 0) {
+    let b = '<g opacity="' + o2.toFixed(3) + '">';
+    b += '<rect x="' + BX + '" y="' + BY + '" width="' + BW + '" height="' + BH + '" rx="6" fill="var(--ficha)" stroke="var(--tinta)" stroke-width="2"/>';
+    for (let k = 1; k < 28; k++) { const x = BX + k * BW / 28; b += '<line x1="' + x.toFixed(1) + '" y1="' + BY + '" x2="' + x.toFixed(1) + '" y2="' + (BY + BH) + '" stroke="var(--borde)" stroke-width="1.5"/><circle cx="' + x.toFixed(1) + '" cy="' + (BY + BH / 2 + (k % 2 ? -4 : 4)) + '" r="4" fill="var(--ficha)" stroke="var(--borde)" stroke-width="1.5"/>'; }
+    const f = suave(fase(t, 3.6, 5.0));
+    const hechas = Math.round(ARMADAS * f);
+    const ancho = Math.max(f > 0 ? 3 : 0, BW * hechas / PIEZAS);
+    b += '<rect x="' + BX + '" y="' + BY + '" width="' + ancho.toFixed(2) + '" height="' + BH + '" fill="var(--verde)"/>';
+    if (t > 5.4) {
+      const corre = (t * 40) % 24;
+      b += '<clipPath id="resto"><rect x="' + (BX + ancho + 2) + '" y="' + (BY + 2) + '" width="' + (BW - ancho - 4) + '" height="' + (BH - 4) + '" rx="4"/></clipPath>';
+      b += '<g clip-path="url(#resto)" opacity="0.55">';
+      for (let x = BX - 40 + corre; x < BX + BW + 40; x += 24) b += '<path d="M' + x.toFixed(1) + " " + (BY + BH) + " l14 -" + BH + " l8 0 l-14 " + BH + ' z" fill="var(--amarillo)"/>';
+      b += "</g>";
+      b += texto(BX + BW / 2 + 30, BY + 20, "putting the rest together… (in progress)", { f: 18, w: 700, op: suave(fase(t, 5.4, 5.8)) });
+    }
+    b += '<path d="M' + (BX + 4) + " " + (BY + BH + 4) + " l-7 10 l14 0 z" + '" fill="var(--tinta)" opacity="' + f.toFixed(3) + '"/>';
+    b += texto(BX + 16, BY + BH + 20, fmtN(hechas) + " put together in the pilot test, without errors.", { a: "start", f: 18, op: f, max: 600 });
+    b += "</g>";
+    s += b;
+  }
+  s += texto(BX, 314, "Estimate: 42 to 47 hours. Then: see which «trust me»s it uses.", { a: "start", f: 18, op: suave(fase(t, 5.8, 6.3)) * o2, c: "suave", max: 620 });
+  // Gris
+  s += caja(334, 90, "var(--gris-suave)", "var(--gris)", o3);
+  s += texto(142, 368, "Only people", { a: "start", f: 26, w: 800, op: o3 });
+  s += texto(142, 402, "Mathematicians check the deep mathematics.", { a: "start", f: 21, op: o3, max: 620 });
+  s += cartel(["It is still being checked."], suave(fase(t, 9.8, 10.2)));
+  return s;
+}
+
+/* ===== Arranque ===== */
+const params = new URLSearchParams(location.search);
+const GRABAR = params.has("grabar");
+const QUIETO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let pausado = false, inicio = performance.now(), tActual = 0;
+function bucle(ahora) {
+  if (pausado) return;
+  tActual = ((ahora - inicio) / 1000) % DUR;
+  pintar(tActual);
+  requestAnimationFrame(bucle);
+}
+const bPausa = document.getElementById("pausa");
+function ponerPausa(si) {
+  pausado = si;
+  bPausa.setAttribute("aria-pressed", si ? "true" : "false");
+  bPausa.textContent = si ? (QUIETO ? "Play" : "Resume") : "Pause";
+  if (!si) { inicio = performance.now() - tActual * 1000; requestAnimationFrame(bucle); }
+}
+bPausa.addEventListener("click", () => ponerPausa(!pausado));
+document.getElementById("otra-vez").addEventListener("click", () => { tActual = 0; inicio = performance.now(); pintar(0); if (pausado && !QUIETO) ponerPausa(false); });
+window.escena = { DUR: () => DUR, ir: t => { pausado = true; tActual = t; pintar(t); } };
+if (GRABAR) { document.documentElement.classList.add("grabar"); pausado = true; pintar(0); }
+else if (QUIETO) { document.getElementById("aviso-quieto").hidden = false; pausado = true; tActual = T_QUIETO; pintar(T_QUIETO); bPausa.textContent = "Play"; }
+else requestAnimationFrame(bucle);
+</script>
+</html>

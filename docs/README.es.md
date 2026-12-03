@@ -12,7 +12,7 @@ El proyecto se escribió en español. Cuando un documento tiene dos versiones, a
 | [GLOSSARY.es.md](GLOSSARY.es.md) · [GLOSSARY.md](GLOSSARY.md) | Cada término, primero en palabras de niño y después en palabras técnicas |
 | [HALLAZGOS.md](HALLAZGOS.md) · [HALLAZGOS.en.md](HALLAZGOS.en.md) | Lo que encontramos sobre la prueba de Alpöge, qué implica y qué no, en lenguaje claro. Se actualiza con cada resultado |
 | [Páginas para niños](../site/index.html) | Nueve páginas en español e inglés: la portada y 8 estaciones ([cómo abrirlas](../README.es.md#para-niños-las-estaciones)) |
-| [Escenas para niños](../site/escenas/index.html) | Seis dibujos animados de 12 segundos; GIF y MP4 en [`assets/escenas/`](assets/escenas/) |
+| [Escenas para niños](../site/escenas/index.html) ([en inglés](../site/escenas/en/index.html)) | Seis dibujos animados de 12 segundos; GIF y MP4 en [`assets/escenas/`](assets/escenas/) |
 | [site/prueba-gigante/](../site/prueba-gigante/) · [site/giant-proof/](../site/giant-proof/) | La prueba gigante explicada para niños, en español e inglés (la está haciendo otro agente) |
 
 ## Quiero revisar las afirmaciones

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The cook and the salt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Scene 5 for kids: a cook hides salt in 10 cookies to test his tasters. 3 of the 10 got past both of them, as in test TC015.">
+<link rel="alternate" hreflang="es" href="../cocinero.html">
+<!-- Escena para niños de primaria (unos 10 años). Página sola, sin dependencias externas: no carga fuentes, imágenes ni scripts de fuera; funciona sin internet.
+     Grabación: con «?grabar» en la dirección se muestra solo el dibujo de 800 × 500 y la animación queda quieta; window.escena.ir(t) pinta el segundo t.
+     Cifras: 10 trampas, 6 atrapadas por el catador 1, 7 entre los dos y 3 que se escapan: experiments/TC015/RESULTADOS.md (tabla «Veredictos» y «Qué se aprende»). -->
+<style>
+/* ===== Base: los mismos colores y la misma idea de las estaciones de site/ (cuaderno cuadriculado en claro, tablero de tiza en oscuro) ===== */
+:root {
+  --papel: #f7faff; --cuadricula: #e0e9f4; --ficha: #ffffff; --borde: #c3d1e4;
+  --tinta: #1b2a49; --tinta-suave: #475775; --rojo: #c8203a; --amarillo: #ffd23f; --sobre-amarillo: #1b2a49;
+  --verde: #16734a; --naranja: #9e4a08; --gris: #5b6780; --foco: #1f5fd1;
+  --galleta: #e3a857; --galleta-borde: #8a5a1c; --chispa: #5a3412; --sal: #ffffff;
+  --verde-suave: #dff3e8; --amarillo-suave: #fff4c7; --gris-suave: #e9edf3; --rojo-suave: #fde3e7; --naranja-suave: #fbe7d6;
+  --f-titulo: "Baloo 2", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Trebuchet MS", "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+  --f-num: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+    --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a; --sobre-amarillo: #11272a;
+    --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+    --galleta: #d39a4c; --galleta-borde: #f0c890; --chispa: #4a2a0e; --sal: #ffffff;
+    --verde-suave: #1d4a3a; --amarillo-suave: #4a4320; --gris-suave: #243c3f; --rojo-suave: #4d2530; --naranja-suave: #4a3320;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+  --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a; --sobre-amarillo: #11272a;
+  --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+  --galleta: #d39a4c; --galleta-borde: #f0c890; --chispa: #4a2a0e; --sal: #ffffff;
+  --verde-suave: #1d4a3a; --amarillo-suave: #4a4320; --gris-suave: #243c3f; --rojo-suave: #4d2530; --naranja-suave: #4a3320;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background-color: var(--papel);
+  background-image: linear-gradient(var(--cuadricula) 1px, transparent 1px), linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 26px 26px; color: var(--tinta); font-family: var(--f-texto); font-size: 1.25rem; line-height: 1.55;
+}
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+h1, h2 { font-family: var(--f-titulo); line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6.5vw, 3rem); font-weight: 800; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); font-weight: 800; }
+p { margin: 0; overflow-wrap: break-word; }
+.envoltura { max-width: 900px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
+.barra a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.barra a:hover { text-decoration: underline; }
+.derecha { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.etiqueta { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
+main { display: grid; gap: 1.6rem; padding-bottom: 2rem; }
+.pregunta { font-size: clamp(1.2rem, 3.6vw, 1.45rem); color: var(--tinta-suave); }
+.pregunta strong { color: var(--tinta); }
+.escenario { margin: 0; display: grid; gap: 10px; }
+.escenario svg { width: 100%; height: auto; display: block; background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.boton {
+  font: 700 1.05rem/1.2 var(--f-texto); min-height: 48px; padding: 0.55em 1.05em; border-radius: 14px; border: 2px solid var(--tinta);
+  background: var(--amarillo); color: var(--sobre-amarillo); box-shadow: 0 3px 0 var(--tinta); cursor: pointer; touch-action: manipulation;
+}
+.boton.secundario { background: var(--ficha); color: var(--tinta); }
+.boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
+.ficha { background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: clamp(14px, 3vw, 24px); display: grid; gap: 0.8rem; }
+.ficha ol, .ficha ul { margin: 0; padding-left: 1.3em; display: grid; gap: 0.4rem; }
+.ojo { background: var(--amarillo); color: var(--sobre-amarillo); border-radius: 6px 18px 18px 18px; padding: 16px 18px; display: grid; gap: 0.4rem; }
+.ojo strong:first-child { font-family: var(--f-titulo); font-size: 1.3rem; }
+details { background: var(--ficha); border: 2px dashed var(--borde); border-radius: 14px; padding: 6px 16px; font-size: 1rem; }
+details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+details ul { margin: 0 0 12px; padding-left: 1.3em; display: grid; gap: 0.35rem; }
+code, .num { font-family: var(--f-num); font-size: 0.92em; overflow-wrap: anywhere; }
+.pie { border-top: 2px dashed var(--borde); padding-block: 1.4rem 2rem; display: grid; gap: 0.8rem; font-size: 1rem; }
+.pie nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.pie nav a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.ia { font-weight: 700; }
+/* En pantallas angostas el dibujo se achica: la frase del cartel se repite aquí, en letra grande. */
+.subtitulo { display: none; min-height: 3.2em; background: var(--amarillo); color: var(--sobre-amarillo); border: 2px solid var(--tinta); border-radius: 14px; padding: 8px 14px; font-weight: 700; font-size: 1.2rem; line-height: 1.35; }
+@media (max-width: 600px) { .subtitulo:not(:empty) { display: block; } }
+/* SVG del dibujo */
+svg text { font-family: var(--f-texto); fill: var(--tinta); }
+svg .titulo { font-family: var(--f-titulo); font-weight: 800; }
+svg .suave { fill: var(--tinta-suave); }
+svg .f-verde { fill: var(--verde); } svg .f-rojo { fill: var(--rojo); } svg .f-naranja { fill: var(--naranja); } svg .f-gris { fill: var(--gris); }
+svg .fondo { fill: var(--ficha); }
+svg .cartel { fill: var(--amarillo); stroke: var(--tinta); stroke-width: 2.5; }
+svg .t-cartel { fill: var(--sobre-amarillo); font-weight: 700; }
+svg .linea { stroke: var(--tinta); fill: none; }
+svg .galleta { fill: var(--galleta); stroke: var(--galleta-borde); stroke-width: 2.5; }
+svg .chispa { fill: var(--chispa); }
+/* Modo grabación: solo el dibujo, del tamaño exacto */
+html.grabar body { background: var(--ficha); }
+html.grabar body > *:not(main), html.grabar main > *:not(.escenario), html.grabar .escenario > *:not(svg) { display: none !important; }
+html.grabar main, html.grabar .envoltura { padding: 0; margin: 0; max-width: none; display: block; }
+html.grabar .escenario svg { width: 800px; height: 500px; border: 0; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+</style>
+<body>
+<header class="barra envoltura">
+  <a href="index.html">← All the scenes</a>
+  <span class="derecha"><span class="etiqueta">Scene 5 of 6</span><a class="idioma" href="../cocinero.html" lang="es" hreflang="es">Español</a></span>
+</header>
+<main class="envoltura" id="contenido">
+  <p class="pregunta">The question: <strong>«How do we know the checkers do not fall asleep?»</strong></p>
+  <h1>The cook who adds salt on purpose</h1>
+  <figure class="escenario">
+    <svg id="lienzo" viewBox="0 0 800 500" role="img" aria-label="Animation: a cook puts salt on purpose in 10 cookies that go along a belt. Taster 1 notices the salt in 6. Taster 2 notices one more. 3 cookies get past both of them. That is why several different tasters are used." aria-describedby="texto-escena"></svg>
+    <p class="subtitulo" id="subtitulo" aria-hidden="true"></p>
+    <div class="botones">
+      <button class="boton" id="pausa" type="button" aria-pressed="false">Pause</button>
+      <button class="boton secundario" id="otra-vez" type="button">From the start</button>
+    </div>
+    <p class="etiqueta" id="aviso-quieto" hidden>Your device asks for less motion: the drawing is still. Tap «Play» to see it move.</p>
+  </figure>
+  <section class="ficha" id="texto-escena" aria-labelledby="t-texto">
+    <h2 id="t-texto">What happens in the drawing</h2>
+    <ul>
+      <li>Is the taster awake? To find out, the cook puts in salt instead of sugar.</li>
+      <li>If the taster says «Salt!», it caught it. If it says «Yummy!», it missed it.</li>
+      <li>The tasters are programs that look for traps in the giant proof.</li>
+      <li>The salty cookies are traps that we hid ourselves, on purpose.</li>
+      <li>In test TC015 we hid 10 traps.</li>
+      <li>Taster 1 caught 6. Together they caught 7.</li>
+      <li>The same 3 got past both of them.</li>
+      <li>That is why one taster is not enough: we use several, of different kinds.</li>
+    </ul>
+  </section>
+  <section class="ojo" aria-label="To do at home or in class">
+    <strong>To do at home or in class</strong>
+    <p>Get 10 glasses of water. In 3 of them, without anyone seeing, put a little salt. Can your family find the 3? And if two people taste?</p>
+  </section>
+  <details>
+    <summary>For grown-ups: where each thing comes from</summary>
+    <ul>
+      <li>Taster 1 = tamnd's scanner <code>scan.sh</code> (S-tamnd). Taster 2 = our scanner (S-nuestro). The 10 cookies are the mutants M1 to M10 of <code>experiments/TC015/RESULTADOS.md</code>.</li>
+      <li>M4, M5 and M8 get past both. M7 is caught only by our scanner. The 22 predictions came true.</li>
+      <li>None of this says whether Alpöge's proof is right or wrong: on the proof without traps, the two scanners found nothing.</li>
+      <li>A word scanner does not replace asking Lean which axioms it uses (TC017, pending).</li>
+    </ul>
+  </details>
+</main>
+<footer class="pie envoltura">
+  <nav aria-label="Scenes"><a href="dominos.html">← Lean&#x27;s dominoes</a><a href="demostrado.html">Is it proved yet? →</a></nav>
+  <p class="ia">Drawing made by an AI (Claude) at Cristian Guerra's request. It does not replace real mathematicians.</p>
+</footer>
+<script>
+"use strict";
+/* ===== Motor común de las escenas: el dibujo es una función del tiempo t (en segundos), en bucle ===== */
+const lienzo = document.getElementById("lienzo");
+const E = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const fase = (t, a, b) => cl((t - a) / (b - a));
+const suave = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const mezcla = (a, b, f) => a + (b - a) * f;
+/* Texto. o: {c: clase, a: ancla, f: tamaño, w: peso, op: opacidad, max: ancho máximo (se encoge si no cabe)} */
+function texto(x, y, s, o = {}) {
+  return '<text x="' + x + '" y="' + y + '" class="' + (o.c || "") + '" text-anchor="' + (o.a || "middle") + '" font-size="' + (o.f || 28) + '"' +
+    (o.w ? ' font-weight="' + o.w + '"' : "") + (o.op != null ? ' opacity="' + o.op.toFixed(3) + '"' : "") +
+    ' data-max="' + (o.max || 760) + '">' + E(s) + "</text>";
+}
+/* Cartel amarillo de abajo, con una o dos líneas. */
+let ultimoCartel = "";
+function cartel(lineas, op = 1) {
+  if (op > 0.5) ultimoCartel = lineas.join(" ");
+  if (op <= 0.001) return "";
+  const h = lineas.length === 1 ? 62 : 86, y = 492 - h;
+  let s = '<g opacity="' + op.toFixed(3) + '"><rect class="cartel" x="24" y="' + y + '" width="752" height="' + h + '" rx="18"/>';
+  lineas.forEach((l, i) => { s += texto(400, y + (lineas.length === 1 ? 41 : 37 + i * 32), l, { c: "t-cartel", f: lineas.length === 1 ? 29 : 26, max: 720 }); });
+  return s + "</g>";
+}
+function titulo(s, op = 1) { return texto(400, 46, s, { c: "titulo", f: 34, op, max: 740 }); }
+/* Si un texto no cabe en su ancho, se achica. */
+function ajustar() {
+  lienzo.querySelectorAll("text[data-max]").forEach(n => {
+    const max = +n.getAttribute("data-max");
+    let w = 0; try { w = n.getComputedTextLength(); } catch (e) {}
+    if (w > max) n.setAttribute("font-size", (parseFloat(n.getAttribute("font-size")) * max / w).toFixed(1));
+  });
+}
+const subtitulo = document.getElementById("subtitulo");
+function pintar(t) {
+  ultimoCartel = "";
+  lienzo.innerHTML = '<rect class="fondo" x="0" y="0" width="800" height="500"/>' + dibujar(t);
+  ajustar();
+  if (subtitulo.textContent !== ultimoCartel) subtitulo.textContent = ultimoCartel;
+}
+
+/* ===== Esta escena ===== */
+/* El cocinero que pone sal a propósito. Las 10 galletas con sal son las 10 trampas (M1 a M10) de TC015.
+   Quién atrapa cada una sale de experiments/TC015/RESULTADOS.md (tabla «Veredictos»):
+   catador 1 = escáner de tamnd (S-tamnd) atrapa M1, M2, M3, M6, M9 y M10 (6);
+   catador 2 = nuestro escáner (S-nuestro) atrapa además M7 (7 en total);
+   a los dos se les escapan M4, M5 y M8 (3 de 10). */
+const DUR = 12, T_QUIETO = 11.4;
+const QUIEN = [1, 1, 1, 0, 0, 1, 2, 0, 1, 1];   // 1 = la atrapa el catador 1; 2 = solo el catador 2; 0 = se escapa
+const V = 150, XS = 116, XC = [0, 300, 520], XFIN = 640, YB = 300, YG = 282;
+const SALE = i => 0.5 + i * 0.62;
+const LLEGA = (i, x) => SALE(i) + (x - XS) / V;
+const plan = (() => {
+  const c = [0, 0, 0], e = { n: 0 }, p = [];
+  QUIEN.forEach((q, i) => { if (q) p.push({ q, puesto: c[q]++ }); else p.push({ q, puesto: e.n++ }); });
+  return p;
+})();
+function galletaSal(x, y, r, op) {
+  let s = '<g opacity="' + op.toFixed(3) + '"><circle class="galleta" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '"/>';
+  [[-6, -6], [6, -4], [-2, 5], [7, 6], [-8, 3]].forEach(([a, b]) => {
+    const k = r / 17;
+    s += '<rect x="' + (x + a * k - 2.2 * k).toFixed(1) + '" y="' + (y + b * k - 2.2 * k).toFixed(1) + '" width="' + (4.4 * k).toFixed(1) + '" height="' + (4.4 * k).toFixed(1) + '" fill="var(--sal)" stroke="var(--tinta-suave)" stroke-width="0.8"/>';
+  });
+  return s + "</g>";
+}
+function cocinero(t) {
+  const x = 52, y = 230;
+  const sacude = Math.sin(t * 16) * 12 * (t < 6.3 ? 1 : 0);
+  return '<g stroke="var(--tinta)" stroke-width="2.5">' +
+    '<path d="M' + (x - 24) + " " + (y - 30) + " q-8 -26 12 -26 q12 -16 24 0 q20 0 12 26 z" + '" fill="#ffffff"/>' +
+    '<rect x="' + (x - 22) + '" y="' + (y - 32) + '" width="44" height="10" fill="#ffffff"/>' +
+    '<circle cx="' + x + '" cy="' + y + '" r="22" fill="var(--amarillo)"/>' +
+    '<circle cx="' + (x - 7) + '" cy="' + (y - 4) + '" r="2" fill="var(--sobre-amarillo)" stroke="none"/><circle cx="' + (x + 7) + '" cy="' + (y - 4) + '" r="2" fill="var(--sobre-amarillo)" stroke="none"/>' +
+    '<path d="M' + (x - 8) + " " + (y + 8) + " q8 6 16 0" + '" fill="none"/>' +
+    '<g transform="rotate(' + sacude.toFixed(1) + " " + (x + 40) + " " + (y + 10) + ')"><rect x="' + (x + 30) + '" y="' + (y - 6) + '" width="20" height="30" rx="5" fill="#ffffff"/>' +
+    '<text x="' + (x + 40) + '" y="' + (y + 14) + '" font-size="11" text-anchor="middle" stroke="none" style="fill:#1b2a49" font-weight="700">SALT</text></g></g>' +
+    texto(x, y + 56, "Cook", { f: 18, w: 700 });
+}
+function catador(k, t) {
+  const x = XC[k], y = 192;
+  let reaccion = null;
+  QUIEN.forEach((q, i) => {
+    const pasa = k === 1 || q !== 1;   // al catador 2 solo llegan las que el 1 no atrapó
+    const ll = LLEGA(i, x);
+    if (pasa && t >= ll && t < ll + 0.75) reaccion = q === k ? "sal" : "rica";
+  });
+  const atrapadas = QUIEN.filter((q, i) => q === k && t >= LLEGA(i, x)).length;
+  let s = '<g stroke="var(--tinta)" stroke-width="2.5"><circle cx="' + x + '" cy="' + y + '" r="30" fill="var(--amarillo)"/>';
+  if (reaccion === "sal") {
+    s += '<path d="M' + (x - 13) + " " + (y - 10) + " l6 4 l-6 4 M" + (x + 13) + " " + (y - 10) + " l-6 4 l6 4" + '" fill="none" stroke="var(--sobre-amarillo)"/>';
+    s += '<path d="M' + (x - 12) + " " + (y + 13) + " q4 -6 8 0 q4 6 8 0 q4 -6 8 0" + '" fill="none" stroke="var(--sobre-amarillo)"/>';
+  } else {
+    s += '<circle cx="' + (x - 10) + '" cy="' + (y - 6) + '" r="3" fill="var(--sobre-amarillo)" stroke="none"/><circle cx="' + (x + 10) + '" cy="' + (y - 6) + '" r="3" fill="var(--sobre-amarillo)" stroke="none"/>';
+    s += '<path d="M' + (x - 11) + " " + (y + 9) + " q11 " + (reaccion === "rica" ? 12 : 6) + " 22 0" + '" fill="none" stroke="var(--sobre-amarillo)"/>';
+  }
+  s += "</g>";
+  if (reaccion) {
+    const ok = reaccion === "sal";
+    s += '<rect x="' + (x - 56) + '" y="' + (y - 92) + '" width="112" height="44" rx="14" fill="' + (ok ? "var(--verde-suave)" : "var(--naranja-suave)") + '" stroke="' + (ok ? "var(--verde)" : "var(--naranja)") + '" stroke-width="2.5"/>';
+    s += texto(x, y - 61, ok ? "Salt!" : "Yummy!", { c: ok ? "f-verde" : "f-naranja", f: 26, w: 800 });
+  }
+  s += texto(x, y + 54, "Taster " + k, { f: 20, w: 700 });
+  // Bandeja de las atrapadas, debajo de la banda
+  s += '<rect x="' + (x - 82) + '" y="' + (YB + 26) + '" width="164" height="50" rx="12" fill="var(--verde-suave)" stroke="var(--verde)" stroke-width="2"/>';
+  s += texto(x, YB + 98, "caught " + atrapadas, { c: "f-verde", f: 20, w: 700 });
+  return s;
+}
+function dibujar(t) {
+  let s = titulo("Does the taster notice the salt?");
+  const puestas = QUIEN.filter((q, i) => t >= SALE(i)).length;
+  const atrap = QUIEN.filter((q, i) => q && t >= LLEGA(i, XC[q])).length;
+  const esc = QUIEN.filter((q, i) => !q && t >= LLEGA(i, XFIN)).length;
+  s += texto(400, 84, "Traps: " + puestas + "  ·  Caught: " + atrap + "  ·  Got away: " + esc, { f: 24, w: 700, max: 560 });
+  // Banda
+  s += '<rect x="96" y="' + YB + '" width="' + (XFIN - 96 + 20) + '" height="16" rx="8" fill="var(--gris-suave)" stroke="var(--tinta-suave)" stroke-width="2.5"/>';
+  for (let k = 0; k < 12; k++) { const x = 110 + ((k * 46 + t * V) % 552); s += '<line x1="' + x.toFixed(1) + '" y1="' + (YB + 4) + '" x2="' + (x - 8).toFixed(1) + '" y2="' + (YB + 12) + '" stroke="var(--tinta-suave)" stroke-width="2"/>'; }
+  // Caja de las que se escapan
+  s += '<rect x="672" y="' + (YB - 46) + '" width="118" height="136" rx="12" fill="var(--naranja-suave)" stroke="var(--naranja)" stroke-width="2.5"/>';
+  s += texto(731, YB - 58, "Got away", { c: "f-naranja", f: 19, w: 700 });
+  s += cocinero(t) + catador(1, t) + catador(2, t);
+  // Galletas
+  QUIEN.forEach((q, i) => {
+    const t0 = SALE(i);
+    if (t < t0) return;
+    const p = plan[i];
+    const aparece = suave(fase(t, t0, t0 + 0.25));
+    if (q) {
+      const xc = XC[q], ll = LLEGA(i, xc);
+      if (t < ll) { s += galletaSal(XS + (t - t0) * V, YG, 17, aparece); return; }
+      const f = suave(fase(t, ll + 0.2, ll + 0.7));
+      const tx = xc - 60 + p.puesto * 24, ty = YB + 51;
+      s += galletaSal(mezcla(xc, tx, f), mezcla(YG, ty, f) - Math.sin(f * Math.PI) * 30, mezcla(17, 11, f), 1);
+      if (f >= 1) s += texto(tx, ty - 14, "✓", { c: "f-verde", f: 16, w: 800 });
+    } else {
+      const ll = LLEGA(i, XFIN);
+      if (t < ll) { s += galletaSal(XS + (t - t0) * V, YG, 17, aparece); return; }
+      const f = suave(fase(t, ll, ll + 0.4));
+      const ty = YB - 14 + p.puesto * 34, tx = 731;
+      s += galletaSal(mezcla(XFIN, tx, f), mezcla(YG, ty, f), mezcla(17, 15, f), 1);
+    }
+  });
+  if (t < 2.6) s += cartel(["The cook puts salt in 10 cookies on purpose."]);
+  else if (t < 9) s += cartel(["Do the tasters notice the salt?"]);
+  else s += cartel(["3 of 10 traps got past both of them.", "That is why we use several different tasters."], suave(fase(t, 9, 9.4)));
+  return s;
+}
+
+/* ===== Arranque ===== */
+const params = new URLSearchParams(location.search);
+const GRABAR = params.has("grabar");
+const QUIETO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let pausado = false, inicio = performance.now(), tActual = 0;
+function bucle(ahora) {
+  if (pausado) return;
+  tActual = ((ahora - inicio) / 1000) % DUR;
+  pintar(tActual);
+  requestAnimationFrame(bucle);
+}
+const bPausa = document.getElementById("pausa");
+function ponerPausa(si) {
+  pausado = si;
+  bPausa.setAttribute("aria-pressed", si ? "true" : "false");
+  bPausa.textContent = si ? (QUIETO ? "Play" : "Resume") : "Pause";
+  if (!si) { inicio = performance.now() - tActual * 1000; requestAnimationFrame(bucle); }
+}
+bPausa.addEventListener("click", () => ponerPausa(!pausado));
+document.getElementById("otra-vez").addEventListener("click", () => { tActual = 0; inicio = performance.now(); pintar(0); if (pausado && !QUIETO) ponerPausa(false); });
+window.escena = { DUR: () => DUR, ir: t => { pausado = true; tActual = t; pintar(t); } };
+if (GRABAR) { document.documentElement.classList.add("grabar"); pausado = true; pintar(0); }
+else if (QUIETO) { document.getElementById("aviso-quieto").hidden = false; pausado = true; tActual = T_QUIETO; pintar(T_QUIETO); bPausa.textContent = "Play"; }
+else requestAnimationFrame(bucle);
+</script>
+</html>

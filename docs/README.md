@@ -12,7 +12,7 @@ The project was written in Spanish. Where a document has two versions, both are 
 | [GLOSSARY.md](GLOSSARY.md) · [GLOSSARY.es.md](GLOSSARY.es.md) | Every term, first in a child's words and then in technical words |
 | [HALLAZGOS.en.md](HALLAZGOS.en.md) · [HALLAZGOS.md](HALLAZGOS.md) | What we found about Alpöge's proof, what it implies and what it does not, in plain language. Updated with each result |
 | [Pages for children](../site/index.html) | Nine pages in Spanish and English: the home page and 8 stations ([how to open them](../README.md#for-children-the-stations)) |
-| [Scenes for children](../site/escenas/index.html) (es) | Six 12-second cartoons; GIFs and MP4s in [`assets/escenas/`](assets/escenas/) |
+| [Scenes for children](../site/escenas/en/index.html) ([Spanish](../site/escenas/index.html)) | Six 12-second cartoons; GIFs and MP4s in [`assets/escenas/`](assets/escenas/) |
 | [site/giant-proof/](../site/giant-proof/) · [site/prueba-gigante/](../site/prueba-gigante/) | The giant proof explained for children, in English and Spanish (being made by another agent) |
 
 ## I want to check the claims
