@@ -113,6 +113,7 @@ The date is the registration date written in the first lines of each original.
 | TC020-b | Traps at the bottom, on war, with the TC017-c tools and a watcher that cuts only Lake | 2026-11-30 | [es](../TC020-b-war-vigilante-y-herramientas.md) | [en](TC020-b-war-vigilante-y-herramientas.md) |
 | TC020-c | Trap T3 again, without removing the line Alpöge needs | 2026-12-02 | [es](../TC020-c-war-t3-sin-quitar-la-exclusion.md) | [en](TC020-c-war-t3-sin-quitar-la-exclusion.md) |
 | TC021-c | con-leche against Alpöge's proof: another kernel and the comparison with the statement (also TC019-c) | 2026-12-03 | [es](../TC021-c-con-leche.md) | [en](TC021-c-con-leche.md) |
+| TC021-c2 | con-leche again: X in a single process, limited to the 5 theorems | 2026-12-03 | [es](../TC021-c2-con-leche-un-proceso.md) | [en](TC021-c2-con-leche-un-proceso.md) |
 | TC021 | Alpöge's proof: replay on independent kernels | 2026-11-25 | [es](../TC021-alpoge-kernel-independiente.md) | [en](TC021-alpoge-kernel-independiente.md) |
 | TC021 (war) | With a memory brake and a summary that does not confuse a crash with a rejection | 2026-12-01 | [es](../TC021-war-freno-de-memoria.md) | [en](TC021-war-freno-de-memoria.md) |
 | TC022a | Is the official Mathlib cache the same as compiling Mathlib from source? | 2026-11-25 | [es](../TC022a-cache-de-mathlib-contra-fuente.md) | [en](TC022a-cache-de-mathlib-contra-fuente.md) |
