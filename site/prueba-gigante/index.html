@@ -56,7 +56,8 @@
   - Picos de TC019-b2 (systemd-run): «Memory peak: 36.3G», «Memory swap peak: 63.9G»: experiments/TC019/RESULTADOS.md.
   - lean4export: 18,2 GB en 31 min, 21,4 GB a la hora, 23,0 GB a las ~2 h y después nada más: experiments/TC021/RESULTADOS.md.
   - En el examen chiquito los revisores usaron «de 2 a 5,5 veces el tamaño del export»: experiments/TC021/RESULTADOS.md («Qué hace falta»).
-  - Candado «del tamaño que se usa hoy»: RSA de 2048 bits (experiments/TC024/RESULTADOS.md); el plan externo habla de RSA-2048 (plan-externo/v1.0/riemann_hypothesis_test_suite.md) y TC025 hace claves de 2048 bits con los pasos de FIPS 186-5 A.1.3 (experiments/TC025/RESULTADOS.md).
+  - Candado «grande y bien hecho»: RSA de 2048 bits (experiments/TC024/RESULTADOS.md, H2 y H3); el plan externo habla de RSA-2048 (plan-externo/v1.0/riemann_hypothesis_test_suite.md) y TC025 hace claves de 2048 bits con los pasos de FIPS 186-5 A.1.3 (experiments/TC025/RESULTADOS.md).
+    Antes decía «del tamaño que se usa hoy»; ningún archivo del repo lo dice así, y se quitó el 2-dic (D6 de docs/PENDIENTES.md).
   - Comparator «mira que la respuesta sea a la pregunta exacta y llama a dos profes» (el kernel de Lean y nanoda): prereg/TC019-alpoge-comparator.md.
   Cuarta ronda (2-dic-2026, rama explicacion-10-anos-r4, sobre c27476b):
   - Pregunta 5, juego 2 y hallazgo 14 con resultados: experiments/TC020/RESULTADOS.md (TC020-b, 1 y 2-dic) y docs/HALLAZGOS.md (hallazgo 14).
@@ -339,7 +340,7 @@
     </div>
     <ol class="hallazgos">
       <!-- Hallazgo 8 · experiments/TC024/RESULTADOS.md (aparte de Alpöge). -->
-      <li class="aparte"><span class="n"><b>8</b> Candados</span><h3>Un candado bien hecho no se abre; uno mal hecho sí</h3><p>Abrir un candado bien hecho, del tamaño que se usa hoy, tardaría con nuestros métodos más que la edad del universo (es una estimación). Cuatro candados mal hechos del mismo tamaño se abren en segundos o menos. Míralo en la <a href="../candados.html#es">estación 6</a>.</p><details class="grandes"><summary>Para grandes</summary><p>Son candados RSA de 2048 bits. La estimación es para nuestros métodos en un solo núcleo, no para el mejor método que existe.</p></details><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC024/RESULTADOS.md">Ver la evidencia</a></li>
+      <li class="aparte"><span class="n"><b>8</b> Candados</span><h3>Un candado bien hecho no se abre; uno mal hecho sí</h3><p>Abrir un candado grande y bien hecho tardaría con nuestros métodos más que la edad del universo (es una estimación). Cuatro candados mal hechos del mismo tamaño se abren en segundos o menos. Míralo en la <a href="../candados.html#es">estación 6</a>.</p><details class="grandes"><summary>Para grandes</summary><p>Son candados RSA de 2048 bits: el tamaño de RSA-2048 en el plan externo y el de las claves que TC025 hace con los pasos de FIPS 186-5 A.1.3. La estimación es para nuestros métodos en un solo núcleo, no para el mejor método que existe.</p></details><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC024/RESULTADOS.md">Ver la evidencia</a></li>
       <!-- Hallazgo 9 · experiments/TC025/RESULTADOS.md (aparte de Alpöge): G1 dejaba pasar 2; G3 los rechaza, 0 falsas alarmas en 5 000 claves. -->
       <li class="aparte"><span class="n"><b>9</b> Candados</span><h3>El guardián viejo de candados dejaba pasar 2 débiles; el nuevo los atrapa</h3><p>Y no dio ni una falsa alarma con 5&nbsp;000 candados buenos. Todavía deja pasar 2 casos, como predijimos.</p><a class="evid" href="https://github.com/criguex/riemann-qa-evidence/blob/main/experiments/TC025/RESULTADOS.md">Ver la evidencia</a></li>
     </ol>
