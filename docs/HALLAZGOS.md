@@ -14,11 +14,11 @@ Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (C
 | ¿El enunciado es la hipótesis de Riemann de verdad? | **Sí, comprobado** | TC018 y TC023 |
 | ¿Compila entera? | **Sí, B1-b**: los 175 187 módulos, exit 0 y 0 líneas `error:` (B1 se cortó por memoria y B1-b lo terminó) | `experiments/B1/RESULTADOS.md` y `evidence/B1/B1-b/` |
 | ¿Usa «créeme» escondidos? | **No, en los axiomas (TC017-c)**: los 5 teoremas de `Main` usan solo `propext`, `Classical.choice` y `Quot.sound`, por `#print axioms` y recalculado desde las pruebas; ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro; nada depende de `sorryAx` ni de `native_decide`. Falta ver si una trampa en el fondo se vería (TC020) | `experiments/TC017/RESULTADOS.md` y `evidence/TC017-c/` |
-| ¿Otro kernel la acepta? | **Sin veredicto**: los tres kernels responden en el control chico (K0), pero el export de `Main` no cabe en war. `lean4export` se atasca a los 23 GB (TC021, hallazgo 13). con-leche, que no necesita el export, lee la build y atrapa la trampa sin kernel, pero su corrida murió con WSL; se repite como TC021-c2 (hallazgo 15) | `experiments/TC021/RESULTADOS.md`, `evidence/TC021/` |
-| ¿Demuestra exactamente el enunciado? | **Sin veredicto**: Comparator (8 de 8 trampas y el control en TC019-a) no puede con `Main` en war. Guarda el export como texto en memoria y, con 23 GB exportados y sin terminar, llenó los 64 GB de swap (TC019-b2, hallazgo 12) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
+| ¿Otro kernel la acepta? | **Sí, con-leche (TC021-c2):** acepta los 5 teoremas de `Main`, 1 468 414 declaraciones, leyendo los `.olean` sin pasar por el export (hallazgos 15 y 16). Con nanoda, lean4lean y `leanchecker`, sin veredicto: el export de `Main` no cabe en war, `lean4export` se atasca a los 23 GB (TC021, hallazgo 13) | `experiments/TC021-c/RESULTADOS-c2.md`, `evidence/TC021-c2/`, `experiments/TC021/RESULTADOS.md` |
+| ¿Demuestra exactamente el enunciado? | **Sin veredicto**: Comparator (8 de 8 trampas y el control en TC019-a) no puede con `Main` en war. Guarda el export como texto en memoria y, con 23 GB exportados y sin terminar, llenó los 64 GB de swap (TC019-b2, hallazgo 12). con-leche (`--compare`) llegó al 72 % y lo frenó la falta de disco en war (TC021-c2, hallazgo 16) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
 | ¿Una trampa en el fondo se vería? | **Depende del guardián** (TC020, 21 de 21 como se predijo): `#print axioms` del teorema final no ve ninguna de las 3 trampas; el recorrido de todo el entorno ve los axiomas sembrados; `leanchecker` ve la que se saltó el kernel. Juntos, las 3 (hallazgo 14) | `experiments/TC020/RESULTADOS.md` |
 
-Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien. TC019 y TC021 no pudieron decidirlo en war por memoria (hallazgos 12 y 13). TC020 mostró qué guardianes ven una trampa en el fondo (hallazgo 14).
+Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien. TC019 y TC021 no pudieron decidirlo en war por memoria (hallazgos 12 y 13); con-leche, que no necesita el export, aceptó los 5 teoremas (hallazgo 16). TC020 mostró qué guardianes ven una trampa en el fondo (hallazgo 14).
 
 ---
 
@@ -174,6 +174,19 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y l
 - **Qué implica:** con-leche puede revisar la prueba sin pasar por lean4export, que es lo que no cupo en TC019-b2 ni en TC021. La forma de hacerlo en war es un solo proceso con los 5 teoremas (`--constant`), no módulo por módulo: eso es TC021-c2. Y war necesita espacio en C: o menos swap antes de cualquier corrida que use swap.
 - **Qué NO implica:** nada sobre la prueba de Alpöge: con-leche no llegó a revisar `Main`.
 - **Evidencia:** `experiments/TC021-c/RESULTADOS.md` y `evidence/TC021-c/LEEME.md`.
+
+## 16. Otro revisor acepta la prueba de Alpöge: con-leche revisa los 5 teoremas de `Main` (TC021-c2, 3-dic)
+
+- **Qué encontramos:**
+  - Con la opción `--constant`, con-leche revisó en **un solo proceso** los 5 teoremas de `Main` y todo lo que usan: **1 468 414 declaraciones, todas aceptadas** (código 0). Tardó 35 min 46 s, con 12 hilos y 23,7 GiB de memoria de pico.
+  - En la misma corrida, los controles respondieron como antes: acepta lo bueno, rechaza el mutante y rechaza la declaración que se saltó el kernel.
+  - La comparación del enunciado del desafío con `Main` (CMP) iba al 72 % cuando el freno de disco la paró: C: de war llegó a 8 GB libres por el swap de WSL, que crece en ese disco. El freno hizo su trabajo: esta vez WSL no entró en pánico.
+- **Qué implica:** la pregunta «¿otro kernel la acepta?» tiene por fin una respuesta: **sí, con-leche**. Es un revisor escrito aparte del kernel de Lean, con su propio lector de los archivos compilados, que no necesita lean4export (lo que no cupo en TC019-b2 ni en TC021). Falta la otra mitad: que `Main` demuestre exactamente los enunciados de `Statements.lean`. Se repetirá con más espacio en C:.
+- **Qué NO implica:**
+  - Que la matemática de Alpöge esté bien: un revisor que acepta dice que la prueba escrita en Lean pasa sus reglas, no que la idea sea correcta.
+  - Que con-leche no tenga errores: su prueba de consistencia es relativa a ZFC con inaccesibles.
+  - Que sea una reproducción independiente: lo corrió una IA en la máquina del autor de este repositorio.
+- **Evidencia:** `experiments/TC021-c/RESULTADOS-c2.md` y `evidence/TC021-c2/`.
 
 ---
 

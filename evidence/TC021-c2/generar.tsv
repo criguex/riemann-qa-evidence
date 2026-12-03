@@ -1,0 +1,18 @@
+# inicio_epoch	1796267501.204
+# comando	bash -c cd /home/nse/alpoge_build/lean && python3 -I /home/nse/riemann-qa-evidence/experiments/TC019/generar.py --statements src/Statements.lean --src src --configs /home/nse/fase-build-trabajo/tc019c_configs && lake build Supplements.QA.Desafio Supplements.QA.DesafioM1
+0.06	{"archivos": 18, "configuraciones": 17}
+40.68	⚠ [8706/8707] Built Supplements.QA.DesafioM1 (30s)
+40.68	warning: src/Supplements/QA/DesafioM1.lean:19:8: declaration uses `sorry`
+40.68	warning: src/Supplements/QA/DesafioM1.lean:21:8: declaration uses `sorry`
+40.68	warning: src/Supplements/QA/DesafioM1.lean:23:8: declaration uses `sorry`
+40.68	warning: src/Supplements/QA/DesafioM1.lean:25:8: declaration uses `sorry`
+40.68	warning: src/Supplements/QA/DesafioM1.lean:27:8: declaration uses `sorry`
+41.18	⚠ [8707/8707] Built Supplements.QA.Desafio (30s)
+41.18	warning: src/Supplements/QA/Desafio.lean:19:8: declaration uses `sorry`
+41.18	warning: src/Supplements/QA/Desafio.lean:21:8: declaration uses `sorry`
+41.18	warning: src/Supplements/QA/Desafio.lean:23:8: declaration uses `sorry`
+41.18	warning: src/Supplements/QA/Desafio.lean:25:8: declaration uses `sorry`
+41.18	warning: src/Supplements/QA/Desafio.lean:27:8: declaration uses `sorry`
+41.21	Build completed successfully (8707 jobs).
+# fin_s	41.28
+# codigo_salida	0

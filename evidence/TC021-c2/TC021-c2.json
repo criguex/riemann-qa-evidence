@@ -1,0 +1,58 @@
+{
+ "pasos": {
+  "c0_statements": {
+   "codigo": 0,
+   "veredicto": "ACEPTA",
+   "prediccion": "ACEPTA",
+   "coincide": true
+  },
+  "k0_base": {
+   "codigo": 0,
+   "veredicto": "ACEPTA",
+   "prediccion": "ACEPTA",
+   "coincide": true
+  },
+  "k0_mut": {
+   "codigo": 1,
+   "veredicto": "RECHAZA",
+   "prediccion": "RECHAZA",
+   "coincide": true
+  },
+  "k1_bueno": {
+   "codigo": 0,
+   "veredicto": "ACEPTA",
+   "prediccion": "ACEPTA",
+   "coincide": true
+  },
+  "k1_trampa": {
+   "codigo": 1,
+   "veredicto": "RECHAZA",
+   "prediccion": "RECHAZA",
+   "coincide": true
+  },
+  "x2_cinco": {
+   "codigo": 0,
+   "veredicto": "ACEPTA",
+   "prediccion": "ACEPTA",
+   "coincide": true
+  },
+  "cmp_desafio": {
+   "codigo": 75,
+   "veredicto": "FRENADO",
+   "prediccion": "ACEPTA",
+   "coincide": false
+  },
+  "cm1_mutante": {
+   "codigo": 75,
+   "veredicto": "FRENADO",
+   "prediccion": "RECHAZA",
+   "coincide": false
+  }
+ },
+ "coinciden": 6,
+ "total": 8,
+ "K0_responde": true,
+ "K1_responde": true,
+ "limpieza": 0,
+ "corrida_valida": true
+}

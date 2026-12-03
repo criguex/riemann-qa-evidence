@@ -14,11 +14,11 @@ Last update: 2026-12-03.
 | Is the statement really the Riemann hypothesis? | **Yes, checked** | TC018 and TC023 |
 | Does it build completely? | **Yes, B1-b**: all 175,187 modules, exit 0 and 0 `error:` lines (B1 was cut short by memory and B1-b finished it) | `experiments/B1/RESULTADOS.md` and `evidence/B1/B1-b/` |
 | Does it use hidden "trust me" steps? | **No, as far as axioms go (TC017-c)**: the 5 theorems of `Main` use only `propext`, `Classical.choice` and `Quot.sound`, by `#print axioms` and recomputed from the proofs; none of the project's 1,905,921 constants declares an axiom or depends on another one; nothing depends on `sorryAx` or `native_decide`. Still to see: whether a trap deep in the proof would show (TC020) | `experiments/TC017/RESULTADOS.md` and `evidence/TC017-c/` |
-| Does another kernel accept it? | **No verdict**: the three kernels respond on the small control (K0), but the export of `Main` does not fit on war. `lean4export` stalls at 23 GB (TC021, finding 13). con-leche, which does not need the export, reads the build and catches the kernel-skipping trap, but its run died with WSL; it is repeated as TC021-c2 (finding 15) | `experiments/TC021/RESULTADOS.md`, `evidence/TC021/` |
-| Does it prove exactly the statement? | **No verdict**: Comparator (8 of 8 traps and the control in TC019-a) cannot handle `Main` on war. It keeps the export as text in memory and, with 23 GB exported and not finished, it filled the 64 GB of swap (TC019-b2, finding 12) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
+| Does another kernel accept it? | **Yes, con-leche (TC021-c2):** it accepts the 5 theorems of `Main`, 1,468,414 declarations, reading the `.olean` files without going through the export (findings 15 and 16). With nanoda, lean4lean and `leanchecker`, no verdict: the export of `Main` does not fit on war, `lean4export` stalls at 23 GB (TC021, finding 13) | `experiments/TC021-c/RESULTADOS-c2.en.md`, `evidence/TC021-c2/`, `experiments/TC021/RESULTADOS.md` |
+| Does it prove exactly the statement? | **No verdict**: Comparator (8 of 8 traps and the control in TC019-a) cannot handle `Main` on war. It keeps the export as text in memory and, with 23 GB exported and not finished, it filled the 64 GB of swap (TC019-b2, finding 12). con-leche (`--compare`) reached 72% and was braked by lack of disk on war (TC021-c2, finding 16) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
 | Would a trap deep in the proof show? | **It depends on the guard** (TC020, 21 of 21 as predicted): `#print axioms` of the final theorem sees none of the 3 traps; the walk over the whole environment sees the planted axioms; `leanchecker` sees the one that skipped the kernel. Together, all 3 (finding 14) | `experiments/TC020/RESULTADOS.en.md` |
 
-So far **nothing contradicts** the author's note. Building is not proving, and the axioms do not say whether the kernel checked correctly. TC019 and TC021 could not decide it on war because of memory (findings 12 and 13). TC020 showed which guards see a trap deep in the proof (finding 14).
+So far **nothing contradicts** the author's note. Building is not proving, and the axioms do not say whether the kernel checked correctly. TC019 and TC021 could not decide it on war because of memory (findings 12 and 13); con-leche, which does not need the export, accepted the 5 theorems (finding 16). TC020 showed which guards see a trap deep in the proof (finding 14).
 
 ---
 
@@ -174,6 +174,19 @@ So far **nothing contradicts** the author's note. Building is not proving, and t
 - **What it implies:** con-leche can check the proof without going through lean4export, which is what did not fit in TC019-b2 or TC021. The way to do it on war is a single process with the 5 theorems (`--constant`), not module by module: that is TC021-c2. And war needs space on C: or less swap before any run that uses swap.
 - **What it does NOT imply:** anything about Alpöge's proof: con-leche did not get to check `Main`.
 - **Evidence:** `experiments/TC021-c/RESULTADOS.en.md` and `evidence/TC021-c/LEEME.md`.
+
+## 16. Another checker accepts Alpöge's proof: con-leche checks the 5 theorems of `Main` (TC021-c2, Dec 3)
+
+- **What we found:**
+  - With the `--constant` option, con-leche checked in **a single process** the 5 theorems of `Main` and everything they use: **1,468,414 declarations, all accepted** (exit 0). It took 35 min 46 s, with 12 threads and 23.7 GiB peak memory.
+  - In the same run, the controls answered as before: it accepts the good, refuses the mutant and refuses the declaration that skipped the kernel.
+  - The comparison of the challenge statement with `Main` (CMP) was at 72% when the disk brake stopped it: war's C: reached 8 GB free because of WSL's swap, which grows on that disk. The brake did its job: this time WSL did not panic.
+- **What it implies:** the question "does another kernel accept it?" finally has an answer: **yes, con-leche**. It is a checker written separately from Lean's kernel, with its own reader of the compiled files, that does not need lean4export (what did not fit in TC019-b2 or TC021). The other half is missing: that `Main` proves exactly the statements of `Statements.lean`. It will be repeated with more room on C:.
+- **What it does NOT imply:**
+  - That Alpöge's mathematics is right: a checker that accepts says the proof written in Lean passes its rules, not that the idea is correct.
+  - That con-leche has no bugs: its consistency proof is relative to ZFC with inaccessibles.
+  - That this is an independent reproduction: an AI ran it on the machine of this repository's author.
+- **Evidence:** `experiments/TC021-c/RESULTADOS-c2.en.md` and `evidence/TC021-c2/`.
 
 ---
 

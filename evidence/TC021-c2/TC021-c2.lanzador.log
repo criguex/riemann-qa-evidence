@@ -1,0 +1,7 @@
+inicio 2026-12-03T02:31:36Z id=TC021-c2 commit=4723a90
+read_ahead_kb /sys/block/sda 8192
+read_ahead_kb /sys/block/sdb 8192
+read_ahead_kb /sys/block/sdc 8192
+read_ahead_kb /sys/block/sdd 128
+{"id": "TC021-c2", "codigo_salida": 0, "duracion_s": 4216.03}
+fin 2026-12-03T03:41:54Z salida=0

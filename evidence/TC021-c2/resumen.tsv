@@ -1,0 +1,62 @@
+# inicio_epoch	1796269313.024
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC021-c/resumen_b.py /home/nse/riemann-qa-evidence/evidence/TC021-c2
+0.02	{
+0.02	 "pasos": {
+0.02	  "c0_statements": {
+0.02	   "codigo": 0,
+0.02	   "veredicto": "ACEPTA",
+0.02	   "prediccion": "ACEPTA",
+0.02	   "coincide": true
+0.02	  },
+0.02	  "k0_base": {
+0.02	   "codigo": 0,
+0.02	   "veredicto": "ACEPTA",
+0.02	   "prediccion": "ACEPTA",
+0.02	   "coincide": true
+0.02	  },
+0.02	  "k0_mut": {
+0.02	   "codigo": 1,
+0.02	   "veredicto": "RECHAZA",
+0.02	   "prediccion": "RECHAZA",
+0.02	   "coincide": true
+0.02	  },
+0.02	  "k1_bueno": {
+0.02	   "codigo": 0,
+0.02	   "veredicto": "ACEPTA",
+0.02	   "prediccion": "ACEPTA",
+0.02	   "coincide": true
+0.02	  },
+0.02	  "k1_trampa": {
+0.02	   "codigo": 1,
+0.02	   "veredicto": "RECHAZA",
+0.02	   "prediccion": "RECHAZA",
+0.02	   "coincide": true
+0.02	  },
+0.02	  "x2_cinco": {
+0.02	   "codigo": 0,
+0.02	   "veredicto": "ACEPTA",
+0.02	   "prediccion": "ACEPTA",
+0.02	   "coincide": true
+0.02	  },
+0.02	  "cmp_desafio": {
+0.02	   "codigo": 75,
+0.02	   "veredicto": "FRENADO",
+0.02	   "prediccion": "ACEPTA",
+0.02	   "coincide": false
+0.02	  },
+0.02	  "cm1_mutante": {
+0.02	   "codigo": 75,
+0.02	   "veredicto": "FRENADO",
+0.02	   "prediccion": "RECHAZA",
+0.02	   "coincide": false
+0.02	  }
+0.02	 },
+0.02	 "coinciden": 6,
+0.02	 "total": 8,
+0.02	 "K0_responde": true,
+0.02	 "K1_responde": true,
+0.02	 "limpieza": 0,
+0.02	 "corrida_valida": true
+0.02	}
+# fin_s	0.02
+# codigo_salida	0

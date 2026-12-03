@@ -18,12 +18,12 @@ A single list of what is left, so nothing gets published just to publish it. Upd
 
 | # | What | Status | Where |
 |---|---|---|---|
-| B1 | **TC019-b and TC021 have no verdict because of memory**: Comparator and the independent kernels do not fit in 40 GB | Options: raise WSL to ~56 GB (war has 64 physical), a bigger machine, a lean4export with the expression table at its final size, or con-leche reading the `.olean` files: TC021-c read the build but died with WSL (finding 15); TC021-c2, in progress | Findings 12 and 13 |
+| B1 | **Does `Main` prove exactly the statement? No verdict.** Comparator does not fit in 40 GB (TC019-b2) and con-leche's CMP was braked at 72% for disk (TC021-c2). The other question, "does another kernel accept it?", now has an answer: con-leche accepts the 5 theorems (finding 16) | Repeat CMP and CM1 with more room on C: (B6), under another id and pre-registration, before Friday Dec 4 at 23:00 | Findings 12, 15 and 16 |
 | B2 | **`ADN-Generation-Server` disabled** until Friday (Cristian's request, Dec 2) | The `ADN-Rehabilitar-Viernes` task re-enables and starts it by itself on **2026-12-04 at 23:05** (Colombia time), for the weekend's video generator. Delete that task afterwards | war |
 | B3 | **Windows Update paused** until 2026-12-04 | It resumes on its own; check it does not reboot during a run | `docs/PLAN-fase-build.md` |
-| B4 | **Partial 23 GB export** of TC021 in `~/fase-build-trabajo/main5.ndjson` | Delete it when Cristian decides | war |
+| B4 | ~~**Partial 23 GB export** of TC021 in `~/fase-build-trabajo/main5.ndjson`~~ | Deleted on Dec 2 with Cristian's agreement (together with the dumps of the TC021-c crash, 2.6 GB) | war |
 | B5 | **B1-c evidence** and the `AlpogeB1c` task | Decide whether to bring it into the repository and delete the task | `docs/TRASPASO.md` |
-| B6 | **war's C: almost full**: about 33 GB free, with WSL's `swap=64GB` on C: (a full swap never fit). In TC021-c, C: filled up and the WSL kernel panicked (F31) | Free space on C: or lower the swap in `.wslconfig` (for example to 24 GB). Deleting the 23 GB export (B4) frees space inside WSL, but not on C: until its virtual disk is compacted. Meanwhile, every run carries a disk brake (`freno_c.py`, 8 GB). Also: the **MacBook** has 4.8 GB free (99%) | F31, `experiments/TC021-c/RESULTADOS.en.md` |
+| B6 | **war's C: almost full**: about 33 GB free, with WSL's `swap=64GB` on C: (a full swap never fit). In TC021-c, C: filled up and the WSL kernel panicked (F31); in TC021-c2 the disk brake stopped CMP in time | Dec 2: deleted the 23 GB export and the dumps (2.6 GB), and compacted Ubuntu's virtual disk (349.5 GB) with diskpart: C: went from 30.7 to 52.2 GB free (the virtual disk, from 349.5 to 328.2 GB). If that is not enough: lower the swap in `.wslconfig` or free more. The **MacBook** has 4.8 GB free (99%) | F31, `experiments/TC021-c/RESULTADOS-c2.en.md` |
 
 ## C. Unforced Navier–Stokes (in `scientific-qa-evidence`)
 

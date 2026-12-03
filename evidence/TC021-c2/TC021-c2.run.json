@@ -1,0 +1,44 @@
+{
+ "id": "TC021-c2",
+ "prereg": {
+  "ruta": "prereg/TC021-c2-con-leche-un-proceso.md",
+  "commit": "4723a901b135d1003d167e203bb57d074998ef3d"
+ },
+ "repo": {
+  "commit": "4723a901b135d1003d167e203bb57d074998ef3d",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "bash",
+  "experiments/TC021-c/correr_b.sh",
+  "/home/nse/alpoge_build/lean",
+  "evidence/TC021-c2",
+  "/home/nse/fase-build-herramientas",
+  "/home/nse/fase-build-trabajo"
+ ],
+ "entradas": {
+  "experiments/TC021-c/correr_b.sh": "e544cc7fdafaf80412ef64337e2e06366216fca204ff2c317ff3250eef4d18ee",
+  "experiments/TC021-c/freno_c.py": "d90272c916e158d1d0c7a53417969787782e49df49d525f328e59356e927a5da",
+  "experiments/TC021-c/resumen_b.py": "ae55e7188d733efa3f40e2a363158b1e9985cb4f0c4b5535902862d47e74d830",
+  "experiments/TC021-c/k1/K1Bueno.lean": "bc4c18e947fc79d1d37b053cb101cda9db3d6b3e2b4e7c41d35f3db17b58d54a",
+  "experiments/TC021-c/k1/K1Trampa.lean": "de8b4a2b60c1e975d1109a2c2d5200297fcd06c4eadbd7aef72b263d07169ab8",
+  "experiments/TC019/generar.py": "6d948f5088229412892957ccffadf9dd2fcb7b87617e48ff90523fd328d24d45"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-12-03T02:31:37+00:00",
+ "duracion_s": 4216.03,
+ "fin_utc": "2026-12-03T03:41:53+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC021-c2.out": "25220d2e98d0f99db6735da2aaa7a24f8f9b027ff4ff732b53d1b9ecfb953416",
+  "TC021-c2.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC021-c2/TC021-c2.json": "e0fca59c17222c8f6d53f1eb12e7e3b8287a23fab4662bfed24e60315c085c24"
+ },
+ "resultados_faltantes": []
+}
