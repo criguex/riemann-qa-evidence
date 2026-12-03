@@ -12,7 +12,7 @@ Lista única de lo que falta, para no publicar por publicar. Actualizada el 2026
 | A2 | **Quitar datos de la red de casa** antes de hacer público: la IP de Tailscale de la Mac mini aparece en `docs/PLAN-fase-build.md`, su traducción y `docs/TRASPASO.md` (no en la evidencia) | Privacidad y seguridad | Esos tres archivos |
 | A3 | **Fusionar el PR #2** (`alpoge-negativos` → `main`) y actualizar su descripción (el PR #1 ya está fusionado, no «superado») | Las páginas enlazan a `main`; hoy esos enlaces dan 404 | GitHub, PR #2 |
 | A4 | **Hacer público el repo** y activar GitHub Pages (`.github/workflows/pages.yml` ya está) | Para que otros lo vean y lo repitan | Configuración del repo |
-| A5 | **Publicar o no** los borradores: dos issues de herramientas y el mensaje para el Zulip de Lean | Aporte útil y concreto a la comunidad | `docs/borradores/` |
+| A5 | **Publicar o no** los borradores: dos issues de herramientas (lean4export y Comparator) y dos mensajes para el Zulip de Lean (hilo de la hipótesis de Riemann e hilo de con-leche), al día con TC021-c2 y TC021-c3 | Aporte útil y concreto a la comunidad: el resultado de con-leche en una máquina modesta | `docs/borradores/` |
 
 ## B. Técnico, en war
 

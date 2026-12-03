@@ -12,7 +12,7 @@ A single list of what is left, so nothing gets published just to publish it. Upd
 | A2 | **Remove home-network details** before going public: the Mac mini's Tailscale IP appears in `docs/PLAN-fase-build.md`, its translation and `docs/TRASPASO.md` (not in the evidence) | Privacy and security | Those three files |
 | A3 | **Merge PR #2** (`alpoge-negativos` → `main`) and update its description (PR #1 is already merged, not "superseded") | The pages link to `main`; those links give 404 today | GitHub, PR #2 |
 | A4 | **Make the repository public** and turn on GitHub Pages (`.github/workflows/pages.yml` is ready) | So others can see and repeat it | Repository settings |
-| A5 | **Publish or not** the drafts: two tool issues and the message for the Lean Zulip | A useful, concrete contribution to the community | `docs/borradores/` |
+| A5 | **Publish or not** the drafts: two tool issues (lean4export and Comparator) and two messages for the Lean Zulip (the Riemann hypothesis thread and the con-leche thread), up to date with TC021-c2 and TC021-c3 | A useful, concrete contribution to the community: the con-leche result on a modest machine | `docs/borradores/` |
 
 ## B. Technical, on war
 
