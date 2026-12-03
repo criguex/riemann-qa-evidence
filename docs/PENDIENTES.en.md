@@ -19,7 +19,7 @@ A single list of what is left, so nothing gets published just to publish it. Upd
 | # | What | Status | Where |
 |---|---|---|---|
 | B1 | **TC019-b and TC021 have no verdict because of memory**: Comparator and the independent kernels do not fit in 40 GB | Options: raise WSL to ~56 GB (war has 64 physical), a bigger machine, a lean4export with the expression table at its final size, or con-leche reading the `.olean` files (TC021-c, to be registered) | Findings 12 and 13 |
-| B2 | **`ADN-Generation-Server` disabled** since 2026-12-01 | Turn it back on when the phase ends (`Enable-ScheduledTask` and `Start-ScheduledTask`) | `docs/TRASPASO.md` |
+| B2 | **`ADN-Generation-Server` disabled** until Friday (Cristian's request, Dec 2) | The `ADN-Rehabilitar-Viernes` task re-enables and starts it by itself on **2026-12-04 at 23:05** (Colombia time), for the weekend's video generator. Delete that task afterwards | war |
 | B3 | **Windows Update paused** until 2026-12-04 | It resumes on its own; check it does not reboot during a run | `docs/PLAN-fase-build.md` |
 | B4 | **Partial 23 GB export** of TC021 in `~/fase-build-trabajo/main5.ndjson` | Delete it when Cristian decides | war |
 | B5 | **B1-c evidence** and the `AlpogeB1c` task | Decide whether to bring it into the repository and delete the task | `docs/TRASPASO.md` |
