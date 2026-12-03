@@ -25,7 +25,7 @@ mode for a closure this size, and `--compare` needs about 28 GB. Happy to run a 
 
 ## Versión final, en tono familiar y humilde (3-dic, aprobada para mandar al final, después de terminar lo pendiente)
 
-Hilo: https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/con-leche.2C.20a.20lean.20checker.20with.20a.20proof.20of.20consistency/near/645199579 · Lo publica Cristian desde su cuenta (Reply al final del hilo).
+Hilo: https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/con-leche.2C.20a.20lean.20checker.20with.20a.20proof.20of.20consistency · Lo publica Cristian desde su cuenta (Reply al final del hilo). **Ojo (3-dic):** el enlace viejo terminaba en `/near/645199579`, y ese mensaje lo movió Joachim Breitner el 1-dic al tema «con-leche-hol, a HOL proof of con-leche's consistency», que es de la prueba en HOL, no del checker. El reply va en el tema original, el de arriba.
 
 ```
 Hi everyone, and thank you for con-leche! I'm Cristian, a software tester (not a mathematician),
@@ -44,6 +44,7 @@ What happened, in case it's useful:
 - It also refused a small declaration I had added while skipping the kernel.
 
 This is not an independent review, just me checking things carefully on my own machine. I may well
-have misunderstood something, so corrections are very welcome. Happy to share logs or try a branch
-if that helps.
+have misunderstood something, so corrections are very welcome. Happy to try a branch if that helps.
+Logs, commands and receipts (findings 15 to 17):
+https://github.com/criguex/riemann-qa-evidence/blob/main/docs/HALLAZGOS.en.md
 ```
