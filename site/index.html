@@ -2,7 +2,7 @@
 <title>Riemann para niños</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Siete estaciones para niños de primaria sobre la hipótesis de Riemann: primos, ondas, un paisaje 3D, guardianes que gritan, huellas digitales y candados. Nadie la ha demostrado; nosotros revisamos a los revisores.">
+<meta name="description" content="Ocho estaciones para niños de primaria sobre la hipótesis de Riemann: primos, ondas, un paisaje 3D, guardianes que gritan, huellas digitales y candados. En noviembre de 2026 alguien publicó una demostración; nosotros revisamos a los revisores.">
 <meta name="titulo-en" content="Riemann for kids">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,6 +130,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 .huella-datos .ok { color: var(--verde); font-weight: 700; }
 .huella-datos .mal { color: var(--naranja); font-weight: 700; }
+.grandes { border: 2px dashed var(--borde); border-radius: 14px; padding: 2px 16px; background: var(--ficha); color: var(--tinta-suave); font-size: 0.95rem; min-width: 0; }
+.grandes[open] { padding-bottom: 14px; }
+.grandes > summary { color: var(--tinta); }
+.grandes .lista { overflow-wrap: anywhere; }
 svg text { font-family: var(--f-texto); }
 @media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
@@ -166,23 +170,23 @@ svg text { font-family: var(--f-texto); }
 <a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
 <header class="barra envoltura">
   <span class="marca" data-en="Riemann for kids">Riemann para niños</span>
-  <span class="derecha"><span class="estacion" data-en="Home · 7 stations">Portada · 7 estaciones</span><button class="idioma" id="cambiar-idioma" type="button" lang="en">English</button></span>
+  <span class="derecha"><span class="estacion" data-en="Home · 8 stations">Portada · 8 estaciones</span><button class="idioma" id="cambiar-idioma" type="button" lang="en">English</button></span>
 </header>
 <main id="contenido" class="envoltura">
   <section class="heroe">
     <p class="estacion" data-en="For primary school kids, and for curious people of any age">Para niños de primaria, y para curiosos de cualquier edad</p>
     <h1 data-en="The prime number rule that <span class='resaltado'>nobody has proven</span>">La regla de los primos que <span class="resaltado">nadie ha demostrado</span></h1>
-    <p class="entrada" data-en="There is a rule about prime numbers that nobody has been able to prove. Computers have checked it a huge number of times, and it always holds. But checking many times is not proving.">Hay una regla sobre los números primos que nadie ha podido demostrar. Las computadoras la han revisado muchísimas veces y siempre se cumple. Pero revisar muchas veces no es demostrar.</p>
+    <p class="entrada" data-en="There is a rule about prime numbers that nobody has been able to prove. It was written by a mathematician called Riemann, so it is called the Riemann hypothesis. Computers have checked it a huge number of times, and it always holds. But checking many times is not proving.">Hay una regla sobre los números primos que nadie ha podido demostrar. La escribió un matemático llamado Riemann, y por eso se llama la hipótesis de Riemann. Las computadoras la han revisado muchísimas veces y siempre se cumple. Pero revisar muchas veces no es demostrar.</p>
   </section>
 
   <section class="ojo" aria-label="Lo más importante" data-en-aria-label="The most important thing">
     <strong data-en="The most important thing">Lo más importante</strong>
-    <p data-en="Nobody has proven this rule. We haven't either. We check the checkers.">Nadie ha demostrado esta regla. Nosotros tampoco. Nosotros revisamos a los revisores.</p>
+    <p data-en="Until November 2026 nobody had proven this rule. Now someone says they did (station 8). We are still checking it: nobody knows yet whether it is right. We don't prove anything: we check the checkers.">Hasta noviembre de 2026 nadie había demostrado esta regla. Ahora alguien dice que sí (estación 8). Todavía la estamos revisando: nadie sabe aún si está bien. Nosotros no demostramos nada: revisamos a los revisores.</p>
   </section>
 
   <section class="ficha" aria-labelledby="t-cuerda">
     <h2 id="t-cuerda" data-en="The zeros, lined up on the red tightrope">Los ceros, en fila sobre la cuerda roja</h2>
-    <p class="lectura" data-en="The rule talks about some special numbers: the <strong>zeros</strong> of the zeta function. Each yellow dot is a real zero. All the important zeros that have been found sit on the <span class='cuerda'>red tightrope</span>.">La regla habla de unos números especiales: los <strong>ceros</strong> de la función zeta. Cada punto amarillo es un cero de verdad. Todos los ceros importantes que se han encontrado están sobre la <span class="cuerda">cuerda floja roja</span>.</p>
+    <p class="lectura" data-en="The rule talks about some special numbers: the <strong>zeros</strong> of the zeta function. A function is like a machine: you put a number in and another one comes out. A zero is a number that makes the zeta machine give 0. Each yellow dot is a real zero. All the important zeros that have been found sit on the <span class='cuerda'>red tightrope</span>.">La regla habla de unos números especiales: los <strong>ceros</strong> de la función zeta. Una función es como una máquina: le metes un número y te saca otro. Un cero es un número que, si lo metes en la máquina zeta, saca 0. Cada punto amarillo es un cero de verdad. Todos los ceros importantes que se han encontrado están sobre la <span class="cuerda">cuerda floja roja</span>.</p>
     <figure style="margin:0; display:grid; gap:8px">
       <svg id="mini-cuerda" class="mini" viewBox="0 0 1000 170" role="img" aria-labelledby="mini-cuerda-texto"></svg>
       <figcaption id="mini-cuerda-texto" class="nota" data-en="Loading the zeros from Odlyzko's table…">Cargando los ceros de la tabla de Odlyzko…</figcaption>
@@ -191,7 +195,7 @@ svg text { font-family: var(--f-texto); }
   </section>
 
   <section aria-labelledby="t-mapa">
-    <h2 id="t-mapa" data-en="The map: seven stations">El mapa: siete estaciones</h2>
+    <h2 id="t-mapa" data-en="The map: eight stations">El mapa: ocho estaciones</h2>
     <p class="lectura" data-en="You can go in order or jump to any of them. Station 3, the 3D landscape, is the biggest one.">Puedes ir en orden o saltar a la que quieras. La estación 3, el paisaje en 3D, es la más grande.</p>
     <ol class="camino">
       <li><a href="primos.html"><span class="numero" aria-hidden="true">1</span><span class="texto"><h3 data-en="Prime numbers">Los primos</h3><p data-en="Cross out numbers in a sieve and discover the primes. Look at the staircase they make.">Tacha números en una criba y descubre los primos. Mira la escalera que forman.</p><span class="ir" data-en="Go to station 1 →">Ir a la estación 1 →</span></span></a></li>
@@ -201,7 +205,10 @@ svg text { font-family: var(--f-texto); }
       <li><a href="huella.html"><span class="numero" aria-hidden="true">5</span><span class="texto"><h3 data-en="The digital fingerprint">La huella digital</h3><p data-en="Type a text and change one letter: its fingerprint changes completely.">Escribe un texto y cambia una letra: su huella cambia por completo.</p><span class="ir" data-en="Go to station 5 →">Ir a la estación 5 →</span></span></a></li>
       <li><a href="candados.html"><span class="numero" aria-hidden="true">6</span><span class="texto"><h3 data-en="Prime number locks">Candados de primos</h3><p data-en="Lock a message with two primes. And find out why two similar primes are a bad idea.">Cierra un mensaje con dos primos. Y descubre por qué dos primos parecidos son mala idea.</p><span class="ir" data-en="Go to station 6 →">Ir a la estación 6 →</span></span></a></li>
       <li><a href="demostrado.html"><span class="numero" aria-hidden="true">7</span><span class="texto"><h3 data-en="Is it proven?">¿Está demostrado?</h3><p data-en="No. Checking a huge number of cases is not proving. What we did and what we didn't.">No. Revisar muchísimos casos no es demostrar. Lo que hicimos y lo que no.</p><span class="ir" data-en="Go to station 7 →">Ir a la estación 7 →</span></span></a></li>
+      <li><a href="revisores.html"><span class="numero" aria-hidden="true">8</span><span class="texto"><h3 data-en="The giant proof">La prueba gigante</h3><p data-en="Someone published a proof 17 million lines long. We break its checkers on purpose to see if they shout.">Alguien publicó una demostración de 17 millones de líneas. Rompemos a sus revisores a propósito para ver si gritan.</p><span class="ir" data-en="Go to station 8 →">Ir a la estación 8 →</span></span></a></li>
     </ol>
+    <p class="lectura"><a href="escenas/index.html" data-en="Animated scenes for kids, in Spanish: 6 short drawings →">Escenas animadas para niños: 6 dibujos cortos →</a></p>
+    <p class="lectura" data-en='<a href="giant-proof/index.html">How did we check the giant proof? →</a>'><a href="prueba-gigante/index.html">¿Cómo revisamos la prueba gigante? →</a></p>
   </section>
 
   <section aria-labelledby="t-palabras">
@@ -209,8 +216,8 @@ svg text { font-family: var(--f-texto); }
     <dl class="glosario">
       <div><dt data-en="Prime number">Número primo</dt><dd data-en="It can only be divided exactly by 1 and by itself. 7 is prime. 6 is not: 6 = 2 × 3.">Solo se puede dividir exacto entre 1 y entre sí mismo. El 7 es primo. El 6 no: 6 = 2 × 3.</dd></div>
       <div><dt data-en="Zero">Cero</dt><dd data-en="A point where the zeta function is 0. There are some «easy» zeros at −2, −4, −6…, which don't count. The important ones are all the others: in the 3D landscape, each one is the bottom of a well.">Un punto donde la función zeta vale 0. Hay unos ceros «fáciles» en −2, −4, −6…, que no cuentan. Los importantes son los demás: en el paisaje 3D, cada uno es el fondo de un pozo.</dd></div>
-      <div><dt data-en="Red tightrope">Cuerda floja roja</dt><dd data-en="The line σ = ½ (read «sigma equals one half»). Every important zero that has been found is there.">La línea σ = ½ (se lee «sigma igual a un medio»). Ahí están todos los ceros importantes que se han encontrado.</dd></div>
-      <div><dt data-en="Riemann hypothesis">Hipótesis de Riemann</dt><dd data-en="The rule: all the important zeros are on the red tightrope. Nobody knows if it is true.">La regla: todos los ceros importantes están sobre la cuerda roja. Nadie sabe si es verdad.</dd></div>
+      <div><dt data-en="Red tightrope">Cuerda floja roja</dt><dd data-en="The line σ = ½ (read «sigma equals one half»). Every important zero that has been found is there. Why ½? The important zeros live in a strip between 0 and 1, and they come in pairs, like in a mirror. ½ is exactly the mirror.">La línea σ = ½ (se lee «sigma igual a un medio»). Ahí están todos los ceros importantes que se han encontrado. ¿Por qué ½? Los ceros importantes viven en una franja entre 0 y 1, y vienen en parejas, como en un espejo. El ½ es justo el espejo.</dd></div>
+      <div><dt data-en="Riemann hypothesis">Hipótesis de Riemann</dt><dd data-en="The rule: all the important zeros are on the red tightrope. In November 2026 someone published a proof; people are still checking it.">La regla: todos los ceros importantes están sobre la cuerda roja. En noviembre de 2026 alguien publicó una demostración; las personas todavía la revisan.</dd></div>
       <div><dt data-en="Guard">Guardián</dt><dd data-en="A program that checks another program. If something is wrong, it must shout.">Un programa que revisa a otro programa. Si algo está mal, debe gritar.</dd></div>
       <div><dt data-en="Caught (KILLED)">Atrapada (KILLED)</dt><dd data-en="We broke something on purpose and the guard shouted. Good news!">Rompimos algo a propósito y el guardián gritó. ¡Buena noticia!</dd></div>
       <div><dt data-en="Got away (SURVIVED)">Se escapó (SURVIVED)</dt><dd data-en="We broke something and the guard did not shout. We have to find out why.">Rompimos algo y el guardián no gritó. Hay que averiguar por qué.</dd></div>
@@ -223,6 +230,12 @@ svg text { font-family: var(--f-texto); }
     <h2 id="t-quien" data-en="Who made this?">¿Quién hizo esto?</h2>
     <p data-en="Cristian Guerra, who works in QA in Medellín, Colombia. QA means checking that programs do what they say. His method is called <strong>WAR Paradigm</strong>: test the tester.">Cristian Guerra, que trabaja en QA en Medellín, Colombia. QA quiere decir revisar que los programas hagan lo que dicen. Su método se llama <strong>WAR Paradigm</strong>: probar al que prueba.</p>
   </section>
+
+  <details class="grandes" id="grandes">
+    <summary data-en="For grown-ups: files, programs and quotes">Para grandes: archivos, programas y citas</summary>
+    <ul class="lista" id="grandes-lista">
+    </ul>
+  </details>
 </main>
 <footer class="pie envoltura">
   <nav aria-label="Estaciones">
@@ -300,8 +313,11 @@ async function revisarHuella(nombre, bytes) {
     caja.textContent = "";
     const marca = document.createElement("span");
     if (esperada === medida) {
-      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
-      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
+      marca.className = "ok"; marca.textContent = T("✓ Revisamos que los datos no se dañaron.", "✓ We checked that the data was not damaged.");
+      caja.append(marca);
+      // Si la página revisa varios archivos, la frase para el niño sale una sola vez (el detalle de cada uno sigue en «Para grandes»).
+      if ([...document.querySelectorAll(".huella-datos")].some(o => o !== caja && !o.hidden && o.querySelector(".ok"))) caja.hidden = true;
+      paraGrandes("huella-" + nombre, T("Huella SHA-256 de datos/" + nombre + ": " + medida + ", la misma que dice datos/SHA256SUMS.txt (cómo se hace: estación 5).", "SHA-256 fingerprint of datos/" + nombre + ": " + medida + ", the same one listed in datos/SHA256SUMS.txt (how it works: station 5)."));
     } else {
       marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
       caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
@@ -309,6 +325,16 @@ async function revisarHuella(nombre, bytes) {
   } catch (e) {
     caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
   }
+}
+/* «Para grandes»: rutas, huellas, nombres de programas y citas en inglés van a la lista plegable del final de la página.
+   Cada renglón tiene una clave: si se vuelve a escribir (por ejemplo, al redibujar), se reemplaza en vez de repetirse. */
+function paraGrandes(clave, texto) {
+  const lista = document.getElementById("grandes-lista");
+  if (!lista) return null;
+  let li = lista.querySelector('[data-clave="' + clave + '"]');
+  if (!li) { li = document.createElement("li"); li.dataset.clave = clave; lista.append(li); }
+  li.textContent = texto;
+  return li;
 }
 function avisarError(donde, e) {
   const el = document.getElementById(donde);
@@ -364,7 +390,8 @@ function el(tag, attrs = {}, padre) {
       const tx = el("text", { x: X(t), y: 170, "text-anchor": "middle" }, svg); tx.textContent = fmt(t);
     }
     const tt = el("text", { x: x0 - 8, y: 170, "text-anchor": "end" }, svg); tt.textContent = T("altura t", "height t");
-    pie.textContent = T("Los primeros " + cuantos + " ceros de la tabla de Odlyzko (evidence/A/zeros1.gz). Cada uno es ½ + i·t: está a la altura t, justo sobre la línea σ = ½. Los tres primeros están a la altura ", "The first " + cuantos + " zeros from Odlyzko's table (evidence/A/zeros1.gz). Each one is ½ + i·t: it sits at height t, right on the line σ = ½. The first three are at height ") + datos.gamma.slice(0, 3).map(decimalEs).join("; ") + ".";
+    pie.textContent = T("Los primeros " + cuantos + " ceros de la lista de Andrew Odlyzko, un matemático que publicó listas enormes de ceros calculadas con computadoras. Cada cero tiene dos coordenadas, como en batalla naval: de lado y de alto. De lado, todos están en ½, sobre la cuerda. De alto, los tres primeros están en ", "The first " + cuantos + " zeros from the list of Andrew Odlyzko, a mathematician who published huge lists of zeros computed with computers. Each zero has two coordinates, like in Battleship: across and up. Across, they are all at ½, on the rope. Up, the first three are at ") + datos.gamma.slice(0, 3).map(decimalEs).join("; ") + ".";
+    paraGrandes("ceros", T("Los ceros salen de la tabla de Odlyzko, evidence/A/zeros1.gz, copiados en site/datos/ceros.json por site/datos/generar_ceros.py. Cada cero es ½ + i·t, con t la altura.", "The zeros come from Odlyzko's table, evidence/A/zeros1.gz, copied into site/datos/ceros.json by site/datos/generar_ceros.py. Each zero is ½ + i·t, where t is the height."));
   }
   dibujar();
   let espera;

@@ -1,0 +1,17 @@
+# inicio_epoch	1795648510.397
+# comando	python3 -I /Users/cris/Projects/riemann-qa-evidence-tc022a/experiments/TC022a/resumen.py /Users/cris/Projects/riemann-qa-evidence-tc022a/evidence/TC022a
+0.03	S        pred: PASS                                     obs: PASS
+0.03	H1       pred: compilan las dos                         obs: compilan las dos
+0.03	H2       pred: mismo conjunto de .olean                 obs: mismo conjunto de .olean
+0.03	H3a      pred: idénticos byte a byte                    obs: 10 distintos de 26071
+0.03	H3b      pred: idénticos byte a byte                    obs: 32 distintos: ilean=11/8691, ilean.hash=11/8691, olean.private.hash=10/8690
+0.03	H4       pred: misma salida                             obs: misma salida
+0.03	H5       pred: misma huella                             obs: distinta o no corrió (A 771134 constantes, B 771140)
+0.03	F-A      pred: 0 artefactos anteriores al inicio        obs: 0 artefactos anteriores al inicio
+0.03	F-B      pred: 0 artefactos anteriores al inicio        obs: 0 artefactos anteriores al inicio
+0.03	C-vacia  pred: PASS                                     obs: PASS
+0.03	K0       pred: PASS                                     obs: PASS
+0.03	K1       pred: PASS                                     obs: PASS
+0.03	corrida válida: True · todo como se predijo: False
+# fin_s	0.04
+# codigo_salida	0

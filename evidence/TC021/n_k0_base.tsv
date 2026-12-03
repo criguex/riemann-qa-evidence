@@ -1,0 +1,5 @@
+# inicio_epoch	1796132623.695
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC021/freno.py -- timeout 12h /home/nse/fase-build-herramientas/nanoda_lib/target/release/nanoda_bin /home/nse/riemann-qa-evidence/evidence/TC021/nanoda_k0_base.json
+0.02	Checked 18 declarations with no errors
+# fin_s	0.03
+# codigo_salida	0

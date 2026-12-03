@@ -1,0 +1,73 @@
+{
+ "id": "TC022a",
+ "prereg": {
+  "ruta": "prereg/TC022a-cache-de-mathlib-contra-fuente.md",
+  "commit": "07349653a749b3a0763bea851f33d692e08ed47f"
+ },
+ "repo": {
+  "commit": "9a43fe9d43a91f67c712272c769f974697184661",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "asciinema",
+  "rec",
+  "-q",
+  "-f",
+  "asciicast-v2",
+  "--headless",
+  "--window-size",
+  "150x42",
+  "--return",
+  "-t",
+  "TC022a en la Mac mini (corrida registrada)",
+  "-c",
+  "bash experiments/TC022a/correr.sh evidence/TC022a auto",
+  "evidence/TC022a/video/TC022a.cast"
+ ],
+ "entradas": {
+  "lean-tc022a/lakefile.toml": "1ad4cede8cb89df5d910a381d8978c75b6e07dfd11ba839a111f7e552c32818e",
+  "lean-tc022a/lake-manifest.json": "322c68845867328ad85236fa97ccfd7cc58d5175194dddf6b8f35e4508992827",
+  "lean-tc022a/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+  "lean-tc022a/Statements.lean": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+  "lean-tc022a/Axiomas.lean": "bc2bfb6e3980747cbe7d5d0780b984b99d4a7bf48e8605782372d56a60425e35",
+  "lean-tc022a/Huella.lean": "df78fbcebb66f637c34ae665003638c921628fac46cba4a39c73c77524e27121",
+  "experiments/TC022a/correr.sh": "6de6830862e0a4f9f9653bb5d9d5e17991ad4f0a181b03beff03ef93b41b0f77",
+  "experiments/TC022a/preparar.sh": "8c563a602b3bdf3a3933995627bd85a28cd58969077b6349e6111abe7a097406",
+  "experiments/TC022a/fuentes.py": "35011d14f62ca9fec310776ad2597ff0bb9af1d2467990b7a7d272fdceeea5bc",
+  "experiments/TC022a/fechas.py": "0fc43b1d5696ac0490c716ee342249d965281926aae152f98aba1baa8b54bb8c",
+  "experiments/TC022a/comparar.py": "198f79e1cf5d5ab31d1b011752d50f9e531df49166ffba953c2de59ad73b8dab",
+  "experiments/TC022a/control.py": "de2dab9cd73e7cae7cac7b909f3ac5d8c1d2b4e8234ce1357488175e20e475de",
+  "experiments/TC022a/resumen.py": "2e06bb43fa2cbc54b97fd248ed5bb39baffb0558dfebd6489da9b0617dc13110",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f"
+ },
+ "entorno": {
+  "python": "3.15.0",
+  "plataforma": "Darwin-25.2.0-arm64-arm-64bit-Mach-O",
+  "maquina": "Mac-mini-de-CRIS.local"
+ },
+ "inicio_utc": "2026-11-25T22:06:04+00:00",
+ "duracion_s": 4146.04,
+ "fin_utc": "2026-11-25T23:15:10+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC022a.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "TC022a.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC022a/TC022a.json": "36b0bfb0dcf4ef622d630dde4d180f48073bd322ddb83c022cde2a12f76a19ba",
+  "evidence/TC022a/comparacion.json": "5462903cc61a719e117813c1d05d30a1dd22d1a79861f5983dbe25f4f2d7c001",
+  "evidence/TC022a/control.json": "a76dd037c29af16c0c1dae4489621e9b8476e88737df07bc36f1181b15212c31",
+  "evidence/TC022a/fechas_A.json": "353ccf79d6f1cc9da4702682a94b75820de72a7ebfd76ef8e744bbac3724c6a7",
+  "evidence/TC022a/fechas_B.json": "6d0d0466fdc2c10833aaadaf14203e1699c6fee2715b14b9a76f26546aed3af6",
+  "evidence/TC022a/fuentes_A_antes.json": "2359f23ef489bec8307c6a4990ebdb50c2c9c210b48e4db7650f17daf73b548d",
+  "evidence/TC022a/fuentes_B_antes.json": "ffff96ce3b8021ab032bfa330424a825231da9e7034ef3245b26a16af5c777cf",
+  "evidence/TC022a/fuentes_A_despues.json": "dce79719779f823626bba040490528675019edada1415fded10237ba28c95aba",
+  "evidence/TC022a/fuentes_B_despues.json": "6ab751520881e4b81cdd2c2fc10734782a8c36f91fe4dd360563d9dcca209e2a",
+  "evidence/TC022a/recursos.csv": "c4b582e5fc340ac1d53c615bed5667818e78084c18146ecd3e9cd236db0297e4",
+  "evidence/TC022a/inventario_A.tsv.gz": "dc0b2c6c367b09b764665257a751f35fba25b00fda6b02a2d18c00eccb36edd0",
+  "evidence/TC022a/inventario_B.tsv.gz": "e1ddaf8fb5f5ce9cba6e18ad087c1e318db676e24db8af33e6c0393462b32761",
+  "evidence/TC022a/huella_diff.tsv": "3c68a53b1b6f11a2e28178de18e9112a485c2ca22daa3b5cae3aac945fbe90d0",
+  "evidence/TC022a/video/TC022a.cast": "81ce82b8a1012a71393931bdc7545fb5b20873b71533ae7487f75430a4df34e8"
+ },
+ "resultados_faltantes": []
+}

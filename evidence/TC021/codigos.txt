@@ -1,0 +1,9 @@
+entorno 0
+al_dia 0
+k0_preparar 0
+n_k0_base 0
+l4l_k0_base 0
+l1_k0_base 0
+n_k0_mut 101
+l4l_k0_mut 1
+l1_k0_mut 2

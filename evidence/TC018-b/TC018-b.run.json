@@ -1,0 +1,74 @@
+{
+ "id": "TC018-b",
+ "prereg": {
+  "ruta": "prereg/TC018-alpoge-mutantes-del-enunciado.md",
+  "commit": "1cf6e7f55fee31944b7270ed7fbd69b39d46d995"
+ },
+ "repo": {
+  "commit": "410c9765b9426c452f78cee5ff34c969a7e4d635",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "asciinema",
+  "rec",
+  "-q",
+  "-f",
+  "asciicast-v2",
+  "--headless",
+  "--window-size",
+  "150x42",
+  "--return",
+  "-t",
+  "TC018-b en la Mac mini (repetición registrada)",
+  "-c",
+  "bash experiments/TC018/correr_b.sh evidence/TC018-b /Users/cris/Projects/tc018-venv/bin/python",
+  "evidence/TC018-b/video/TC018-b.cast"
+ ],
+ "entradas": {
+  "lean-alpoge/Statements.lean": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+  "lean-alpoge/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+  "lean-alpoge/lakefile.toml": "29462694a36337d5689f5f4e2f2b5920bf40567ce1045d4efe8cd635a4d1c24a",
+  "lean-alpoge/lake-manifest.json": "c1cc6c9709672eed95069d4052846b60b149a5c47eb3254dde64049bfdae0cb7",
+  "lean-alpoge/QAGuard/Guard.lean": "b919eb40beb8402e5ad2f846ffacadb6585443d3c2aaaa72d8f27c0a7ad35529",
+  "lean-alpoge/QAGuard/Alpoge.lean": "b9ec308afe2bb56caf319c817fab8a399c769efb35923fd3ee4410a43bad3c04",
+  "lean-alpoge/TC018/HardyZ.lean": "64c69a1b610f2397d0d57650c05ebca2bf018b4c0aede3274dff916fbba23ce5",
+  "lean-alpoge/TC018/Puentes.lean": "70e363b5da64f634d85fea86d937cd329713e311a7d1cc2ca16264cceb4c2325",
+  "lean-alpoge/senuelos/C2a_nombre.lean": "fe25fe0032b57aa1a07dd998d957e0f3e82b45a31755e262e12a297d735c3e97",
+  "lean-alpoge/senuelos/C2b_otro_namespace.lean": "186d455904c72f4defb335d38a23ebf0dd5b4e637a955d4c1ad5de51eb33473c",
+  "lean-alpoge/senuelos/C2c_modulo_ajeno.lean": "8e9125184def2f976ec59949a83fd11400bc02e8567040fb978772987296a425",
+  "lean-alpoge/senuelos/C2d_guarda_original.lean": "f0cee49fe87e2a6105b385714416efcc7dfa9c938f19a3b361f162114d814582",
+  "lean-alpoge/senuelos/C2e_control_pasa.lean": "1ab7719c99d86706e9e2a42a531f13cddf35fec10caa3dbbfc32e1768725e633",
+  "lean-alpoge/TC018/Mutantes/KEQ.lean": "32dca8fd0927f841c0794cad53d5f5bd8b02e9140e2a60ed6b4b4098d83b5077",
+  "lean-alpoge/TC018/Mutantes/M1.lean": "86c66d4a14eaba683f9a069e50d9fb0ca1837b1a7d599ad32a0c2d26b444d0eb",
+  "lean-alpoge/TC018/Mutantes/M2.lean": "055661b13c602793d76643fc7a50fbf707decff69c9f769d2f527f7fc6e0ab55",
+  "lean-alpoge/TC018/Mutantes/M3.lean": "55c3ac6c74214c725c7bf29b95bf2b0127a46809a37d0a518a3c20a00c2b5221",
+  "lean-alpoge/TC018/Mutantes/M4.lean": "b18f334c094f6495d1fb13afd7b4f6191c082830c869ef3aaf622eff86c281f2",
+  "lean-alpoge/TC018/Mutantes/M5.lean": "0f8dbb9b88ba3e0d240b5d9bc12fd8198ebc2a2740e7e24fe0895ff261430eaf",
+  "experiments/TC018/correr_b.sh": "30753142294c0c54373b2c46508d443b9b1a327a064f6c19aec38c72e9a99833",
+  "experiments/TC018/mutar.py": "805143caa4548dfea60edd3e74b58157406e0875a59e8ff4c2cad136215609b6",
+  "experiments/TC018/verificar_entradas.py": "d12ef60303045b45ddcf66c4527e36e1d93438200e73b50564e442fdc027e5c4",
+  "experiments/TC018/premisa_flint.py": "a13df5213f972d01a8793c4b15633c0887ea302953c8e8662d2549fffbad7b3c",
+  "experiments/TC018/resumen_b.py": "bb3fbb9e3472d28727e3e937d978fd32ca3f8b6b99f106ac3912e3a2889df911",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f"
+ },
+ "entorno": {
+  "python": "3.15.0",
+  "plataforma": "Darwin-25.2.0-arm64-arm-64bit-Mach-O",
+  "maquina": "Mac-mini-de-CRIS.local"
+ },
+ "inicio_utc": "2026-11-25T21:13:05+00:00",
+ "duracion_s": 478.75,
+ "fin_utc": "2026-11-25T21:21:03+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC018-b.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "TC018-b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC018-b/TC018.json": "4a35bb3faa83babfecb1461c9176fa0711eb3f054e751f7e71ee78d629303252",
+  "evidence/TC018-b/entradas.json": "c972fc0c9f38f8da4ef3b3afb046d2ce8e0705c2f3b7bf54b7effbc1a143a6aa",
+  "evidence/TC018-b/premisa_flint.json": "714a1e25b4596b8883791ba663e3e006bb23f63cf3385e73808c8c75c0bd530e",
+  "evidence/TC018-b/video/TC018-b.cast": "278d0c38c7d5c1d4d39c451dc00a4fdb8970a59b08a321277a53ff3a3e6d9049"
+ },
+ "resultados_faltantes": []
+}

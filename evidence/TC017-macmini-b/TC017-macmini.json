@@ -1,0 +1,136 @@
+{
+ "codigos": {
+  "entorno": 0,
+  "h6_cache": 0,
+  "h6_fuente": 0,
+  "h6_comm": 0,
+  "control_preparar": 0,
+  "control_k1k2": 0
+ },
+ "H6": {
+  "lineas_distintas": 12,
+  "constantes_con_axiomas_distintos": [
+   "_private.Mathlib.RingTheory.MvPolynomial.MonomialOrder.0.MonomialOrder.sPolynomial_decomposition._simp_1_2"
+  ],
+  "solo_en_cache": [
+   "_private.Mathlib.Algebra.Homology.BifunctorHomotopy.0.HomologicalComplex.mapBifunctorMapHomotopy.comm₁._abel_1_3",
+   "_private.Mathlib.RingTheory.MvPolynomial.MonomialOrder.0.MonomialOrder.sPolynomial_decomposition._simp_1_3"
+  ],
+  "solo_en_fuente": [
+   "_private.Mathlib.Algebra.Homology.BifunctorHomotopy.0.HomologicalComplex.mapBifunctorMapHomotopy.comm₁._abel_1_4",
+   "_private.Mathlib.Algebra.Homology.BifunctorHomotopy.0.HomologicalComplex.mapBifunctorMapHomotopy.comm₁._simp_1_3",
+   "_private.Mathlib.Algebra.MvPolynomial.Rename.0.MvPolynomial.coeff_killCompl._simp_1_1",
+   "_private.Mathlib.Computability.PartrecCode.0.Nat.Partrec.Code.evaln_mono._simp_1_18",
+   "_private.Mathlib.Computability.PartrecCode.0.Nat.Partrec.Code.evaln_mono._simp_1_19",
+   "_private.Mathlib.RingTheory.MvPolynomial.MonomialOrder.0.MonomialOrder.sPolynomial_decomposition._simp_1_1",
+   "_private.Mathlib.RingTheory.MvPolynomial.MonomialOrder.0.MonomialOrder.sPolynomial_decomposition._simp_1_4",
+   "_private.Mathlib.RingTheory.MvPolynomial.MonomialOrder.0.MonomialOrder.sPolynomial_decomposition._simp_1_5"
+  ],
+  "veredicto": "FAIL",
+  "extras_cache": [
+   {
+    "constante": "HomologicalComplex.mapBifunctorMapHomotopy.comm₁",
+    "axiomas_recalculados": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "constante": "MvPolynomial.coeff_killCompl",
+    "axiomas_recalculados": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "constante": "Nat.Partrec.Code.evaln_mono._f",
+    "axiomas_recalculados": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "constante": "MonomialOrder.sPolynomial_decomposition",
+    "axiomas_recalculados": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "extras_fuente": [
+   {
+    "constante": "HomologicalComplex.mapBifunctorMapHomotopy.comm₁",
+    "axiomas_recalculados": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "constante": "MvPolynomial.coeff_killCompl",
+    "axiomas_recalculados": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "constante": "Nat.Partrec.Code.evaln_mono._f",
+    "axiomas_recalculados": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "constante": "MonomialOrder.sPolynomial_decomposition",
+    "axiomas_recalculados": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "axiomas_del_entorno_cache": [
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.ofReduceNat",
+   "Lean.trustCompiler",
+   "Quot.lcInv",
+   "Quot.sound",
+   "isScalarObj",
+   "lcAny",
+   "lcCast",
+   "lcErased",
+   "lcProof",
+   "lcUnreachable",
+   "lcVoid",
+   "propext",
+   "sorryAx"
+  ],
+  "axiomas_del_entorno_fuente": [
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.ofReduceNat",
+   "Lean.trustCompiler",
+   "Quot.lcInv",
+   "Quot.sound",
+   "isScalarObj",
+   "lcAny",
+   "lcCast",
+   "lcErased",
+   "lcProof",
+   "lcUnreachable",
+   "lcVoid",
+   "propext",
+   "sorryAx"
+  ]
+ },
+ "K1": "responde",
+ "K2": "responde",
+ "corrida_valida": true
+}

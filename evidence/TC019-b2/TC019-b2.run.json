@@ -1,0 +1,40 @@
+{
+ "id": "TC019-b2",
+ "prereg": {
+  "ruta": "prereg/TC019-b2-war-path-de-systemd-run.md",
+  "commit": "2e8891500f8dbe75e3533bdcea08cbd0534fa50a"
+ },
+ "repo": {
+  "commit": "2e8891500f8dbe75e3533bdcea08cbd0534fa50a",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "bash",
+  "experiments/TC019/correr_b2.sh",
+  "/home/nse/alpoge_build/lean",
+  "evidence/TC019-b2",
+  "/home/nse/fase-build-herramientas"
+ ],
+ "entradas": {
+  "experiments/TC019/correr_b2.sh": "61afa142e3283060081ae0cebdac23dc71e948e69be82e0c54a2f368a160525d",
+  "experiments/TC019/generar.py": "6d948f5088229412892957ccffadf9dd2fcb7b87617e48ff90523fd328d24d45",
+  "experiments/TC019/resumen.py": "c928eeb9f2575def252db0933b7481a7d19e81bb1c239d4f02fca645bcb303b1"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-11-30T16:51:14+00:00",
+ "duracion_s": 11360.71,
+ "fin_utc": "2026-11-30T20:00:35+00:00",
+ "codigo_salida": -15,
+ "salidas": {
+  "TC019-b2.out": "86de546121883d1d2ecc52af688af1e0a1e8ec484e105d85f9950162cfd2b03f",
+  "TC019-b2.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {},
+ "resultados_faltantes": [
+  "evidence/TC019-b2/TC019-b.json"
+ ]
+}

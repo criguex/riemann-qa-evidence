@@ -1,0 +1,13 @@
+fecha_utc 2026-11-25T19:43:42Z
+Linux War 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+12
+MemTotal:       31658624 kB
+MemFree:        26063536 kB
+MemAvailable:   30756380 kB
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  148G  808G  16% /
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+b831ad8cac0babb7bf713433259bdfe5163e58c90734e86d71536d4e30ddec4c  lakefile.toml
+fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774  lake-manifest.json
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)

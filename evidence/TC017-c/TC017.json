@@ -1,0 +1,149 @@
+{
+ "codigos": {
+  "entorno": 0,
+  "b1_al_dia": 0,
+  "a1_print_axioms": 0,
+  "a2_entorno": 0,
+  "a3_guardian": 2,
+  "a3b_guardian_opciones": 2,
+  "copiadas": 0
+ },
+ "A1": {
+  "riemannHypothesis": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "riemannZeta_eq_zero_re": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "LFunction_ne_zero_of_half_lt_re": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "LFunction_eq_zero_re": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "LFunction_eq_zero_re_of_isPrimitive": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "H1": "PASS",
+ "H2": "PASS",
+ "H3a": {
+  "axiomas_del_proyecto": [],
+  "veredicto": "PASS"
+ },
+ "H3b": {
+  "axiomas_no_permitidos_con_dependientes_del_proyecto": {},
+  "veredicto": "PASS"
+ },
+ "H3c": [
+  "Classical.choice",
+  "Lean.ofReduceBool",
+  "Lean.ofReduceNat",
+  "Lean.trustCompiler",
+  "Quot.lcInv",
+  "Quot.sound",
+  "isScalarObj",
+  "lcAny",
+  "lcCast",
+  "lcErased",
+  "lcProof",
+  "lcUnreachable",
+  "lcVoid",
+  "propext",
+  "sorryAx"
+ ],
+ "H4": {
+  "listas_guardadas_comparadas": 2602348,
+  "listas_guardadas_distintas": 2207,
+  "guardadas_con_axiomas_que_no_recalculo": 0,
+  "guardadas_a_las_que_les_faltan_axiomas": 2207,
+  "distintas_en_un_axioma_no_permitido": 0,
+  "distintas_en_un_axioma_no_permitido_del_proyecto": 0,
+  "veredicto": "PASS"
+ },
+ "H5a": {
+  "copied_N": [
+   21
+  ],
+  "textuales_Cpt": 24,
+  "terminan_en_Cpt": 45,
+  "veredicto": "PASS"
+ },
+ "H5b": "PASS",
+ "H5c": "PASS",
+ "K3": "responde",
+ "M": {
+  "modulos": 186200,
+  "constantes": 2701132,
+  "constantes_por_origen": {
+   "proyecto": 1905921,
+   "nucleo": 206654,
+   "bibliotecas": 588557
+  },
+  "aristas": 236322623,
+  "cierre_union_por_origen": {
+   "proyecto": 1265279,
+   "nucleo": 9672,
+   "bibliotecas": 203292
+  },
+  "segundos": {
+   "total": 5779,
+   "listas_guardadas": 61,
+   "import": 314,
+   "grafo_y_axiomas": 1916
+  },
+  "cierre_por_teorema": {
+   "riemannHypothesis": 1478219,
+   "riemannZeta_eq_zero_re": 1478221,
+   "LFunction_ne_zero_of_half_lt_re": 1478211,
+   "LFunction_eq_zero_re": 1478224,
+   "LFunction_eq_zero_re_of_isPrimitive": 1478214
+  }
+ },
+ "H7": {
+  "veredicto": "FAIL",
+  "codigo_guardian": 2,
+  "por_archivo": {
+   "Main.lean": {
+    "GA": {
+     "veredicto": "KILLED",
+     "motivos": [
+      "declaración con tipo RiemannHypothesis/RHPlan/RHClay: riemannHypothesis"
+     ]
+    },
+    "GB": "PASS"
+   },
+   "MainTheorems.lean": {
+    "GA": {
+     "veredicto": "KILLED",
+     "motivos": [
+      "declaración con tipo RiemannHypothesis/RHPlan/RHClay: rhOfAll"
+     ]
+    },
+    "GB": "PASS"
+   },
+   "CutMainCpt.lean": {
+    "GA": {
+     "veredicto": "KILLED",
+     "motivos": [
+      "código de salida 1",
+      "1 errores de compilación",
+      "axiomas no estándar: sorryAx"
+     ]
+    },
+    "GB": "NA"
+   }
+  }
+ },
+ "corrida_valida": true
+}

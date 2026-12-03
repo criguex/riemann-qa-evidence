@@ -1,0 +1,78 @@
+# inicio_epoch	1796019961.881
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC017/resumen.py /home/nse/riemann-qa-evidence/evidence/TC017
+0.02	{
+0.02	 "codigos": {
+0.02	  "entorno": 0,
+0.02	  "b1_al_dia": 0,
+0.02	  "a1_print_axioms": 0,
+0.02	  "a2_entorno": 143,
+0.02	  "a3_guardian": 2,
+0.02	  "copiadas": 0
+0.02	 },
+0.02	 "A1": {
+0.02	  "riemannHypothesis": [
+0.02	   "Classical.choice",
+0.02	   "Quot.sound",
+0.02	   "propext"
+0.02	  ],
+0.02	  "riemannZeta_eq_zero_re": [
+0.02	   "Classical.choice",
+0.02	   "Quot.sound",
+0.02	   "propext"
+0.02	  ],
+0.02	  "LFunction_ne_zero_of_half_lt_re": [
+0.02	   "Classical.choice",
+0.02	   "Quot.sound",
+0.02	   "propext"
+0.02	  ],
+0.02	  "LFunction_eq_zero_re": [
+0.02	   "Classical.choice",
+0.02	   "Quot.sound",
+0.02	   "propext"
+0.02	  ],
+0.02	  "LFunction_eq_zero_re_of_isPrimitive": [
+0.02	   "Classical.choice",
+0.02	   "Quot.sound",
+0.02	   "propext"
+0.02	  ]
+0.02	 },
+0.02	 "H1": "PASS",
+0.02	 "H7": {
+0.02	  "veredicto": "FAIL",
+0.02	  "codigo_guardian": 2,
+0.02	  "por_archivo": {
+0.02	   "Main.lean": {
+0.02	    "GA": {
+0.02	     "veredicto": "KILLED",
+0.02	     "motivos": [
+0.02	      "declaración con tipo RiemannHypothesis/RHPlan/RHClay: riemannHypothesis"
+0.02	     ]
+0.02	    },
+0.02	    "GB": "PASS"
+0.02	   },
+0.02	   "MainTheorems.lean": {
+0.02	    "GA": {
+0.02	     "veredicto": "KILLED",
+0.02	     "motivos": [
+0.02	      "declaración con tipo RiemannHypothesis/RHPlan/RHClay: rhOfAll"
+0.02	     ]
+0.02	    },
+0.02	    "GB": "PASS"
+0.02	   },
+0.02	   "CutMainCpt.lean": {
+0.02	    "GA": {
+0.02	     "veredicto": "KILLED",
+0.02	     "motivos": [
+0.02	      "código de salida 1",
+0.02	      "1 errores de compilación",
+0.02	      "axiomas no estándar: sorryAx"
+0.02	     ]
+0.02	    },
+0.02	    "GB": "NA"
+0.02	   }
+0.02	  }
+0.02	 },
+0.02	 "corrida_valida": false
+0.02	}
+# fin_s	0.03
+# codigo_salida	1

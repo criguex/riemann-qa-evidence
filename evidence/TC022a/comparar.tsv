@@ -1,0 +1,98 @@
+# inicio_epoch	1795648238.977
+# comando	python3 -I /Users/cris/Projects/riemann-qa-evidence-tc022a/experiments/TC022a/comparar.py /Users/cris/Projects/tc022a-lean/A /Users/cris/Projects/tc022a-lean/B --json /Users/cris/Projects/riemann-qa-evidence-tc022a/evidence/TC022a/comparacion.json --inventario-a /Users/cris/Projects/riemann-qa-evidence-tc022a/evidence/TC022a/inventario_A.tsv --inventario-b /Users/cris/Projects/riemann-qa-evidence-tc022a/evidence/TC022a/inventario_B.tsv
+67.72	{
+67.72	 "archivos_a": 130472,
+67.72	 "archivos_b": 139048,
+67.72	 "excluidos": {
+67.72	  "setup.json (entrada de lean) · B": 8689,
+67.72	  "trace/log · AB": 8691,
+67.72	  "setup.json (entrada de lean) · AB": 2,
+67.72	  "ejecutable cache (.o/.rsp) · A": 22,
+67.72	  "trace/log · A": 21,
+67.72	  "modulos Cache.* (ejecutable cache) · A": 60,
+67.72	  "setup.json (entrada de lean) · A": 10
+67.72	 },
+67.72	 "por_extension": {
+67.72	  "c": {
+67.72	   "iguales": 8691
+67.72	  },
+67.72	  "c.hash": {
+67.72	   "iguales": 8691
+67.72	  },
+67.72	  "ilean": {
+67.72	   "iguales": 8680,
+67.72	   "distintos": 11
+67.72	  },
+67.72	  "ilean.hash": {
+67.72	   "iguales": 8680,
+67.72	   "distintos": 11
+67.72	  },
+67.72	  "ir": {
+67.72	   "iguales": 8690
+67.72	  },
+67.72	  "ir.hash": {
+67.72	   "iguales": 8690
+67.72	  },
+67.72	  "ir.sig": {
+67.72	   "iguales": 8690
+67.72	  },
+67.72	  "ir.sig.hash": {
+67.72	   "iguales": 8690
+67.72	  },
+67.72	  "olean": {
+67.72	   "iguales": 8691
+67.72	  },
+67.72	  "olean.hash": {
+67.72	   "iguales": 8691
+67.72	  },
+67.72	  "olean.private": {
+67.72	   "iguales": 8680,
+67.72	   "distintos": 10
+67.72	  },
+67.72	  "olean.private.hash": {
+67.72	   "iguales": 8680,
+67.72	   "distintos": 10
+67.72	  },
+67.72	  "olean.server": {
+67.72	   "iguales": 8690
+67.72	  },
+67.72	  "olean.server.hash": {
+67.72	   "iguales": 8690
+67.72	  }
+67.72	 },
+67.72	 "n_distintos": 42,
+67.72	 "n_solo_a": 0,
+67.72	 "n_solo_b": 0
+67.72	}
+67.72	distinto: mathlib/lib/lean/Mathlib/Algebra/Homology/BifunctorHomotopy.ilean {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Algebra/Homology/BifunctorHomotopy.ilean.hash {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Algebra/Homology/BifunctorHomotopy.olean.private {"tamano_a": 761976, "tamano_b": 764160, "cabecera_distinta": false, "primer_byte_distinto": 88}
+67.72	distinto: mathlib/lib/lean/Mathlib/Algebra/Homology/BifunctorHomotopy.olean.private.hash {"tamano_a": 16, "tamano_b": 16, "cabecera_distinta": true, "primer_byte_distinto": 0, "bytes_distintos": 16}
+67.72	distinto: mathlib/lib/lean/Mathlib/Algebra/MvPolynomial/Rename.ilean {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Algebra/MvPolynomial/Rename.ilean.hash {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Algebra/MvPolynomial/Rename.olean.private {"tamano_a": 777864, "tamano_b": 779536, "cabecera_distinta": false, "primer_byte_distinto": 88}
+67.72	distinto: mathlib/lib/lean/Mathlib/Algebra/MvPolynomial/Rename.olean.private.hash {"tamano_a": 16, "tamano_b": 16, "cabecera_distinta": true, "primer_byte_distinto": 0, "bytes_distintos": 15}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.ilean {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.ilean.hash {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.olean.private {"tamano_a": 3185280, "tamano_b": 3185280, "cabecera_distinta": false, "primer_byte_distinto": 1550872, "bytes_distintos": 27}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.olean.private.hash {"tamano_a": 16, "tamano_b": 16, "cabecera_distinta": true, "primer_byte_distinto": 0, "bytes_distintos": 13}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.ilean {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.ilean.hash {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.olean.private {"tamano_a": 727352, "tamano_b": 727352, "cabecera_distinta": false, "primer_byte_distinto": 527344, "bytes_distintos": 1575}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.olean.private.hash {"tamano_a": 16, "tamano_b": 16, "cabecera_distinta": true, "primer_byte_distinto": 1, "bytes_distintos": 15}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Normed/Module/Alternating/Basic.ilean {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Normed/Module/Alternating/Basic.ilean.hash {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Normed/Module/Alternating/Basic.olean.private {"tamano_a": 796136, "tamano_b": 796136, "cabecera_distinta": false, "primer_byte_distinto": 623568, "bytes_distintos": 27}
+67.72	distinto: mathlib/lib/lean/Mathlib/Analysis/Normed/Module/Alternating/Basic.olean.private.hash {"tamano_a": 16, "tamano_b": 16, "cabecera_distinta": true, "primer_byte_distinto": 0, "bytes_distintos": 15}
+67.72	distinto: mathlib/lib/lean/Mathlib/CategoryTheory/GuitartExact/VerticalComposition.ilean {}
+67.72	distinto: mathlib/lib/lean/Mathlib/CategoryTheory/GuitartExact/VerticalComposition.ilean.hash {}
+67.72	distinto: mathlib/lib/lean/Mathlib/CategoryTheory/GuitartExact/VerticalComposition.olean.private {"tamano_a": 378176, "tamano_b": 378176, "cabecera_distinta": false, "primer_byte_distinto": 354160, "bytes_distintos": 9}
+67.72	distinto: mathlib/lib/lean/Mathlib/CategoryTheory/GuitartExact/VerticalComposition.olean.private.hash {"tamano_a": 16, "tamano_b": 16, "cabecera_distinta": true, "primer_byte_distinto": 0, "bytes_distintos": 15}
+67.72	distinto: mathlib/lib/lean/Mathlib/Computability/PartrecCode.ilean {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Computability/PartrecCode.ilean.hash {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Computability/PartrecCode.olean.private {"tamano_a": 1671720, "tamano_b": 1675688, "cabecera_distinta": false, "primer_byte_distinto": 88}
+67.72	distinto: mathlib/lib/lean/Mathlib/Computability/PartrecCode.olean.private.hash {"tamano_a": 16, "tamano_b": 16, "cabecera_distinta": true, "primer_byte_distinto": 0, "bytes_distintos": 13}
+67.72	distinto: mathlib/lib/lean/Mathlib/Data/WSeq/Basic.ilean {}
+67.72	distinto: mathlib/lib/lean/Mathlib/Data/WSeq/Basic.ilean.hash {}
+# fin_s	67.73
+# codigo_salida	0

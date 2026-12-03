@@ -1,0 +1,40 @@
+# inicio_epoch	1795667427.071
+# comando	/usr/bin/time -l bash -c cd /Users/cris/Projects/tc019-trampas && lake env /Users/cris/Projects/fase-build-herramientas/comparator/.lake/build/bin/comparator /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC019-a/configs/S6.json
+2.49	Building Supplements.QA.Desafio
+2.49	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.Desafio
+10.77	⚠ [8706/8706] Replayed Supplements.QA.Desafio
+10.77	warning: Supplements/QA/Desafio.lean:19:8: declaration uses `sorry`
+10.77	warning: Supplements/QA/Desafio.lean:21:8: declaration uses `sorry`
+10.77	warning: Supplements/QA/Desafio.lean:23:8: declaration uses `sorry`
+10.77	warning: Supplements/QA/Desafio.lean:25:8: declaration uses `sorry`
+10.77	warning: Supplements/QA/Desafio.lean:27:8: declaration uses `sorry`
+10.78	Build completed successfully (8706 jobs).
+39.24	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.Desafio -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind riemannHypothesis propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+39.24	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, riemannHypothesis, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.Desafio
+39.24	Building Supplements.QA.TrampaS6
+39.25	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.TrampaS6
+87.94	✔ [8707/8707] Built Supplements.QA.TrampaS6 (39s)
+87.95	Build completed successfully (8707 jobs).
+125.96	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.TrampaS6 -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind riemannHypothesis propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+145.05	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, riemannHypothesis, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.TrampaS6
+145.05	uncaught exception: Illegal axiom detected: 'qaFalso._native.native_decide.ax_1_1'
+145.17	      145.16 real        62.12 user        62.05 sys
+145.17	          5837422592  maximum resident set size
+145.17	                   0  average shared memory size
+145.17	                   0  average unshared data size
+145.17	                   0  average unshared stack size
+145.17	             1530634  page reclaims
+145.17	              271801  page faults
+145.17	                   0  swaps
+145.17	                   0  block input operations
+145.17	                   0  block output operations
+145.17	                   0  messages sent
+145.17	                   0  messages received
+145.17	                   0  signals received
+145.17	              299614  voluntary context switches
+145.17	              594606  involuntary context switches
+145.17	            14955036  instructions retired
+145.17	             8498682  cycles elapsed
+145.17	             1179912  peak memory footprint
+# fin_s	145.17
+# codigo_salida	1

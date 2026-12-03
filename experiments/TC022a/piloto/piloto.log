@@ -1,0 +1,2 @@
+piloto.sh: line 18: 67517 Terminated: 15          python3 -u ~/Projects/riemann-qa-evidence-tc018/experiments/B0/sellar.py $OUT/build.tsv -- lake build --no-cache Statements > $OUT/build.out 2>&1
+PILOTO_FIN

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Escenas para niños</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Seis dibujos animados cortos, en bucle, para que niños de primaria entiendan la hipótesis de Riemann y la revisión de la prueba de Alpöge.">
+<!-- Índice de las escenas. Página sola, sin dependencias externas. Las preguntas salen de una lectura hecha por una IA que hizo de niño de 10 años
+     (no es una prueba con niños de verdad). Las cifras de cada escena y su ruta están en un comentario al principio de cada página. -->
+<style>
+/* ===== Base: los mismos colores y la misma idea de las estaciones de site/ (cuaderno cuadriculado en claro, tablero de tiza en oscuro) ===== */
+:root {
+  --papel: #f7faff; --cuadricula: #e0e9f4; --ficha: #ffffff; --borde: #c3d1e4;
+  --tinta: #1b2a49; --tinta-suave: #475775; --rojo: #c8203a; --amarillo: #ffd23f; --sobre-amarillo: #1b2a49;
+  --verde: #16734a; --naranja: #9e4a08; --gris: #5b6780; --foco: #1f5fd1;
+  --galleta: #e3a857; --galleta-borde: #8a5a1c; --chispa: #5a3412; --sal: #ffffff;
+  --verde-suave: #dff3e8; --amarillo-suave: #fff4c7; --gris-suave: #e9edf3; --rojo-suave: #fde3e7; --naranja-suave: #fbe7d6;
+  --f-titulo: "Baloo 2", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Trebuchet MS", "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+  --f-num: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+    --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a; --sobre-amarillo: #11272a;
+    --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+    --galleta: #d39a4c; --galleta-borde: #f0c890; --chispa: #4a2a0e; --sal: #ffffff;
+    --verde-suave: #1d4a3a; --amarillo-suave: #4a4320; --gris-suave: #243c3f; --rojo-suave: #4d2530; --naranja-suave: #4a3320;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11272a; --cuadricula: #19383c; --ficha: #173236; --borde: #31575b;
+  --tinta: #eef3e8; --tinta-suave: #b7c6bf; --rojo: #ff7487; --amarillo: #ffe07a; --sobre-amarillo: #11272a;
+  --verde: #79d9a5; --naranja: #ffb46e; --gris: #a3b4af; --foco: #93bbff;
+  --galleta: #d39a4c; --galleta-borde: #f0c890; --chispa: #4a2a0e; --sal: #ffffff;
+  --verde-suave: #1d4a3a; --amarillo-suave: #4a4320; --gris-suave: #243c3f; --rojo-suave: #4d2530; --naranja-suave: #4a3320;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background-color: var(--papel);
+  background-image: linear-gradient(var(--cuadricula) 1px, transparent 1px), linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 26px 26px; color: var(--tinta); font-family: var(--f-texto); font-size: 1.25rem; line-height: 1.55;
+}
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+h1, h2 { font-family: var(--f-titulo); line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6.5vw, 3rem); font-weight: 800; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); font-weight: 800; }
+p { margin: 0; overflow-wrap: break-word; }
+.envoltura { max-width: 900px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
+.barra a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.barra a:hover { text-decoration: underline; }
+.etiqueta { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
+main { display: grid; gap: 1.6rem; padding-bottom: 2rem; }
+.pregunta { font-size: clamp(1.2rem, 3.6vw, 1.45rem); color: var(--tinta-suave); }
+.pregunta strong { color: var(--tinta); }
+.escenario { margin: 0; display: grid; gap: 10px; }
+.escenario svg { width: 100%; height: auto; display: block; background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.boton {
+  font: 700 1.05rem/1.2 var(--f-texto); min-height: 48px; padding: 0.55em 1.05em; border-radius: 14px; border: 2px solid var(--tinta);
+  background: var(--amarillo); color: var(--sobre-amarillo); box-shadow: 0 3px 0 var(--tinta); cursor: pointer; touch-action: manipulation;
+}
+.boton.secundario { background: var(--ficha); color: var(--tinta); }
+.boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
+.ficha { background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: clamp(14px, 3vw, 24px); display: grid; gap: 0.8rem; }
+.ficha ol, .ficha ul { margin: 0; padding-left: 1.3em; display: grid; gap: 0.4rem; }
+.ojo { background: var(--amarillo); color: var(--sobre-amarillo); border-radius: 6px 18px 18px 18px; padding: 16px 18px; display: grid; gap: 0.4rem; }
+.ojo strong:first-child { font-family: var(--f-titulo); font-size: 1.3rem; }
+details { background: var(--ficha); border: 2px dashed var(--borde); border-radius: 14px; padding: 6px 16px; font-size: 1rem; }
+details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+details ul { margin: 0 0 12px; padding-left: 1.3em; display: grid; gap: 0.35rem; }
+code, .num { font-family: var(--f-num); font-size: 0.92em; overflow-wrap: anywhere; }
+.pie { border-top: 2px dashed var(--borde); padding-block: 1.4rem 2rem; display: grid; gap: 0.8rem; font-size: 1rem; }
+.pie nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.pie nav a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.ia { font-weight: 700; }
+/* En pantallas angostas el dibujo se achica: la frase del cartel se repite aquí, en letra grande. */
+.subtitulo { display: none; min-height: 3.2em; background: var(--amarillo); color: var(--sobre-amarillo); border: 2px solid var(--tinta); border-radius: 14px; padding: 8px 14px; font-weight: 700; font-size: 1.2rem; line-height: 1.35; }
+@media (max-width: 600px) { .subtitulo:not(:empty) { display: block; } }
+
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.lista a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; text-decoration: none; background: var(--ficha); border: 2px solid var(--borde); border-radius: 18px; padding: 16px; }
+.lista a:hover { border-color: var(--tinta); }
+.numero { font: 800 1.6rem/1 var(--f-titulo); background: var(--amarillo); color: var(--sobre-amarillo); border: 2px solid var(--tinta); border-radius: 50%; width: 2.2em; height: 2.2em; display: grid; place-items: center; }
+.texto { display: grid; gap: 6px; min-width: 0; }
+.pide { color: var(--tinta-suave); }
+.nombre { font: 800 1.45rem/1.15 var(--f-titulo); }
+.casa { font-size: 1.05rem; }
+.ir { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+</style>
+<body>
+<header class="barra envoltura">
+  <a href="../index.html">← Portada del sitio</a>
+  <span class="etiqueta">6 escenas</span>
+</header>
+<main class="envoltura" id="contenido">
+  <h1>Escenas para niños</h1>
+  <p class="pregunta">Seis dibujos animados, cortos y en bucle. Cada uno responde la pregunta de un niño.</p>
+  <ol class="lista">
+    <li><a href="galletas.html"><span class="numero" aria-hidden="true">1</span><span class="texto">
+      <span class="pide">Un niño pregunta: «¿Qué es un número primo?»</span>
+      <strong class="nombre">Las galletas que no se dejan repartir</strong>
+      <span class="casa"><b>En casa o en el salón:</b> Toma 12 tapas de botella y repártelas parejo entre 2, 3, 4 y 6 personas. Después prueba con 7, con 11 y con 13. ¿Con cuáles siempre sobra alguna?</span>
+      <span class="ir">Ver la escena 1 →</span></span></a></li>
+    <li><a href="monedas.html"><span class="numero" aria-hidden="true">2</span><span class="texto">
+      <span class="pide">Un niño pregunta: «¿Qué dice la regla de Riemann?»</span>
+      <strong class="nombre">La moneda bien balanceada</strong>
+      <span class="casa"><b>En casa o en el salón:</b> Lanza 10 monedas y anota cuántas caras salen. Repite 5 veces. ¿Cuántas veces salieron 5 caras justas? ¿Alguna vez salieron 0 o 10?</span>
+      <span class="ir">Ver la escena 2 →</span></span></a></li>
+    <li><a href="equilibristas.html"><span class="numero" aria-hidden="true">3</span><span class="texto">
+      <span class="pide">Un niño pregunta: «¿Qué son los ceros, y por qué en ½?»</span>
+      <strong class="nombre">Los equilibristas de la cuerda ½</strong>
+      <span class="casa"><b>En casa o en el salón:</b> Pinta una raya en el piso con tiza o cinta. Caminen por ella con los brazos abiertos, uno detrás de otro. ¿Alguien se sale? En la regla de Riemann, nadie se puede salir.</span>
+      <span class="ir">Ver la escena 3 →</span></span></a></li>
+    <li><a href="dominos.html"><span class="numero" aria-hidden="true">4</span><span class="texto">
+      <span class="pide">Un niño pregunta: «¿Cómo revisa la computadora una demostración?»</span>
+      <strong class="nombre">La fila de dominós de Lean</strong>
+      <span class="casa"><b>En casa o en el salón:</b> Arma una fila de dominós o de libros parados. Empuja el primero. Después quita uno del medio y vuelve a probar: ¿hasta dónde llega?</span>
+      <span class="ir">Ver la escena 4 →</span></span></a></li>
+    <li><a href="cocinero.html"><span class="numero" aria-hidden="true">5</span><span class="texto">
+      <span class="pide">Un niño pregunta: «¿Cómo sabemos que los revisores no se duermen?»</span>
+      <strong class="nombre">El cocinero que pone sal a propósito</strong>
+      <span class="casa"><b>En casa o en el salón:</b> Prepara 10 vasos de agua. En 3, sin que nadie vea, pon un poquito de sal. ¿Tu familia encuentra los 3? ¿Y si prueban dos personas?</span>
+      <span class="ir">Ver la escena 5 →</span></span></a></li>
+    <li><a href="demostrado.html"><span class="numero" aria-hidden="true">6</span><span class="texto">
+      <span class="pide">Un niño pregunta: «¿Entonces ya está demostrado?»</span>
+      <strong class="nombre">El semáforo de la prueba gigante</strong>
+      <span class="casa"><b>En casa o en el salón:</b> Armen un rompecabezas entre dos: uno arma y el otro revisa cada pieza. Cuenten cuántas llevan cada 5 minutos y calculen cuánto falta.</span>
+      <span class="ir">Ver la escena 6 →</span></span></a></li>
+  </ol>
+  <section class="ojo" aria-label="Antes de empezar">
+    <strong>Antes de empezar</strong>
+    <p>Alguien dice que demostró la regla de Riemann. Todavía se está revisando. Estos dibujos no dicen si la prueba está bien o mal.</p>
+  </section>
+  <p class="pregunta" style="font-size:1rem">Las preguntas salen de una lectura en la que una IA hizo de niño de 10 años. No es una prueba con niños de verdad.</p>
+</main>
+<footer class="pie envoltura">
+  <nav aria-label="Sitio"><a href="../index.html">← Portada del sitio</a><a href="galletas.html">Empezar por la escena 1 →</a></nav>
+  <p class="ia">Dibujos hechos por una IA (Claude) a pedido de Cristian Guerra. No reemplazan a matemáticos de verdad.</p>
+</footer>
+</html>

@@ -1,0 +1,23 @@
+	Command being timed: "python3 -u /home/nse/riemann-qa-evidence/experiments/B0/sellar.py /home/nse/riemann-qa-evidence/evidence/TC020-b-T1/build.tsv -- python3 -I /home/nse/riemann-qa-evidence/experiments/TC020/build_vigilado.py --copia /home/nse/fase-build-trabajo/T1 --r /home/nse/riemann-qa-evidence/evidence/TC020-b-T1/T1.R.txt --log /home/nse/riemann-qa-evidence/evidence/TC020-b-T1/build.log"
+	User time (seconds): 1010.13
+	System time (seconds): 1721.31
+	Percent of CPU this job got: 54%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:23:23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 34270228
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 21535333
+	Minor (reclaiming a frame) page faults: 44819193
+	Voluntary context switches: 25338014
+	Involuntary context switches: 12716
+	Swaps: 0
+	File system inputs: 2959683560
+	File system outputs: 2989912
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,6 @@
+# inicio_epoch	1795644528.750
+# comando	python3 -I /Users/cris/Projects/riemann-qa-evidence-tc022a/experiments/TC022a/fechas.py /Users/cris/Projects/tc022a-lean/A /Users/cris/Projects/riemann-qa-evidence-tc022a/evidence/TC022a/inicio_cache_A.txt --json /Users/cris/Projects/riemann-qa-evidence-tc022a/evidence/TC022a/fechas_A.json
+2.66	archivos: 130472 · anteriores al inicio (1795644433): 0
+2.66	mtime mínimo − inicio: 5.6 s · máximo − inicio: 95.6 s
+# fin_s	2.67
+# codigo_salida	0

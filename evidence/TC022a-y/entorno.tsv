@@ -1,0 +1,11 @@
+# inicio_epoch	1795649134.027
+# comando	bash -c date -u; uname -a; sysctl -n hw.ncpu; df -k /Users/cris; git rev-parse HEAD; cd lean-tc022a && lean --version
+0.00	Wed Nov 25 23:25:34 UTC 2026
+0.01	Darwin Mac-mini-de-CRIS.local 25.2.0 Darwin Kernel Version 25.2.0: Tue Nov 18 21:07:05 PST 2025; root:xnu-12377.61.12~1/RELEASE_ARM64_T6020 arm64
+0.01	10
+0.01	Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on
+0.01	/dev/disk3s5   482797652 425195032  32448996    93% 3757950 324489960    1%   /System/Volumes/Data
+0.02	3c15c58d04bc1695c9dd1ba16a18d4416aea3a16
+0.05	Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+# fin_s	0.06
+# codigo_salida	0

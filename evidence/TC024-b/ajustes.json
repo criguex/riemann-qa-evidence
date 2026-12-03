@@ -1,0 +1,142 @@
+{
+ "nota": "EXTRAPOLACIÓN: los valores de 1024 y 2048 bits no se midieron; salen de ajustar curvas a lo medido y suponer que siguen igual.",
+ "edad_universo_anios": 13800000000.0,
+ "metodos": {
+  "tentativa": {
+   "motivo_fin": "tope de 60 s en 64 bits (3 de 3)",
+   "tope_s": 60,
+   "ultimo_tamano_completo": 60,
+   "puntos_del_ajuste": [
+    40,
+    44,
+    48,
+    52,
+    56,
+    60
+   ],
+   "modelo": "log2 t = a + b·bits",
+   "a": -25.391498759796445,
+   "b": 0.4993896725594971,
+   "r2": 0.9993976742221357,
+   "max_residuo_log2": 0.16923060742365514,
+   "teoria_b": 0.5,
+   "extrapolacion_log10_s": {
+    "1024": 146.29561870682423,
+    "2048": 300.23484017521196
+   },
+   "extrapolacion_log10_anios": {
+    "1024": 138.796514739739,
+    "2048": 292.73573620812675
+   },
+   "log10_veces_edad_universo": {
+    "1024": 128.65663565333776,
+    "2048": 282.59585712172554
+   }
+  },
+  "rho": {
+   "motivo_fin": "tope de 120 s en 112 bits (1 de 3)",
+   "tope_s": 120,
+   "ultimo_tamano_completo": 108,
+   "puntos_del_ajuste": [
+    60,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96,
+    100,
+    104,
+    108
+   ],
+   "modelo": "log2 t = a + b·bits",
+   "a": -21.594865322897334,
+   "b": 0.24795459160708014,
+   "r2": 0.989492681214682,
+   "max_residuo_log2": 0.9061749358494566,
+   "teoria_b": 0.25,
+   "a_con_b_fijo_un_cuarto": -21.770088641890798,
+   "extrapolacion_b_fijo_un_cuarto_log10_s": {
+    "1024": 70.51022920050632,
+    "2048": 147.5739080904855
+   },
+   "pendiente_pasos": 0.24493893307046052,
+   "r2_pasos": 0.9887319834442219,
+   "extrapolacion_log10_s": {
+    "1024": 69.93246989309976,
+    "2048": 146.36564200071558
+   },
+   "extrapolacion_log10_anios": {
+    "1024": 62.43336592601454,
+    "2048": 138.86653803363035
+   },
+   "log10_veces_edad_universo": {
+    "1024": 52.2934868396133,
+    "2048": 128.7266589472291
+   }
+  },
+  "flint": {
+   "motivo_fin": "tope de 300 s en 260 bits (1 de 3)",
+   "tope_s": 300,
+   "ultimo_tamano_completo": 250,
+   "puntos_del_ajuste": [
+    128,
+    132,
+    136,
+    140,
+    144,
+    148,
+    152,
+    156,
+    160,
+    164,
+    168,
+    172,
+    176,
+    180,
+    184,
+    188,
+    192,
+    196,
+    200,
+    210,
+    220,
+    230,
+    240,
+    250
+   ],
+   "modelo": "ln t = a + c·√(ln n · ln ln n)   (forma L[1/2] de la criba cuadrática)",
+   "a": -20.188868901073214,
+   "c": 0.8431953510233987,
+   "r2": 0.9920807580013458,
+   "max_residuo_ln": 0.6122279656760787,
+   "teoria_c": 1.0,
+   "extrapolacion_log10_s": {
+    "1024": 16.229277802604894,
+    "2048": 28.402882933408552
+   },
+   "extrapolacion_log10_anios": {
+    "1024": 8.730173835519667,
+    "2048": 20.903778966323323
+   },
+   "log10_veces_edad_universo": {
+    "1024": -1.4097052508815704,
+    "2048": 10.763899879922086
+   }
+  }
+ },
+ "referencia_gnfs": {
+  "supuesto": "t(k) = 2700 años-núcleo · exp(L(k) − L(829)), L = (64/9)^(1/3)·(ln n)^(1/3)·(ln ln n)^(2/3), sin el o(1)",
+  "fuente_ancla": "Wikipedia, «RSA numbers»: RSA-250, febrero de 2020, Boudot y otros, ≈ 2700 años-núcleo de un Intel Xeon Gold 6130 a 2,1 GHz (fuente secundaria; la primaria no se pudo abrir)",
+  "anios_nucleo": {
+   "1024": 540014.3047112676,
+   "2048": 629121564986884.9
+  },
+  "veces_edad_universo_un_nucleo": {
+   "1024": 3.9131471355888953e-05,
+   "2048": 45588.51920194818
+  }
+ }
+}

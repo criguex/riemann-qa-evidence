@@ -1,0 +1,42 @@
+# inicio_epoch	1795640851.135
+# comando	bash -c cd lean-alpoge && lake build QAGuard TC023
+4.35	✔ [3618/3622] Built QAGuard.Guard (1.7s)
+5.85	✔ [3619/3622] Built QAGuard.Alpoge (1.5s)
+108.24	ℹ [3621/3622] Built TC023.Zeta (102s)
+108.24	info: TC023/Zeta.lean:135:0: guard_alpoge: TC023.l1_modulo_uno OK (52911 constants checked, 52910 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:136:0: guard_alpoge: TC023.l2_no_se_anula_en_uno OK (57891 constants checked, 57890 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:137:0: guard_alpoge: TC023.l3_serie OK (53413 constants checked, 53412 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:138:0: guard_alpoge: TC023.l3_serie_L OK (53876 constants checked, 53875 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:139:0: guard_alpoge: TC023.l4_euler OK (53866 constants checked, 53865 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:140:0: guard_alpoge: TC023.l5_unicidad OK (54780 constants checked, 54779 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:141:0: guard_alpoge: TC023.l5_zeta_cumple OK (54337 constants checked, 54336 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:142:0: guard_alpoge: TC023.l6_zeta_dos OK (54007 constants checked, 54006 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:143:0: guard_alpoge: TC023.l6_zeta_cuatro OK (54010 constants checked, 54009 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:144:0: guard_alpoge: TC023.l6_zeta_cero OK (52534 constants checked, 52533 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:145:0: guard_alpoge: TC023.l6_zeta_neg_uno OK (55548 constants checked, 55547 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:146:0: guard_alpoge: TC023.l6_zeta_neg_dos OK (53140 constants checked, 53139 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:147:0: guard_alpoge: TC023.l6_residuo OK (53598 constants checked, 53597 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:148:0: guard_alpoge: TC023.l6_basura OK (56051 constants checked, 56050 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:149:0: guard_alpoge: TC023.l7_trivial OK (56241 constants checked, 56240 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:150:0: guard_alpoge: TC023.mz1_refutado OK (54031 constants checked, 54030 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:151:0: guard_alpoge: TC023.mz2_sin_derivabilidad_es_falso OK (53428 constants checked, 53427 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+108.24	info: TC023/Zeta.lean:153:0: 'TC023.l1_modulo_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:154:0: 'TC023.l2_no_se_anula_en_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:155:0: 'TC023.l3_serie' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:156:0: 'TC023.l3_serie_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:157:0: 'TC023.l4_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:158:0: 'TC023.l5_unicidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:159:0: 'TC023.l5_zeta_cumple' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:160:0: 'TC023.l6_zeta_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:161:0: 'TC023.l6_zeta_cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:162:0: 'TC023.l6_zeta_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:163:0: 'TC023.l6_zeta_neg_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:164:0: 'TC023.l6_zeta_neg_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:165:0: 'TC023.l6_residuo' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:166:0: 'TC023.l6_basura' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:167:0: 'TC023.l7_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:168:0: 'TC023.mz1_refutado' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.24	info: TC023/Zeta.lean:169:0: 'TC023.mz2_sin_derivabilidad_es_falso' depends on axioms: [propext, Classical.choice, Quot.sound]
+108.25	Build completed successfully (3622 jobs).
+# fin_s	108.27
+# codigo_salida	0

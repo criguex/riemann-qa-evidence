@@ -1,0 +1,46 @@
+Español: [PENDIENTES.md](PENDIENTES.md) (original). If they differ, the Spanish original prevails.
+
+# Pending items, in order
+
+A single list of what is left, so nothing gets published just to publish it. Updated on 2026-12-02. Each item says who decides, what is needed and where the related material is. When something is closed, it is crossed out here and noted in `docs/TRASPASO.md`.
+
+## A. Cristian's decisions before publishing
+
+| # | What | Why it matters | Where |
+|---|---|---|---|
+| A1 | **License** of the repository (the Navier–Stokes one uses CC-BY 4.0) | Without a license nobody can legally reuse the work | Repository root |
+| A2 | **Remove home-network details** before going public: the Mac mini's Tailscale IP appears in `docs/PLAN-fase-build.md`, its translation and `docs/TRASPASO.md` (not in the evidence) | Privacy and security | Those three files |
+| A3 | **Merge PR #2** (`alpoge-negativos` → `main`) and update its description (PR #1 is already merged, not "superseded") | The pages link to `main`; those links give 404 today | GitHub, PR #2 |
+| A4 | **Make the repository public** and turn on GitHub Pages (`.github/workflows/pages.yml` is ready) | So others can see and repeat it | Repository settings |
+| A5 | **Publish or not** the drafts: two tool issues and the message for the Lean Zulip | A useful, concrete contribution to the community | `docs/borradores/` |
+
+## B. Technical, on war
+
+| # | What | Status | Where |
+|---|---|---|---|
+| B1 | **TC019-b and TC021 have no verdict because of memory**: Comparator and the independent kernels do not fit in 40 GB | Options: raise WSL to ~56 GB (war has 64 physical), a bigger machine, a lean4export with the expression table at its final size, or con-leche reading the `.olean` files (TC021-c, to be registered) | Findings 12 and 13 |
+| B2 | **`ADN-Generation-Server` disabled** since 2026-12-01 | Turn it back on when the phase ends (`Enable-ScheduledTask` and `Start-ScheduledTask`) | `docs/TRASPASO.md` |
+| B3 | **Windows Update paused** until 2026-12-04 | It resumes on its own; check it does not reboot during a run | `docs/PLAN-fase-build.md` |
+| B4 | **Partial 23 GB export** of TC021 in `~/fase-build-trabajo/main5.ndjson` | Delete it when Cristian decides | war |
+| B5 | **B1-c evidence** and the `AlpogeB1c` task | Decide whether to bring it into the repository and delete the task | `docs/TRASPASO.md` |
+
+## C. Unforced Navier–Stokes (in `scientific-qa-evidence`)
+
+| # | What | Status |
+|---|---|---|
+| ~~C1~~ | ~~U9: bridges to Clay's text~~ | **Done (Dec 2):** all 8 bridges proved in Lean, no `sorry`, only the 3 axioms; (D) and ¬(B) **without** the pressure erratum (the prediction said they would need it: a missed prediction). Branch `ns-unforced`, commits `e07a7c6` and `1993c8a` |
+| ~~C2~~ | ~~3D figure of that audit~~ | **Done (Dec 2):** `scientific-qa-ns/docs/3d/explosion-sin-fuerza/` (Spanish and English), commits `8f31c04` and `179cf20` (branch `ns-unforced`, local) |
+| C3 | Push the `ns-unforced` branch (plan, results, receipts) | Cristian's decision |
+| C4 | Issue or comment for the authors' repository and a message for the Zulip | To be drafted when U9 ends; Cristian's decision |
+
+## D. Order and cleanup of the repository
+
+| # | What | Where |
+|---|---|---|
+| ~~D1~~ | ~~3D figure of the Alpöge audit~~ | **Done (Dec 2):** `docs/3d/auditoria-alpoge/` (Spanish and English), commit `43d0d94` |
+| D7 | **3D engine:** both figures use a new engine option (`stage.mark`, so no ✓ is shown where there was no verdict), in a local commit `707a184` of `~/Projects/explain-in-3d` (public repository, not pushed). Decide whether to push it; without it, a rebuild shows ⏸ and 🔑 as ✓ | `~/Projects/explain-in-3d` |
+| D2 | Erratum in a pre-registration (TC004: "h = 0,01 > w = 0,0377" should be "<"); not edited, only noted | `prereg/TC004-…`, FINDINGS |
+| D3 | A Gherkin scenario malformed since the original (`features/alpoge/11-axiomas.feature`, line 87) | `features/` |
+| D4 | The animated scenes for children exist only in Spanish | `site/escenas/` |
+| D5 | `TRAZABILIDAD.en.md` is a manual translation; `trazabilidad/registro.json` has old states (TC019-b "waiting for B1") | `trazabilidad/` |
+| D6 | "2048 bits = the size used today" in the children's page is not written that way in the repository (only in "For grown-ups") | `site/prueba-gigante/` |

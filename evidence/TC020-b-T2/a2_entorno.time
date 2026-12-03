@@ -1,0 +1,23 @@
+	Command being timed: "python3 -u /home/nse/riemann-qa-evidence/experiments/B0/sellar.py /home/nse/riemann-qa-evidence/evidence/TC020-b-T2/a2_entorno.tsv -- bash -c cd /home/nse/fase-build-trabajo/T2 && lake env /home/nse/fase-build-herramientas/axiomas-entorno-c/.lake/build/bin/axiomas-entorno Main /home/nse/riemann-qa-evidence/evidence/TC020-b-T2/a2.json"
+	User time (seconds): 664.47
+	System time (seconds): 423.96
+	Percent of CPU this job got: 45%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 39:58.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 35136584
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6944981
+	Minor (reclaiming a frame) page faults: 8391972
+	Voluntary context switches: 7188071
+	Involuntary context switches: 5111
+	Swaps: 0
+	File system inputs: 1145119128
+	File system outputs: 864
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

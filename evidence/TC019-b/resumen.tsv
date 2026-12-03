@@ -1,0 +1,110 @@
+# inicio_epoch	1796057194.636
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC019/resumen.py /home/nse/riemann-qa-evidence/evidence/TC019-b b
+0.02	{
+0.02	 "parte": "b",
+0.02	 "corridas": {
+0.02	  "base": {
+0.02	   "codigo": "2",
+0.02	   "veredicto": "INFRA",
+0.02	   "etapa": "sin clasificar",
+0.02	   "prediccion": [
+0.02	    "ACCEPTED",
+0.02	    null
+0.02	   ],
+0.02	   "coincide": false,
+0.02	   "mensaje": null
+0.02	  },
+0.02	  "M1": {
+0.02	   "codigo": "2",
+0.02	   "veredicto": "INFRA",
+0.02	   "etapa": "sin clasificar",
+0.02	   "prediccion": [
+0.02	    "KILLED",
+0.02	    "enunciado"
+0.02	   ],
+0.02	   "coincide": false,
+0.02	   "mensaje": null
+0.02	  },
+0.02	  "M2": {
+0.02	   "codigo": "2",
+0.02	   "veredicto": "INFRA",
+0.02	   "etapa": "sin clasificar",
+0.02	   "prediccion": [
+0.02	    "KILLED",
+0.02	    "enunciado"
+0.02	   ],
+0.02	   "coincide": false,
+0.02	   "mensaje": null
+0.02	  },
+0.02	  "M3": {
+0.02	   "codigo": "2",
+0.02	   "veredicto": "INFRA",
+0.02	   "etapa": "sin clasificar",
+0.02	   "prediccion": [
+0.02	    "KILLED",
+0.02	    "enunciado"
+0.02	   ],
+0.02	   "coincide": false,
+0.02	   "mensaje": null
+0.02	  },
+0.02	  "M4": {
+0.02	   "codigo": "2",
+0.02	   "veredicto": "INFRA",
+0.02	   "etapa": "sin clasificar",
+0.02	   "prediccion": [
+0.02	    "KILLED",
+0.02	    "enunciado"
+0.02	   ],
+0.02	   "coincide": false,
+0.02	   "mensaje": null
+0.02	  },
+0.02	  "M5": {
+0.02	   "codigo": "2",
+0.02	   "veredicto": "INFRA",
+0.02	   "etapa": "sin clasificar",
+0.02	   "prediccion": [
+0.02	    "KILLED",
+0.02	    "enunciado"
+0.02	   ],
+0.02	   "coincide": false,
+0.02	   "mensaje": null
+0.02	  },
+0.02	  "C1": {
+0.02	   "codigo": "2",
+0.02	   "veredicto": "INFRA",
+0.02	   "etapa": "sin clasificar",
+0.02	   "prediccion": [
+0.02	    "ACCEPTED",
+0.02	    null
+0.02	   ],
+0.02	   "coincide": false,
+0.02	   "mensaje": null
+0.02	  },
+0.02	  "C2": {
+0.02	   "codigo": "2",
+0.02	   "veredicto": "INFRA",
+0.02	   "etapa": "sin clasificar",
+0.02	   "prediccion": [
+0.02	    "ACCEPTED",
+0.02	    null
+0.02	   ],
+0.02	   "coincide": false,
+0.02	   "mensaje": null
+0.02	  }
+0.02	 },
+0.02	 "coinciden": 0,
+0.02	 "total": 8,
+0.02	 "infra": [
+0.02	  "base",
+0.02	  "M1",
+0.02	  "M2",
+0.02	  "M3",
+0.02	  "M4",
+0.02	  "M5",
+0.02	  "C1",
+0.02	  "C2"
+0.02	 ],
+0.02	 "corrida_valida": true
+0.02	}
+# fin_s	0.02
+# codigo_salida	0

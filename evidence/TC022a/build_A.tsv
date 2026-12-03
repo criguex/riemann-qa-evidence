@@ -1,0 +1,6 @@
+# inicio_epoch	1795644483.727
+# comando	bash -c cd /Users/cris/Projects/tc022a-lean/A && env -i HOME=/Users/cris PATH=/Users/cris/.elan/bin:/opt/homebrew/bin:/Users/cris/.elan/bin:/usr/bin:/bin:/usr/sbin:/sbin LANG=en_US.UTF-8 USER=cris XDG_CACHE_HOME=/Users/cris/Projects/tc022a-lean/xdg-A lake build Statements
+44.95	✔ [8706/8707] Built Statements (40s)
+44.96	Build completed successfully (8707 jobs).
+# fin_s	44.99
+# codigo_salida	0

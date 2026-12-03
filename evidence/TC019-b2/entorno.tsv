@@ -1,0 +1,36 @@
+# inicio_epoch	1796057474.845
+# comando	bash -c date -u; uname -a; nproc; head -3 /proc/meminfo; df -h /home/nse/alpoge_build/lean; echo systemd-run: 'systemd-run --user --wait --collect --pipe --property=RestrictAddressFamilies=~AF_UNIX -E PATH=/home/nse/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin -E COMPARATOR_LANDRUN=/home/nse/fase-build-herramientas/landrun-linux-amd64 -E COMPARATOR_LEAN4EXPORT=/home/nse/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export -E COMPARATOR_NANODA=/home/nse/fase-build-herramientas/nanoda_lib/target/release/nanoda_bin -E LEAN_NUM_THREADS=4 --working-directory=/home/nse/alpoge_build/lean --'; /home/nse/fase-build-herramientas/landrun-linux-amd64 --version; cd /home/nse/alpoge_build/lean && lean --version && sha256sum src/Statements.lean src/Main.lean; cat /home/nse/fase-build-herramientas/herramientas.txt; sha256sum /home/nse/fase-build-herramientas/comparator/.lake/build/bin/comparator /home/nse/fase-build-herramientas/landrun-linux-amd64 /home/nse/riemann-qa-evidence/experiments/TC019/generar.py
+0.00	Mon Nov 30 16:51:14 UTC 2026
+0.00	Linux War 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+0.00	12
+0.01	MemTotal:       41073264 kB
+0.01	MemFree:        38866224 kB
+0.01	MemAvailable:   40131376 kB
+0.01	Filesystem      Size  Used Avail Use% Mounted on
+0.01	/dev/sdd       1007G  259G  697G  28% /
+0.01	systemd-run: systemd-run --user --wait --collect --pipe --property=RestrictAddressFamilies=~AF_UNIX -E PATH=/home/nse/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin -E COMPARATOR_LANDRUN=/home/nse/fase-build-herramientas/landrun-linux-amd64 -E COMPARATOR_LEAN4EXPORT=/home/nse/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export -E COMPARATOR_NANODA=/home/nse/fase-build-herramientas/nanoda_lib/target/release/nanoda_bin -E LEAN_NUM_THREADS=4 --working-directory=/home/nse/alpoge_build/lean --
+0.02	landrun version 0.2.0
+0.34	Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.34	79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf  src/Statements.lean
+0.34	017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939  src/Main.lean
+0.34	fecha_utc 2026-11-29T19:50:17Z
+0.34	Linux War 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+0.34	Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.34	cargo 1.100.1 (3acc79c0c 2026-11-05)
+0.34	rustc 1.100.1 (20ddd0171 2026-11-25)
+0.34	lean4export 15f6055e299ad5b89345e533cc2192f4cc00f659  M lean-toolchain 
+0.34	comparator 3927ad383f208ae977c340a91c48ac9b497d2097  M lean-toolchain 
+0.34	lean4lean f38a4509971938efcad3474120b64c9b54dcde88  M lean-toolchain 
+0.34	nanoda_lib 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929 
+0.34	landrun 573aa723afb16bb1da2dbe24fc00df46cd0ad13b 
+0.34	805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5  lean4export/.lake/build/bin/lean4export
+0.34	2606a0c6b5209ac522ae51f8f530c56b58ee70fb5f53245e3cc24a98cf55c697  comparator/.lake/build/bin/comparator
+0.34	805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5  comparator/.lake/packages/lean4export/.lake/build/bin/lean4export
+0.34	6efcacc0f7c5037c52d804fcfdcbbe942f2bb7689a1aa09fbc7f9f954499b5a1  lean4lean/.lake/build/bin/lean4lean
+0.34	0d0b1dc6cd7b2218623511e3b9bbccf093db66e42c07b408546a0386e90e0f57  nanoda_lib/target/release/nanoda_bin
+0.34	fac2f1bfed47586075195a9a320c6c45ef34e20ce77a39f30157c952ada3a419  axiomas-entorno/.lake/build/bin/axiomas-entorno
+0.45	2606a0c6b5209ac522ae51f8f530c56b58ee70fb5f53245e3cc24a98cf55c697  /home/nse/fase-build-herramientas/comparator/.lake/build/bin/comparator
+0.46	9cfde39a1a6d136f5531478d3e06d8603a5b5139ded406e4cef12b3a0ffa0f1e  /home/nse/fase-build-herramientas/landrun-linux-amd64
+0.46	6d948f5088229412892957ccffadf9dd2fcb7b87617e48ff90523fd328d24d45  /home/nse/riemann-qa-evidence/experiments/TC019/generar.py
+# fin_s	0.46
+# codigo_salida	0

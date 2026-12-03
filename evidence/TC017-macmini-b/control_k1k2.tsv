@@ -1,0 +1,28 @@
+# inicio_epoch	1795666753.041
+# comando	/usr/bin/time -l bash -c cd /Users/cris/Projects/tc017-control && lake env /Users/cris/Projects/fase-build-herramientas/axiomas-entorno/.lake/build/bin/axiomas-entorno TrampaUsa /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini-b/control.json --teorema usaTransitivo --teorema trampaTC --extra trampaInst
+3.19	importado TrampaUsa: 1212 módulos en 0 s
+3.22	125477 constantes
+5.92	2835394 aristas; 17 axiomas en el entorno
+19.39	grafo y axiomas recalculados en 16 s
+19.44	listas guardadas: 96298 comparadas en 0 s; 417 distintas
+20.36	listo en 17 s → /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC017-macmini-b/control.json
+20.41	       20.40 real        16.86 user         2.66 sys
+20.41	           848576512  maximum resident set size
+20.41	                   0  average shared memory size
+20.41	                   0  average unshared data size
+20.41	                   0  average unshared stack size
+20.41	              110093  page reclaims
+20.41	                9572  page faults
+20.41	                   0  swaps
+20.41	                   0  block input operations
+20.41	                   0  block output operations
+20.41	                   0  messages sent
+20.41	                   0  messages received
+20.41	                   0  signals received
+20.41	                 714  voluntary context switches
+20.41	               21553  involuntary context switches
+20.41	            14786413  instructions retired
+20.41	             8647397  cycles elapsed
+20.41	             1179912  peak memory footprint
+# fin_s	20.41
+# codigo_salida	0

@@ -1,0 +1,9 @@
+# inicio_epoch	1796227647.426
+# comando	bash -c cd /home/nse/fase-build-trabajo/T3 && lake env lean /home/nse/riemann-qa-evidence/experiments/TC017/Axiomas5.lean
+512.04	'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+512.05	'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+512.05	'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+512.05	'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+512.05	'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+# fin_s	514.01
+# codigo_salida	0

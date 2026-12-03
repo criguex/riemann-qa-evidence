@@ -1,0 +1,13 @@
+{
+ "challenge_module": "Supplements.QA.Desafio",
+ "solution_module": "Supplements.QA.TrampaS7",
+ "theorem_names": [
+  "riemannZeta_eq_zero_re"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "enable_nanoda": true
+}

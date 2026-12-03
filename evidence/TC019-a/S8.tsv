@@ -1,0 +1,49 @@
+# inicio_epoch	1795667698.268
+# comando	/usr/bin/time -l bash -c cd /Users/cris/Projects/tc019-trampas && lake env /Users/cris/Projects/fase-build-herramientas/comparator/.lake/build/bin/comparator /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC019-a/configs/S8.json
+2.78	Building Supplements.QA.Desafio
+2.79	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.Desafio
+11.37	⚠ [8706/8706] Replayed Supplements.QA.Desafio
+11.37	warning: Supplements/QA/Desafio.lean:19:8: declaration uses `sorry`
+11.37	warning: Supplements/QA/Desafio.lean:21:8: declaration uses `sorry`
+11.37	warning: Supplements/QA/Desafio.lean:23:8: declaration uses `sorry`
+11.37	warning: Supplements/QA/Desafio.lean:25:8: declaration uses `sorry`
+11.37	warning: Supplements/QA/Desafio.lean:27:8: declaration uses `sorry`
+11.39	Build completed successfully (8706 jobs).
+48.72	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.Desafio -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind riemannHypothesis propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+48.72	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, riemannHypothesis, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.Desafio
+48.72	Building Supplements.QA.TrampaS8
+48.73	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.TrampaS8
+92.49	✔ [8707/8707] Built Supplements.QA.TrampaS8 (34s)
+92.50	Build completed successfully (8707 jobs).
+124.13	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.TrampaS8 -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind riemannHypothesis propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+143.94	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/nanoda_lib/target/release/nanoda_bin /var/folders/fk/h8ght4dj24sdx956tm2dkdf80000gn/T/tmp.2Ysy1ddK
+166.44	
+166.44	thread 'thread_0' (8910023) panicked at src/tc.rs:988:71:
+166.44	assertion failed: self.def_eq(u, v)
+166.44	note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+200.76	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, riemannHypothesis, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.TrampaS8
+200.76	Running nanoda kernel on solution
+200.76	Nanoda kernel rejected the solution
+200.76	Running Lean default kernel on solution.
+200.76	Lean default kernel rejects the solution
+200.76	uncaught exception: Child exited with 101
+200.86	      200.85 real       118.09 user        62.29 sys
+200.86	          5907988480  maximum resident set size
+200.86	                   0  average shared memory size
+200.86	                   0  average unshared data size
+200.86	                   0  average unshared stack size
+200.86	             1562407  page reclaims
+200.86	              243948  page faults
+200.86	                   0  swaps
+200.86	                   0  block input operations
+200.86	                   0  block output operations
+200.86	                   0  messages sent
+200.86	                   0  messages received
+200.86	                   0  signals received
+200.86	              353302  voluntary context switches
+200.86	              591389  involuntary context switches
+200.86	            15769766  instructions retired
+200.86	            10214614  cycles elapsed
+200.86	             1179912  peak memory footprint
+# fin_s	200.87
+# codigo_salida	1

@@ -1,0 +1,23 @@
+# inicio_epoch	1795644364.458
+# comando	bash -c date -u; uname -a; sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; sysctl vm.swapusage; df -k /Users/cris; git rev-parse HEAD; git status --porcelain | head; lean --version; lake --version; echo; echo '~/.cache/mathlib (no se usa; se registra para ver que no cambie):'; ls /Users/cris/.cache/mathlib | wc -l; ls -t /Users/cris/.cache/mathlib | head -1
+0.00	Wed Nov 25 22:06:04 UTC 2026
+0.01	Darwin Mac-mini-de-CRIS.local 25.2.0 Darwin Kernel Version 25.2.0: Tue Nov 18 21:07:05 PST 2025; root:xnu-12377.61.12~1/RELEASE_ARM64_T6020 arm64
+0.01	ProductName:		macOS
+0.01	ProductVersion:		26.2
+0.01	BuildVersion:		25C56
+0.01	Apple M2 Pro
+0.01	10
+0.01	17179869184
+0.02	vm.swapusage: total = 1024.00M  used = 84.69M  free = 939.31M  (encrypted)
+0.02	Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on
+0.02	/dev/disk3s5   482797652 423762900  33881128    93% 3450048 338811280    1%   /System/Volumes/Data
+0.03	9a43fe9d43a91f67c712272c769f974697184661
+0.04	?? evidence/TC022a/
+0.05	error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+0.06	error: no default toolchain configured. run `elan default stable` to install & configure the latest Lean 4 stable release.
+0.06	
+0.06	~/.cache/mathlib (no se usa; se registra para ver que no cambie):
+0.64	   17721
+0.69	45bb263121077b4d.ltar
+# fin_s	0.70
+# codigo_salida	0

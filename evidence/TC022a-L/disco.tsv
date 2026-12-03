@@ -1,0 +1,12 @@
+# inicio_epoch	1795799806.498
+# comando	bash -c df -k / /mnt/c; for d in /home/cris/tc022al/w /home/cris/tc022al/w/xdg /home/cris/tc022al/w/copias /home/cris/tc022al/w/proy/.lake/packages/mathlib/.lake /home/cris/.elan; do du -sk $d; done
+0.00	Filesystem      1K-blocks      Used Available Use% Mounted on
+0.00	/dev/sdd       1055762868  16126072 985933324   2% /
+0.00	C:\             498942972 488843776  10099196  98% /mnt/c
+0.12	2792036	/home/cris/tc022al/w
+0.12	158028	/home/cris/tc022al/w/xdg
+0.12	80772	/home/cris/tc022al/w/copias
+0.16	2106868	/home/cris/tc022al/w/proy/.lake/packages/mathlib/.lake
+0.32	3024608	/home/cris/.elan
+# fin_s	0.32
+# codigo_salida	0

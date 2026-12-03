@@ -1,0 +1,12 @@
+etiqueta commit arbol_src_kernel
+v4.33.0 d8b18978 2de8c5378faa02dd2d5564100ea02cd0dcaed455
+v4.33.1 819816b2 636837af92156cf17226e56106f08eb553bfb961
+v4.34.0 293d5d0c 636837af92156cf17226e56106f08eb553bfb961
+v4.34.1 5045d005 636837af92156cf17226e56106f08eb553bfb961
+v4.35.0 eb6cafb7 68ab7b9541481890ee4d1809218e5ba293d8ca76
+v4.36.0 611c117b 0f94940e8115d5690d32ade850aa2a676edeb1d3
+
+commits que tocan src/kernel desde v4.33.1 (2026-08-21T10:26:01Z) hasta v4.36.0:
+f03441b0 2026-09-22 chore: remove unreachable C++ code (#15268)
+2a7175c7 2026-08-28 feat: remove deprecated in-kernel native reduction (#14953)
+8af42c4e 2026-08-25 fix: correct lean_kernel_diag_is_enabled declaration to match generated C (#14886)

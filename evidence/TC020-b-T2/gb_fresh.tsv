@@ -1,0 +1,4 @@
+# inicio_epoch	1796162664.513
+# comando	bash -c cd /home/nse/fase-build-trabajo/T2 && timeout 12h lake env leanchecker --fresh Development.AutomorphicArithmetic.CyclotomicBounds.DeRhamLattices.CrisComparisonAinfEqDeRhamComparison
+# fin_s	1428.87
+# codigo_salida	0

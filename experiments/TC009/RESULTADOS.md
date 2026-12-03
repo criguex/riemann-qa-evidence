@@ -1,5 +1,7 @@
 # TC009 · Resultados
 
+> **Nota del 2026-11-25 (F1):** las cifras y fuentes de memoria de esta prueba se confirmaron después en la fuente original, salvo las que siguen anotadas como pendientes. Ver [F1](../F1/RESULTADOS.md).
+
 Registros previos: [prereg/TC009-densidad-primos-y-monitores.md](../../prereg/TC009-densidad-primos-y-monitores.md), commit `4a82802` (antes de escribir el script), y [prereg/TC009-d2-modelo-sin-rejilla-chica.md](../../prereg/TC009-d2-modelo-sin-rejilla-chica.md), commit `0e96c55` (después de ver `TC009-d`, antes de escribir d2).
 Ejecutada el 2026-11-25 en un contenedor Linux x86_64 (4 vCPU compartidos, `nice -n 10`), Python 3.13.18 (`-I`), gmpy2 2.2.1, python-flint 0.9.0 (FLINT 3.6.0), numpy 2.5.5, sympy 1.14.0. Corrió un asistente de IA (Claude) a pedido de Cristian Guerra. Cada corrida pasó por `tools/evidencia.py` con el árbol limpio (`cambios_sin_commit` = false en las cinco); evidencia en `evidence/TC009/` (`<id>.run.json`, `.out`, `.err`, `.json`).
 
@@ -105,3 +107,5 @@ Fuente: `evidence/TC009/TC009-d2.json` (14 s).
 
 - **Dice:** (1) la densidad de primos de 1024 y 2048 bits generados con SHAKE-256 coincide con la del teorema de los números primos dentro de 3σ en estas muestras; (2) un monitor de proporción z detecta un generador con sesgo grueso (múltiplos de 3, poca entropía) y da falsa alarma con generadores cribados salvo que se le diga la cota de criba; (3) la condición |p − q| > 2⁹²⁴ atrapa claves con primos cercanos (Fermat) pero no las de p − 1 liso, que Pollard p − 1 con B = 2²⁰ factoriza en ≈ 2 s; (4) en el modelo de la fórmula explícita, con 10⁵ ceros, ψ_K converge hacia ψ y un par falso con β = 0,75 sale de la envolvente de Schoenfeld a partir de x ≈ 7·10⁷.
 - **No dice:** nada sobre la verdad de la hipótesis de Riemann. La parte (d) es un modelo: los primos reales no cambian y no hay nada que inyectar en ellos. La seguridad de RSA no depende de RH. No dice que las claves reales estén bien generadas: el generador de pruebas (SHAKE-256 con semilla fija) no es un generador de claves. G1 y G2 son guardianes mínimos, no una validación FIPS. No es reproducción independiente: gmpy2 y FLINT son herramienta y guardián a la vez, y la envolvente y FIPS 186-5 están sin confirmar en esta sesión.
+
+> **Nota del 2026-11-25 (TC025):** el punto ciego de G1 con p − 1 liso (M5) lo cubre G3b del guardián de candados G3 de [TC025](../TC025/RESULTADOS.md), con una cota B = 2²⁰ que va más allá de FIPS 186-5; G3 también aplica √2·2^(nlen/2 − 1) ≤ p, q y mcd(p − 1, e) = 1, que aquí no se implementaron.

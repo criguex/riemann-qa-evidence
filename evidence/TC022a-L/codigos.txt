@@ -1,0 +1,9 @@
+entorno 0
+preparar 0
+cache_get 0
+disco_cache 0
+cierre 0
+reelaborar 0
+comparar 0
+hashes 0
+disco 0

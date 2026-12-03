@@ -1,0 +1,120 @@
+{
+ "copia_a": "/Users/cris/Projects/tc022a-lean/A",
+ "copia_b": "/Users/cris/Projects/tc022a-lean/K",
+ "archivos_a": 130472,
+ "archivos_b": 130471,
+ "excluidos": {
+  "trace/log · AB": 8712,
+  "setup.json (entrada de lean) · AB": 12,
+  "ejecutable cache (.o/.rsp) · AB": 22,
+  "modulos Cache.* (ejecutable cache) · AB": 60
+ },
+ "por_extension": {
+  "c": {
+   "iguales": 8691
+  },
+  "c.hash": {
+   "iguales": 8691
+  },
+  "ilean": {
+   "iguales": 8690,
+   "solo_a": 1
+  },
+  "ilean.hash": {
+   "iguales": 8691
+  },
+  "ir": {
+   "iguales": 8690
+  },
+  "ir.hash": {
+   "iguales": 8690
+  },
+  "ir.sig": {
+   "iguales": 8690
+  },
+  "ir.sig.hash": {
+   "iguales": 8690
+  },
+  "olean": {
+   "iguales": 8690,
+   "distintos": 1
+  },
+  "olean.hash": {
+   "iguales": 8691
+  },
+  "olean.private": {
+   "iguales": 8690
+  },
+  "olean.private.hash": {
+   "iguales": 8690
+  },
+  "olean.server": {
+   "iguales": 8690
+  },
+  "olean.server.hash": {
+   "iguales": 8690
+  }
+ },
+ "por_paquete": {
+  "LeanSearchClient": {
+   "iguales": 56
+  },
+  "Qq": {
+   "iguales": 196
+  },
+  "_proyecto": {
+   "iguales": 6
+  },
+  "aesop": {
+   "iguales": 1848
+  },
+  "batteries": {
+   "iguales": 2688
+  },
+  "importGraph": {
+   "iguales": 140
+  },
+  "mathlib": {
+   "iguales": 116366,
+   "solo_a": 1,
+   "distintos": 1
+  },
+  "plausible": {
+   "iguales": 182
+  },
+  "proofwidgets": {
+   "iguales": 182
+  }
+ },
+ "oleans": {
+  "olean": {
+   "iguales": 8690,
+   "distintos": 1
+  },
+  "olean.private": {
+   "iguales": 8690
+  },
+  "olean.server": {
+   "iguales": 8690
+  }
+ },
+ "distintos": [
+  "mathlib/lib/lean/Mathlib/NumberTheory/LSeries/RiemannZeta.olean"
+ ],
+ "n_distintos": 1,
+ "solo_a": [
+  "mathlib/lib/lean/Mathlib/NumberTheory/LSeries/HurwitzZeta.ilean"
+ ],
+ "n_solo_a": 1,
+ "solo_b": [],
+ "n_solo_b": 0,
+ "detalle_oleans_distintos": {
+  "mathlib/lib/lean/Mathlib/NumberTheory/LSeries/RiemannZeta.olean": {
+   "tamano_a": 58448,
+   "tamano_b": 58448,
+   "cabecera_distinta": false,
+   "primer_byte_distinto": 29224,
+   "bytes_distintos": 1
+  }
+ }
+}

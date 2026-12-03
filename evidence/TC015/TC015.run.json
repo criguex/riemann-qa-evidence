@@ -1,0 +1,44 @@
+{
+ "id": "TC015",
+ "prereg": {
+  "ruta": "prereg/TC015-alpoge-escaneres-de-atajos.md",
+  "commit": "20c2c4e452b16bd0e2ffabcb52d3dd27bf0f861a"
+ },
+ "repo": {
+  "commit": "9efc46303f380ae332fecfe70abbb1d79abeafdf",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "python3",
+  "-I",
+  "experiments/TC015/correr.py",
+  "--arbol",
+  "/home/nse/alpoge_piloto/arbol",
+  "--trabajo",
+  "/home/nse/alpoge_piloto/trabajo-tc015",
+  "--json",
+  "evidence/TC015/TC015.json"
+ ],
+ "entradas": {
+  "experiments/TC015/correr.py": "9fa15a2ebbe3cd89d5e50704fc1ab3e683ce6b22697f1b0422a7908cdde97cba",
+  "experiments/TC015/escaner.py": "fb8ff6edca183312505c0ccccbc9ea3dff7414ce759b05354fb8f4e4889bdcf0",
+  "experiments/TC015/scan.tamnd.sh": "674c1a1bfcd22fdcf3e8581d2f1ae3ece529f6bf3814a4076faa5eee4099649d"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-11-25T18:21:11+00:00",
+ "duracion_s": 1224.83,
+ "fin_utc": "2026-11-25T18:41:36+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC015.out": "b0da43592deecbeb7d069b0f3c024946c1b4b3af79797c74ec08fb5d9f753e63",
+  "TC015.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC015/TC015.json": "e89da8f42e33e8c4934c27d2971368ceab8846f265a350b39c2d7f29a32fc704"
+ },
+ "resultados_faltantes": []
+}

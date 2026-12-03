@@ -1,0 +1,83 @@
+{
+ "C0_hashes": {
+  "Main.lean": {
+   "sha256": "017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939",
+   "tamnd": "017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939",
+   "igual": true
+  },
+  "Statements.lean": {
+   "sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+   "tamnd": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+   "igual": true
+  },
+  "lake-manifest.json": {
+   "sha256": "fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774",
+   "tamnd": "fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774",
+   "igual": true
+  },
+  "lakefile.toml": {
+   "sha256": "b831ad8cac0babb7bf713433259bdfe5163e58c90734e86d71536d4e30ddec4c",
+   "tamnd": "b831ad8cac0babb7bf713433259bdfe5163e58c90734e86d71536d4e30ddec4c",
+   "igual": true
+  },
+  "lean-toolchain": {
+   "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+   "tamnd": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+   "igual": true
+  }
+ },
+ "C0_copias_byte_a_byte": {
+  "lean-alpoge/Statements.lean": true,
+  "lean-alpoge/lean-toolchain": true
+ },
+ "C0_veredicto": "PASS",
+ "C3_paquetes": {
+  "Cli": {
+   "alpoge": "6130a47896ce867c6a4a55373441e59e565bad0f",
+   "nuestro": "6130a47896ce867c6a4a55373441e59e565bad0f",
+   "igual": true
+  },
+  "LeanSearchClient": {
+   "alpoge": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+   "nuestro": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+   "igual": true
+  },
+  "Qq": {
+   "alpoge": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+   "nuestro": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+   "igual": true
+  },
+  "aesop": {
+   "alpoge": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+   "nuestro": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+   "igual": true
+  },
+  "batteries": {
+   "alpoge": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+   "nuestro": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+   "igual": true
+  },
+  "importGraph": {
+   "alpoge": "16f02aa7642864af59f1ff0e384a015994db9118",
+   "nuestro": "16f02aa7642864af59f1ff0e384a015994db9118",
+   "igual": true
+  },
+  "mathlib": {
+   "alpoge": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "nuestro": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "igual": true
+  },
+  "plausible": {
+   "alpoge": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+   "nuestro": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+   "igual": true
+  },
+  "proofwidgets": {
+   "alpoge": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+   "nuestro": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+   "igual": true
+  }
+ },
+ "C3_n": 9,
+ "C3_veredicto": "PASS"
+}

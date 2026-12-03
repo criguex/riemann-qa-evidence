@@ -1,0 +1,10 @@
+# inicio_epoch	1796228161.601
+# comando	bash -c cd /home/nse/fase-build-trabajo/T3 && lake env /home/nse/fase-build-herramientas/axiomas-entorno-c/.lake/build/bin/axiomas-entorno Main /home/nse/riemann-qa-evidence/evidence/TC020-c-T3/a2.json
+451.69	importado Main: 186200 módulos en 449 s
+867.72	2701133 constantes
+2651.08	236322625 aristas; 15 axiomas en el entorno
+2712.74	grafo y axiomas recalculados en 2261 s
+2779.21	listas guardadas: 2602349 comparadas en 66 s; 2207 distintas
+2786.02	listo en 2783 s → /home/nse/riemann-qa-evidence/evidence/TC020-c-T3/a2.json
+# fin_s	2788.10
+# codigo_salida	0

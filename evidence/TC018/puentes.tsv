@@ -1,0 +1,38 @@
+# inicio_epoch	1795640650.008
+# comando	bash -c cd lean-alpoge && lake env lean TC018/Puentes.lean
+178.12	guard_alpoge: TC018.c1_rfl OK (52536 constants checked, 52535 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.keq_equivalente OK (52536 constants checked, 52535 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m2_refutado OK (53155 constants checked, 53154 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m1_y_original_sin_ceros OK (52547 constants checked, 52546 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m1_refutado_14_15 OK (56476 constants checked, 56472 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m5_refutado_14_15 OK (56784 constants checked, 56781 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m4_refutado OK (56257 constants checked, 56254 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m3_iff OK (52903 constants checked, 52899 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m3c_modulo_uno OK (56447 constants checked, 56446 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.hardyZ_eq_re_zeta_mul_Gammaℝ OK (53164 constants checked, 53164 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m1_refutado_si_cambia_signo OK (56475 constants checked, 56472 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m5_refutado_si_cambia_signo OK (56783 constants checked, 56781 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.LFunction_trivial_dos_cero OK (56244 constants checked, 56242 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m3a_implica_original OK (52898 constants checked, 52897 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m3_da_valor_basura OK (52896 constants checked, 52895 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.m3b_original_y_basura OK (52900 constants checked, 52899 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	guard_alpoge: TC018.cero_en_la_recta_de_cambio_de_signo OK (56468 constants checked, 56468 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+178.12	'TC018.c1_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.keq_equivalente' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m2_refutado' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m1_y_original_sin_ceros' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m1_refutado_si_cambia_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m1_refutado_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m5_refutado_si_cambia_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m5_refutado_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.LFunction_trivial_dos_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m4_refutado' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m3a_implica_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m3_da_valor_basura' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m3b_original_y_basura' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.m3c_modulo_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.hardyZ_eq_re_zeta_mul_Gammaℝ' depends on axioms: [propext, Classical.choice, Quot.sound]
+178.12	'TC018.cero_en_la_recta_de_cambio_de_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+# fin_s	178.33
+# codigo_salida	0

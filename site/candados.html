@@ -131,6 +131,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 .huella-datos .ok { color: var(--verde); font-weight: 700; }
 .huella-datos .mal { color: var(--naranja); font-weight: 700; }
+.grandes { border: 2px dashed var(--borde); border-radius: 14px; padding: 2px 16px; background: var(--ficha); color: var(--tinta-suave); font-size: 0.95rem; min-width: 0; }
+.grandes[open] { padding-bottom: 14px; }
+.grandes > summary { color: var(--tinta); }
+.grandes .lista { overflow-wrap: anywhere; }
 svg text { font-family: var(--f-texto); }
 @media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
@@ -153,7 +157,7 @@ select:focus-visible, input[type="text"]:focus-visible { border-color: var(--foc
 <a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
 <header class="barra envoltura">
   <a href="index.html" data-en="← Map">← Mapa</a>
-  <span class="derecha"><span class="estacion" data-en="Station 6 of 7">Estación 6 de 7</span><button class="idioma" id="cambiar-idioma" type="button" lang="en">English</button></span>
+  <span class="derecha"><span class="estacion" data-en="Station 6 of 8">Estación 6 de 8</span><button class="idioma" id="cambiar-idioma" type="button" lang="en">English</button></span>
 </header>
 <main id="contenido" class="envoltura">
   <section class="heroe">
@@ -188,15 +192,22 @@ select:focus-visible, input[type="text"]:focus-visible { border-color: var(--foc
     <p id="tamano-real"></p>
   </section>
 
+  <section class="ficha" aria-labelledby="t-sin-llave">
+    <h2 id="t-sin-llave" data-en="Some letters open without the key">Algunas letras se abren sin la llave</h2>
+    <p class="lectura" data-en="Keeping the remainder of dividing by n is like walking around a track that is n steps long: the number goes round and round, and it gets all mixed up. But if the letter's number, multiplied by itself e times, is less than n, it does not even go around once. Then a spy only needs to take the root to open it, without the key.">Quedarse con el residuo de dividir entre n es como caminar en una pista de n pasos: el número da vueltas y vueltas, y queda revuelto. Pero si el número de la letra, multiplicado por sí mismo e veces, da menos que n, no alcanza a dar ni una vuelta. Entonces a un espía le basta con sacar la raíz para abrirlo, sin la llave.</p>
+    <p class="lectura" id="sin-llave" aria-live="polite"></p>
+    <p class="lectura" data-en="That is why real locks add <strong>padding</strong> to the message: random bits that make it big, so it always goes around many times.">Por eso los candados de verdad le agregan <strong>relleno</strong> al mensaje: pedacitos al azar que lo hacen grande, para que siempre dé muchas vueltas.</p>
+  </section>
+
   <section class="ficha" aria-labelledby="t-fermat">
     <h2 id="t-fermat" data-en="Two similar primes: a bad idea">Dos primos parecidos: mala idea</h2>
-    <p class="lectura" data-en="If p and q are almost equal, n is almost a number squared. Fermat discovered a trick: start at the square root of n and look for a number a such that a × a − n is also a square, b × b. When he finds it, he has both primes: a − b and a + b!">Si p y q son casi iguales, n es casi un número al cuadrado. Fermat descubrió un truco: empieza en la raíz cuadrada de n y busca un número a tal que a × a − n sea también un cuadrado, b × b. Cuando lo encuentra, ¡ya tiene los dos primos: a − b y a + b!</p>
+    <p class="lectura" data-en="If p and q are almost equal, n is almost a number squared. Fermat was a mathematician, and he discovered a trick to split numbers: start at the square root of n and look for a number a such that a × a − n is also a square, b × b. When he finds it, he has both primes: a − b and a + b!">Si p y q son casi iguales, n es casi un número al cuadrado. Fermat fue un matemático, y descubrió un truco para partir números: empieza en la raíz cuadrada de n y busca un número a tal que a × a − n sea también un cuadrado, b × b. Cuando lo encuentra, ¡ya tiene los dos primos: a − b y a + b!</p>
     <p class="lectura" data-en="A spy tries the trick on two locks of the same size. In one the primes are similar; in the other, they are not.">Un espía prueba el truco con dos candados del mismo tamaño. En uno los primos se parecen; en el otro, no.</p>
     <div class="espias">
       <div class="espia"><h3 data-en="Lock with similar primes">Candado con primos parecidos</h3><p class="cuenta" id="n-cerca"></p><div class="botones"><button class="boton" type="button" id="espia-cerca" data-en="The spy tries">El espía prueba</button></div><p class="vivo" id="res-cerca" aria-live="polite"></p></div>
       <div class="espia"><h3 data-en="Lock with distant primes">Candado con primos lejanos</h3><p class="cuenta" id="n-lejos"></p><div class="botones"><button class="boton" type="button" id="espia-lejos" data-en="The spy tries">El espía prueba</button></div><p class="vivo" id="res-lejos" aria-live="polite"></p></div>
     </div>
-    <p class="nota" data-en="Both locks are made right here, with the Miller–Rabin test; the arithmetic uses exact whole numbers (BigInt). That is why people who make real locks make sure p and q are not alike.">Los dos candados se fabrican aquí mismo, con el test de Miller–Rabin; las cuentas usan números enteros exactos (BigInt). Por eso quien hace candados de verdad cuida que p y q no se parezcan.</p>
+    <p class="nota" data-en="That is why people who make real locks make sure p and q are not alike. Both locks are made right here: this page looks for big primes with a quick test and does the arithmetic without rounding.">Por eso quien hace candados de verdad cuida que p y q no se parezcan. Los dos candados se fabrican aquí mismo: esta página busca primos grandes con una prueba rápida y hace las cuentas sin redondear.</p>
   </section>
 
   <section class="ojo" aria-labelledby="t-riemann">
@@ -204,6 +215,16 @@ select:focus-visible, input[type="text"]:focus-visible { border-color: var(--foc
     <p id="texto-riemann" data-en="If someone proves it, will the locks open? No.">Si alguien la demuestra, ¿se abren los candados? No.</p>
   </section>
   <p id="error-datos" class="nota" hidden></p>
+
+  <details class="grandes" id="grandes">
+    <summary data-en="For grown-ups: files, programs and quotes">Para grandes: archivos, programas y citas</summary>
+    <ul class="lista" id="grandes-lista">
+      <li data-en="The primes of the spy's two locks are found with the Miller–Rabin test, and all the arithmetic uses BigInt (exact JavaScript integers).">Los primos de los dos candados del espía se buscan con el test de Miller–Rabin, y todas las cuentas usan BigInt (enteros exactos de JavaScript).</li>
+      <li id="g-limite"></li>
+      <li data-en="The square root uses Newton's method on exact integers, never on numbers with decimals. The previous version started from <span class='num'>Math.sqrt(Number(n))</span> and moved one by one: it hung from 160 bits on and crashed at 2048 (TC024, H4).">La raíz cuadrada usa el método de Newton con enteros exactos, nunca con números con decimales. La versión anterior partía de <span class="num">Math.sqrt(Number(n))</span> y corregía de a uno: se colgaba desde 160 bits y se caía con 2048 (TC024, H4).</li>
+      <li data-en="Letters that open without the key: in TC024 (experiments/TC024/RESULTADOS.md, U1), 2 314 of the 10 920 letters locked with the 420 pairs of the lists had mᵉ &lt; n. That is textbook RSA with a small e and single letters, not a bug in the code.">Letras que se abren sin la llave: en TC024 (experiments/TC024/RESULTADOS.md, U1), 2 314 de las 10 920 letras cerradas con los 420 pares de las listas tenían mᵉ &lt; n. Es RSA de libro con e chico y letras sueltas, no un error de código.</li>
+    </ul>
+  </details>
 </main>
 <footer class="pie envoltura">
   <nav aria-label="Estaciones">
@@ -281,8 +302,11 @@ async function revisarHuella(nombre, bytes) {
     caja.textContent = "";
     const marca = document.createElement("span");
     if (esperada === medida) {
-      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
-      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
+      marca.className = "ok"; marca.textContent = T("✓ Revisamos que los datos no se dañaron.", "✓ We checked that the data was not damaged.");
+      caja.append(marca);
+      // Si la página revisa varios archivos, la frase para el niño sale una sola vez (el detalle de cada uno sigue en «Para grandes»).
+      if ([...document.querySelectorAll(".huella-datos")].some(o => o !== caja && !o.hidden && o.querySelector(".ok"))) caja.hidden = true;
+      paraGrandes("huella-" + nombre, T("Huella SHA-256 de datos/" + nombre + ": " + medida + ", la misma que dice datos/SHA256SUMS.txt (cómo se hace: estación 5).", "SHA-256 fingerprint of datos/" + nombre + ": " + medida + ", the same one listed in datos/SHA256SUMS.txt (how it works: station 5)."));
     } else {
       marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
       caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
@@ -290,6 +314,16 @@ async function revisarHuella(nombre, bytes) {
   } catch (e) {
     caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
   }
+}
+/* «Para grandes»: rutas, huellas, nombres de programas y citas en inglés van a la lista plegable del final de la página.
+   Cada renglón tiene una clave: si se vuelve a escribir (por ejemplo, al redibujar), se reemplaza en vez de repetirse. */
+function paraGrandes(clave, texto) {
+  const lista = document.getElementById("grandes-lista");
+  if (!lista) return null;
+  let li = lista.querySelector('[data-clave="' + clave + '"]');
+  if (!li) { li = document.createElement("li"); li.dataset.clave = clave; lista.append(li); }
+  li.textContent = texto;
+  return li;
 }
 function avisarError(donde, e) {
   const el = document.getElementById(donde);
@@ -311,54 +345,49 @@ function el(tag, attrs = {}, padre) {
   // Primos pequeños para elegir
   const chicos = []; for (let n = 11; n < 100; n++) { let p = true; for (let d = 2; d * d <= n; d++) if (n % d === 0) { p = false; break; } if (p) chicos.push(n); }
   for (const [id, def] of [["p", 61], ["q", 53]]) { const s = $(id); chicos.forEach(n => { const o = document.createElement("option"); o.value = n; o.textContent = n; if (n === def) o.selected = true; s.append(o); }); }
+
+  // ---- Qué acepta esta página (TC024-d) ----
+  // Las funciones revisan sus entradas aunque la interfaz solo deje elegir primos de las listas: si mañana los
+  // <select> se vuelven campos de texto, o el espía recibe otro candado, nada se cae, se cuelga ni miente.
+  // LIMITE = A014233(13): el número impar más chico que engaña a Miller–Rabin con las 13 primeras bases primas
+  // (2 a 41). Debajo de él, esas 13 bases dan la respuesta exacta. El término está confirmado contra el b-file
+  // de OEIS en experiments/F1/RESULTADOS.md (A3). TC010 muestra por qué hace falta: con 12 bases (2 a 37, el
+  // mutante MB) 318665857834031151167461 pasa por primo, y con 13 (MC) pasa justo 3317044064679887385961981.
+  const LIMITE = 3317044064679887385961981n;
+  const MINIMO_PRIMO = 11n;   // el más chico de las listas; así n = p × q ≥ 11 × 13 = 143, y caben las 26 letras
+  class EntradaMala extends Error { constructor(es, en) { super(T(es, en)); this.name = "EntradaMala"; } }
+  const muyGrande = () => new EntradaMala("Este número es muy grande para esta página: tiene que ser menor que " + LIMITE + ".", "This number is too big for this page: it has to be less than " + LIMITE + ".");
+  // Un número entero exacto, o un aviso claro. Acepta BigInt, un Number entero seguro o un texto con solo cifras.
+  function entero(x, nombre) {
+    if (typeof x === "bigint") return x;
+    if (typeof x === "number") {
+      if (Number.isSafeInteger(x)) return BigInt(x);
+      if (Number.isFinite(x) && Math.abs(x) >= Number.MAX_SAFE_INTEGER) throw muyGrande();
+      throw new EntradaMala(nombre + " tiene que ser un número entero, sin coma ni decimales.", nombre + " has to be a whole number, with no decimals.");
+    }
+    if (typeof x === "string") {
+      const s = x.trim();
+      if (s === "") throw new EntradaMala(nombre + " está vacío: elige un número.", nombre + " is empty: choose a number.");
+      if (/^[-−]?\d+$/.test(s)) {
+        if (s.replace(/^[-−]?0*/, "").length > String(LIMITE).length) throw muyGrande();
+        return BigInt(s.replace("−", "-"));
+      }
+      if (/^[-−]?\d*[.,]\d+$/.test(s)) throw new EntradaMala(nombre + " = " + s + " tiene decimales: tiene que ser un número entero.", nombre + " = " + s + " has decimals: it has to be a whole number.");
+      throw new EntradaMala(nombre + " = «" + s.slice(0, 20) + "» no es un número entero.", nombre + " = «" + s.slice(0, 20) + "» is not a whole number.");
+    }
+    throw new EntradaMala(nombre + " no es un número.", nombre + " is not a number.");
+  }
+  function dentroDelLimite(n) { if (n >= LIMITE || -n >= LIMITE) throw muyGrande(); return n; }
+
   const mcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };
   function potMod(b, e, m) { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
   function inverso(a, m) { let [r0, r1, s0, s1] = [a, m, 1n, 0n]; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return ((s0 % m) + m) % m; }
-  let llave = null, cerrado = null;
-  function armar() {
-    const p = BigInt($("p").value), q = BigInt($("q").value);
-    cerrado = null; $("abrir").disabled = true; $("tabla-rsa").querySelector("tbody").textContent = "";
-    if (p === q) { $("publica").textContent = "—"; $("secreta").textContent = "—"; $("estado-rsa").textContent = T("Elige dos primos distintos.", "Choose two different primes."); llave = null; $("cerrar").disabled = true; return; }
-    const n = p * q, phi = (p - 1n) * (q - 1n);
-    let e = 3n; while (mcd(e, phi) !== 1n) e += 2n;
-    const d = inverso(e, phi);
-    llave = { n, e, d };
-    $("publica").textContent = "n = " + n + ", e = " + e;
-    $("cuenta-n").textContent = "n = p × q = " + p + " × " + q;
-    $("secreta").textContent = "d = " + d;
-    $("cuenta-d").textContent = T("Sale de p y q: (e × d) deja residuo 1 al dividir entre (p − 1) × (q − 1) = ", "It comes from p and q: (e × d) leaves remainder 1 when divided by (p − 1) × (q − 1) = ") + phi;
-    $("cerrar").disabled = false; $("estado-rsa").textContent = T("Escribe un mensaje y ciérralo.", "Type a message and lock it.");
-  }
-  function letras() { return $("mensaje").value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 12); }
-  $("p").addEventListener("change", armar); $("q").addEventListener("change", armar);
-  $("mensaje").addEventListener("input", () => { cerrado = null; $("abrir").disabled = true; });
-  $("cerrar").addEventListener("click", () => {
-    if (!llave) return;
-    const t = letras(); if (!t) { $("estado-rsa").textContent = T("Escribe al menos una letra de la A a la Z.", "Type at least one letter from A to Z."); return; }
-    const cuerpo = $("tabla-rsa").querySelector("tbody"); cuerpo.textContent = "";
-    cerrado = [...t].map(c => { const m = BigInt(c.charCodeAt(0) - 64); return { c, m, x: potMod(m, llave.e, llave.n) }; });
-    for (const f of cerrado) { const tr = document.createElement("tr"); tr.innerHTML = "<td>" + f.c + "</td><td class=\"n\">" + f.m + "</td><td class=\"n\">" + f.x + "</td><td></td>"; cuerpo.append(tr); }
-    $("estado-rsa").textContent = T("Candado cerrado: ", "Locked: ") + cerrado.map(f => f.x).join(" · ") + T(". Sin la llave secreta, son solo números raros.", ". Without the secret key, they are just strange numbers.");
-    $("abrir").disabled = false;
-  });
-  $("abrir").addEventListener("click", () => {
-    if (!cerrado) return;
-    const filas = $("tabla-rsa").querySelectorAll("tbody tr");
-    const abierto = cerrado.map((f, i) => { const m = potMod(f.x, llave.d, llave.n); filas[i].lastElementChild.textContent = String.fromCharCode(Number(m) + 64) + " (" + m + ")"; return String.fromCharCode(Number(m) + 64); }).join("");
-    $("estado-rsa").textContent = T("Abierto con la llave secreta: «", "Unlocked with the secret key: «") + abierto + "»." + (abierto === cerrado.map(f => f.c).join("") ? T(" ¡Es el mismo mensaje!", " It is the same message!") : "");
-  });
-  armar();
-  $("cerrar").click();
 
-  // ---- Tamaño de los candados de verdad (dato del plan externo) ----
-  let m = null;
-  try { m = await cargarDatos("marcador.json"); } catch (e) { avisarError("error-datos", e); }
-  const cifras = (2n ** 1024n).toString().length;
-  $("tamano-real").textContent = T("El plan externo habla de candados RSA-2048, hechos con primos de 1024 bits", "The external plan talks about RSA-2048 locks, made with 1024-bit primes") + (m ? " (" + m.citas.rsa_tamano_del_plan.fuente + ")" : "") + T(". Un número de 1024 bits tiene unas " + cifras + " cifras: esta página lo acaba de calcular. Con las computadoras de hoy, nadie sabe des-multiplicar rápido números así.", ". A 1024-bit number has about " + cifras + " digits: this page just computed it. With today's computers, nobody knows how to un-multiply numbers like that quickly.");
-
-  // ---- Fermat contra dos candados del mismo tamaño ----
-  const BASES = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n];
-  function esPrimo(n) {
+  // Miller–Rabin con las 13 primeras bases primas: determinista para todo n < LIMITE (ver arriba).
+  const BASES = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n, 41n];
+  function esPrimo(x) {
+    const n = dentroDelLimite(entero(x, "El número"));
+    if (n < 0n) throw new EntradaMala("Los primos son números de 2 para arriba, y " + n + " es negativo.", "Primes are numbers from 2 up, and " + n + " is negative.");
     if (n < 2n) return false;
     for (const b of BASES) { if (n === b) return true; if (n % b === 0n) return false; }
     let d = n - 1n, s = 0; while (d % 2n === 0n) { d /= 2n; s++; }
@@ -370,22 +399,130 @@ function el(tag, attrs = {}, padre) {
     return true;
   }
   const siguientePrimo = n => { let k = n % 2n ? n : n + 1n; while (!esPrimo(k)) k += 2n; return k; };
-  function raiz(n) { if (n < 2n) return n; let x = BigInt(Math.floor(Math.sqrt(Number(n)))); while (x * x > n) x--; while ((x + 1n) * (x + 1n) <= n) x++; return x; }
+  // Raíz cuadrada entera exacta: el mayor x con x × x ≤ n.
+  function raiz(v) {
+    const n = dentroDelLimite(entero(v, "El número"));
+    if (n < 0n) throw new EntradaMala("Un número negativo no tiene raíz cuadrada entre los números enteros.", "A negative number has no square root among the whole numbers.");
+    if (n < 2n) return n;
+    if (n < 2n ** 52n) { let x = BigInt(Math.floor(Math.sqrt(Number(n)))); while (x * x > n) x--; while ((x + 1n) * (x + 1n) <= n) x++; return x; }   // Number es exacto aquí
+    let x = 1n << BigInt((n.toString(2).length + 1) >> 1);   // Newton con enteros: empieza arriba de la raíz y baja
+    for (;;) { const y = (x + n / x) >> 1n; if (y >= x) return x; x = y; }
+  }
+  // Raíz k-ésima entera exacta (el mayor x con x^k ≤ v), para mostrar qué letras se abren sin la llave.
+  function raizK(v, k) { let lo = 0n, hi = 1n; while (hi ** k <= v) hi *= 2n; while (hi - lo > 1n) { const m = (lo + hi) / 2n; if (m ** k <= v) lo = m; else hi = m; } return lo; }
+  // Un divisor chico, para decirle al niño por qué un número no es primo (solo si es menor que 1000).
+  function divisorChico(n) { for (let d = 2n; d < 1000n && d * d <= n; d++) if (n % d === 0n) return d; return null; }
+
+  let llave = null, cerrado = null;
+  function leerPrimo(id, nombre) {
+    const v = entero($(id).value, nombre);
+    if (v === 0n) throw new EntradaMala(nombre + " es 0, y el 0 no es primo.", nombre + " is 0, and 0 is not prime.");
+    if (v < 0n) throw new EntradaMala(nombre + " = " + v + " es negativo: los primos son números de 2 para arriba.", nombre + " = " + v + " is negative: primes are numbers from 2 up.");
+    dentroDelLimite(v);
+    if (v < MINIMO_PRIMO) throw new EntradaMala(nombre + " = " + v + " es muy chico: elige un primo desde " + MINIMO_PRIMO + ", como los de la lista. Con primos más chicos, el candado puede quedar más chico que las 26 letras.", nombre + " = " + v + " is too small: choose a prime from " + MINIMO_PRIMO + " up, like the ones in the list. With smaller primes, the lock can end up smaller than the 26 letters.");
+    if (!esPrimo(v)) { const d = divisorChico(v); throw new EntradaMala(nombre + " = " + v + " no es primo" + (d ? ": " + v + " = " + d + " × " + v / d : "") + ".", nombre + " = " + v + " is not prime" + (d ? ": " + v + " = " + d + " × " + v / d : "") + "."); }
+    return v;
+  }
+  function rechazar(e) {
+    if (!(e instanceof EntradaMala)) throw e;
+    $("publica").textContent = "—"; $("secreta").textContent = "—"; $("cuenta-n").textContent = ""; $("cuenta-d").textContent = ""; $("sin-llave").textContent = "";
+    $("estado-rsa").textContent = e.message; $("estado-rsa").dataset.aviso = "sí";
+    llave = null; $("cerrar").disabled = true;
+  }
+  function armar() {
+    cerrado = null; $("abrir").disabled = true; $("tabla-rsa").querySelector("tbody").textContent = ""; delete $("estado-rsa").dataset.aviso;
+    let p, q;
+    try {
+      p = leerPrimo("p", "p"); q = leerPrimo("q", "q");
+      if (p === q) throw new EntradaMala("Elige dos primos distintos.", "Choose two different primes.");
+    } catch (e) { rechazar(e); return; }
+    const n = p * q, phi = (p - 1n) * (q - 1n);
+    let e = 3n; while (e < phi && mcd(e, phi) !== 1n) e += 2n;
+    const d = inverso(e, phi);
+    llave = { n, e, d };
+    $("publica").textContent = "n = " + n + ", e = " + e;
+    $("cuenta-n").textContent = "n = p × q = " + p + " × " + q;
+    $("secreta").textContent = "d = " + d;
+    $("cuenta-d").textContent = T("Sale de p y q: (e × d) deja residuo 1 al dividir entre (p − 1) × (q − 1) = ", "It comes from p and q: (e × d) leaves remainder 1 when divided by (p − 1) × (q − 1) = ") + phi;
+    $("cerrar").disabled = false; $("estado-rsa").textContent = T("Escribe un mensaje y ciérralo.", "Type a message and lock it.");
+    explicarSinLlave();
+  }
+  // Las letras (desde la B) que no alcanzan a dar la vuelta: mᵉ < n. Se abren con la raíz e-ésima, sin la llave.
+  function sinLlave(ll) { const r = []; for (let m = 2n; m <= 26n; m++) if (m ** ll.e < ll.n) r.push(m); return r; }
+  function explicarSinLlave() {
+    const caja = $("sin-llave");
+    const lista = sinLlave(llave);
+    if (!lista.length) { caja.textContent = T("Con tu candado (n = " + llave.n + ", e = " + llave.e + ") ninguna letra se queda sin dar la vuelta, menos la A.", "With your lock (n = " + llave.n + ", e = " + llave.e + ") no letter stays without going around, except A."); return; }
+    const m = lista[0], v = m ** llave.e, abre = raizK(v, llave.e), letra = String.fromCharCode(Number(m) + 64);
+    const cuenta = Array(Number(llave.e)).fill(String(m)).join(" × ");
+    const letras = lista.map(x => String.fromCharCode(Number(x) + 64)).join(", ");
+    caja.textContent = T("Mira tu candado (n = " + llave.n + ", e = " + llave.e + "). La " + letra + " es el " + m + ", y " + cuenta + " = " + v + ". Como " + v + " es menor que " + llave.n + ", no dio la vuelta: la " + letra + " cerrada es " + v + ". El espía busca qué número, multiplicado " + llave.e + " veces por sí mismo, da " + v + ", y le sale " + abre + ": ¡la " + String.fromCharCode(Number(abre) + 64) + ", sin la llave! Con tu candado les pasa a " + (lista.length === 1 ? "esta letra: " : "estas " + lista.length + " letras: ") + letras + ".",
+      "Look at your lock (n = " + llave.n + ", e = " + llave.e + "). " + letra + " is " + m + ", and " + cuenta + " = " + v + ". Since " + v + " is less than " + llave.n + ", it did not go around: locked " + letra + " is " + v + ". The spy looks for the number that, multiplied by itself " + llave.e + " times, gives " + v + ", and gets " + abre + ": " + String.fromCharCode(Number(abre) + 64) + ", without the key! With your lock it happens to " + (lista.length === 1 ? "this letter: " : "these " + lista.length + " letters: ") + letras + ".");
+  }
+  function letras() { return $("mensaje").value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 12); }
+  $("p").addEventListener("change", armar); $("q").addEventListener("change", armar);
+  $("mensaje").addEventListener("input", () => { cerrado = null; $("abrir").disabled = true; });
+  $("cerrar").addEventListener("click", () => {
+    if (!llave) return;
+    const t = letras(); if (!t) { $("estado-rsa").textContent = T("Escribe al menos una letra de la A a la Z.", "Type at least one letter from A to Z."); return; }
+    const cuerpo = $("tabla-rsa").querySelector("tbody"); cuerpo.textContent = "";
+    cerrado = [...t].map(c => { const m = BigInt(c.charCodeAt(0) - 64); return { c, m, x: potMod(m, llave.e, llave.n) }; });
+    for (const f of cerrado) { const tr = document.createElement("tr"); tr.innerHTML = "<td>" + f.c + "</td><td class=\"n\">" + f.m + "</td><td class=\"n\">" + f.x + "</td><td></td>"; cuerpo.append(tr); }
+    const flojas = [...new Set(cerrado.filter(f => f.m > 1n && f.m ** llave.e < llave.n).map(f => f.c))];
+    $("estado-rsa").textContent = T("Candado cerrado: ", "Locked: ") + cerrado.map(f => f.x).join(" · ") + (flojas.length
+      ? T(". Ojo: " + flojas.join(", ") + (flojas.length === 1 ? " no alcanzó" : " no alcanzaron") + " a dar la vuelta, y se puede abrir sin la llave (mira más abajo).", ". Careful: " + flojas.join(", ") + " did not go around, and can be opened without the key (see below).")
+      : T(". Sin la llave secreta, son solo números raros.", ". Without the secret key, they are just strange numbers."));
+    $("abrir").disabled = false;
+  });
+  $("abrir").addEventListener("click", () => {
+    if (!cerrado) return;
+    const filas = $("tabla-rsa").querySelectorAll("tbody tr");
+    const abierto = cerrado.map((f, i) => { const m = potMod(f.x, llave.d, llave.n); filas[i].lastElementChild.textContent = String.fromCharCode(Number(m) + 64) + " (" + m + ")"; return String.fromCharCode(Number(m) + 64); }).join("");
+    $("estado-rsa").textContent = T("Abierto con la llave secreta: «", "Unlocked with the secret key: «") + abierto + "»." + (abierto === cerrado.map(f => f.c).join("") ? T(" ¡Es el mismo mensaje!", " It is the same message!") : "");
+  });
+  armar();
+  $("cerrar").click();
+  $("g-limite").textContent = T("Qué acepta esta página: p y q primos, distintos, desde " + MINIMO_PRIMO + " y menores que " + LIMITE + "; el espía, un n impar, no primo y menor que lo mismo. Ese tope es A014233(13), el número impar más chico que engaña a Miller–Rabin con las 13 primeras bases primas (de 2 a 41); debajo de él, esas 13 bases dan la respuesta exacta (término confirmado en el b-file de OEIS: experiments/F1/RESULTADOS.md, A3). Con 12 bases, la versión anterior decía «primo» de 318665857834031151167461, que es compuesto (TC010, mutante MB; TC024, H4).",
+    "What this page accepts: p and q prime, different, from " + MINIMO_PRIMO + " up and less than " + LIMITE + "; the spy, an odd n that is not prime and is less than the same. That cap is A014233(13), the smallest odd number that fools Miller–Rabin with the first 13 prime bases (2 to 41); below it, those 13 bases give the exact answer (term checked against the OEIS b-file: experiments/F1/RESULTADOS.md, A3). With 12 bases, the previous version said «prime» for 318665857834031151167461, which is composite (TC010, mutant MB; TC024, H4).");
+
+  // ---- Tamaño de los candados de verdad (dato del plan externo) ----
+  let m = null;
+  try { m = await cargarDatos("marcador.json"); } catch (e) { avisarError("error-datos", e); }
+  const cifras = (2n ** 1024n).toString().length;
+  $("tamano-real").textContent = T("El plan externo habla de candados RSA-2048, hechos con primos de 1024 bits. Un número de 1024 bits tiene unas " + cifras + " cifras: esta página lo acaba de calcular. Con las computadoras de hoy, nadie sabe des-multiplicar rápido números así.", "The external plan talks about RSA-2048 locks, made with 1024-bit primes. A 1024-bit number has about " + cifras + " digits: this page just computed it. With today's computers, nobody knows how to un-multiply numbers like that quickly.");
+  if (m) paraGrandes("rsa-tamano", T("De dónde sale «RSA-2048, con primos de 1024 bits»: ", "Where «RSA-2048, with 1024-bit primes» comes from: ") + m.citas.rsa_tamano_del_plan.fuente + ".");
+
+  // ---- Fermat contra dos candados del mismo tamaño ----
   const base = 10n ** 12n;
   const cerca = { p: siguientePrimo(base), q: null }; cerca.q = siguientePrimo(cerca.p + 1000n);
   const lejos = { p: siguientePrimo(base), q: siguientePrimo(3n * base) };
   for (const [k, c] of [["cerca", cerca], ["lejos", lejos]]) { c.n = c.p * c.q; $("n-" + k).textContent = "n = " + c.n + " (" + String(c.n).length + T(" cifras)", " digits)"); }
   const TOPE = 100000;
+  // El candado que recibe el espía: un entero positivo, impar, no primo y dentro del límite. Si no, avisa y no prueba.
+  function revisarCandado(x) {
+    const n = entero(x, "n");
+    if (n <= 0n) throw new EntradaMala("n = " + n + " no es un candado: un candado es un número de 2 para arriba, hecho con dos primos.", "n = " + n + " is not a lock: a lock is a number from 2 up, made of two primes.");
+    if (n === 1n) throw new EntradaMala("n = 1 no es un candado: el 1 no se puede partir en dos primos.", "n = 1 is not a lock: 1 cannot be split into two primes.");
+    dentroDelLimite(n);
+    if (n % 2n === 0n) throw new EntradaMala("n = " + n + " es par: uno de sus primos es el 2, y eso se ve sin espía.", "n = " + n + " is even: one of its primes is 2, and you can see that without a spy.");
+    if (esPrimo(n)) throw new EntradaMala("n = " + n + " es primo: no está hecho con dos primos, así que no hay nada que abrir.", "n = " + n + " is prime: it is not made of two primes, so there is nothing to open.");
+    return n;
+  }
   function fermat(c, salida, boton) {
+    delete salida.dataset.aviso;
+    let n;
+    try { n = revisarCandado(c.n); } catch (e) { if (!(e instanceof EntradaMala)) throw e; salida.textContent = e.message; salida.dataset.aviso = "sí"; boton.disabled = false; return; }
     boton.disabled = true;
-    let a = raiz(c.n); if (a * a < c.n) a++;
+    let a = raiz(n); if (a * a < n) a++;
     let pasos = 0;
     function tanda() {
       for (let k = 0; k < 5000 && pasos < TOPE; k++) {
         pasos++;
-        const b2 = a * a - c.n, b = raiz(b2);
+        const b2 = a * a - n, b = raiz(b2);
         if (b * b === b2) {
-          salida.textContent = T("¡Abierto en " + pasos + (pasos === 1 ? " paso" : " pasos") + "! a = " + a + ", b = " + b + ". Los primos eran " + (a - b) + " y " + (a + b) + ".", "Opened in " + pasos + (pasos === 1 ? " step" : " steps") + "! a = " + a + ", b = " + b + ". The primes were " + (a - b) + " and " + (a + b) + ".");
+          const x = a - b, y = a + b;
+          if (esPrimo(x) && esPrimo(y)) salida.textContent = T("¡Abierto en " + pasos + (pasos === 1 ? " paso" : " pasos") + "! a = " + a + ", b = " + b + ". Los primos eran " + x + " y " + y + ".", "Opened in " + pasos + (pasos === 1 ? " step" : " steps") + "! a = " + a + ", b = " + b + ". The primes were " + x + " and " + y + ".");
+          else { salida.textContent = T("El espía lo partió en " + pasos + (pasos === 1 ? " paso" : " pasos") + ": n = " + x + " × " + y + ". Pero no son dos primos: este n no es un candado de dos primos.", "The spy split it in " + pasos + (pasos === 1 ? " step" : " steps") + ": n = " + x + " × " + y + ". But they are not two primes: this n is not a two-prime lock."); salida.dataset.aviso = "sí"; }
           boton.disabled = false; return;
         }
         a++;
@@ -401,8 +538,9 @@ function el(tag, attrs = {}, padre) {
   // ---- ¿Y Riemann? ----
   if (m) {
     const r0 = m.pruebas.find(p => p.id === "R0");
-    $("texto-riemann").textContent = T("Si alguien demuestra la hipótesis de Riemann, ¿se abren los candados? No. Los candados dependen de que des-multiplicar es difícil, no de dónde están los ceros. En nuestra revisión lo escribimos así: «" + m.citas.rsa_no_depende_de_rh.texto + "» (" + m.citas.rsa_no_depende_de_rh.fuente + "). El plan externo suponía otra cosa. Revisión del plan: " + r0.resultado_readme.replace(" (revisión)", "") + ".",
-      "If someone proves the Riemann hypothesis, will the locks open? No. The locks depend on un-multiplying being hard, not on where the zeros are. Our review says so in Spanish: «" + m.citas.rsa_no_depende_de_rh.texto + "» («RSA's security does not depend on RH», " + m.citas.rsa_no_depende_de_rh.fuente + "). The external plan assumed otherwise; it is one of the defects we found in it.");
+    $("texto-riemann").textContent = T("Si alguien demuestra la hipótesis de Riemann, ¿se abren los candados? No. Los candados dependen de que des-multiplicar es difícil, no de dónde están los ceros. En nuestra revisión lo escribimos así: «" + m.citas.rsa_no_depende_de_rh.texto + "». (RH quiere decir hipótesis de Riemann.) El plan externo suponía otra cosa. Revisión del plan: " + r0.cifras_del_plan.mal_o_mal_planteadas + " de " + r0.cifras_del_plan.revisadas + " cifras estaban mal o mal planteadas, y en total le encontramos " + r0.defectos_del_plan.total + " errores.",
+      "If someone proves the Riemann hypothesis, will the locks open? No. The locks depend on un-multiplying being hard, not on where the zeros are. Our review says so in Spanish: «" + m.citas.rsa_no_depende_de_rh.texto + "» («RSA's security does not depend on RH»). (RH means Riemann hypothesis.) The external plan assumed otherwise; it is one of the " + r0.defectos_del_plan.total + " mistakes we found in it.");
+    paraGrandes("rsa-rh", T("La frase «" + m.citas.rsa_no_depende_de_rh.texto + "» está en ", "The sentence «" + m.citas.rsa_no_depende_de_rh.texto + "» is in ") + m.citas.rsa_no_depende_de_rh.fuente + ".");
   }
   window.__listo = true;
 })();

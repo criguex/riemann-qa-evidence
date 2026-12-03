@@ -1,0 +1,9 @@
+H1 línea base
+{"tamnd_verify": 0, "tamnd_ci": 0, "nuestro": 0}
+M1 {"tamnd_verify": "SURVIVED", "tamnd_ci": "KILLED", "nuestro": "KILLED"} coincide: True
+M2 {"tamnd_verify": "KILLED", "tamnd_ci": "SURVIVED", "nuestro": "KILLED"} coincide: True
+M3 {"tamnd_verify": "KILLED", "tamnd_ci": "SURVIVED", "nuestro": "KILLED"} coincide: True
+M4 {"tamnd_verify": "KILLED", "tamnd_ci": "KILLED", "nuestro": "KILLED"} coincide: True
+M5 {"tamnd_verify": "KILLED", "tamnd_ci": "KILLED", "nuestro": "KILLED"} coincide: True
+M6 {"tamnd_verify": "SURVIVED", "tamnd_ci": "KILLED", "nuestro": "KILLED"} coincide: True
+M7 {"tamnd_verify": "PASS", "tamnd_ci": "PASS", "nuestro": "PASS"} coincide: True

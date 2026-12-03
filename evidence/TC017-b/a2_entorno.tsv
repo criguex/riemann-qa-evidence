@@ -1,0 +1,5 @@
+# inicio_epoch	1796021085.392
+# comando	bash -c cd /home/nse/alpoge_build/lean && lake env /home/nse/fase-build-herramientas/axiomas-entorno-b/.lake/build/bin/axiomas-entorno Main /home/nse/riemann-qa-evidence/evidence/TC017-b/a2.json  --teorema riemannHypothesis --teorema riemannZeta_eq_zero_re --teorema LFunction_ne_zero_of_half_lt_re --teorema LFunction_eq_zero_re --teorema LFunction_eq_zero_re_of_isPrimitive --extra HomologicalComplex.mapBifunctorMapHomotopy.comm₁ --extra MvPolynomial.coeff_killCompl --extra Nat.Partrec.Code.evaln_mono._f --extra MonomialOrder.sPolynomial_decomposition --modulo-generado Formalism.HermitianCurvature.HermitianCurvatureProofs.CutMainCpt --volcar /home/nse/riemann-qa-evidence/evidence/TC017-b/a2_volcado.tsv
+312.16	importado Main: 186200 módulos en 335 s
+521.15	2701132 constantes
+2015.34	236322623 aristas; 15 axiomas en el entorno

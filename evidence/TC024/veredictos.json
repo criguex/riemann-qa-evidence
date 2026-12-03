@@ -1,0 +1,226 @@
+{
+ "H1": {
+  "prediccion": "toda mediana < 1 ms (y < 10 µs); control del reloj > 1 ms; todos los productos correctos",
+  "max_mediana_s": 3.6881465999999817e-06,
+  "control_reloj_s": 0.02070981266660965,
+  "cumple": true,
+  "cumple_10us": true
+ },
+ "H2-tentativa": {
+  "prediccion": "pendiente b en [0.4, 0.6]; último tamaño completo en [56, 64] bits",
+  "valor": 0.4993896725594971,
+  "ultimo_tamano_completo": 60,
+  "cumple": true,
+  "cumple_forma": true
+ },
+ "H2-rho": {
+  "prediccion": "pendiente b en [0.2, 0.33]; último tamaño completo en [100, 124] bits",
+  "valor": 0.24795459160708014,
+  "ultimo_tamano_completo": 108,
+  "cumple": true,
+  "cumple_forma": true
+ },
+ "H2-flint": {
+  "prediccion": "c en [0.6, 1.4]; último tamaño completo en [230, 290] bits",
+  "valor": 0.8431953510233987,
+  "ultimo_tamano_completo": 250,
+  "cumple": true,
+  "cumple_forma": true
+ },
+ "H2-extrapolacion": {
+  "prediccion": "a 2048 bits, cada método medido (un núcleo) da más que la edad del universo; a 1024, más de 10^6 años",
+  "cumple": true
+ },
+ "H2-orden": {
+  "prediccion": "desde 56 bits: flint < rho < tentativa",
+  "violaciones": [],
+  "cumple": true
+ },
+ "H3": {
+  "filas": [
+   {
+    "candado": "CONTROL",
+    "fila": "G1",
+    "prediccion": "pasa",
+    "observado": "pasa",
+    "cumple": true
+   },
+   {
+    "candado": "CONTROL",
+    "fila": "A-fermat",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 0.417 s)",
+    "cumple": true
+   },
+   {
+    "candado": "CONTROL",
+    "fila": "A-pm1",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 3.65 s)",
+    "cumple": true
+   },
+   {
+    "candado": "CONTROL",
+    "fila": "A-tentativa",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 4.96 s)",
+    "cumple": true
+   },
+   {
+    "candado": "CONTROL",
+    "fila": "A-rho",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 60.1 s)",
+    "cumple": true
+   },
+   {
+    "candado": "CONTROL",
+    "fila": "A-flint",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 120 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "G1",
+    "prediccion": "rechaza",
+    "observado": "rechaza",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "A-fermat",
+    "prediccion": "abre en [1e-06, 0.01] s",
+    "observado": "abre en 0.000366 s",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "A-pm1",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 4.02 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "A-tentativa",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 5.49 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "A-rho",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 60.1 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M1",
+    "fila": "A-flint",
+    "prediccion": "abre en [0.01, 120] s",
+    "observado": "abre en 2.67 s",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "G1",
+    "prediccion": "rechaza",
+    "observado": "rechaza",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "A-fermat",
+    "prediccion": "abre en [1e-06, 0.01] s",
+    "observado": "abre en 0.000211 s",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "A-pm1",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 3.68 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "A-tentativa",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 5.09 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "A-rho",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 60.1 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M2",
+    "fila": "A-flint",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 120 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "G1",
+    "prediccion": "pasa",
+    "observado": "pasa",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "A-fermat",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 0.388 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "A-pm1",
+    "prediccion": "abre en [0.1, 30] s",
+    "observado": "abre en 3.81 s",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "A-tentativa",
+    "prediccion": "no abre",
+    "observado": "no abre (terminó, 4.77 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "A-rho",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 60.1 s)",
+    "cumple": true
+   },
+   {
+    "candado": "M3",
+    "fila": "A-flint",
+    "prediccion": "no abre",
+    "observado": "no abre (tope, 120 s)",
+    "cumple": true
+   }
+  ],
+  "cumplen": 24,
+  "no_cumplen": 0,
+  "sin_prediccion": 0,
+  "control_no_abre": true
+ },
+ "C-VER": {
+  "prediccion": "el verificador acepta el factor bueno y rechaza los 5 falsos",
+  "cumple": true
+ },
+ "C-CORRECCION": {
+  "prediccion": "0 factorizaciones que no se verifican; 0 primos generados que fallan el test independiente",
+  "factorizaciones_verificadas": 263,
+  "discrepancias": 0,
+  "candados_H3_generados_bien": true,
+  "cumple": true
+ }
+}

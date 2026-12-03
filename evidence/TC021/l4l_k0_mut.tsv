@@ -1,0 +1,64 @@
+# inicio_epoch	1796132628.370
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC021/freno.py -- bash -c cd /home/nse/fase-build-herramientas/lean4lean && timeout 24h lake env /home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean --import /home/nse/fase-build-trabajo/fixture.mut.ndjson
+0.10	PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1375:4: invalid environment extension has been accessed
+0.10	backtrace:
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(+0x9a1a1d5) [0x5d8d13b6a1d5]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(+0x9a11837) [0x5d8d13b61837]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(lean_panic_fn_borrowed+0x2b) [0x5d8d13b6191b]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.EnvExtension.getStateUnsafe [arity↓, private]+0x8fd) [0x5d8d0d99938d]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.ppExprWithInfos+0xee) [0x5d8d0da092be]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.ofExpr [λ]+0x110) [0x5d8d0da63780]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(<apply/2>+0xa09) [0x5d8d13b6f9c9]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0x164) [0x5d8d0da6a554]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0xa4e) [0x5d8d0da6ae3e]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0x788) [0x5d8d0da6ab78]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0xa4e) [0x5d8d0da6ae3e]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0xa3d) [0x5d8d0da6ae2d]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0xa3d) [0x5d8d0da6ae2d]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.toString+0x15) [0x5d8d0da6bce5]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.throwKernelException [arity↓] (lean4lean)+0x9dc) [0x5d8d0d7869dc]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.replayConstant [λ] (lean4lean)+0x1b) [0x5d8d0d7895bb]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.replayConstant (lean4lean)+0x76f) [0x5d8d0d78ac5f]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x1b8) [0x5d8d0d78bfd8]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x5d8d0d78bf6b]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x5d8d0d78bf6b]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.replay (lean4lean)+0x186) [0x5d8d0d78e996]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean([lean] main+0xa6a) [0x5d8d0d5c53ca]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(+0x99c8f87) [0x5d8d13b18f87]
+0.13	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(+0x99c9455) [0x5d8d13b19455]
+0.13	/lib/x86_64-linux-gnu/libc.so.6(+0x9cb64) [0x7d8e5029cb64]
+0.13	/lib/x86_64-linux-gnu/libc.so.6(+0x129e8c) [0x7d8e50329e8c]
+0.13	PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1375:4: invalid environment extension has been accessed
+0.13	backtrace:
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(+0x9a1a1d5) [0x5d8d13b6a1d5]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(+0x9a11837) [0x5d8d13b61837]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(lean_panic_fn_borrowed+0x2b) [0x5d8d13b6191b]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.EnvExtension.getStateUnsafe [arity↓, private]+0x8fd) [0x5d8d0d99938d]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.ppExprWithInfos+0xee) [0x5d8d0da092be]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.ofExpr [λ]+0x110) [0x5d8d0da63780]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(<apply/2>+0xa09) [0x5d8d13b6f9c9]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0x164) [0x5d8d0da6a554]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0xa4e) [0x5d8d0da6ae3e]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0x788) [0x5d8d0da6ab78]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.formatAux+0xa4e) [0x5d8d0da6ae3e]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean.MessageData.toString+0x15) [0x5d8d0da6bce5]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.throwKernelException [arity↓] (lean4lean)+0x9dc) [0x5d8d0d7869dc]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.replayConstant [λ] (lean4lean)+0x1b) [0x5d8d0d7895bb]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.replayConstant (lean4lean)+0x76f) [0x5d8d0d78ac5f]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x1b8) [0x5d8d0d78bfd8]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x5d8d0d78bf6b]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Std.DTreeMap.Internal.Impl.forInStep spec at Lean4Lean.Replay.replayConstants (lean4lean)+0x14b) [0x5d8d0d78bf6b]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(Lean4Lean.Replay.replay (lean4lean)+0x186) [0x5d8d0d78e996]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean([lean] main+0xa6a) [0x5d8d0d5c53ca]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(+0x99c8f87) [0x5d8d13b18f87]
+0.14	/home/nse/fase-build-herramientas/lean4lean/.lake/build/bin/lean4lean(+0x99c9455) [0x5d8d13b19455]
+0.14	/lib/x86_64-linux-gnu/libc.so.6(+0x9cb64) [0x7d8e5029cb64]
+0.14	/lib/x86_64-linux-gnu/libc.so.6(+0x129e8c) [0x7d8e50329e8c]
+0.14	uncaught exception: at target: (kernel) declaration type mismatch, 'target' has type
+0.14	  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+0.14	  True
+0.14	but it is expected to have type
+0.14	  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+0.14	  Eq.{1} Nat (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)) (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))
+# fin_s	0.19
+# codigo_salida	1

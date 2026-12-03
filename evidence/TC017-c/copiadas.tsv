@@ -1,0 +1,6 @@
+# inicio_epoch	1796038661.676
+# comando	bash -c zgrep -a 'copied [0-9]* declarations' evidence/B1/B1-b/build.tsv.gz | tail -3; grep -cE '^(theorem|lemma|def|noncomputable def|abbrev) [^ (:]*Cpt([ (:]|$)' /home/nse/alpoge_build/lean/src/Formalism/HermitianCurvature/HermitianCurvatureProofs/CutMainCpt.lean
+0.55	27.13	info: src/Formalism/HermitianCurvature/HermitianCurvatureProofs/CutMainCpt.lean:945:0: copied 21 declarations
+0.55	24
+# fin_s	0.55
+# codigo_salida	0

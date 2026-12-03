@@ -1,0 +1,10 @@
+# TC021 (war): K0 completo; el export de `Main` se atascó a los 23 GB y la corrida se paró a mano
+
+Recibo: `TC021.run.json` (código −15, 11 862 s; `resultados_faltantes`: `TC021.json`). Registro previo: `prereg/TC021-war-freno-de-memoria.md` (y `TC021-alpoge-kernel-independiente.md`). Resultados: [`experiments/TC021/RESULTADOS.md`](../../experiments/TC021/RESULTADOS.md).
+
+- `entorno`, `al_dia` y `k0_preparar` salieron con 0. **K0 completo**: los tres revisores aceptan la base del fixture y rechazan el mutante (nanoda 101 `panicked`, lean4lean 1 «declaration type mismatch», kernel de Lean 2 `LEAN_KERNEL_REJECT`).
+- **`x_export` no terminó.** Empezó a las 13:43:49 UTC, escribió 18 GB en la primera media hora y llegó a **23 040 806 912 bytes** a las ~15:45. Ahí `lean4export` dejó de escribir: su tabla de expresiones ya vistas (`visitedExprs`, `Export.lean` línea 38) llegó a 402 653 184 entradas (0,75 × 2²⁹) y tuvo que duplicarse con casi todo en swap. En 2 minutos medidos: 0 bytes escritos, 26 s de CPU, 662 282 fallos mayores de página. El freno no actuó porque el swap no se llenó (29,5 de 64 GB).
+- **Lo paré por decisión de Cristian** (2026-12-01): `kill -STOP` al `bash` de `correr_b.sh` (PID 815) a las 16:59:30 UTC, `kill -TERM` a `lean4export` (PID 1619), y al cerrar `x_export.tsv` (código 143) `kill -TERM` y `kill -CONT` al 815. No corrieron `k1_mutar`, K1, las bases, `l0_leanchecker`, `guardar` ni `resumen`; por eso falta `TC021.json`. `codigos.txt` no tiene la línea de `x_export` (su código está en `x_export.tsv`).
+- `resumen_b.py` corrido después, fuera del recibo, sobre esta carpeta: `experiments/TC021/war/TC021.resumen_b-posterior.json` (K0 responde en los tres).
+- **Comprimidos**, sin cambiar su contenido: `TC021.out` (169 MB; descomprimido da el SHA-256 del recibo, `c7aaadc9…`) y `al_dia.tsv` (183 MB, avisos de Lake). Los originales siguen en war.
+- El export parcial (`~/fase-build-trabajo/main5.ndjson`, 23 040 806 912 bytes) queda en war, fuera del repo; sus últimos 4 000 bytes están en `experiments/TC021/war/main5-parcial.cola.txt`.

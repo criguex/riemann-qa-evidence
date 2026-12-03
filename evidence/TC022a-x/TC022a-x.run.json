@@ -1,0 +1,51 @@
+{
+ "id": "TC022a-x",
+ "prereg": {
+  "ruta": "prereg/TC022a-x-reelaborar-modulos.md",
+  "commit": "a4b924f2457b00da8fe551a6eab3c0ac4980aeeb"
+ },
+ "repo": {
+  "commit": "27ea55793b9c2c8673a2cf51f104e34a8bb45565",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "asciinema",
+  "rec",
+  "-q",
+  "-f",
+  "asciicast-v2",
+  "--headless",
+  "--window-size",
+  "150x42",
+  "--return",
+  "-t",
+  "TC022a-x en la Mac mini (exploratoria)",
+  "-c",
+  "bash experiments/TC022a/correr_x.sh evidence/TC022a-x",
+  "evidence/TC022a-x/video/TC022a-x.cast"
+ ],
+ "entradas": {
+  "experiments/TC022a/correr_x.sh": "9e5e57f7ca0c8559ae0aba7ff5a325c99a0593c1d646c5b174f1a76caa51e086",
+  "experiments/TC022a/reelaborar.py": "e6c9712bb7666d2cb8ff926b2e5f41d64e92f2399b92fba8918a2aad73bd5f5b",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f"
+ },
+ "entorno": {
+  "python": "3.15.0",
+  "plataforma": "Darwin-25.2.0-arm64-arm-64bit-Mach-O",
+  "maquina": "Mac-mini-de-CRIS.local"
+ },
+ "inicio_utc": "2026-11-25T23:17:19+00:00",
+ "duracion_s": 216.03,
+ "fin_utc": "2026-11-25T23:20:55+00:00",
+ "codigo_salida": 1,
+ "salidas": {
+  "TC022a-x.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "TC022a-x.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC022a-x/distintos.json": "c63911bd9290048576468db5c4d15c94ee85037f644313930a4635f4dea301c9",
+  "evidence/TC022a-x/controles.json": "339c85b8ae120f7b933e8dd7c777cc38e15cc7e5b0604963885804e19ab143fb",
+  "evidence/TC022a-x/video/TC022a-x.cast": "823ff7cc642e496e165cc75ecba4565e4e39e1881b630965e2febc747b9ba0ce"
+ },
+ "resultados_faltantes": []
+}

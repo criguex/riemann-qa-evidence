@@ -1,0 +1,22 @@
+{
+ "typescript": {
+  "ruta": "evidence/TC022a-L/video/TC022a-L.typescript",
+  "sha256": "f42e6b321c37d419b11c14ec2afd40d231c76890649ddbcdfd94f386284ac266"
+ },
+ "timing": {
+  "ruta": "evidence/TC022a-L/video/TC022a-L.timing",
+  "sha256": "b4c9d72658b8f8a34874399996decd7aba5a4b2c1ce2289208a1aef47b4cc883"
+ },
+ "duracion_real_s": 524.8,
+ "eventos": 271,
+ "bytes_usados": 30616,
+ "bytes_texto": 30682,
+ "velocidad": 5.0,
+ "pausa_max_s": 1.5,
+ "fps": 10,
+ "crf": 32,
+ "aviso": "Video acelerado 5× y con pausas recortadas a 1.5 s: no muestra el tiempo real.",
+ "cast": "b85c420f7571a214118ede2f7a7480abebd9625c10c624ecef860cc8d1eb18b9",
+ "gif": "4291847320bc7730b6b8be8a80119067884a14be5e446d1e800818908c235df4",
+ "mp4": "a894c73cf329836edc8be5be2753acdd5b274c085cf4c5be7a13ec746bd84f2d"
+}

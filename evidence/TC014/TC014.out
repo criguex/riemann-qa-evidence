@@ -1,0 +1,2 @@
+{"C1": true, "H1": "PASS", "H2": "PASS", "H3": "PASS", "H4": "FAIL", "H5": "PASS", "C2": true, "C3": true}
+{"H4": {"cierre_main": 175187, "fuera_del_cierre": 0, "fuera_por_libreria": {}, "lineas_en_cierre": 17374215, "decl_en_cierre": 1061425}, "H2": 1061425}

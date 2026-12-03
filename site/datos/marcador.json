@@ -2,7 +2,7 @@
  "que_es": "Marcador de las pruebas del proyecto, para la página de los guardianes. Cada cifra sale de la evidencia commiteada (ver «fuente» y «entradas»).",
  "generador": {
   "script": "site/datos/generar_marcador.py",
-  "sha256": "3175c48a6e4a5fcd9377c8f85bebc06f51462c01a3b81fabffe13690d02f2b10"
+  "sha256": "fd04c3426c73df62f022cc50145258b07277cd6df272af552bc3787bda6270bc"
  },
  "pruebas": [
   {
@@ -202,7 +202,7 @@
   {
    "id": "R0",
    "pregunta": "¿Son correctas las cifras del plan externo v1.0?",
-   "resultado_readme": "3 de 4 están mal o mal planteadas; el plan tiene 17 defectos (revisión)",
+   "resultado_readme": "3 de 4 están mal o mal planteadas; el plan tiene 17 defectos según la revisión, más DEF-18, hallado en TC002 (revisión)",
    "estado": "hecha",
    "valida": true,
    "controles": {
@@ -266,6 +266,15 @@
       "mal": true
      }
     ]
+   },
+   "defectos_del_plan": {
+    "total": 18,
+    "ids": ["DEF-01","DEF-02","DEF-03","DEF-04","DEF-05","DEF-06","DEF-07","DEF-08","DEF-09","DEF-10","DEF-11","DEF-12","DEF-13","DEF-14","DEF-15","DEF-16","DEF-17","DEF-18"],
+    "nota": {
+     "texto": "en total son **18 defectos**",
+     "fuente": "plan-externo/v1.0/REVISION.md"
+    },
+    "fuente": "plan-externo/v1.0/REVISION.md"
    },
    "fuente": ["experiments/R0/RESULTADOS.md","evidence/R0/R0.json"]
   }
@@ -463,7 +472,7 @@
    "fuente": "plan-externo/v1.0/REVISION.md"
   },
   "readme_ninos": {
-   "texto": "nadie ha podido demostrar en 160 años",
+   "texto": "nadie ha podido demostrar todavía",
    "fuente": "README.md"
   },
   "robin": {
@@ -475,6 +484,17 @@
    "nota_revisado_hasta": {
     "texto": "**Robin entre 5041 y 100 000** con la constante real: ningún fallo ni caso indeterminado.",
     "fuente": "experiments/R0/RESULTADOS.md"
+   },
+   "tc007": {
+    "desde": 5041,
+    "hasta": 1000000000,
+    "violaciones": 0,
+    "veredicto": "PASS",
+    "fuente": "evidence/TC007/tc007.json",
+    "resultado": {
+     "texto": "en 5041 ≤ n ≤ 10⁹ no hay violaciones",
+     "fuente": "experiments/TC007/RESULTADOS.md"
+    }
    },
    "equivale_a_rh": {
     "texto": "Robin para todo n > 5040 **equivale** a RH (Robin, 1984)",
@@ -508,7 +528,7 @@
   }
  },
  "entradas": {
-  "README.md": "5fc61b9585541b95b13e9d6fd07371d8429d862130f5be1e0f399a8608331a6a",
+  "README.md": "0b642e0c2a91e8b6dba006811212c8ddd9d1238b01af3a1f9e56bca72d7bf434",
   "docs/INVENTARIO.md": "e9b4a45610a15284f015354814ea126022c4f9007bc466c0a58d3afe03f62a87",
   "evidence/A/C1.json": "e1f52241244c698fe91ddaffedd26ca53b79290f93f5f8678e9e0bea87aee980",
   "evidence/A/C2.json": "a26600df848d8df6a461e49c789660d4edba42011d6b2e7274999d2695005983",
@@ -526,6 +546,7 @@
   "evidence/C/M5.json": "ed435b86543bd65d88f28794a3ce4e3405247e960b190ac014f91736f2087555",
   "evidence/C/ninguno.json": "f2def3495add7cdfb7c2b847e6e848f2a24bbdba91109e3f584b080242dfc8d7",
   "evidence/R0/R0.json": "18d643d51eb6dd1ee8bfaff3c1969d85bc441a42fd385919f2ad8fe09bc092ab",
+  "evidence/TC007/tc007.json": "9d1bd47f17fcd481cd303c50877f8eca542d62fd2bef7c78730425253adf4bb1",
   "experiments/A/RESULTADOS.md": "250e408d93eb7f6886cbd9a8949da5ebc88fe5430bcb427a1406171080b3e11d",
   "experiments/B/RESULTADOS.md": "79fdfe218beb268cceabaf898bfc94c04eaf7b43fec5768b7c7a9e92a7e3ad01",
   "experiments/C/RESULTADOS.md": "95c20c2b0010cc660523e9697e554961cdc907958d93df5dfbeefb28ad7ba3dd",
@@ -535,14 +556,14 @@
   "experiments/TC003D/RESULTADOS.md": "5fa62ef7d7748a38409f011cfa5c38ddcd1aa89b83a843390866ad1241fbe1ce",
   "experiments/TC004/RESULTADOS.md": "fa2a624bd73725fdb16a4a75708f5bc8d2adbf43b532ca953257a37b25dc563d",
   "experiments/TC005/RESULTADOS.md": "897409b42f567c74f24783ed17074abb9fb71cd5dba63108025c960b8fc2fdc1",
-  "experiments/TC006/RESULTADOS.md": "f569297c37f4e5ea137b0274b58c509832a3a2ac847d4de42babb54ee0743754",
+  "experiments/TC006/RESULTADOS.md": "ebf842110384fd1c54e59455636261d63e19cfb86b03df299af825273d43d87b",
   "experiments/TC007/RESULTADOS.md": "4b20bb2b259df630d722dd10906820fd31a90ebc6ad75b048e741c0b0ce1ffbe",
   "experiments/TC008/RESULTADOS.md": "dc3ba301b463dadb59328fc6876ba52240dea69e575684aa21c331b34205e789",
-  "experiments/TC009/RESULTADOS.md": "eff92d328a6425dc95818da0f2661dc2b637f81120cd911bbae47d85938b978b",
-  "experiments/TC010/RESULTADOS.md": "5a4200bb1179835a0321e90eca6784048b75efa3395fcbddf1d0d7a1f3a38fae",
+  "experiments/TC009/RESULTADOS.md": "4a0d399045df23a0cfe9b2587bca8f284c4b8495a9b8af5c4e2813e164008004",
+  "experiments/TC010/RESULTADOS.md": "89801ad98a5cb8a3afd0029aee4e28b683ee480dac424ae03993d56191794df5",
   "experiments/TC011-lean/RESULTADOS.md": "8f0f32101d4b5a71fff851a08321434dcbfae95a744a44ef014d670e80d86c03",
   "experiments/TC012/RESULTADOS.md": "5cd60ccc1bb120797c70934e9cbd8723e35c4931fe3f28187ceb950e0aa46c6d",
-  "plan-externo/v1.0/REVISION.md": "33f161eec2e11c094df506e47ca52b076efce6a734b34b6777b654dd032a5c55",
+  "plan-externo/v1.0/REVISION.md": "26dec36277527724accdcf1ca9353d7ccb723912ade03baafc27022409aa838a",
   "plan-externo/v1.0/SHA256SUMS.txt": "b6c9f7a6f5f8dcdc344839d2ab7d3bc6434d337084e7e3a6dfd5eeed01288a58",
   "plan-externo/v1.0/riemann_hypothesis_test_suite.md": "77622e2c1ce9badedcc7b67b183ab86e01942443eff4e68e8efef61e822c395c",
   "prereg/C-mutar-el-contador.md": "518f9456e03570ee0c3f7c40e2c21d7006e1ff532ae0eab2cfca443098aba19b"

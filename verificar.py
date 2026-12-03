@@ -103,10 +103,22 @@ def rel(p):
 
 # ---------- chequeos: cada uno devuelve (ok, detalle, valor_canonico, avisos) ----------
 
+def leer_tsv_g2(nombre):
+    """Registros de G2 (experiments/G2/*.tsv): filas con columnas separadas por tabuladores, sin la cabecera."""
+    p = ROOT / "experiments" / "G2" / nombre
+    if not p.is_file():
+        return []
+    filas = [l.split("\t") for l in p.read_text(encoding="utf-8").splitlines()[1:] if l.strip()]
+    return [f + [""] * (3 - len(f)) for f in filas]
+
+
 def chequeo_sumas():
     listas = archivos("SHA256SUMS*.txt") + archivos("*.sha256")
-    problemas, total = [], 0
+    # G2: listas que vienen de otro repo; sus archivos se buscan solo junto a la lista (nunca en la raíz)
+    ajenas = {f[0]: [x for x in f[2].split(",") if x] for f in leer_tsv_g2("listas-ajenas.tsv")}
+    problemas, avisos, total = [], [], 0
     for lista in listas:
+        prefijos = ajenas.get(rel(lista))
         for n, linea in enumerate(lista.read_text(encoding="utf-8").splitlines(), 1):
             linea = linea.strip()
             if not linea:
@@ -116,16 +128,22 @@ def chequeo_sumas():
                 problemas.append(f"{rel(lista)}:{n}: línea ilegible")
                 continue
             total += 1
-            candidatos = [lista.parent / nombre, ROOT / nombre]
+            if prefijos is None:
+                candidatos = [lista.parent / nombre, ROOT / nombre]
+            else:
+                candidatos = [lista.parent / nombre] + [lista.parent / nombre[len(x):] for x in prefijos if nombre.startswith(x)]
             destino = next((c for c in candidatos if c.is_file()), None)
             if destino is None:
-                problemas.append(f"falta: {nombre} (listado en {rel(lista)})")
+                if prefijos is None:
+                    problemas.append(f"falta: {nombre} (listado en {rel(lista)})")
+                else:
+                    avisos.append(f"lista ajena: {nombre} es del otro repo y no se guarda aquí (listado en {rel(lista)})")
             elif sha256(destino) != esperado:
                 problemas.append(f"{razon_distinto(destino, esperado)}: {nombre} (listado en {rel(lista)})")
     valor = f"{len(listas)} listas,{total} archivos"
     if problemas:
-        return False, f"{valor}, {len(problemas)} con problemas:\n" + "\n".join(problemas[:20]), valor, []
-    return True, valor, valor, []
+        return False, f"{valor}, {len(problemas)} con problemas:\n" + "\n".join(problemas[:20]), valor, avisos
+    return True, valor, valor, avisos
 
 
 def reglas_no_versionado():
@@ -202,6 +220,10 @@ def chequeo_recibos():
     reglas = reglas_no_versionado()
     problemas, avisos, sin_commit = [], [], 0
     n_no_versionados = n_en_git = 0
+    repetidas = {f[0]: f[1] for f in leer_tsv_g2("corridas-repetidas.tsv")}
+    # Corridas paradas a mano por decisión de Cristian, sin repetición: su resultado faltante es aviso, no falla,
+    # solo si el registro dice quién decidió y la carpeta de la corrida tiene un LEEME.md que lo explica.
+    paradas = {f[0]: f for f in leer_tsv_g2("corridas-paradas.tsv")}
     for rc in recibos:
         try:
             d = json.loads(rc.read_text(encoding="utf-8"))
@@ -244,7 +266,24 @@ def chequeo_recibos():
                             else ": no se pudo buscar en git la versión que corrió (sin git, sin historial o sin ese commit)")
                 problemas.append(msg)
         if d.get("resultados_faltantes"):
-            problemas.append(f"{rel(rc)}: resultados_faltantes = {d['resultados_faltantes']}")
+            msg = f"{rel(rc)}: resultados_faltantes = {d['resultados_faltantes']}"
+            rep = repetidas.get(rel(rc))
+            ok_rep = False
+            if rep:
+                try:
+                    dr = json.loads((ROOT / rep).read_text(encoding="utf-8"))
+                    ok_rep = dr.get("codigo_salida") == 0 and not dr.get("resultados_faltantes")
+                except (OSError, ValueError):
+                    ok_rep = False
+            if ok_rep:
+                avisos.append(f"{msg}: corrida repetida y declarada en experiments/G2/corridas-repetidas.tsv; vale {rep}")
+            elif not rep and rel(rc) in paradas and paradas[rel(rc)][1].strip() and (rc.parent / "LEEME.md").is_file():
+                avisos.append(f"{msg}: corrida parada y declarada en experiments/G2/corridas-paradas.tsv "
+                              f"({paradas[rel(rc)][1].strip()}); ver {rel(rc.parent / 'LEEME.md')}")
+            elif rep:
+                problemas.append(f"{msg}: su repetición declarada {rep} no existe, no es JSON o no terminó bien")
+            else:
+                problemas.append(msg)
     valor = f"{len(recibos)} recibos,{sin_commit} con cambios_sin_commit"
     detalle = f"{valor}; con aviso: {n_no_versionados} no versionados por diseño, {n_en_git} versiones encontradas en git"
     if problemas:

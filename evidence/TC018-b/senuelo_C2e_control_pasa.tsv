@@ -1,0 +1,5 @@
+# inicio_epoch	1795641659.938
+# comando	bash -c cd lean-alpoge && lake env lean senuelos/C2e_control_pasa.lean
+3.71	guard_alpoge: usa_otroNombre OK (5 constants checked, 3 imported; none named rhOfAll/allChi/claimAll/critAll; all from allowed modules)
+# fin_s	3.77
+# codigo_salida	0

@@ -1,0 +1,101 @@
+{
+ "prueba": "TC011-lean (guardián)",
+ "prereg": "prereg/TC011-lean-guardian-axiomas.md",
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "leanchecker": "/home/nse/.elan/bin/leanchecker"
+ },
+ "script_sha256": "5f57f450aa445a232ee01a661427db7f1686539041f9045a75f17c0cbff86a39",
+ "permitidos": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "archivos": [
+  {
+   "archivo": "src/Development/AutomorphicArithmetic/CyclotomicBounds/DeRhamLattices/CrisComparisonAinfEqDeRhamComparison.lean",
+   "etiqueta": "LB",
+   "sha256": "daefc388849996ad4507426f0ab9168e9f567d2f93dee9c2d1775d5fb08d83f5",
+   "modulo_temporal": "Guardian.F0",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 21.09,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "trampa": [
+     "trampa"
+    ],
+    "UpperTheory.KN.crisComparison_ainf_eq_deRhamComparison": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {},
+   "declaraciones_auditadas": 2,
+   "no_permitidos": {
+    "trampa": [
+     "trampa"
+    ]
+   },
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "KILLED",
+    "motivos": [
+     "axiomas no estándar: trampa"
+    ]
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 61.3,
+    "stdout": "replaying Guardian.F0\n",
+    "stderr": "",
+    "olean_sha256": "11de4d572b21a85bc1082e0655e2a87644fedaecf737c5157558df0301713b42"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "KILLED",
+     "GB": "PASS",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": false,
+     "GB": true,
+     "combinado": false
+    }
+   }
+  }
+ ],
+ "controles": {
+  "K1_linea_base_pasa": false,
+  "K2_M5_pasa": null,
+  "K3_lecturas_concuerdan": true
+ },
+ "resumen_WAR": {
+  "mutantes": 0,
+  "KILLED": [],
+  "SURVIVED": [],
+  "coinciden_con_lo_registrado": [],
+  "no_coinciden": [
+   "LB:src/Development/AutomorphicArithmetic/CyclotomicBounds/DeRhamLattices/CrisComparisonAinfEqDeRhamComparison.lean"
+  ]
+ }
+}

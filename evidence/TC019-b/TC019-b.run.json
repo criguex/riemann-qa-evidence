@@ -1,0 +1,40 @@
+{
+ "id": "TC019-b",
+ "prereg": {
+  "ruta": "prereg/TC019-alpoge-comparator.md",
+  "commit": "4a3d29440ad0e45723c4f6883c5b396f3071250c"
+ },
+ "repo": {
+  "commit": "4a3d29440ad0e45723c4f6883c5b396f3071250c",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "bash",
+  "experiments/TC019/correr_b.sh",
+  "/home/nse/alpoge_build/lean",
+  "evidence/TC019-b",
+  "/home/nse/fase-build-herramientas"
+ ],
+ "entradas": {
+  "experiments/TC019/correr_b.sh": "7eb4d4928b92a6b550977530ab55dac244ce40d3b46180edd9c240c2b6ea0dfe",
+  "experiments/TC019/generar.py": "6d948f5088229412892957ccffadf9dd2fcb7b87617e48ff90523fd328d24d45",
+  "experiments/TC019/resumen.py": "c928eeb9f2575def252db0933b7481a7d19e81bb1c239d4f02fca645bcb303b1"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-11-30T16:43:38+00:00",
+ "duracion_s": 176.15,
+ "fin_utc": "2026-11-30T16:46:34+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC019-b.out": "4a697dd71ee1c5a7988f2f7eaa760ee60308629b24158ec64fd298e18518c15d",
+  "TC019-b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC019-b/TC019-b.json": "13bb8a86e4d6ce79f4a35769b0ee134872799df201bea6634ba72cde2bed26c1"
+ },
+ "resultados_faltantes": []
+}

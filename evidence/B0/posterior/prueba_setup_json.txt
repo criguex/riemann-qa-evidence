@@ -1,0 +1,15 @@
+# prueba: borrar .lake/build/ir/BuildAid/D2.setup.json y volver a pedir lake build BuildAid.D2
+## antes
+.lake/build/ir/BuildAid/D2.setup.json 267 1795636123
+.lake/build/lib/lean/BuildAid/D2.olean 2344 1795636123
+e445b212657fc6d4b57d75f48ccdffce50be50aad5c57d17d58c61933380e7b1  .lake/build/lib/lean/BuildAid/D2.olean
+## control: lake build BuildAid.D2 sin cambios
+Build completed successfully (2 jobs).
+## sin setup.json: lake build BuildAid.D2
+Build completed successfully (2 jobs).
+## después
+.lake/build/lib/lean/BuildAid/D2.olean 2344 1795636123
+e445b212657fc6d4b57d75f48ccdffce50be50aad5c57d17d58c61933380e7b1  .lake/build/lib/lean/BuildAid/D2.olean
+ls: cannot access '.lake/build/ir/BuildAid/D2.setup.json': No such file or directory
+## restaurado
+-rw-r--r-- 1 nse nse 267 Nov 25 14:48 .lake/build/ir/BuildAid/D2.setup.json

@@ -1,0 +1,59 @@
+{
+ "K0": {
+  "n": {
+   "base": "ACEPTA",
+   "mutante": "RECHAZA"
+  },
+  "l4l": {
+   "base": "ACEPTA",
+   "mutante": "RECHAZA"
+  },
+  "l1": {
+   "base": "ACEPTA",
+   "mutante": "RECHAZA"
+  }
+ },
+ "K1": {
+  "n": null,
+  "l4l": null,
+  "l1": null
+ },
+ "base": {
+  "n": null,
+  "l4l": null,
+  "l1": null
+ },
+ "L0_leanchecker": {
+  "codigo": null
+ },
+ "K0_responde": {
+  "n": true,
+  "l4l": true,
+  "l1": true
+ },
+ "K1_responde": {
+  "n": false,
+  "l4l": false,
+  "l1": false
+ },
+ "H1_axiomas_nanoda": [],
+ "declaraciones": {
+  "nanoda": [],
+  "lean4lean": [],
+  "export": []
+ },
+ "rss_gb": {
+  "x_export": 33.59,
+  "k1_mutar": null,
+  "n_base": null,
+  "l4l_base": null,
+  "l1_base": null,
+  "l0_leanchecker": null
+ },
+ "valido_por_revisor": {
+  "n": false,
+  "l4l": false,
+  "l1": false
+ },
+ "corrida_valida": false
+}

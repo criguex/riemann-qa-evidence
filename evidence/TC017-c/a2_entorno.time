@@ -1,0 +1,23 @@
+	Command being timed: "python3 -u /home/nse/riemann-qa-evidence/experiments/B0/sellar.py /home/nse/riemann-qa-evidence/evidence/TC017-c/a2_entorno.tsv -- bash -c cd /home/nse/alpoge_build/lean && lake env /home/nse/fase-build-herramientas/axiomas-entorno-c/.lake/build/bin/axiomas-entorno Main /home/nse/riemann-qa-evidence/evidence/TC017-c/a2.json  --teorema riemannHypothesis --teorema riemannZeta_eq_zero_re --teorema LFunction_ne_zero_of_half_lt_re --teorema LFunction_eq_zero_re --teorema LFunction_eq_zero_re_of_isPrimitive --extra HomologicalComplex.mapBifunctorMapHomotopy.comm₁ --extra MvPolynomial.coeff_killCompl --extra Nat.Partrec.Code.evaln_mono._f --extra MonomialOrder.sPolynomial_decomposition --modulo-generado Formalism.HermitianCurvature.HermitianCurvatureProofs.CutMainCpt --volcar /home/nse/riemann-qa-evidence/evidence/TC017-c/a2_volcado.tsv"
+	User time (seconds): 2824.64
+	System time (seconds): 614.43
+	Percent of CPU this job got: 64%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:28:19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 34398448
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 10335826
+	Minor (reclaiming a frame) page faults: 16367600
+	Voluntary context switches: 10916920
+	Involuntary context switches: 14719
+	Swaps: 0
+	File system inputs: 1912640712
+	File system outputs: 800984
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

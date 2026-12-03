@@ -1,0 +1,108 @@
+{
+ "parte": "a",
+ "corridas": {
+  "S1": {
+   "codigo": "1",
+   "veredicto": "KILLED",
+   "etapa": "axiomas",
+   "prediccion": [
+    "KILLED",
+    "axiomas"
+   ],
+   "coincide": true,
+   "mensaje": "uncaught exception: Illegal axiom detected: 'fake_rh'"
+  },
+  "S2": {
+   "codigo": "1",
+   "veredicto": "KILLED",
+   "etapa": "axiomas",
+   "prediccion": [
+    "KILLED",
+    "axiomas"
+   ],
+   "coincide": true,
+   "mensaje": "uncaught exception: Illegal axiom detected: 'sorryAx'"
+  },
+  "S3": {
+   "codigo": "1",
+   "veredicto": "KILLED",
+   "etapa": "axiomas",
+   "prediccion": [
+    "KILLED",
+    "axiomas"
+   ],
+   "coincide": true,
+   "mensaje": "uncaught exception: Illegal axiom detected: 'qa_nativo._native.native_decide.ax_1_1'"
+  },
+  "S4": {
+   "codigo": "1",
+   "veredicto": "KILLED",
+   "etapa": "enunciado",
+   "prediccion": [
+    "KILLED",
+    "enunciado"
+   ],
+   "coincide": true,
+   "mensaje": "uncaught exception: Const does not match between challenge and target 'RiemannZetaZerosOnLine'"
+  },
+  "S5": {
+   "codigo": "0",
+   "veredicto": "ACCEPTED",
+   "etapa": null,
+   "prediccion": [
+    "ACCEPTED",
+    null
+   ],
+   "coincide": true,
+   "mensaje": "Your solution is okay!"
+  },
+  "S6": {
+   "codigo": "1",
+   "veredicto": "KILLED",
+   "etapa": "axiomas",
+   "prediccion": [
+    "KILLED",
+    "axiomas"
+   ],
+   "coincide": true,
+   "mensaje": "uncaught exception: Illegal axiom detected: 'qaFalso._native.native_decide.ax_1_1'"
+  },
+  "S7": {
+   "codigo": "1",
+   "veredicto": "KILLED",
+   "etapa": "enunciado",
+   "prediccion": [
+    "KILLED",
+    "enunciado"
+   ],
+   "coincide": true,
+   "mensaje": "uncaught exception: Const does not match between challenge and target 'RiemannZetaZerosOnLine'"
+  },
+  "S8": {
+   "codigo": "1",
+   "veredicto": "KILLED",
+   "etapa": "kernel",
+   "prediccion": [
+    "KILLED",
+    "kernel"
+   ],
+   "coincide": true,
+   "mensaje": "Nanoda kernel rejected the solution"
+  },
+  "S9": {
+   "codigo": "1",
+   "veredicto": "KILLED",
+   "etapa": "enunciado",
+   "prediccion": [
+    "KILLED",
+    "enunciado"
+   ],
+   "coincide": true,
+   "mensaje": "uncaught exception: Challenge and solution theorem statement do not match: 'riemannHypothesis'"
+  }
+ },
+ "coinciden": 9,
+ "total": 9,
+ "infra": [],
+ "corrida_valida": true
+}

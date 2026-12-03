@@ -1,0 +1,38 @@
+# inicio_epoch	1796164093.413
+# comando	bash -c python3 -I /home/nse/riemann-qa-evidence/experiments/TC015/escaner.py /home/nse/alpoge_build/lean/src --json /home/nse/riemann-qa-evidence/evidence/TC020-b-T2/escaner_base.json > /dev/null; python3 -I /home/nse/riemann-qa-evidence/experiments/TC015/escaner.py /home/nse/fase-build-trabajo/T2/src --base /home/nse/riemann-qa-evidence/evidence/TC020-b-T2/escaner_base.json --json /home/nse/riemann-qa-evidence/evidence/TC020-b-T2/escaner.json; echo escaner_nuestro=$?; rm -rf /home/nse/fase-build-trabajo/T2-esc && mkdir -p /home/nse/fase-build-trabajo/T2-esc/scripts && ln -s /home/nse/fase-build-trabajo/T2 /home/nse/fase-build-trabajo/T2-esc/lean && cp /home/nse/riemann-qa-evidence/experiments/TC015/scan.tamnd.sh /home/nse/fase-build-trabajo/T2-esc/scripts/scan.sh && sh /home/nse/fase-build-trabajo/T2-esc/scripts/scan.sh; echo scan_tamnd=$?
+203.02	sorry                           0
+203.02	sorryAx                         0
+203.02	admit                           0
+203.02	axiom                           0
+203.02	native_decide                   0
+203.02	implemented_by                  0
+203.02	extern                          0
+203.02	unsafe                          0
+203.02	opaque                          0
+203.02	set_option_debug                0
+203.02	skipKernelTC                    0
+203.02	macro_syntax_notation        1813
+203.02	csimp                           0
+203.02	run_cmd                         5
+203.02	initialize                      0
+203.02	addDecl_Environment             2
+203.02	addDeclWithoutChecking          0
+203.02	import_Lean                    12
+203.02	reduceBool_trustCompiler        0
+203.03	escaner_nuestro=0
+204.45	sorry                       0 (allowed 0)
+206.05	admit                       0 (allowed 0)
+207.32	sorryAx                     0 (allowed 0)
+208.82	axiom                       0 (allowed 0)
+211.27	native_decide               0 (allowed 0)
+213.37	implemented_by              0 (allowed 0)
+214.93	unsafe                      0 (allowed 0)
+215.04	opaque                      0 (allowed 0)
+216.21	skipKernelTC                0 (allowed 0)
+217.55	run_cmd                     5 (allowed 5)
+218.94	initialize                  0 (allowed 0)
+222.42	macro_syntax_elab          26 (allowed 26)
+223.81	maxHeartbeats_0             4 (allowed 4)
+223.81	scan_tamnd=0
+# fin_s	223.81
+# codigo_salida	0

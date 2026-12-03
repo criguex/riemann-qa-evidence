@@ -1,0 +1,75 @@
+{
+ "copia": "/Users/cris/Projects/tc022a-lean/B",
+ "inicio_epoch": 1795644685.0,
+ "archivos": 139048,
+ "anteriores_al_inicio": 0,
+ "muestra_anteriores": [],
+ "mtime_min": 1795644691.106488,
+ "mtime_max": 1795648209.5688455,
+ "por_extension": {
+  "olean": {
+   "total": 8691,
+   "anteriores": 0
+  },
+  "ir.hash": {
+   "total": 8690,
+   "anteriores": 0
+  },
+  "olean.server": {
+   "total": 8690,
+   "anteriores": 0
+  },
+  "ilean": {
+   "total": 8691,
+   "anteriores": 0
+  },
+  "olean.private": {
+   "total": 8690,
+   "anteriores": 0
+  },
+  "olean.server.hash": {
+   "total": 8690,
+   "anteriores": 0
+  },
+  "olean.private.hash": {
+   "total": 8690,
+   "anteriores": 0
+  },
+  "trace": {
+   "total": 8691,
+   "anteriores": 0
+  },
+  "ir.sig.hash": {
+   "total": 8690,
+   "anteriores": 0
+  },
+  "ilean.hash": {
+   "total": 8691,
+   "anteriores": 0
+  },
+  "olean.hash": {
+   "total": 8691,
+   "anteriores": 0
+  },
+  "ir": {
+   "total": 8690,
+   "anteriores": 0
+  },
+  "ir.sig": {
+   "total": 8690,
+   "anteriores": 0
+  },
+  "c.hash": {
+   "total": 8691,
+   "anteriores": 0
+  },
+  "c": {
+   "total": 8691,
+   "anteriores": 0
+  },
+  "setup.json": {
+   "total": 8691,
+   "anteriores": 0
+  }
+ }
+}

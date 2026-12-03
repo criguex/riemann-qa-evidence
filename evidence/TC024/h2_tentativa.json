@@ -1,0 +1,9 @@
+{
+ "metodo": "tentativa",
+ "tope_s": 60,
+ "presupuesto_s": 900,
+ "limite_as_bytes": 536870912,
+ "repeticiones": 3,
+ "motivo_fin": "tope de 60 s en 64 bits (3 de 3)",
+ "duracion_s": 278.1
+}

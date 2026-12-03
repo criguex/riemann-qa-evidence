@@ -1,0 +1,526 @@
+{
+ "faltan": [],
+ "C0_cache_igual_a_la_de_la_Mac": true,
+ "K_control": true,
+ "P_publicos_iguales": true,
+ "D_determinista_en_Linux": true,
+ "T_depHash_igual_a_la_cache": true,
+ "L1": "= Mac mini: no es la plataforma, es otra cosa (versiones, opciones, cómo arma el CI)",
+ "conteo_L1": {
+  "= Mac mini": 11
+ },
+ "modulos": {
+  "Mathlib/Algebra/Homology/BifunctorHomotopy": {
+   "extensiones_distintas_en_TC022a": [
+    "olean.private",
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "9cc610f4caae509e",
+   "depHash_reps": [
+    "9cc610f4caae509e",
+    "9cc610f4caae509e"
+   ],
+   "segundos": [
+    115.5,
+    11.4
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/Algebra/MvPolynomial/Rename": {
+   "extensiones_distintas_en_TC022a": [
+    "olean.private",
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "178e70c0e46edf67",
+   "depHash_reps": [
+    "178e70c0e46edf67",
+    "178e70c0e46edf67"
+   ],
+   "segundos": [
+    6.4,
+    3.1
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno": {
+   "extensiones_distintas_en_TC022a": [
+    "olean.private",
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "3e2a110b8e6e9ce5",
+   "depHash_reps": [
+    "3e2a110b8e6e9ce5",
+    "3e2a110b8e6e9ce5"
+   ],
+   "segundos": [
+    15.6,
+    12.9
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno": {
+   "extensiones_distintas_en_TC022a": [
+    "olean.private",
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "bd5e6abe0e7a84d1",
+   "depHash_reps": [
+    "bd5e6abe0e7a84d1",
+    "bd5e6abe0e7a84d1"
+   ],
+   "segundos": [
+    3.5,
+    3.2
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/Analysis/Normed/Module/Alternating/Basic": {
+   "extensiones_distintas_en_TC022a": [
+    "olean.private",
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "9732af6cc8c093d1",
+   "depHash_reps": [
+    "9732af6cc8c093d1",
+    "9732af6cc8c093d1"
+   ],
+   "segundos": [
+    8.8,
+    8.9
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/CategoryTheory/GuitartExact/VerticalComposition": {
+   "extensiones_distintas_en_TC022a": [
+    "olean.private",
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "6fcbdd0855ed589b",
+   "depHash_reps": [
+    "6fcbdd0855ed589b",
+    "6fcbdd0855ed589b"
+   ],
+   "segundos": [
+    2.5,
+    2.5
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/Computability/PartrecCode": {
+   "extensiones_distintas_en_TC022a": [
+    "olean.private",
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "bd6e8b41fb172832",
+   "depHash_reps": [
+    "bd6e8b41fb172832",
+    "bd6e8b41fb172832"
+   ],
+   "segundos": [
+    6.3,
+    6.2
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/Data/WSeq/Basic": {
+   "extensiones_distintas_en_TC022a": [
+    "olean.private",
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "675e4789b0394953",
+   "depHash_reps": [
+    "675e4789b0394953",
+    "675e4789b0394953"
+   ],
+   "segundos": [
+    2.9,
+    3.0
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/Data/WSeq/Relation": {
+   "extensiones_distintas_en_TC022a": [
+    "olean.private",
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "36230f0e4d4a34c1",
+   "depHash_reps": [
+    "36230f0e4d4a34c1",
+    "36230f0e4d4a34c1"
+   ],
+   "segundos": [
+    2.7,
+    2.7
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/RingTheory/MvPolynomial/MonomialOrder": {
+   "extensiones_distintas_en_TC022a": [
+    "olean.private",
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "b6b219430b437d48",
+   "depHash_reps": [
+    "b6b219430b437d48",
+    "b6b219430b437d48"
+   ],
+   "segundos": [
+    5.9,
+    6.0
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/Tactic/NormNum/Ineq": {
+   "extensiones_distintas_en_TC022a": [
+    "ilean"
+   ],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ilean": [
+     "= Mac mini",
+     "= Mac mini"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "= Mac mini",
+   "depHash_cache": "e88be21cb14dec30",
+   "depHash_reps": [
+    "e88be21cb14dec30",
+    "e88be21cb14dec30"
+   ],
+   "segundos": [
+    3.5,
+    3.4
+   ],
+   "reps_validas": true
+  },
+  "Mathlib/Algebra/Homology/Bifunctor": {
+   "extensiones_distintas_en_TC022a": [],
+   "etiquetas": {
+    "olean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.server": [
+     "= las dos",
+     "= las dos"
+    ],
+    "olean.private": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ilean": [
+     "= las dos",
+     "= las dos"
+    ],
+    "c": [
+     "= las dos",
+     "= las dos"
+    ],
+    "ir": [
+     "= las dos",
+     "= las dos"
+    ]
+   },
+   "veredicto": "control",
+   "depHash_cache": "2530096481f3e308",
+   "depHash_reps": [
+    "2530096481f3e308",
+    "2530096481f3e308"
+   ],
+   "segundos": [
+    4.5,
+    4.5
+   ],
+   "reps_validas": true
+  }
+ }
+}

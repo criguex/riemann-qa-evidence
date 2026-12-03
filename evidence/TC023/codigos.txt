@@ -1,0 +1,6 @@
+entorno 0
+limpiar 0
+build 0
+lean 0
+numeros 0
+resumen 0

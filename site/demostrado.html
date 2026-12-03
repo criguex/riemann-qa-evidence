@@ -131,6 +131,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 .huella-datos .ok { color: var(--verde); font-weight: 700; }
 .huella-datos .mal { color: var(--naranja); font-weight: 700; }
+.grandes { border: 2px dashed var(--borde); border-radius: 14px; padding: 2px 16px; background: var(--ficha); color: var(--tinta-suave); font-size: 0.95rem; min-width: 0; }
+.grandes[open] { padding-bottom: 14px; }
+.grandes > summary { color: var(--tinta); }
+.grandes .lista { overflow-wrap: anywhere; }
 svg text { font-family: var(--f-texto); }
 @media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
@@ -158,13 +162,14 @@ svg text { font-family: var(--f-texto); }
 <a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
 <header class="barra envoltura">
   <a href="index.html" data-en="← Map">← Mapa</a>
-  <span class="derecha"><span class="estacion" data-en="Station 7 of 7">Estación 7 de 7</span><button class="idioma" id="cambiar-idioma" type="button" lang="en">English</button></span>
+  <span class="derecha"><span class="estacion" data-en="Station 7 of 8">Estación 7 de 8</span><button class="idioma" id="cambiar-idioma" type="button" lang="en">English</button></span>
 </header>
 <main id="contenido" class="envoltura">
   <section class="heroe">
     <h1 data-en="Is it proven?">¿Está demostrado?</h1>
     <p class="respuesta">No.</p>
     <p class="entrada" id="entrada" data-en="Computers have checked a huge number of zeros, and all of them are on the red tightrope. But that is not a proof.">Las computadoras han revisado muchísimos ceros, y todos están sobre la cuerda roja. Pero eso no es una demostración.</p>
+    <p class="nota lectura" data-en="Careful: this station talks about <strong>our</strong> checks. On 20 November 2026 a mathematician, Levent Alpöge, who works at Anthropic (the company that made Claude), said he had proven it, and published his proof written in Lean. Nobody knows yet whether it is right: we are still checking it. Its story is in <a href='revisores.html'>station 8</a>.">Ojo: esta estación habla de <strong>nuestras</strong> revisiones. El 20 de noviembre de 2026 un matemático, Levent Alpöge, que trabaja en Anthropic (la empresa que hizo a Claude), dijo que la demostró, y publicó su demostración escrita en Lean. Todavía no se sabe si está bien: la estamos revisando. Su historia está en la <a href="revisores.html">estación 8</a>.</p>
   </section>
 
   <section class="ficha" aria-labelledby="t-euler">
@@ -190,7 +195,7 @@ svg text { font-family: var(--f-texto); }
     <h2 id="t-demo" data-en="So, what is a proof?">Entonces, ¿qué es una demostración?</h2>
     <p class="lectura" data-en="It is an explanation that works for <strong>every</strong> case, including the ones nobody has checked. An example: every even number ends in 0, 2, 4, 6 or 8. Do we have to check them all? No. An even number is double another number, and the double of a number ends the same way as the double of its last digit. There are only ten digits:">Es una explicación que sirve para <strong>todos</strong> los casos, también para los que nadie ha revisado. Un ejemplo: todo número par termina en 0, 2, 4, 6 u 8. ¿Hay que revisarlos todos? No. Un número par es el doble de otro número, y el doble de un número termina igual que el doble de su última cifra. Solo hay diez cifras:</p>
     <div class="dobles" id="dobles"></div>
-    <p class="lectura" data-en="Ten cases cover infinitely many numbers, because they explain the why. For Riemann's red tightrope, nobody has found an explanation like that yet.">Diez casos cubren infinitos números, porque explican el porqué. Para la cuerda roja de Riemann, nadie ha encontrado todavía una explicación así.</p>
+    <p class="lectura" data-en="Ten cases cover infinitely many numbers, because they explain the why. For Riemann's red tightrope, nobody has a confirmed explanation like that yet. Someone says they found one (station 8), and it is still being checked.">Diez casos cubren infinitos números, porque explican el porqué. Para la cuerda roja de Riemann, todavía nadie tiene una explicación así que esté confirmada. Alguien dice que la encontró (estación 8), y la estamos revisando.</p>
   </section>
 
   <section aria-labelledby="t-hicimos">
@@ -202,17 +207,24 @@ svg text { font-family: var(--f-texto); }
   <section class="ojo" aria-labelledby="t-no">
     <strong id="t-no" data-en="What we did not do">Lo que no hicimos</strong>
     <ul class="no-hicimos">
-      <li data-en="We did not prove the Riemann hypothesis. Nobody has.">No demostramos la hipótesis de Riemann. Nadie lo ha hecho.</li>
+      <li data-en="We did not prove the Riemann hypothesis. A mathematician says he did (station 8). Nobody knows yet whether it is right: we are checking it.">No demostramos la hipótesis de Riemann. Un matemático dice que él sí la demostró (estación 8). Todavía no se sabe si está bien: la estamos revisando.</li>
       <li data-en="We do not say whether it is true or false.">No decimos que sea verdadera ni que sea falsa.</li>
-      <li data-en="It is not an independent review: the author did it with the help of an AI. Someone else still has to repeat it.">No es una revisión independiente: la hizo el autor con ayuda de una IA. Falta que otra persona la repita.</li>
+      <li data-en="It is not an independent review: Cristian did it with the help of an AI (Claude). Someone else still has to repeat it.">No es una revisión independiente: la hizo Cristian con ayuda de una IA (Claude). Falta que otra persona la repita.</li>
       <li id="pendientes" data-en="The state of the external plan's cases is on the guards page.">El estado de los casos del plan externo está en la página de los guardianes.</li>
     </ul>
   </section>
+
+  <details class="grandes" id="grandes">
+    <summary data-en="For grown-ups: files, programs and quotes">Para grandes: archivos, programas y citas</summary>
+    <ul class="lista" id="grandes-lista">
+      <li data-en="In test A, the «other program» that recomputed Odlyzko's zeros is FLINT.">En la prueba A, el «otro programa» que volvió a calcular los ceros de Odlyzko es FLINT.</li>
+    </ul>
+  </details>
 </main>
 <footer class="pie envoltura">
   <nav aria-label="Estaciones">
   <a href="candados.html" data-en="← Prime number locks">← Candados de primos</a>
-  <a href="index.html" data-en="Back to the map →">Volver al mapa →</a>
+  <a href="revisores.html" data-en="The giant proof →">La prueba gigante →</a>
 </nav>
   <p class="huella-datos" data-huella="marcador.json" data-en="Checking the fingerprint of datos/marcador.json…">Revisando la huella de datos/marcador.json…</p>
   <p data-en="<span class='ia'>Made with the help of an AI assistant (Claude), under the direction of Cristian Guerra.</span> It does not prove the Riemann hypothesis or say whether it is true: it is still open."><span class="ia">Todo esto fue hecho con ayuda de un asistente de IA (Claude), bajo la dirección de Cristian Guerra.</span> No demuestra la hipótesis de Riemann ni dice si es verdadera: sigue abierta.</p>
@@ -285,8 +297,11 @@ async function revisarHuella(nombre, bytes) {
     caja.textContent = "";
     const marca = document.createElement("span");
     if (esperada === medida) {
-      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
-      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
+      marca.className = "ok"; marca.textContent = T("✓ Revisamos que los datos no se dañaron.", "✓ We checked that the data was not damaged.");
+      caja.append(marca);
+      // Si la página revisa varios archivos, la frase para el niño sale una sola vez (el detalle de cada uno sigue en «Para grandes»).
+      if ([...document.querySelectorAll(".huella-datos")].some(o => o !== caja && !o.hidden && o.querySelector(".ok"))) caja.hidden = true;
+      paraGrandes("huella-" + nombre, T("Huella SHA-256 de datos/" + nombre + ": " + medida + ", la misma que dice datos/SHA256SUMS.txt (cómo se hace: estación 5).", "SHA-256 fingerprint of datos/" + nombre + ": " + medida + ", the same one listed in datos/SHA256SUMS.txt (how it works: station 5)."));
     } else {
       marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
       caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
@@ -294,6 +309,16 @@ async function revisarHuella(nombre, bytes) {
   } catch (e) {
     caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
   }
+}
+/* «Para grandes»: rutas, huellas, nombres de programas y citas en inglés van a la lista plegable del final de la página.
+   Cada renglón tiene una clave: si se vuelve a escribir (por ejemplo, al redibujar), se reemplaza en vez de repetirse. */
+function paraGrandes(clave, texto) {
+  const lista = document.getElementById("grandes-lista");
+  if (!lista) return null;
+  let li = lista.querySelector('[data-clave="' + clave + '"]');
+  if (!li) { li = document.createElement("li"); li.dataset.clave = clave; lista.append(li); }
+  li.textContent = texto;
+  return li;
 }
 function avisarError(donde, e) {
   const el = document.getElementById(donde);
@@ -342,34 +367,36 @@ function el(tag, attrs = {}, padre) {
   // ---- Robin ----
   const rb = m.citas.robin;
   const ultimo = rb.fallos_entre_2_y_5040[rb.fallos_entre_2_y_5040.length - 1];
-  $("robin-texto").textContent = T("Robin escribió una regla sobre los divisores de cada número. Falla " + rb.cuantos_fallos + " veces entre 2 y " + ultimo + "; la última es " + ultimo + ", donde se pasa por " + fmt(rb.exceso_en_5040, 2) + ". En nuestra prueba R0 la revisamos de " + (ultimo + 1) + " a " + fmt(rb.revisado_hasta) + " y no falló " + (rb.fallos_entre_5041_y_revisado_hasta.length ? "… salvo en " + rb.fallos_entre_5041_y_revisado_hasta.join(", ") : "ni una vez") + ". Lo curioso: si nunca vuelve a fallar después de " + ultimo + ", la hipótesis de Riemann es verdad, y al revés. Por eso revisar hasta " + fmt(rb.revisado_hasta) + " no demuestra nada: faltan infinitos números.",
-    "Robin wrote a rule about the divisors of each number. It fails " + rb.cuantos_fallos + " times between 2 and " + ultimo + "; the last one is " + ultimo + ", where it overshoots by " + fmt(rb.exceso_en_5040, 2) + ". In our test R0 we checked it from " + (ultimo + 1) + " to " + fmt(rb.revisado_hasta) + " and it did not fail " + (rb.fallos_entre_5041_y_revisado_hasta.length ? "… except at " + rb.fallos_entre_5041_y_revisado_hasta.join(", ") : "even once") + ". The curious part: if it never fails again after " + ultimo + ", the Riemann hypothesis is true, and the other way round. That is why checking up to " + fmt(rb.revisado_hasta) + " proves nothing: infinitely many numbers are left.");
-  $("robin-nota").textContent = T("Los " + rb.cuantos_fallos + " fallos: ", "The " + rb.cuantos_fallos + " failures: ") + rb.fallos_entre_2_y_5040.join(", ") + ". " + T("Fuentes: ", "Sources: ") + rb.fuente + T(" (los fallos y la revisión hasta ", " (the failures and the check up to ") + fmt(rb.revisado_hasta) + "); «" + rb.equivale_a_rh.texto.replace(/\*\*/g, "") + "», " + rb.equivale_a_rh.fuente + ".";
+  const hasta = rb.tc007 ? Math.max(rb.tc007.hasta, rb.revisado_hasta) : rb.revisado_hasta;
+  $("robin-texto").textContent = T("Robin es un matemático que escribió una regla sobre los divisores de cada número. Falla " + rb.cuantos_fallos + " veces entre 2 y " + ultimo + "; la última es " + ultimo + ", donde se pasa por " + fmt(rb.exceso_en_5040, 2) + ". En nuestra prueba R0 la revisamos de " + (ultimo + 1) + " a " + fmt(rb.revisado_hasta) + " y no falló " + (rb.fallos_entre_5041_y_revisado_hasta.length ? "… salvo en " + rb.fallos_entre_5041_y_revisado_hasta.join(", ") : "ni una vez") + "." + (rb.tc007 ? " Después, en la prueba TC-007, seguimos de " + rb.tc007.desde + " hasta " + fmt(rb.tc007.hasta) + (rb.tc007.hasta === 1e9 ? " (mil millones)" : "") + ": " + (rb.tc007.violaciones ? "falló " + rb.tc007.violaciones + " veces." : "tampoco falló.") : "") + " Lo curioso: si nunca vuelve a fallar después de " + ultimo + ", la hipótesis de Riemann es verdad, y al revés. Por eso revisar hasta " + fmt(hasta) + " no demuestra nada: faltan infinitos números.",
+    "Robin is a mathematician who wrote a rule about the divisors of each number. It fails " + rb.cuantos_fallos + " times between 2 and " + ultimo + "; the last one is " + ultimo + ", where it overshoots by " + fmt(rb.exceso_en_5040, 2) + ". In our test R0 we checked it from " + (ultimo + 1) + " to " + fmt(rb.revisado_hasta) + " and it did not fail " + (rb.fallos_entre_5041_y_revisado_hasta.length ? "… except at " + rb.fallos_entre_5041_y_revisado_hasta.join(", ") : "even once") + "." + (rb.tc007 ? " Then, in test TC-007, we went on from " + rb.tc007.desde + " to " + fmt(rb.tc007.hasta) + (rb.tc007.hasta === 1e9 ? " (a thousand million)" : "") + ": " + (rb.tc007.violaciones ? "it failed " + rb.tc007.violaciones + " times." : "it did not fail either.") : "") + " The curious part: if it never fails again after " + ultimo + ", the Riemann hypothesis is true, and the other way round. That is why checking up to " + fmt(hasta) + " proves nothing: infinitely many numbers are left.");
+  $("robin-nota").textContent = T("Los " + rb.cuantos_fallos + " fallos: ", "The " + rb.cuantos_fallos + " failures: ") + rb.fallos_entre_2_y_5040.join(", ") + ".";
+  paraGrandes("robin", T("Regla de Robin. Fuentes: ", "Robin's rule. Sources: ") + rb.fuente + T(" (los fallos y la revisión hasta ", " (the failures and the check up to ") + fmt(rb.revisado_hasta) + ")" + (rb.tc007 ? T(" y " + rb.tc007.fuente + " (de " + rb.tc007.desde + " a " + fmt(rb.tc007.hasta) + ")", " and " + rb.tc007.fuente + " (from " + rb.tc007.desde + " to " + fmt(rb.tc007.hasta) + ")") : "") + "; «" + rb.equivale_a_rh.texto.replace(/\*\*/g, "") + "», " + rb.equivale_a_rh.fuente + ".");
   const svg = $("robin");
   function dibujar() {
     const ancho = Math.max(280, Math.round(svg.getBoundingClientRect().width || 700)), alto = 120;
     svg.setAttribute("viewBox", "0 0 " + ancho + " " + alto);
     while (svg.firstChild) svg.firstChild.remove();
-    const x0 = 14, x1 = ancho - 40, yE = 70, lmin = Math.log10(2), lmax = Math.log10(rb.revisado_hasta);
+    const x0 = 14, x1 = ancho - 40, yE = 70, lmin = Math.log10(2), lmax = Math.log10(hasta);
     const X = v => x0 + (x1 - x0) * (Math.log10(v) - lmin) / (lmax - lmin);
-    el("rect", { class: "limpio", x: X(ultimo + 1), y: yE - 14, width: X(rb.revisado_hasta) - X(ultimo + 1), height: 28, rx: 6 }, svg);
+    el("rect", { class: "limpio", x: X(ultimo + 1), y: yE - 14, width: X(hasta) - X(ultimo + 1), height: 28, rx: 6 }, svg);
     el("line", { class: "eje", x1: x0, x2: x1, y1: yE, y2: yE }, svg);
     el("line", { class: "falta", x1: x1 + 6, x2: ancho - 4, y1: yE, y2: yE }, svg);
     rb.fallos_entre_2_y_5040.forEach(v => el("circle", { class: "fallo", cx: X(v), cy: yE, r: 4.5 }, svg));
-    for (const v of [2, 10, 100, 1000, 10000, rb.revisado_hasta]) {
-      if (v > rb.revisado_hasta) continue;
+    for (const v of (hasta > 1e6 ? [2, 100, 10000, 1e6, hasta] : [2, 10, 100, 1000, 10000, hasta])) {
+      if (v > hasta) continue;
       el("line", { class: "eje", x1: X(v), x2: X(v), y1: yE + 16, y2: yE + 22 }, svg);
       const t = el("text", { x: X(v), y: yE + 38, "text-anchor": "middle" }, svg); t.textContent = fmt(v);
     }
     const a = el("text", { x: X(ultimo) - 4, y: yE - 26, "text-anchor": "end" }, svg); a.textContent = rb.cuantos_fallos + T(" fallos", " failures");
-    const b = el("text", { x: (X(ultimo + 1) + X(rb.revisado_hasta)) / 2, y: yE - 24, "text-anchor": "middle" }, svg); b.textContent = T("sin fallos", "no failures");
+    const b = el("text", { x: (X(ultimo + 1) + X(hasta)) / 2, y: yE - 24, "text-anchor": "middle" }, svg); b.textContent = T("sin fallos", "no failures");
     const c = el("text", { x: ancho - 4, y: yE - 10, "text-anchor": "end" }, svg); c.textContent = "∞";
   }
   dibujar();
   let espera; new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(dibujar, 120); }).observe(svg);
   // ---- Lo que hicimos ----
   const NINOS = {
-    A: p => T("Revisamos que la tabla de Odlyzko, con " + fmt(p.datos.ceros) + " ceros, diga lo mismo que otro programa (FLINT). Lo dice. Y su guardián atrapó " + p.marcador.atrapadas + " de " + p.marcador.total + " errores sembrados.", "We checked that Odlyzko's table, with " + fmt(p.datos.ceros) + " zeros, says the same as another program (FLINT). It does. And its guard caught " + p.marcador.atrapadas + " of " + p.marcador.total + " seeded errors."),
+    A: p => T("Revisamos que la tabla de Odlyzko, con " + fmt(p.datos.ceros) + " ceros, diga lo mismo que otro programa. Lo dice. Y su guardián atrapó " + p.marcador.atrapadas + " de " + p.marcador.total + " errores sembrados.", "We checked that Odlyzko's table, with " + fmt(p.datos.ceros) + " zeros, says the same as another program. It does. And its guard caught " + p.marcador.atrapadas + " of " + p.marcador.total + " seeded errors."),
     B: p => T("Medimos el error de la tabla, pero nuestro propio control falló. La declaramos inválida y lo publicamos tal cual.", "We measured the table's error, but our own control failed. We declared the test invalid and published it as it was."),
     B2: p => T("La repetimos bien, con decimales exactos. Esta vez el control pasó.", "We redid it properly, with exact decimals. This time the control passed."),
     C: p => T("Hicimos " + p.marcador.total + " copias rotas de un contador de ceros. Los guardianes atraparon " + p.marcador.atrapadas + ". La que se escapó la habíamos predicho antes de correr.", "We made " + p.marcador.total + " broken copies of a zero counter. The guards caught " + p.marcador.atrapadas + ". The one that got away was predicted before running."),
@@ -381,8 +408,17 @@ function el(tag, attrs = {}, padre) {
     const chip = document.createElement("span"); chip.className = "chip " + (p.valida ? "atrapada" : "invalida"); chip.textContent = p.valida ? T("✓ válida", "✓ valid") : T("! inválida", "! invalid");
     fila.append(t, chip);
     const d = document.createElement("p"); d.textContent = NINOS[p.id] ? NINOS[p.id](p) : p.resultado_readme;
-    const f = document.createElement("p"); f.className = "nota num"; f.style.overflowWrap = "anywhere"; f.textContent = T("Fuente: ", "Source: ") + p.fuente[0];
-    li.append(fila, d, f); $("hicimos").append(li);
+    paraGrandes("fuente-" + p.id, T("Prueba ", "Test ") + p.id + T(": sale de ", ": comes from ") + p.fuente.join(", ") + ".");
+    li.append(fila, d); $("hicimos").append(li);
+  }
+  {
+    const li = document.createElement("li"), fila = document.createElement("div"); fila.className = "fila";
+    const t = document.createElement("strong"); t.textContent = T("La demostración de Alpöge", "Alpöge's proof");
+    const a = document.createElement("a"); a.href = "revisores.html" + (IDIOMA === "en" ? "#en" : ""); a.textContent = T("estación 8", "station 8");
+    fila.append(t);
+    const d = document.createElement("p");
+    d.append(T("Comprobamos que habla de la regla de verdad, contamos sus 17 millones de líneas y rompimos a propósito a sus revisores. Todavía la estamos revisando: mira la ", "We checked that it talks about the real rule, counted its 17 million lines and broke its checkers on purpose. We are still checking it: see "), a, ".");
+    li.append(fila, d); $("hicimos").append(li);
   }
   const casos = m.casos_del_plan, hechos = casos.filter(c => !c.pendiente).length;
   const bloqueados = casos.filter(c => !c.pendiente && c.estado === "bloqueada").map(c => c.id);

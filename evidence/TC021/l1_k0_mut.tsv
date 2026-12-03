@@ -1,0 +1,9 @@
+# inicio_epoch	1796132628.584
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC021/freno.py -- bash -c cd /home/nse/fase-build-herramientas/lean4export && timeout 12h lake env lean --run /home/nse/riemann-qa-evidence/experiments/TC021/ReplayExport.lean /home/nse/fase-build-trabajo/fixture.mut.ndjson
+0.70	LEAN_KERNEL_REJECT: while replaying declaration 'target':
+0.70	(kernel) declaration type mismatch, 'target' has type
+0.70	  True
+0.70	but it is expected to have type
+0.70	  @Eq Nat 0 0
+# fin_s	0.81
+# codigo_salida	2

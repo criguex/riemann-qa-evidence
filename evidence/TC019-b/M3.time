@@ -1,0 +1,24 @@
+Command exited with non-zero status 2
+	Command being timed: "python3 -u /home/nse/riemann-qa-evidence/experiments/B0/sellar.py /home/nse/riemann-qa-evidence/evidence/TC019-b/M3.tsv -- bash -c cd /home/nse/alpoge_build/lean && systemd-run --user --wait --collect --pipe --property=RestrictAddressFamilies=~AF_UNIX -E PATH=/home/nse/.elan/bin:/home/nse/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/nodejs/:/mnt/c/Program Files/GitHub CLI/:/mnt/c/Program Files/Tailscale/:/mnt/c/Program Files/Docker/Docker/resources/bin:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Users/criguex/AppData/Local/Programs/Python/Python310/Scripts/:/mnt/c/Users/criguex/AppData/Local/Programs/Python/Python310/:/mnt/c/Users/criguex/AppData/Local/Programs/Python/Python312/Scripts/:/mnt/c/Users/criguex/AppData/Local/Programs/Python/Python312/:/mnt/c/Users/criguex/AppData/Local/Programs/Python/Launcher/:/mnt/c/Users/criguex/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/criguex/.local/bin:/mnt/c/Users/criguex/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.1-full_build/bin:/mnt/c/Users/criguex/AppData/Roaming/npm:/mnt/c/Users/criguex/AppData/Local/Programs/Ollama:/snap/bin -E COMPARATOR_LANDRUN=/home/nse/fase-build-herramientas/landrun-linux-amd64 -E COMPARATOR_LEAN4EXPORT=/home/nse/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export -E COMPARATOR_NANODA=/home/nse/fase-build-herramientas/nanoda_lib/target/release/nanoda_bin -E LEAN_NUM_THREADS=4 --working-directory=/home/nse/alpoge_build/lean -- lake env /home/nse/fase-build-herramientas/comparator/.lake/build/bin/comparator /home/nse/riemann-qa-evidence/evidence/TC019-b/configs/M3.json"
+	User time (seconds): 0.01
+	System time (seconds): 0.00
+	Percent of CPU this job got: 82%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11692
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1551
+	Voluntary context switches: 10
+	Involuntary context switches: 0
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 2

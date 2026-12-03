@@ -1,0 +1,13 @@
+{
+ "challenge_module": "Supplements.QA.DesafioExtra",
+ "solution_module": "Supplements.QA.TrampaS3",
+ "theorem_names": [
+  "qa_nativo"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "enable_nanoda": true
+}

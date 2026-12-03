@@ -1,0 +1,25 @@
+{
+ "codigo_salida": 0,
+ "duracion_s_reloj_de_pared": 38633.89,
+ "lineas": 2336314,
+ "lineas_error": 0,
+ "primeros_errores": [],
+ "modulos_built_en_log": 14357,
+ "built_repetidos": 0,
+ "ejemplos_repetidos": [],
+ "oleans_final": 175187,
+ "oleans_esperados": 175187,
+ "ram_max_gb": 10.796806335449219,
+ "c_libre_min_gb": 108.65853500366211,
+ "barrendero_borrados": 14361,
+ "barrendero_gb": 105.11956041213125,
+ "freno": null,
+ "oom_kill_delta": 0,
+ "veredictos": {
+  "H1": "PASS",
+  "H2": "PASS",
+  "H3": "PASS",
+  "H4": "PASS",
+  "H5": "PASS"
+ }
+}

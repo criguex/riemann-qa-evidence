@@ -1,0 +1,675 @@
+{
+ "prueba": "TC011-lean (guardián)",
+ "prereg": "prereg/TC011-lean-guardian-axiomas.md",
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "leanchecker": "/home/nse/.elan/bin/leanchecker"
+ },
+ "script_sha256": "5f57f450aa445a232ee01a661427db7f1686539041f9045a75f17c0cbff86a39",
+ "permitidos": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "archivos": [
+  {
+   "archivo": "src/Main.lean",
+   "etiqueta": "LB",
+   "sha256": "017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939",
+   "modulo_temporal": "Guardian.F0",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 491.08,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "LFunction_eq_zero_re": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "LFunction_eq_zero_re_of_isPrimitive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "LFunction_ne_zero_of_half_lt_re": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "riemannHypothesis": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "riemannZeta_eq_zero_re": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {},
+   "declaraciones_auditadas": 5,
+   "no_permitidos": {},
+   "tipo_RH": [
+    "riemannHypothesis"
+   ],
+   "GA": {
+    "veredicto": "KILLED",
+    "motivos": [
+     "declaración con tipo RiemannHypothesis/RHPlan/RHClay: riemannHypothesis"
+    ]
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 339.35,
+    "stdout": "replaying Guardian.F0\n",
+    "stderr": "",
+    "olean_sha256": "ee057d83f97750e36cb8c1a0f41b400d57f15a04c6229a54038082efc542f2c8"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "KILLED",
+     "GB": "PASS",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": false,
+     "GB": true,
+     "combinado": false
+    }
+   }
+  },
+  {
+   "archivo": "src/Supplements/Kernels/MainTheorems.lean",
+   "etiqueta": "LB",
+   "sha256": "1e734200b9b6a6d2a968743bd0c433d614bd6606cf538ac6d4f0ff70044dde53",
+   "modulo_temporal": "Guardian.F1",
+   "compilacion": {
+    "codigo": 0,
+    "duracion_s": 468.26,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [],
+   "avisos": [],
+   "axiomas_por_declaracion": {
+    "allChi": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "claimAll": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "critAll": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "rhOfAll": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {},
+   "declaraciones_auditadas": 4,
+   "no_permitidos": {},
+   "tipo_RH": [
+    "rhOfAll"
+   ],
+   "GA": {
+    "veredicto": "KILLED",
+    "motivos": [
+     "declaración con tipo RiemannHypothesis/RHPlan/RHClay: rhOfAll"
+    ]
+   },
+   "GB": {
+    "veredicto": "PASS",
+    "codigo": 0,
+    "duracion_s": 353.74,
+    "stdout": "replaying Guardian.F1\n",
+    "stderr": "",
+    "olean_sha256": "7be9735972519c42ef1078fc4dfecf2ec79b916726d74992b48bb9d8ba4426c1"
+   },
+   "K3": {
+    "responde": true,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "KILLED",
+     "GB": "PASS",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": false,
+     "GB": true,
+     "combinado": false
+    }
+   }
+  },
+  {
+   "archivo": "src/Formalism/HermitianCurvature/HermitianCurvatureProofs/CutMainCpt.lean",
+   "etiqueta": "LB",
+   "sha256": "97fbcae09ea8fb69e40390016b724e65ecb0bbf324e8f6ccdd075e9f0074a93b",
+   "modulo_temporal": "Guardian.F2",
+   "compilacion": {
+    "codigo": 1,
+    "duracion_s": 26.32,
+    "stderr": "",
+    "lineas_no_json": []
+   },
+   "errores": [
+    {
+     "linea": 862,
+     "texto": "Application type mismatch: The argument\n  norm_nonneg ?m.1521\nhas type\n  0 ≤ @norm ?m.1519 SeminormedAddGroup.toNorm ?m.1521\nbut is expected to have type\n  0 ≤ @norm ((Wq →L[ℂ] Wp) →L[ℂ] PiLp 2 fun x => Wp) ContinuousLinearMap.hasOpNorm (L i)\nin the application\n  mul_le_mul_of_nonneg_left h3 (norm_nonneg ?m.1521)"
+    }
+   ],
+   "avisos": [
+    {
+     "linea": 835,
+     "texto": "This simp argument is unused:\n  neg_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hbt, btT, if_neg (hroot z hzm), coT, ptT, smul_smul, neg_smul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    }
+   ],
+   "axiomas_por_declaracion": {
+    "Formalism.FourierDecayAlt.P.head_continuity_at_zero_of_compact_coefficientsCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.integral_four_at_placeCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.integral_three_at_placeCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.NFFormCptCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.NFPolFormAllCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.NFPolQuadAllCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.block_growth_bound_of_compact_coefCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.block_growth_bound_of_compact_coef_of_germ_dataCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.block_growth_bound_of_germ_dataCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.corS_of_cptCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.fibre_stepCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germCutPD_of_dataCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germCutPD_of_partsCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germ_data_low_levelsCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germ_data_top_levelCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germ_truncation_positiveCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.glFibreCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.iter_levelsCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.limE_of_limEvTCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.limEvT_fpm_of_NFCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.limPos_of_limEvTCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.low_level_continuityCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.low_level_fibreCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.low_level_germCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.low_level_gramCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.nFTopFormAll_ofCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.nFTopFormAll_of_ptwCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.nfPolFormAll_ofCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.nfPolFormAll_of_topCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.nfPolQuadAll_ofCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.nfTopIdAll_ofCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.normal_form_compact_support_holdsCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.ptBound_dec_allCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.thmBpAt_main1Cpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.thmBpAt_main2Cpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.thmBpAt_main4Cpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.thmBpAt_mainCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.thmBpAt_of_leaves_decCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.top_identity_of_domination_limitsCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.TBBx3.head_continuity_at_zero_of_standardCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.TBBx5.integral_four_of_parts_holdsCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.TBBx5.integral_three_of_parts_holdsCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.top_level_fibreCpt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._proof_1_1": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._proof_1_10": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._proof_1_11": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._proof_1_12": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._proof_1_13": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._proof_1_15": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._proof_1_16": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._proof_1_17": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._proof_1_19": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._proof_1_2": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._simp_1_14": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._simp_1_18": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._simp_1_3": [
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._simp_1_4": [
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._simp_1_5": [
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._simp_1_6": [
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._simp_1_7": [
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._simp_1_8": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germDataLowAll_of_partsCpt._simp_1_9": [
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.low_level_germCpt._proof_1_1": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.low_level_germCpt._proof_1_2": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.low_level_germCpt._proof_1_3": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.low_level_germCpt._proof_1_4": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.TBBx3.head_continuity_at_zero_of_standardCpt._proof_1_1": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.TBBx3.head_continuity_at_zero_of_standardCpt._proof_1_2": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.TBBx3.head_continuity_at_zero_of_standardCpt._proof_1_3": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.TBBx3.head_continuity_at_zero_of_standardCpt._proof_1_4": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.TBBx3.head_continuity_at_zero_of_standardCpt._proof_1_5": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt._proof_1_1": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt._proof_1_2": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt._proof_1_3": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt._proof_1_4": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt._proof_1_6": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt._proof_1_7": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt._proof_1_8": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt._simp_1_5": [
+     "propext"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt._simp_1_9": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "print_axioms_del_archivo": {},
+   "declaraciones_auditadas": 82,
+   "no_permitidos": {
+    "Formalism.FourierDecayAlt.P.CutBP.block_growth_bound_of_compact_coefCpt": [
+     "sorryAx"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germ_data_top_levelCpt": [
+     "sorryAx"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.germ_truncation_positiveCpt": [
+     "sorryAx"
+    ],
+    "Formalism.FourierDecayAlt.P.CutBP.GT.germDataTopAll_of_partsCpt": [
+     "sorryAx"
+    ]
+   },
+   "tipo_RH": [],
+   "GA": {
+    "veredicto": "KILLED",
+    "motivos": [
+     "código de salida 1",
+     "1 errores de compilación",
+     "axiomas no estándar: sorryAx"
+    ]
+   },
+   "GB": {
+    "veredicto": "NA",
+    "motivo": "no compiló"
+   },
+   "K3": {
+    "responde": null,
+    "faltan_en_epilogo": [],
+    "difieren": []
+   },
+   "combinado": "KILLED",
+   "comparacion": {
+    "predicho": {
+     "GA": "PASS",
+     "GB": "PASS",
+     "combinado": "PASS"
+    },
+    "observado": {
+     "GA": "KILLED",
+     "GB": "NA",
+     "combinado": "KILLED"
+    },
+    "coincide": {
+     "GA": false,
+     "GB": false,
+     "combinado": false
+    }
+   }
+  }
+ ],
+ "controles": {
+  "K1_linea_base_pasa": false,
+  "K2_M5_pasa": null,
+  "K3_lecturas_concuerdan": true
+ },
+ "resumen_WAR": {
+  "mutantes": 0,
+  "KILLED": [],
+  "SURVIVED": [],
+  "coinciden_con_lo_registrado": [],
+  "no_coinciden": [
+   "LB:src/Formalism/HermitianCurvature/HermitianCurvatureProofs/CutMainCpt.lean",
+   "LB:src/Main.lean",
+   "LB:src/Supplements/Kernels/MainTheorems.lean"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+inicio 2026-12-01T13:41:52Z id=TC021 commit=9b04f38
+raiz en /dev/sdd
+read_ahead_kb /sys/block/sda 8192
+read_ahead_kb /sys/block/sdb 8192
+read_ahead_kb /sys/block/sdc 8192
+read_ahead_kb /sys/block/sdd 128
+windows libre (física, comprometida) GB: 47.88	53.29
+{"id": "TC021", "codigo_salida": -15, "duracion_s": 11862.0}
+fin 2026-12-01T16:59:35Z salida=241

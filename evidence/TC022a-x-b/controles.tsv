@@ -1,0 +1,20 @@
+# inicio_epoch	1795649050.552
+# comando	python3 -I /Users/cris/Projects/riemann-qa-evidence-tc022a/experiments/TC022a/reelaborar.py /Users/cris/Projects/tc022a-lean/A /Users/cris/Projects/tc022a-lean/B /Users/cris/Projects/tc022a-lean/x-tmp --json /Users/cris/Projects/riemann-qa-evidence-tc022a/evidence/TC022a-x-b/controles.json --reps 3 --modulo Mathlib/NumberTheory/LSeries/RiemannZeta --modulo Mathlib/Data/Nat/Prime/Infinite --modulo Mathlib/Analysis/Real/Pi/Bounds --modulo Mathlib/Algebra/Homology/Bifunctor
+5.23	Mathlib/NumberTheory/LSeries/RiemannZeta r1: código 0, 5.2 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+9.55	Mathlib/NumberTheory/LSeries/RiemannZeta r2: código 0, 4.3 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+13.89	Mathlib/NumberTheory/LSeries/RiemannZeta r3: código 0, 4.3 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+13.89	Mathlib/NumberTheory/LSeries/RiemannZeta: valores distintos entre A, B y 3 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 1, 'ilean': 1, 'c': 1, 'ir': 1}
+16.91	Mathlib/Data/Nat/Prime/Infinite r1: código 0, 3.0 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+19.97	Mathlib/Data/Nat/Prime/Infinite r2: código 0, 3.1 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+23.05	Mathlib/Data/Nat/Prime/Infinite r3: código 0, 3.1 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+23.05	Mathlib/Data/Nat/Prime/Infinite: valores distintos entre A, B y 3 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 1, 'ilean': 1, 'c': 1, 'ir': 1}
+27.45	Mathlib/Analysis/Real/Pi/Bounds r1: código 0, 4.4 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+31.82	Mathlib/Analysis/Real/Pi/Bounds r2: código 0, 4.4 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+36.20	Mathlib/Analysis/Real/Pi/Bounds r3: código 0, 4.4 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+36.20	Mathlib/Analysis/Real/Pi/Bounds: valores distintos entre A, B y 3 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 1, 'ilean': 1, 'c': 1, 'ir': 1}
+41.40	Mathlib/Algebra/Homology/Bifunctor r1: código 0, 5.2 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+46.39	Mathlib/Algebra/Homology/Bifunctor r2: código 0, 5.0 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+51.35	Mathlib/Algebra/Homology/Bifunctor r3: código 0, 5.0 s, olean==A=B olean.server==A=B olean.private==A=B ilean==A=B c==A=B ir==A=B
+51.35	Mathlib/Algebra/Homology/Bifunctor: valores distintos entre A, B y 3 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 1, 'ilean': 1, 'c': 1, 'ir': 1}
+# fin_s	51.35
+# codigo_salida	0

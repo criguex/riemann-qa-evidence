@@ -131,6 +131,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .huella-datos { font-size: 0.9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 .huella-datos .ok { color: var(--verde); font-weight: 700; }
 .huella-datos .mal { color: var(--naranja); font-weight: 700; }
+.grandes { border: 2px dashed var(--borde); border-radius: 14px; padding: 2px 16px; background: var(--ficha); color: var(--tinta-suave); font-size: 0.95rem; min-width: 0; }
+.grandes[open] { padding-bottom: 14px; }
+.grandes > summary { color: var(--tinta); }
+.grandes .lista { overflow-wrap: anywhere; }
 svg text { font-family: var(--f-texto); }
 @media (max-width: 480px) { body { font-size: 1.0625rem; } .boton { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
@@ -156,7 +160,7 @@ td.mal { color: var(--naranja); font-weight: 700; }
 <a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
 <header class="barra envoltura">
   <a href="index.html" data-en="← Map">← Mapa</a>
-  <span class="derecha"><span class="estacion" data-en="Station 5 of 7">Estación 5 de 7</span><button class="idioma" id="cambiar-idioma" type="button" lang="en">English</button></span>
+  <span class="derecha"><span class="estacion" data-en="Station 5 of 8">Estación 5 de 8</span><button class="idioma" id="cambiar-idioma" type="button" lang="en">English</button></span>
 </header>
 <main id="contenido" class="envoltura">
   <section class="heroe">
@@ -176,7 +180,7 @@ td.mal { color: var(--naranja); font-weight: 700; }
     <div class="huella" id="huella" role="img" aria-label="Huella SHA-256 del texto" data-en-aria-label="SHA-256 fingerprint of the text"></div>
     <p class="vivo" id="cambios" aria-live="polite"></p>
     <div class="bits" id="bits" hidden></div>
-    <p class="nota" data-en="The fingerprint is computed by your own browser (Web Crypto). What you type never leaves this page.">La huella la calcula tu propio navegador (Web Crypto). Lo que escribes no sale de esta página.</p>
+    <p class="nota" data-en="The fingerprint is computed by your own browser. What you type never leaves this page.">La huella la calcula tu propio navegador. Lo que escribes no sale de esta página.</p>
   </section>
 
   <section class="lectura" aria-labelledby="t-bit">
@@ -202,6 +206,13 @@ td.mal { color: var(--naranja); font-weight: 700; }
     <div class="tabla-envoltura"><table class="datos" id="tabla-revision" hidden><thead><tr><th scope="col" data-en="File">Archivo</th><th scope="col" data-en="Expected fingerprint">Huella esperada</th><th scope="col" data-en="Measured fingerprint">Huella medida</th><th scope="col" data-en="Match?">¿Coincide?</th></tr></thead><tbody></tbody></table></div>
     <p class="vivo" id="veredicto-revision" aria-live="polite"></p>
   </section>
+
+  <details class="grandes" id="grandes">
+    <summary data-en="For grown-ups: files, programs and quotes">Para grandes: archivos, programas y citas</summary>
+    <ul class="lista" id="grandes-lista">
+      <li data-en="Your browser computes the fingerprint with Web Crypto (<span class='num'>crypto.subtle.digest(&quot;SHA-256&quot;, …)</span>), the same recipe that sha256sum and shasum -a 256 use.">Tu navegador calcula la huella con Web Crypto (<span class="num">crypto.subtle.digest("SHA-256", …)</span>), la misma receta que usan sha256sum y shasum -a 256.</li>
+    </ul>
+  </details>
 </main>
 <footer class="pie envoltura">
   <nav aria-label="Estaciones">
@@ -279,8 +290,11 @@ async function revisarHuella(nombre, bytes) {
     caja.textContent = "";
     const marca = document.createElement("span");
     if (esperada === medida) {
-      marca.className = "ok"; marca.textContent = T("✓ Datos revisados: ", "✓ Data checked: ");
-      caja.append(marca, T("la huella SHA-256 de datos/" + nombre + " es " + medida + ", la misma que dice datos/SHA256SUMS.txt.", "the SHA-256 fingerprint of datos/" + nombre + " is " + medida + ", the same one listed in datos/SHA256SUMS.txt."));
+      marca.className = "ok"; marca.textContent = T("✓ Revisamos que los datos no se dañaron.", "✓ We checked that the data was not damaged.");
+      caja.append(marca);
+      // Si la página revisa varios archivos, la frase para el niño sale una sola vez (el detalle de cada uno sigue en «Para grandes»).
+      if ([...document.querySelectorAll(".huella-datos")].some(o => o !== caja && !o.hidden && o.querySelector(".ok"))) caja.hidden = true;
+      paraGrandes("huella-" + nombre, T("Huella SHA-256 de datos/" + nombre + ": " + medida + ", la misma que dice datos/SHA256SUMS.txt (cómo se hace: estación 5).", "SHA-256 fingerprint of datos/" + nombre + ": " + medida + ", the same one listed in datos/SHA256SUMS.txt (how it works: station 5)."));
     } else {
       marca.className = "mal"; marca.textContent = T("⚠ Ojo: ", "⚠ Careful: ");
       caja.append(marca, esperada ? T("la huella de datos/" + nombre + " (" + medida + ") no es la que dice datos/SHA256SUMS.txt.", "the fingerprint of datos/" + nombre + " (" + medida + ") is not the one listed in datos/SHA256SUMS.txt.") : T("no encontré datos/SHA256SUMS.txt para comparar la huella " + medida + ".", "datos/SHA256SUMS.txt was not found, so the fingerprint " + medida + " could not be compared."));
@@ -288,6 +302,16 @@ async function revisarHuella(nombre, bytes) {
   } catch (e) {
     caja.textContent = T("No pude calcular la huella de datos/" + nombre + " en este navegador.", "This browser could not compute the fingerprint of datos/" + nombre + ".");
   }
+}
+/* «Para grandes»: rutas, huellas, nombres de programas y citas en inglés van a la lista plegable del final de la página.
+   Cada renglón tiene una clave: si se vuelve a escribir (por ejemplo, al redibujar), se reemplaza en vez de repetirse. */
+function paraGrandes(clave, texto) {
+  const lista = document.getElementById("grandes-lista");
+  if (!lista) return null;
+  let li = lista.querySelector('[data-clave="' + clave + '"]');
+  if (!li) { li = document.createElement("li"); li.dataset.clave = clave; lista.append(li); }
+  li.textContent = texto;
+  return li;
 }
 function avisarError(donde, e) {
   const el = document.getElementById(donde);
@@ -354,11 +378,12 @@ function el(tag, attrs = {}, padre) {
     const p = document.createElement("p"); p.textContent = que;
     const h = document.createElement("p"); h.className = "hash-grande";
     const b = document.createElement("b"); b.textContent = x.sha256.slice(0, 8); h.append(b, x.sha256.slice(8));
-    const n = document.createElement("p"); n.className = "nota"; n.textContent = T("Archivo: ", "File: ") + x.archivo + " (" + fmt(x.bytes) + " bytes). " + T("Registrada en ", "Recorded in ") + x.registrado_en + (x.coincide ? T("; el script la volvió a calcular y coincide.", "; the script computed it again and it matches.") : T("; ¡no coincide!", "; it does not match!"));
-    d.append(h3, p, h, n); tarjetas.append(d);
+    paraGrandes("archivo-" + x.archivo, titulo + ": " + T("archivo ", "file ") + x.archivo + " (" + fmt(x.bytes) + " bytes). " + T("Registrada en ", "Recorded in ") + x.registrado_en + (x.coincide ? T("; el script la volvió a calcular y coincide.", "; the script computed it again and it matches.") : T("; ¡no coincide!", "; it does not match!")));
+    d.append(h3, p, h); tarjetas.append(d);
   }
   const t = hu.tamano_que_imprime_el_plan;
-  document.getElementById("dato-curioso").textContent = T("Dato curioso: el programa que fabricó el plan dice que el archivo pesa " + fmt(t.impreso) + " bytes. Lo medimos: pesa " + fmt(t.bytes_reales) + ". Contaba letras, no bytes. Un guardián también revisa cosas pequeñas (fuente: " + t.fuente + ").", "Fun fact: the program that made the plan says the file weighs " + fmt(t.impreso) + " bytes. We measured it: it weighs " + fmt(t.bytes_reales) + ". It was counting letters, not bytes. A guard also checks small things (source: " + t.fuente + ").");
+  document.getElementById("dato-curioso").textContent = T("Dato curioso: el programa que fabricó el plan dice que el archivo pesa " + fmt(t.impreso) + " bytes. Lo medimos: pesa " + fmt(t.bytes_reales) + ". Contaba letras, no bytes. Un guardián también revisa cosas pequeñas.", "Fun fact: the program that made the plan says the file weighs " + fmt(t.impreso) + " bytes. We measured it: it weighs " + fmt(t.bytes_reales) + ". It was counting letters, not bytes. A guard also checks small things.");
+  paraGrandes("dato-curioso", T("El dato curioso del tamaño sale de ", "The fun fact about the size comes from ") + t.fuente + ".");
 
   // ---- Sé tú el guardián ----
   const tabla = document.getElementById("tabla-revision"), cuerpo = tabla.querySelector("tbody"), veredicto = document.getElementById("veredicto-revision");

@@ -1,0 +1,6 @@
+# inicio_epoch	1795641663.740
+# comando	/Users/cris/Projects/tc018-venv/bin/python -I experiments/TC018/premisa_flint.py --json evidence/TC018-b/premisa_flint.json
+0.12	{"Z14": ["-0.1056262677798826101389107557619479168617", "2.6315e-38"], "Z15": ["0.7199423913421371335166101659470300511783", "3.4404e-37"], "premisa_hardyZ14_por_hardyZ15_negativo": true}
+0.12	agregado M3: max |límite − fórmula| = 1.0497e-40 · algún N con 0 en la bola: False
+# fin_s	0.12
+# codigo_salida	0

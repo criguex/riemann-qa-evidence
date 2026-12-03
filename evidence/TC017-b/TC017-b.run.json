@@ -1,0 +1,45 @@
+{
+ "id": "TC017-b",
+ "prereg": {
+  "ruta": "prereg/TC017-b-war-axiomas-entorno-lineal.md",
+  "commit": "ce4e6b54c5481bc8f623430b01b5b6202d226d5e"
+ },
+ "repo": {
+  "commit": "ce4e6b54c5481bc8f623430b01b5b6202d226d5e",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "bash",
+  "experiments/TC017/correr_b.sh",
+  "/home/nse/alpoge_build/lean",
+  "evidence/TC017-b",
+  "/home/nse/fase-build-herramientas",
+  "evidence/B1/B1-b/build.tsv.gz"
+ ],
+ "entradas": {
+  "experiments/TC017/correr_b.sh": "db9a407aa9545b01455fa3705e163ddef698b157a2944b76f536cadbade7669e",
+  "experiments/TC017/resumen.py": "55dc03974ac5cae8e2e2e486b9ed4755d07c83425235776b69618861960b8907",
+  "experiments/TC017/Axiomas5.lean": "5cb8623111d75d65f64228e5e6eb2fa1c7194d6731647ed467f850173285a9d6",
+  "experiments/TC017/axiomas-entorno-b/AxiomasEntorno.lean": "ad80750e96e2157d0375adae7dad27c792cde815ecd5a6c9a93a032af3becdef",
+  "experiments/TC011-lean/guardian.py": "5f57f450aa445a232ee01a661427db7f1686539041f9045a75f17c0cbff86a39"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-11-30T06:35:33+00:00",
+ "duracion_s": 8511.89,
+ "fin_utc": "2026-11-30T08:57:25+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC017-b.out": "ebb73703d2080f0f654866141cc85edf2b6a98dbccb4ad4c28e70835265db83e",
+  "TC017-b.err": "2e3b833d53c226721c69dc5dac41a2cc14e0789cbf52a0c376ce2d6af03b4835"
+ },
+ "resultados": {
+  "evidence/TC017-b/TC017.json": "3296363476dd337be8efc62dcd23573025ddcd310306beac47f91c88d8b0ab4c"
+ },
+ "resultados_faltantes": [
+  "evidence/TC017-b/a2.json"
+ ]
+}

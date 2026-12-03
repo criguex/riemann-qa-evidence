@@ -1,0 +1,1615 @@
+{
+ "resumen": {
+  "pagina": {
+   "ruta": "site/candados.html",
+   "sha256": "b4bfcc8d4c19e0b616c8991422340e0d8d6727aeae0d56e329f258d890ae7b27",
+   "script_base_sha256": "0732be203bd5feaba2ba988a11b91e2582c78aeac54a0ad50bce8629dd682ad3",
+   "script_estacion_sha256": "453de379f1e897d0d3e5e10972f88618b15d473b8078bde8d93a845fbfbce19c",
+   "script_estacion_modificado_sha256": "2250af3d9338172712f85dddd848f9e8d860361794efc460e019ce12e3119ba6",
+   "linea_agregada": "window.__exp = { mcd, potMod, inverso, armar, letras, esPrimo, siguientePrimo, raiz, fermat, cerca, lejos, TOPE }; "
+  },
+  "node": "v22.23.5",
+  "casos": 57,
+  "como_se_predijo": 51,
+  "no_como_se_predijo": 4,
+  "sin_prediccion": 2,
+  "por_clase": {
+   "ok": 20,
+   "rechaza con aviso": 2,
+   "excepción": 8,
+   "cuelga": 10,
+   "falso": 14,
+   "abre bien": 2,
+   "no abre": 1
+  }
+ },
+ "casos": [
+  {
+   "grupo": "candado",
+   "caso": "K1 control: 61 y 53, «HOLA»",
+   "entrada": {
+    "p": "61",
+    "q": "53",
+    "mensaje": "HOLA",
+    "modo": "interfaz"
+   },
+   "alcanzable_por_la_interfaz": true,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 1.32,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "esperado": "HOLA",
+    "abierto": "HOLA",
+    "n_igual_p_por_q": true,
+    "inyeccion_html": false
+   },
+   "crudo": {
+    "p": "61",
+    "q": "53",
+    "publica": "n = 3233, e = 7",
+    "secreta": "d = 1783",
+    "estado": "Abierto con la llave secreta: «HOLA». ¡Es el mismo mensaje!",
+    "filas": [
+     [
+      "H",
+      "8",
+      "2168",
+      "H (8)"
+     ],
+     [
+      "O",
+      "15",
+      "1791",
+      "O (15)"
+     ],
+     [
+      "L",
+      "12",
+      "469",
+      "L (12)"
+     ],
+     [
+      "A",
+      "1",
+      "1",
+      "A (1)"
+     ]
+    ],
+    "html": "<td>H</td><td class=\"n\">8</td><td class=\"n\">2168</td><td></td>|<td>O</td><td class=\"n\">15</td><td class=\"n\">1791</td><td></td>|<td>L</td><td class=\"n\">12</td><td class=\"n\">469</td><td></td>|<td>A</td><td class=\"n\">1</td><td class=\"n\">1</td><td></td>"
+   }
+  },
+  {
+   "grupo": "candado",
+   "caso": "K2 p = q = 61",
+   "entrada": {
+    "p": "61",
+    "q": "61",
+    "mensaje": "HOLA",
+    "modo": "interfaz"
+   },
+   "alcanzable_por_la_interfaz": true,
+   "prediccion": "rechaza con aviso",
+   "observado": "rechaza con aviso",
+   "como_se_predijo": true,
+   "ms": 0.79,
+   "error": null,
+   "detalle": {
+    "clase": "rechaza con aviso",
+    "aviso": "Elige dos primos distintos."
+   },
+   "crudo": {
+    "p": "61",
+    "q": "61",
+    "publica": "—",
+    "secreta": "—",
+    "estado": "Elige dos primos distintos.",
+    "filas": [],
+    "html": ""
+   }
+  },
+  {
+   "grupo": "candado",
+   "caso": "K3 p = 0",
+   "entrada": {
+    "p": "0",
+    "q": "53",
+    "mensaje": "HOLA",
+    "modo": "función"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "excepción",
+   "observado": "excepción",
+   "como_se_predijo": true,
+   "ms": 0.7,
+   "error": "RangeError: Division by zero",
+   "detalle": {
+    "clase": "excepción"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "candado",
+   "caso": "K4 p = 1",
+   "entrada": {
+    "p": "1",
+    "q": "53",
+    "mensaje": "HOLA",
+    "modo": "función"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "cuelga",
+   "observado": "cuelga",
+   "como_se_predijo": true,
+   "ms": 5010.77,
+   "error": null,
+   "detalle": {
+    "clase": "cuelga"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "candado",
+   "caso": "K5 p = −7 (negativo)",
+   "entrada": {
+    "p": "-7",
+    "q": "53",
+    "mensaje": "HOLA",
+    "modo": "función"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "falso",
+   "observado": "falso",
+   "como_se_predijo": true,
+   "ms": 0.87,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "esperado": "HOLA",
+    "abierto": "AAAA",
+    "n_igual_p_por_q": true,
+    "inyeccion_html": false
+   },
+   "crudo": {
+    "p": "-7",
+    "q": "53",
+    "publica": "n = -371, e = 3",
+    "secreta": "d = -277",
+    "estado": "Abierto con la llave secreta: «AAAA».",
+    "filas": [
+     [
+      "H",
+      "8",
+      "141",
+      "A (1)"
+     ],
+     [
+      "O",
+      "15",
+      "36",
+      "A (1)"
+     ],
+     [
+      "L",
+      "12",
+      "244",
+      "A (1)"
+     ],
+     [
+      "A",
+      "1",
+      "1",
+      "A (1)"
+     ]
+    ],
+    "html": "<td>H</td><td class=\"n\">8</td><td class=\"n\">141</td><td></td>|<td>O</td><td class=\"n\">15</td><td class=\"n\">36</td><td></td>|<td>L</td><td class=\"n\">12</td><td class=\"n\">244</td><td></td>|<td>A</td><td class=\"n\">1</td><td class=\"n\">1</td><td></td>"
+   }
+  },
+  {
+   "grupo": "candado",
+   "caso": "K6 p = 15, q = 21 (no son primos)",
+   "entrada": {
+    "p": "15",
+    "q": "21",
+    "mensaje": "HOLA",
+    "modo": "función"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "falso",
+   "observado": "falso",
+   "como_se_predijo": true,
+   "ms": 0.71,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "esperado": "HOLA",
+    "abierto": "Hġ[A",
+    "n_igual_p_por_q": true,
+    "inyeccion_html": false
+   },
+   "crudo": {
+    "p": "15",
+    "q": "21",
+    "publica": "n = 315, e = 3",
+    "secreta": "d = 187",
+    "estado": "Abierto con la llave secreta: «Hġ[A».",
+    "filas": [
+     [
+      "H",
+      "8",
+      "197",
+      "H (8)"
+     ],
+     [
+      "O",
+      "15",
+      "225",
+      "ġ (225)"
+     ],
+     [
+      "L",
+      "12",
+      "153",
+      "[ (27)"
+     ],
+     [
+      "A",
+      "1",
+      "1",
+      "A (1)"
+     ]
+    ],
+    "html": "<td>H</td><td class=\"n\">8</td><td class=\"n\">197</td><td></td>|<td>O</td><td class=\"n\">15</td><td class=\"n\">225</td><td></td>|<td>L</td><td class=\"n\">12</td><td class=\"n\">153</td><td></td>|<td>A</td><td class=\"n\">1</td><td class=\"n\">1</td><td></td>"
+   }
+  },
+  {
+   "grupo": "candado",
+   "caso": "K7 p = 2, q = 3 (n = 6 < 26)",
+   "entrada": {
+    "p": "2",
+    "q": "3",
+    "mensaje": "HOLA",
+    "modo": "función"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "falso",
+   "observado": "falso",
+   "como_se_predijo": true,
+   "ms": 0.74,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "esperado": "HOLA",
+    "abierto": "BC@A",
+    "n_igual_p_por_q": true,
+    "inyeccion_html": false
+   },
+   "crudo": {
+    "p": "2",
+    "q": "3",
+    "publica": "n = 6, e = 3",
+    "secreta": "d = 1",
+    "estado": "Abierto con la llave secreta: «BC@A».",
+    "filas": [
+     [
+      "H",
+      "8",
+      "2",
+      "B (2)"
+     ],
+     [
+      "O",
+      "15",
+      "3",
+      "C (3)"
+     ],
+     [
+      "L",
+      "12",
+      "0",
+      "@ (0)"
+     ],
+     [
+      "A",
+      "1",
+      "1",
+      "A (1)"
+     ]
+    ],
+    "html": "<td>H</td><td class=\"n\">8</td><td class=\"n\">2</td><td></td>|<td>O</td><td class=\"n\">15</td><td class=\"n\">3</td><td></td>|<td>L</td><td class=\"n\">12</td><td class=\"n\">0</td><td></td>|<td>A</td><td class=\"n\">1</td><td class=\"n\">1</td><td></td>"
+   }
+  },
+  {
+   "grupo": "candado",
+   "caso": "K8 p y q primos de 1024 bits",
+   "entrada": {
+    "p": "158518657970… (1024 bits)",
+    "q": "167852800817… (1024 bits)",
+    "mensaje": "HOLA",
+    "modo": "función"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 256.55,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "esperado": "HOLA",
+    "abierto": "HOLA",
+    "n_igual_p_por_q": true,
+    "inyeccion_html": false
+   },
+   "crudo": {
+    "p": "158518657970733894596338892936812446268429350151603086042663804567944055843910182440961393229229663620960014837231858280433989210886514616487161541535229842617251615887323278861994255400615939531596380477923268030821718450726940379462700659221314959199675129830738382792577018365128382231241791920619170811793",
+    "q": "167852800817457201132302452713870227285807653206902890130744859837050640052370772410325264655148309073863104779495822613301258256207252798063494435279804737384449932044213569685280188505016393518273125167867010636269415031224627138416394684907577802262511300221850536278374269874580598485662624124211330907719",
+    "publica": "n = 26607800722212220734905229571335597337784986288391605873163753636440459650638352547367225671848837843011540488908862417926062066135098200102825900457562470850477892638167887883736153873192527778664119115934505764029729686930616132922345365407501222183949138790146619629643410339331334749410645384042561605144320555191196632174357776631757071535227219696801091647686451059042548045586835477754568192673075563130110971103536048310185371240674785498079460243713039999446293170630702039660398221440673748073594989778289290612962885492882714662492288881112353035154968943880413655799846855854109977528275254501324799930167, e = 3",
+    "secreta": "d = 17738533814808147156603486380890398225189990858927737248775835757626973100425568364911483781232558562007693659272574945284041377423398800068550600305041647233651928425445258589157435915461685185776079410623003842686486457953744088614896910271667481455966092526764413086428940226220889832940430256028374403429329455821605627385752756857404259241115321795628390447675361596425035566460369681935521023192465060290191900991205578277633415849054012055685869511265336946296394415132776794075415851690027610015816989421666007963914501340620764763075462357988973515795188342551883157819263711742933997874247225637662865473771",
+    "estado": "Abierto con la llave secreta: «HOLA». ¡Es el mismo mensaje!",
+    "filas": [
+     [
+      "H",
+      "8",
+      "512",
+      "H (8)"
+     ],
+     [
+      "O",
+      "15",
+      "3375",
+      "O (15)"
+     ],
+     [
+      "L",
+      "12",
+      "1728",
+      "L (12)"
+     ],
+     [
+      "A",
+      "1",
+      "1",
+      "A (1)"
+     ]
+    ],
+    "html": "<td>H</td><td class=\"n\">8</td><td class=\"n\">512</td><td></td>|<td>O</td><td class=\"n\">15</td><td class=\"n\">3375</td><td></td>|<td>L</td><td class=\"n\">12</td><td class=\"n\">1728</td><td></td>|<td>A</td><td class=\"n\">1</td><td class=\"n\">1</td><td></td>"
+   }
+  },
+  {
+   "grupo": "candado",
+   "caso": "K9 p = «abc» (texto)",
+   "entrada": {
+    "p": "abc",
+    "q": "53",
+    "mensaje": "HOLA",
+    "modo": "función"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "excepción",
+   "observado": "excepción",
+   "como_se_predijo": true,
+   "ms": 0.9,
+   "error": "SyntaxError: Cannot convert abc to a BigInt",
+   "detalle": {
+    "clase": "excepción"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "candado",
+   "caso": "K10 p = «» (lo que deja un <select> con un valor ajeno)",
+   "entrada": {
+    "p": "",
+    "q": "53",
+    "mensaje": "HOLA",
+    "modo": "función"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "excepción",
+   "observado": "excepción",
+   "como_se_predijo": true,
+   "ms": 0.68,
+   "error": "RangeError: Division by zero",
+   "detalle": {
+    "clase": "excepción"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "candado",
+   "caso": "K11 p = «7.5»",
+   "entrada": {
+    "p": "7.5",
+    "q": "53",
+    "mensaje": "HOLA",
+    "modo": "función"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "excepción",
+   "observado": "excepción",
+   "como_se_predijo": true,
+   "ms": 0.61,
+   "error": "SyntaxError: Cannot convert 7.5 to a BigInt",
+   "detalle": {
+    "clase": "excepción"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "candado",
+   "caso": "K12 p = «1e2»",
+   "entrada": {
+    "p": "1e2",
+    "q": "53",
+    "mensaje": "HOLA",
+    "modo": "función"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "excepción",
+   "observado": "excepción",
+   "como_se_predijo": true,
+   "ms": 0.54,
+   "error": "SyntaxError: Cannot convert 1e2 to a BigInt",
+   "detalle": {
+    "clase": "excepción"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "mensaje",
+   "caso": "T1 mensaje vacío",
+   "entrada": {
+    "p": "61",
+    "q": "53",
+    "mensaje": "",
+    "modo": "interfaz"
+   },
+   "alcanzable_por_la_interfaz": true,
+   "prediccion": "rechaza con aviso",
+   "observado": "rechaza con aviso",
+   "como_se_predijo": true,
+   "ms": 0.6,
+   "error": null,
+   "detalle": {
+    "clase": "rechaza con aviso",
+    "aviso": "Escribe al menos una letra de la A a la Z."
+   },
+   "crudo": {
+    "p": "61",
+    "q": "53",
+    "publica": "n = 3233, e = 7",
+    "secreta": "d = 1783",
+    "estado": "Escribe al menos una letra de la A a la Z.",
+    "filas": [],
+    "html": ""
+   }
+  },
+  {
+   "grupo": "mensaje",
+   "caso": "T2 mensaje «ñandú 123 ¡hola!»",
+   "entrada": {
+    "p": "61",
+    "q": "53",
+    "mensaje": "ñandú 123 ¡hola!",
+    "modo": "interfaz"
+   },
+   "alcanzable_por_la_interfaz": true,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0.99,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "esperado": "ANDHOLA",
+    "abierto": "ANDHOLA",
+    "n_igual_p_por_q": true,
+    "inyeccion_html": false
+   },
+   "crudo": {
+    "p": "61",
+    "q": "53",
+    "publica": "n = 3233, e = 7",
+    "secreta": "d = 1783",
+    "estado": "Abierto con la llave secreta: «ANDHOLA». ¡Es el mismo mensaje!",
+    "filas": [
+     [
+      "A",
+      "1",
+      "1",
+      "A (1)"
+     ],
+     [
+      "N",
+      "14",
+      "1539",
+      "N (14)"
+     ],
+     [
+      "D",
+      "4",
+      "219",
+      "D (4)"
+     ],
+     [
+      "H",
+      "8",
+      "2168",
+      "H (8)"
+     ],
+     [
+      "O",
+      "15",
+      "1791",
+      "O (15)"
+     ],
+     [
+      "L",
+      "12",
+      "469",
+      "L (12)"
+     ],
+     [
+      "A",
+      "1",
+      "1",
+      "A (1)"
+     ]
+    ],
+    "html": "<td>A</td><td class=\"n\">1</td><td class=\"n\">1</td><td></td>|<td>N</td><td class=\"n\">14</td><td class=\"n\">1539</td><td></td>|<td>D</td><td class=\"n\">4</td><td class=\"n\">219</td><td></td>|<td>H</td><td class=\"n\">8</td><td class=\"n\">2168</td><td></td>|<td>O</td><td class=\"n\">15</td><td class=\"n\">1791</td><td></td>|<td>L</td><td class=\"n\">12</td><td class=\"n\">469</td><td></td>|<td>A</td><td class=\"n\">1</td><td class=\"n\">1</td><td></td>"
+   }
+  },
+  {
+   "grupo": "mensaje",
+   "caso": "T3 mensaje de 100 000 letras",
+   "entrada": {
+    "p": "61",
+    "q": "53",
+    "mensaje": "ZZZZZ… (100000 caracteres)",
+    "modo": "interfaz"
+   },
+   "alcanzable_por_la_interfaz": true,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 10.66,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "esperado": "ZZZZZZZZZZZZ",
+    "abierto": "ZZZZZZZZZZZZ",
+    "n_igual_p_por_q": true,
+    "inyeccion_html": false
+   },
+   "crudo": {
+    "p": "61",
+    "q": "53",
+    "publica": "n = 3233, e = 7",
+    "secreta": "d = 1783",
+    "estado": "Abierto con la llave secreta: «ZZZZZZZZZZZZ». ¡Es el mismo mensaje!",
+    "filas": [
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ],
+     [
+      "Z",
+      "26",
+      "383",
+      "Z (26)"
+     ]
+    ],
+    "html": "<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>|<td>Z</td><td class=\"n\">26</td><td class=\"n\">383</td><td></td>"
+   }
+  },
+  {
+   "grupo": "mensaje",
+   "caso": "T4 mensaje con HTML «<img src=x onerror=alert(1)>»",
+   "entrada": {
+    "p": "61",
+    "q": "53",
+    "mensaje": "<img src=x onerror=alert(1)>",
+    "modo": "interfaz"
+   },
+   "alcanzable_por_la_interfaz": true,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0.88,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "esperado": "IMGSRCXONERR",
+    "abierto": "IMGSRCXONERR",
+    "n_igual_p_por_q": true,
+    "inyeccion_html": false
+   },
+   "crudo": {
+    "p": "61",
+    "q": "53",
+    "publica": "n = 3233, e = 7",
+    "secreta": "d = 1783",
+    "estado": "Abierto con la llave secreta: «IMGSRCXONERR». ¡Es el mismo mensaje!",
+    "filas": [
+     [
+      "I",
+      "9",
+      "1362",
+      "I (9)"
+     ],
+     [
+      "M",
+      "13",
+      "2453",
+      "M (13)"
+     ],
+     [
+      "G",
+      "7",
+      "2361",
+      "G (7)"
+     ],
+     [
+      "S",
+      "19",
+      "2200",
+      "S (19)"
+     ],
+     [
+      "R",
+      "18",
+      "2987",
+      "R (18)"
+     ],
+     [
+      "C",
+      "3",
+      "2187",
+      "C (3)"
+     ],
+     [
+      "X",
+      "24",
+      "1838",
+      "X (24)"
+     ],
+     [
+      "O",
+      "15",
+      "1791",
+      "O (15)"
+     ],
+     [
+      "N",
+      "14",
+      "1539",
+      "N (14)"
+     ],
+     [
+      "E",
+      "5",
+      "533",
+      "E (5)"
+     ],
+     [
+      "R",
+      "18",
+      "2987",
+      "R (18)"
+     ],
+     [
+      "R",
+      "18",
+      "2987",
+      "R (18)"
+     ]
+    ],
+    "html": "<td>I</td><td class=\"n\">9</td><td class=\"n\">1362</td><td></td>|<td>M</td><td class=\"n\">13</td><td class=\"n\">2453</td><td></td>|<td>G</td><td class=\"n\">7</td><td class=\"n\">2361</td><td></td>|<td>S</td><td class=\"n\">19</td><td class=\"n\">2200</td><td></td>|<td>R</td><td class=\"n\">18</td><td class=\"n\">2987</td><td></td>|<td>C</td><td class=\"n\">3</td><td class=\"n\">2187</td><td></td>|<td>X</td><td class=\"n\">24</td><td class=\"n\">1838</td><td></td>|<td>O</td><td class=\"n\">15</td><td class=\"n\">1791</td><td></td>|<td>N</td><td class=\"n\">14</td><td class=\"n\">1539</td><td></td>|<td>E</td><td class=\"n\">5</td><td class=\"n\">533</td><td></td>|<td>R</td><td class=\"n\">18</td><td class=\"n\">2987</td><td></td>|<td>R</td><td class=\"n\">18</td><td class=\"n\">2987</td><td></td>"
+   }
+  },
+  {
+   "grupo": "mensaje",
+   "caso": "T5 mensaje «ﬀ» (ligadura: toUpperCase da «FF»)",
+   "entrada": {
+    "p": "61",
+    "q": "53",
+    "mensaje": "ﬀ",
+    "modo": "interfaz"
+   },
+   "alcanzable_por_la_interfaz": true,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0.8,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "esperado": "FF",
+    "abierto": "FF",
+    "n_igual_p_por_q": true,
+    "inyeccion_html": false
+   },
+   "crudo": {
+    "p": "61",
+    "q": "53",
+    "publica": "n = 3233, e = 7",
+    "secreta": "d = 1783",
+    "estado": "Abierto con la llave secreta: «FF». ¡Es el mismo mensaje!",
+    "filas": [
+     [
+      "F",
+      "6",
+      "1898",
+      "F (6)"
+     ],
+     [
+      "F",
+      "6",
+      "1898",
+      "F (6)"
+     ]
+    ],
+    "html": "<td>F</td><td class=\"n\">6</td><td class=\"n\">1898</td><td></td>|<td>F</td><td class=\"n\">6</td><td class=\"n\">1898</td><td></td>"
+   }
+  },
+  {
+   "grupo": "interfaz",
+   "caso": "U1 los 441 pares de los <select>, las 26 letras",
+   "entrada": {
+    "pares": 441,
+    "primos": 21
+   },
+   "alcanzable_por_la_interfaz": true,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "pares": 441,
+    "ok": 420,
+    "rechaza_p_igual_q": 21,
+    "otros": [],
+    "letras_fijas_distintas_de_A": 52,
+    "pares_con_fija_distinta_de_A": 30,
+    "letras_sin_reducir": 2314,
+    "letras_total": 10920,
+    "pares_con_sin_reducir_distinta_de_A": 404
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E1 561 (Carmichael)",
+   "entrada": {
+    "n": "561"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 1.95,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "pagina_dice": false,
+    "flint_dice": false
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E2 101 (primo)",
+   "entrada": {
+    "n": "101"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0.57,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "pagina_dice": true,
+    "flint_dice": true
+   },
+   "crudo": true
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E3 3215031751 (pseudoprimo fuerte bases 2 a 7)",
+   "entrada": {
+    "n": "3215031751"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0.47,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "pagina_dice": false,
+    "flint_dice": false
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E4 3825123056546413051 (pasa bases 2 a 31)",
+   "entrada": {
+    "n": "3825123056546413051"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0.72,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "pagina_dice": false,
+    "flint_dice": false
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E5 318665857834031151167461 (pasa bases 2 a 37)",
+   "entrada": {
+    "n": "318665857834031151167461"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "falso",
+   "observado": "falso",
+   "como_se_predijo": true,
+   "ms": 1.06,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "pagina_dice": true,
+    "flint_dice": false
+   },
+   "crudo": true
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E6 3317044064679887385961981 (pasa bases 2 a 41)",
+   "entrada": {
+    "n": "3317044064679887385961981"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "falso",
+   "observado": "falso",
+   "como_se_predijo": true,
+   "ms": 1.09,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "pagina_dice": true,
+    "flint_dice": false
+   },
+   "crudo": true
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E7 2^127 − 1 (primo)",
+   "entrada": {
+    "n": "170141183460… (127 bits)"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 1.86,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "pagina_dice": true,
+    "flint_dice": true
+   },
+   "crudo": true
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E8 2^521 − 1 (primo)",
+   "entrada": {
+    "n": "686479766013… (521 bits)"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 19.43,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "pagina_dice": true,
+    "flint_dice": true
+   },
+   "crudo": true
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E9 primo de 1024 bits",
+   "entrada": {
+    "n": "158518657970… (1024 bits)"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 86.86,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "pagina_dice": true,
+    "flint_dice": true
+   },
+   "crudo": true
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E10 semiprimo de 2048 bits",
+   "entrada": {
+    "n": "231133380316… (2048 bits)"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 36.8,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "pagina_dice": false,
+    "flint_dice": false
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E11 esPrimo(0), esPrimo(1), esPrimo(−5)",
+   "entrada": {},
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0.53,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "pagina_dice": [
+     false,
+     false,
+     false
+    ]
+   },
+   "crudo": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "grupo": "esPrimo",
+   "caso": "E12 esPrimo(7) con un Number en vez de BigInt",
+   "entrada": {},
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "excepción",
+   "observado": "excepción",
+   "como_se_predijo": true,
+   "ms": 0.93,
+   "error": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
+   "detalle": {
+    "clase": "excepción"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 40 bits",
+   "entrada": {
+    "bits": 40
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0.85,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "correcto": "605395"
+   },
+   "crudo": 605395
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 60 bits",
+   "entrada": {
+    "bits": 60
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0.53,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "correcto": "619925131"
+   },
+   "crudo": 619925131
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 80 bits",
+   "entrada": {
+    "bits": 80
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 0.53,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "correcto": "634803334273"
+   },
+   "crudo": 634803334273
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 100 bits",
+   "entrada": {
+    "bits": 100
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "ok",
+   "como_se_predijo": true,
+   "ms": 1.27,
+   "error": null,
+   "detalle": {
+    "clase": "ok",
+    "correcto": "650038614296163"
+   },
+   "crudo": 650038614296163
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 110 bits",
+   "entrada": {
+    "bits": 110
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "falso",
+   "como_se_predijo": false,
+   "ms": 0.59,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "correcto": "20801235657477233"
+   },
+   "crudo": 20801235657477230
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 120 bits",
+   "entrada": {
+    "bits": 120
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "falso",
+   "como_se_predijo": false,
+   "ms": 0.49,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "correcto": "665639541039271462"
+   },
+   "crudo": 665639541039271400
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 130 bits",
+   "entrada": {
+    "bits": 130
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "falso",
+   "como_se_predijo": false,
+   "ms": 1.31,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "correcto": "21300465313256686802"
+   },
+   "crudo": 21300465313256686000
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 140 bits",
+   "entrada": {
+    "bits": 140
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "ok",
+   "observado": "falso",
+   "como_se_predijo": false,
+   "ms": 13.58,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "correcto": "681614890024213977667"
+   },
+   "crudo": 681614890024214000000
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 150 bits",
+   "entrada": {
+    "bits": 150
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "sin predicción",
+   "observado": "falso",
+   "como_se_predijo": null,
+   "ms": 285.77,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "correcto": "21811676480774847285347"
+   },
+   "crudo": 2.1811676480774846e+22
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 160 bits",
+   "entrada": {
+    "bits": 160
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "sin predicción",
+   "observado": "cuelga",
+   "como_se_predijo": null,
+   "ms": 5005.83,
+   "error": null,
+   "detalle": {
+    "clase": "cuelga",
+    "correcto": "697973647384795113131132"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 170 bits",
+   "entrada": {
+    "bits": 170
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "cuelga",
+   "observado": "cuelga",
+   "como_se_predijo": true,
+   "ms": 5004.66,
+   "error": null,
+   "detalle": {
+    "clase": "cuelga",
+    "correcto": "22335156716313443620196225"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 180 bits",
+   "entrada": {
+    "bits": 180
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "cuelga",
+   "observado": "cuelga",
+   "como_se_predijo": true,
+   "ms": 5014.59,
+   "error": null,
+   "detalle": {
+    "clase": "cuelga",
+    "correcto": "714725014922030195846279228"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 200 bits",
+   "entrada": {
+    "bits": 200
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "cuelga",
+   "observado": "cuelga",
+   "como_se_predijo": true,
+   "ms": 5014.67,
+   "error": null,
+   "detalle": {
+    "clase": "cuelga",
+    "correcto": "731878415280158920546589930071"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 256 bits",
+   "entrada": {
+    "bits": 256
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "cuelga",
+   "observado": "cuelga",
+   "como_se_predijo": true,
+   "ms": 5005.82,
+   "error": null,
+   "detalle": {
+    "clase": "cuelga",
+    "correcto": "196462116142286827589391637123"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 512 bits",
+   "entrada": {
+    "bits": 512
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "cuelga",
+   "observado": "cuelga",
+   "como_se_predijo": true,
+   "ms": 5006.03,
+   "error": null,
+   "detalle": {
+    "clase": "cuelga",
+    "correcto": "668525938911936737115929390290"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 1023 bits",
+   "entrada": {
+    "bits": 1023
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "cuelga",
+   "observado": "cuelga",
+   "como_se_predijo": true,
+   "ms": 5005.58,
+   "error": null,
+   "detalle": {
+    "clase": "cuelga",
+    "correcto": "547371466626689129330207237161"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 1024 bits",
+   "entrada": {
+    "bits": 1024
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "cuelga",
+   "observado": "cuelga",
+   "como_se_predijo": true,
+   "ms": 5007.55,
+   "error": null,
+   "detalle": {
+    "clase": "cuelga",
+    "correcto": "774100151759515741910487562601"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "raiz",
+   "caso": "R raiz de un n de 2048 bits",
+   "entrada": {
+    "bits": 2048
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "excepción",
+   "observado": "excepción",
+   "como_se_predijo": true,
+   "ms": 0.72,
+   "error": "RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer",
+   "detalle": {
+    "clase": "excepción",
+    "correcto": "103789861533310030234160848722"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "fermat",
+   "caso": "F1 control: el candado «cerca» de la página",
+   "entrada": {
+    "n": "__exp.cerca.n"
+   },
+   "alcanzable_por_la_interfaz": true,
+   "prediccion": "abre bien",
+   "observado": "abre bien",
+   "como_se_predijo": true,
+   "ms": 0.72,
+   "error": null,
+   "detalle": {
+    "clase": "abre bien",
+    "a": "1000000000039",
+    "b": "1000000001051",
+    "pasos": "1"
+   },
+   "crudo": {
+    "n": "1000000001090000000040989",
+    "texto": "¡Abierto en 1 paso! a = 1000000000545, b = 506. Los primos eran 1000000000039 y 1000000001051.",
+    "tandas": 0,
+    "pendientes": 0,
+    "boton_habilitado": true
+   }
+  },
+  {
+   "grupo": "fermat",
+   "caso": "F2 control: el candado «lejos» de la página",
+   "entrada": {
+    "n": "__exp.lejos.n"
+   },
+   "alcanzable_por_la_interfaz": true,
+   "prediccion": "no abre",
+   "observado": "no abre",
+   "como_se_predijo": true,
+   "ms": 445.12,
+   "error": null,
+   "detalle": {
+    "clase": "no abre",
+    "texto": "El espía probó 100 000 veces y no lo abrió. Con primos lejanos, el truco de Fermat necesitaría muchísimos más pasos."
+   },
+   "crudo": {
+    "n": "3000000000130000000000507",
+    "texto": "El espía probó 100 000 veces y no lo abrió. Con primos lejanos, el truco de Fermat necesitaría muchísimos más pasos.",
+    "tandas": 19,
+    "pendientes": 0,
+    "boton_habilitado": true
+   }
+  },
+  {
+   "grupo": "fermat",
+   "caso": "F3 n = 101 (primo)",
+   "entrada": {
+    "n": "101n"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "falso",
+   "observado": "falso",
+   "como_se_predijo": true,
+   "ms": 0.62,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "a": "1",
+    "b": "101",
+    "pasos": "41"
+   },
+   "crudo": {
+    "n": "101",
+    "texto": "¡Abierto en 41 pasos! a = 51, b = 50. Los primos eran 1 y 101.",
+    "tandas": 0,
+    "pendientes": 0,
+    "boton_habilitado": true
+   }
+  },
+  {
+   "grupo": "fermat",
+   "caso": "F4 n = 0",
+   "entrada": {
+    "n": "0n"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "falso",
+   "observado": "falso",
+   "como_se_predijo": true,
+   "ms": 0.46,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "a": "0",
+    "b": "0",
+    "pasos": "1"
+   },
+   "crudo": {
+    "n": "0",
+    "texto": "¡Abierto en 1 paso! a = 0, b = 0. Los primos eran 0 y 0.",
+    "tandas": 0,
+    "pendientes": 0,
+    "boton_habilitado": true
+   }
+  },
+  {
+   "grupo": "fermat",
+   "caso": "F5 n = 1",
+   "entrada": {
+    "n": "1n"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "falso",
+   "observado": "falso",
+   "como_se_predijo": true,
+   "ms": 0.45,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "a": "1",
+    "b": "1",
+    "pasos": "1"
+   },
+   "crudo": {
+    "n": "1",
+    "texto": "¡Abierto en 1 paso! a = 1, b = 0. Los primos eran 1 y 1.",
+    "tandas": 0,
+    "pendientes": 0,
+    "boton_habilitado": true
+   }
+  },
+  {
+   "grupo": "fermat",
+   "caso": "F6 n = 10007² (p = q)",
+   "entrada": {
+    "n": "100140049n"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "abre bien",
+   "observado": "abre bien",
+   "como_se_predijo": true,
+   "ms": 0.54,
+   "error": null,
+   "detalle": {
+    "clase": "abre bien",
+    "a": "10007",
+    "b": "10007",
+    "pasos": "1"
+   },
+   "crudo": {
+    "n": "100140049",
+    "texto": "¡Abierto en 1 paso! a = 10007, b = 0. Los primos eran 10007 y 10007.",
+    "tandas": 0,
+    "pendientes": 0,
+    "boton_habilitado": true
+   }
+  },
+  {
+   "grupo": "fermat",
+   "caso": "F7 n = −15",
+   "entrada": {
+    "n": "-15n"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "falso",
+   "observado": "falso",
+   "como_se_predijo": true,
+   "ms": 0.5,
+   "error": null,
+   "detalle": {
+    "clase": "falso",
+    "a": "-15",
+    "b": "1",
+    "pasos": "9"
+   },
+   "crudo": {
+    "n": "-15",
+    "texto": "¡Abierto en 9 pasos! a = -7, b = 8. Los primos eran -15 y 1.",
+    "tandas": 0,
+    "pendientes": 0,
+    "boton_habilitado": true
+   }
+  },
+  {
+   "grupo": "fermat",
+   "caso": "F8 semiprimo de 256 bits",
+   "entrada": {
+    "n": "748116453522…"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "cuelga",
+   "observado": "cuelga",
+   "como_se_predijo": true,
+   "ms": 30030.48,
+   "error": null,
+   "detalle": {
+    "clase": "cuelga"
+   },
+   "crudo": null
+  },
+  {
+   "grupo": "fermat",
+   "caso": "F9 semiprimo de 2048 bits",
+   "entrada": {
+    "n": "231133380316…"
+   },
+   "alcanzable_por_la_interfaz": false,
+   "prediccion": "excepción",
+   "observado": "excepción",
+   "como_se_predijo": true,
+   "ms": 1.19,
+   "error": "RangeError: The number Infinity cannot be converted to a BigInt because it is not an integer",
+   "detalle": {
+    "clase": "excepción"
+   },
+   "crudo": null
+  }
+ ]
+}

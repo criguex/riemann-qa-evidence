@@ -1,0 +1,26 @@
+# inicio_epoch	1795649134.111
+# comando	python3 -I /Users/cris/Projects/riemann-qa-evidence-tc022a/experiments/TC022a/reelaborar_hilos.py /Users/cris/Projects/tc022a-lean/A /Users/cris/Projects/tc022a-lean/B /Users/cris/Projects/tc022a-lean/y-tmp --json /Users/cris/Projects/riemann-qa-evidence-tc022a/evidence/TC022a-y/hilos_1.json --reps 1 --hilos 1 --modulo Mathlib/Algebra/Homology/BifunctorHomotopy --modulo Mathlib/Algebra/MvPolynomial/Rename --modulo Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno --modulo Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno --modulo Mathlib/Analysis/Normed/Module/Alternating/Basic --modulo Mathlib/CategoryTheory/GuitartExact/VerticalComposition --modulo Mathlib/Computability/PartrecCode --modulo Mathlib/Data/WSeq/Basic --modulo Mathlib/Data/WSeq/Relation --modulo Mathlib/RingTheory/MvPolynomial/MonomialOrder --modulo Mathlib/Tactic/NormNum/Ineq
+4.98	hilos=1 Mathlib/Algebra/Homology/BifunctorHomotopy r1: código 0, 4.9 s, olean==A=B olean.server==A=B olean.private==B ilean==B c==A=B ir==A=B
+4.98	Mathlib/Algebra/Homology/BifunctorHomotopy: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 2, 'ilean': 2, 'c': 1, 'ir': 1}
+8.96	hilos=1 Mathlib/Algebra/MvPolynomial/Rename r1: código 0, 4.0 s, olean==A=B olean.server==A=B olean.private==B ilean==B c==A=B ir==A=B
+8.96	Mathlib/Algebra/MvPolynomial/Rename: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 2, 'ilean': 2, 'c': 1, 'ir': 1}
+19.34	hilos=1 Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno r1: código 0, 10.4 s, olean==A=B olean.server==A=B olean.private==B ilean==B c==A=B ir==A=B
+19.34	Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 2, 'ilean': 2, 'c': 1, 'ir': 1}
+23.62	hilos=1 Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno r1: código 0, 4.3 s, olean==A=B olean.server==A=B olean.private==B ilean==B c==A=B ir==A=B
+23.62	Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 2, 'ilean': 2, 'c': 1, 'ir': 1}
+31.18	hilos=1 Mathlib/Analysis/Normed/Module/Alternating/Basic r1: código 0, 7.6 s, olean==A=B olean.server==A=B olean.private==B ilean==B c==A=B ir==A=B
+31.18	Mathlib/Analysis/Normed/Module/Alternating/Basic: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 2, 'ilean': 2, 'c': 1, 'ir': 1}
+34.98	hilos=1 Mathlib/CategoryTheory/GuitartExact/VerticalComposition r1: código 0, 3.8 s, olean==A=B olean.server==A=B olean.private==B ilean==B c==A=B ir==A=B
+34.98	Mathlib/CategoryTheory/GuitartExact/VerticalComposition: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 2, 'ilean': 2, 'c': 1, 'ir': 1}
+41.07	hilos=1 Mathlib/Computability/PartrecCode r1: código 0, 6.1 s, olean==A=B olean.server==A=B olean.private==B ilean==B c==A=B ir==A=B
+41.07	Mathlib/Computability/PartrecCode: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 2, 'ilean': 2, 'c': 1, 'ir': 1}
+44.96	hilos=1 Mathlib/Data/WSeq/Basic r1: código 0, 3.9 s, olean==A=B olean.server==A=B olean.private==B ilean==B c==A=B ir==A=B
+44.96	Mathlib/Data/WSeq/Basic: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 2, 'ilean': 2, 'c': 1, 'ir': 1}
+48.76	hilos=1 Mathlib/Data/WSeq/Relation r1: código 0, 3.8 s, olean==A=B olean.server==A=B olean.private==B ilean==B c==A=B ir==A=B
+48.76	Mathlib/Data/WSeq/Relation: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 2, 'ilean': 2, 'c': 1, 'ir': 1}
+55.71	hilos=1 Mathlib/RingTheory/MvPolynomial/MonomialOrder r1: código 0, 6.9 s, olean==A=B olean.server==A=B olean.private==B ilean==B c==A=B ir==A=B
+55.71	Mathlib/RingTheory/MvPolynomial/MonomialOrder: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 2, 'ilean': 2, 'c': 1, 'ir': 1}
+59.96	hilos=1 Mathlib/Tactic/NormNum/Ineq r1: código 0, 4.2 s, olean==A=B olean.server==A=B olean.private==A=B ilean==B c==A=B ir==A=B
+59.96	Mathlib/Tactic/NormNum/Ineq: valores distintos entre A, B y 1 repeticiones: {'olean': 1, 'olean.server': 1, 'olean.private': 1, 'ilean': 2, 'c': 1, 'ir': 1}
+# fin_s	59.96
+# codigo_salida	0

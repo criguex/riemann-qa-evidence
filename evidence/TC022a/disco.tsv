@@ -1,0 +1,27 @@
+# inicio_epoch	1795648502.280
+# comando	bash -c df -k /Users/cris; du -sk /Users/cris/Projects/tc022a-lean/A/.lake/packages/*/.lake /Users/cris/Projects/tc022a-lean/A/.lake/build /Users/cris/Projects/tc022a-lean/B/.lake/packages/*/.lake /Users/cris/Projects/tc022a-lean/B/.lake/build /Users/cris/Projects/tc022a-lean/xdg-A 2>/dev/null; du -sk /Users/cris/Projects/tc022a-lean/A /Users/cris/Projects/tc022a-lean/B
+0.00	Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on
+0.00	/dev/disk3s5   482797652 425444768  32199260    93% 3757662 321992600    1%   /System/Volumes/Data
+3.92	135880	/Users/cris/Projects/tc022a-lean/A/.lake/packages/aesop/.lake
+3.92	141568	/Users/cris/Projects/tc022a-lean/A/.lake/packages/batteries/.lake
+3.92	5596	/Users/cris/Projects/tc022a-lean/A/.lake/packages/importGraph/.lake
+3.92	5008	/Users/cris/Projects/tc022a-lean/A/.lake/packages/LeanSearchClient/.lake
+3.92	6780252	/Users/cris/Projects/tc022a-lean/A/.lake/packages/mathlib/.lake
+3.92	13404	/Users/cris/Projects/tc022a-lean/A/.lake/packages/plausible/.lake
+3.92	20240	/Users/cris/Projects/tc022a-lean/A/.lake/packages/proofwidgets/.lake
+3.92	21172	/Users/cris/Projects/tc022a-lean/A/.lake/packages/Qq/.lake
+3.92	6164	/Users/cris/Projects/tc022a-lean/A/.lake/build
+3.92	138432	/Users/cris/Projects/tc022a-lean/B/.lake/packages/aesop/.lake
+3.92	142556	/Users/cris/Projects/tc022a-lean/B/.lake/packages/batteries/.lake
+3.92	5640	/Users/cris/Projects/tc022a-lean/B/.lake/packages/importGraph/.lake
+3.92	5024	/Users/cris/Projects/tc022a-lean/B/.lake/packages/LeanSearchClient/.lake
+3.92	12125860	/Users/cris/Projects/tc022a-lean/B/.lake/packages/mathlib/.lake
+3.92	13460	/Users/cris/Projects/tc022a-lean/B/.lake/packages/plausible/.lake
+3.92	20292	/Users/cris/Projects/tc022a-lean/B/.lake/packages/proofwidgets/.lake
+3.92	21232	/Users/cris/Projects/tc022a-lean/B/.lake/packages/Qq/.lake
+3.92	6164	/Users/cris/Projects/tc022a-lean/B/.lake/build
+3.92	450124	/Users/cris/Projects/tc022a-lean/xdg-A
+7.24	7843432	/Users/cris/Projects/tc022a-lean/A
+7.24	13192808	/Users/cris/Projects/tc022a-lean/B
+# fin_s	7.24
+# codigo_salida	0

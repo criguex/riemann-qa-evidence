@@ -1,0 +1,44 @@
+# inicio_epoch	1796154373.189
+# comando	bash -c date -u; uname -a; nproc; head -3 /proc/meminfo; df -h /home/nse/alpoge_build/lean /home/nse/fase-build-trabajo; for d in /sys/block/sd*; do echo read_ahead_kb $d $(cat $d/queue/read_ahead_kb); done; cd /home/nse/alpoge_build/lean && lean --version && sha256sum src/Development/AutomorphicArithmetic/CyclotomicBounds/DeRhamLattices/CrisComparisonAinfEqDeRhamComparison.lean; cat /home/nse/fase-build-herramientas/herramientas.txt; sha256sum /home/nse/riemann-qa-evidence/experiments/TC020/sembrar.py /home/nse/riemann-qa-evidence/experiments/TC020/dependientes.py /home/nse/riemann-qa-evidence/experiments/TC020/build_vigilado.py /home/nse/riemann-qa-evidence/experiments/TC020/k3_inodos.py /home/nse/riemann-qa-evidence/experiments/TC011-lean/guardian.py /home/nse/riemann-qa-evidence/experiments/TC017/guardian_b.py /home/nse/riemann-qa-evidence/experiments/TC017/axiomas-entorno-c/AxiomasEntorno.lean /home/nse/fase-build-herramientas/axiomas-entorno-c/AxiomasEntorno.lean /home/nse/fase-build-herramientas/axiomas-entorno-c/.lake/build/bin/axiomas-entorno
+0.00	Tue Dec  1 19:46:13 UTC 2026
+0.00	Linux War 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+0.01	12
+0.01	MemTotal:       41073256 kB
+0.01	MemFree:         2064364 kB
+0.01	MemAvailable:   39433776 kB
+0.01	Filesystem      Size  Used Avail Use% Mounted on
+0.01	/dev/sdd       1007G  303G  654G  32% /
+0.01	/dev/sdd       1007G  303G  654G  32% /
+0.01	read_ahead_kb /sys/block/sda 8192
+0.01	read_ahead_kb /sys/block/sdb 8192
+0.01	read_ahead_kb /sys/block/sdc 8192
+0.01	read_ahead_kb /sys/block/sdd 128
+0.04	Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.05	bf3c0f61f2b4c9271d6abd948be8d78b438a11ad9ac52cc0127b67e1ddb6364c  src/Development/AutomorphicArithmetic/CyclotomicBounds/DeRhamLattices/CrisComparisonAinfEqDeRhamComparison.lean
+0.05	fecha_utc 2026-11-29T19:50:17Z
+0.05	Linux War 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+0.05	Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.05	cargo 1.100.1 (3acc79c0c 2026-11-05)
+0.05	rustc 1.100.1 (20ddd0171 2026-11-25)
+0.05	lean4export 15f6055e299ad5b89345e533cc2192f4cc00f659  M lean-toolchain 
+0.05	comparator 3927ad383f208ae977c340a91c48ac9b497d2097  M lean-toolchain 
+0.05	lean4lean f38a4509971938efcad3474120b64c9b54dcde88  M lean-toolchain 
+0.05	nanoda_lib 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929 
+0.05	landrun 573aa723afb16bb1da2dbe24fc00df46cd0ad13b 
+0.05	805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5  lean4export/.lake/build/bin/lean4export
+0.05	2606a0c6b5209ac522ae51f8f530c56b58ee70fb5f53245e3cc24a98cf55c697  comparator/.lake/build/bin/comparator
+0.05	805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5  comparator/.lake/packages/lean4export/.lake/build/bin/lean4export
+0.05	6efcacc0f7c5037c52d804fcfdcbbe942f2bb7689a1aa09fbc7f9f954499b5a1  lean4lean/.lake/build/bin/lean4lean
+0.05	0d0b1dc6cd7b2218623511e3b9bbccf093db66e42c07b408546a0386e90e0f57  nanoda_lib/target/release/nanoda_bin
+0.05	fac2f1bfed47586075195a9a320c6c45ef34e20ce77a39f30157c952ada3a419  axiomas-entorno/.lake/build/bin/axiomas-entorno
+0.05	57de33c001a4069c8aa8f18d02623f75f979e803fb79315f3e9e59fe11ce002c  /home/nse/riemann-qa-evidence/experiments/TC020/sembrar.py
+0.05	5b7e7facad08823438239882054f49dbd4924487e46c75af719b1d8f63e5f83c  /home/nse/riemann-qa-evidence/experiments/TC020/dependientes.py
+0.05	d625f4eacde0e3b70daa1dd242879c126a415bb6967be5493583b8cccd96507a  /home/nse/riemann-qa-evidence/experiments/TC020/build_vigilado.py
+0.05	99a2998f1e665c744104b602d929a43ab2762cfde99f2f024e192d81bbb7d400  /home/nse/riemann-qa-evidence/experiments/TC020/k3_inodos.py
+0.05	5f57f450aa445a232ee01a661427db7f1686539041f9045a75f17c0cbff86a39  /home/nse/riemann-qa-evidence/experiments/TC011-lean/guardian.py
+0.05	2c7ae8e783096b0640b96ed3010ce4ba05742e57bdea4ab8e2ea84553c31dde6  /home/nse/riemann-qa-evidence/experiments/TC017/guardian_b.py
+0.05	47eee2990b08dde635cb761f18ca3fe0c4a9ef84df2af9d61b3223e35a682000  /home/nse/riemann-qa-evidence/experiments/TC017/axiomas-entorno-c/AxiomasEntorno.lean
+0.05	47eee2990b08dde635cb761f18ca3fe0c4a9ef84df2af9d61b3223e35a682000  /home/nse/fase-build-herramientas/axiomas-entorno-c/AxiomasEntorno.lean
+0.20	51e6f5f01f127c865c42cd74d56a5d55652fd50b1a72a934b33ed37fc23a6150  /home/nse/fase-build-herramientas/axiomas-entorno-c/.lake/build/bin/axiomas-entorno
+# fin_s	0.20
+# codigo_salida	0

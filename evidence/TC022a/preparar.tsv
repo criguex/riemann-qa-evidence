@@ -1,0 +1,19 @@
+# inicio_epoch	1795644365.183
+# comando	bash /Users/cris/Projects/riemann-qa-evidence-tc022a/experiments/TC022a/preparar.sh /Users/cris/Projects/tc022a-lean /Users/cris/Projects/riemann-qa-evidence-tc018/lean-alpoge/.lake/packages /Users/cris/Projects/riemann-qa-evidence-tc022a/lean-tc022a
+32.21	A: aesop batteries Cli importGraph LeanSearchClient mathlib plausible proofwidgets Qq 
+32.22	1ad4cede8cb89df5d910a381d8978c75b6e07dfd11ba839a111f7e552c32818e  /Users/cris/Projects/tc022a-lean/A/lakefile.toml
+32.22	322c68845867328ad85236fa97ccfd7cc58d5175194dddf6b8f35e4508992827  /Users/cris/Projects/tc022a-lean/A/lake-manifest.json
+32.22	3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  /Users/cris/Projects/tc022a-lean/A/lean-toolchain
+32.22	79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf  /Users/cris/Projects/tc022a-lean/A/Statements.lean
+32.22	bc2bfb6e3980747cbe7d5d0780b984b99d4a7bf48e8605782372d56a60425e35  /Users/cris/Projects/tc022a-lean/A/Axiomas.lean
+32.22	df78fbcebb66f637c34ae665003638c921628fac46cba4a39c73c77524e27121  /Users/cris/Projects/tc022a-lean/A/Huella.lean
+64.80	B: aesop batteries Cli importGraph LeanSearchClient mathlib plausible proofwidgets Qq 
+64.81	1ad4cede8cb89df5d910a381d8978c75b6e07dfd11ba839a111f7e552c32818e  /Users/cris/Projects/tc022a-lean/B/lakefile.toml
+64.81	322c68845867328ad85236fa97ccfd7cc58d5175194dddf6b8f35e4508992827  /Users/cris/Projects/tc022a-lean/B/lake-manifest.json
+64.82	3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  /Users/cris/Projects/tc022a-lean/B/lean-toolchain
+64.82	79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf  /Users/cris/Projects/tc022a-lean/B/Statements.lean
+64.82	bc2bfb6e3980747cbe7d5d0780b984b99d4a7bf48e8605782372d56a60425e35  /Users/cris/Projects/tc022a-lean/B/Axiomas.lean
+64.82	df78fbcebb66f637c34ae665003638c921628fac46cba4a39c73c77524e27121  /Users/cris/Projects/tc022a-lean/B/Huella.lean
+64.82	/dev/disk3s5   482797652 423785784  33858244    93% 3473791 338582440    1%   /System/Volumes/Data
+# fin_s	64.82
+# codigo_salida	0

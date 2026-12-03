@@ -8,6 +8,7 @@ Es el paso 2 del método («analizar antes de probar»): un plan con datos o cri
 
 - **El plan no puede «verificar» la hipótesis de Riemann, y tres de sus criterios lo suponen.** Sigue abierta. Lo que sí se puede hacer: probar que su enunciado en Lean es el de Mathlib, demostrar consecuencias ya conocidas, certificar ceros hasta una altura (evidencia, no prueba) y comprobar que los guardianes detectan errores sembrados.
 - **17 defectos:** 2 críticos, 6 altos, 5 medios y 4 bajos. Tres cifras están mal y la prueba R0 lo mide: la separación del par de Lehmer (209 veces mayor que la del plan), el intervalo del millón de ceros (deja fuera el último) y la «parte real ± 2⁻ᴾ».
+  - **Corrección (25-nov, después de ejecutar):** en total son **18 defectos**. Esta revisión halló los 17 de arriba, y DEF-18 se halló al ejecutar TC002 (ver «Un defecto nuevo, hallado al ejecutar»).
 - **De 12 casos de prueba:** 2 se pueden ejecutar tal cual, 7 con corrección, 1 queda reformulado (el criptográfico) y 2 tienen una parte bloqueada (la formal de TC-006 y todo TC-008).
 
 ## Defectos
@@ -57,7 +58,7 @@ Que la hipótesis de Riemann sea verdadera, ni que esté «verificada». Certifi
 
 ## Después de ejecutar (25-nov-2026)
 
-Agregado después de correr los casos, con las correcciones de arriba. Lo escrito antes de esta sección no se cambió.
+Agregado después de correr los casos, con las correcciones de arriba. Lo escrito antes de esta sección no se cambió, salvo la corrección marcada en «Lo esencial», que suma DEF-18 a la cuenta.
 
 **Un defecto nuevo, hallado al ejecutar:**
 

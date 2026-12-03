@@ -1,0 +1,8 @@
+entorno 0
+b1_al_dia 0
+a1_print_axioms 0
+a2_entorno 0
+a3_guardian 2
+a3b_guardian_opciones 2
+copiadas 0
+resumen 0

@@ -1,0 +1,130 @@
+# inicio_epoch	1795644531.444
+# comando	python3 -I /Users/cris/Projects/riemann-qa-evidence-tc022a/experiments/TC022a/control.py /Users/cris/Projects/tc022a-lean/A /Users/cris/Projects/tc022a-lean/K --json /Users/cris/Projects/riemann-qa-evidence-tc022a/evidence/TC022a/control.json
+154.50	=== K0: A contra A
+154.50	{
+154.50	 "archivos_a": 130472,
+154.50	 "archivos_b": 130472,
+154.50	 "excluidos": {
+154.50	  "trace/log · AB": 8712,
+154.50	  "setup.json (entrada de lean) · AB": 12,
+154.50	  "ejecutable cache (.o/.rsp) · AB": 22,
+154.50	  "modulos Cache.* (ejecutable cache) · AB": 60
+154.50	 },
+154.50	 "por_extension": {
+154.50	  "c": {
+154.50	   "iguales": 8691
+154.50	  },
+154.50	  "c.hash": {
+154.50	   "iguales": 8691
+154.50	  },
+154.50	  "ilean": {
+154.50	   "iguales": 8691
+154.50	  },
+154.50	  "ilean.hash": {
+154.50	   "iguales": 8691
+154.50	  },
+154.50	  "ir": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "ir.hash": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "ir.sig": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "ir.sig.hash": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "olean": {
+154.50	   "iguales": 8691
+154.50	  },
+154.50	  "olean.hash": {
+154.50	   "iguales": 8691
+154.50	  },
+154.50	  "olean.private": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "olean.private.hash": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "olean.server": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "olean.server.hash": {
+154.50	   "iguales": 8690
+154.50	  }
+154.50	 },
+154.50	 "n_distintos": 0,
+154.50	 "n_solo_a": 0,
+154.50	 "n_solo_b": 0
+154.50	}
+154.50	 
+154.50	K0 PASS
+154.50	=== K1: A contra K (un byte cambiado en un .olean y un .ilean borrado)
+154.50	cambiado mathlib/lib/lean/Mathlib/NumberTheory/LSeries/RiemannZeta.olean en la posición 29224: 0xf0 → 0xf1; borrado mathlib/lib/lean/Mathlib/NumberTheory/LSeries/HurwitzZeta.ilean
+154.50	{
+154.50	 "archivos_a": 130472,
+154.50	 "archivos_b": 130471,
+154.50	 "excluidos": {
+154.50	  "trace/log · AB": 8712,
+154.50	  "setup.json (entrada de lean) · AB": 12,
+154.50	  "ejecutable cache (.o/.rsp) · AB": 22,
+154.50	  "modulos Cache.* (ejecutable cache) · AB": 60
+154.50	 },
+154.50	 "por_extension": {
+154.50	  "c": {
+154.50	   "iguales": 8691
+154.50	  },
+154.50	  "c.hash": {
+154.50	   "iguales": 8691
+154.50	  },
+154.50	  "ilean": {
+154.50	   "iguales": 8690,
+154.50	   "solo_a": 1
+154.50	  },
+154.50	  "ilean.hash": {
+154.50	   "iguales": 8691
+154.50	  },
+154.50	  "ir": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "ir.hash": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "ir.sig": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "ir.sig.hash": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "olean": {
+154.50	   "iguales": 8690,
+154.50	   "distintos": 1
+154.50	  },
+154.50	  "olean.hash": {
+154.50	   "iguales": 8691
+154.50	  },
+154.50	  "olean.private": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "olean.private.hash": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "olean.server": {
+154.50	   "iguales": 8690
+154.50	  },
+154.50	  "olean.server.hash": {
+154.50	   "iguales": 8690
+154.50	  }
+154.50	 },
+154.50	 "n_distintos": 1,
+154.50	 "n_solo_a": 1,
+154.50	 "n_solo_b": 0
+154.50	}
+154.50	distinto: mathlib/lib/lean/Mathlib/NumberTheory/LSeries/RiemannZeta.olean {"tamano_a": 58448, "tamano_b": 58448, "cabecera_distinta": false, "primer_byte_distinto": 29224, "bytes_distintos": 1}
+154.50	solo en A: mathlib/lib/lean/Mathlib/NumberTheory/LSeries/HurwitzZeta.ilean
+154.50	 
+154.50	K1 PASS
+154.50	A intacta: True 1e1a814b98f9b0514b802abd619c9462b5efa3deef63b690d3688512b558f4b4
+# fin_s	154.51
+# codigo_salida	0

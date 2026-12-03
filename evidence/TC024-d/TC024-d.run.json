@@ -1,0 +1,49 @@
+{
+ "id": "TC024-d",
+ "prereg": {
+  "ruta": "prereg/TC024-d-candado-corregido.md",
+  "commit": "2a273bc463fd3bf99d12e600ee61a5d9d5bf7af1"
+ },
+ "repo": {
+  "commit": "2a273bc463fd3bf99d12e600ee61a5d9d5bf7af1",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "python3",
+  "-u",
+  "experiments/B0/sellar.py",
+  "evidence/TC024-d/TC024-d.log.tsv",
+  "--",
+  "bash",
+  "experiments/TC024/correr_d.sh",
+  "evidence/TC024",
+  "evidence/TC024-d"
+ ],
+ "entradas": {
+  "experiments/TC024/pagina_d.mjs": "ede630b7bc035a8daa546f3a66b2e7211ecbd387fcbe57c5c0d4a610a38aa3d3",
+  "experiments/TC024/correr_d.sh": "bcfa3c8dc11c8b5ede2de1775ed5639511e17e89feb1b4227263edb67b093d6d",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f",
+  "site/candados.html": "18bb3871a603c222e39c5f52446a57ada09879d4859c09522ef11202079f524d",
+  "evidence/TC024/h4_oraculo.json": "00ce0301a1f8548a1e5ef588d642216c0646172f38454edbef2ce99fed09c7e4"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "guerra"
+ },
+ "inicio_utc": "2026-11-26T02:36:48+00:00",
+ "duracion_s": 6.86,
+ "fin_utc": "2026-11-26T02:36:55+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC024-d.out": "d7accc6eee450ee1d48b6fc3b37de3b3501ce11b9e618d92895e051226e869ff",
+  "TC024-d.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC024-d/entorno.txt": "9c0e758179f23334e09183530d53289b42e47741695a044775e733445929c407",
+  "evidence/TC024-d/TC024-d.log.tsv": "bccb9c018b3efe0d09880316b382ea07cf2cc8d97e7567b412c3e30b39f729f2",
+  "evidence/TC024-d/h4.json": "7f4d1eedb680095a7f3e21c2d125eed70d0ff3cd10490852794b643dba74f8fa",
+  "evidence/TC024-d/candados-antes.html": "b4bfcc8d4c19e0b616c8991422340e0d8d6727aeae0d56e329f258d890ae7b27"
+ },
+ "resultados_faltantes": []
+}

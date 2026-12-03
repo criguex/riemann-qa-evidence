@@ -1,0 +1,16 @@
+# inicio_epoch	1795648306.950
+# comando	bash -c cd /Users/cris/Projects/tc022a-lean/A && env -i HOME=/Users/cris PATH=/Users/cris/.elan/bin:/opt/homebrew/bin:/Users/cris/.elan/bin:/usr/bin:/bin:/usr/sbin:/sbin LANG=en_US.UTF-8 USER=cris XDG_CACHE_HOME=/Users/cris/Projects/tc022a-lean/xdg-A lake env lean Axiomas.lean
+45.35	'RiemannZetaZerosOnLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'DirichletLNonvanishingRightOfHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'DirichletLZerosOnLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'PrimitiveDirichletLZerosOnLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'riemannZeta_neg_two_mul_nat_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'DirichletCharacter.LFunction_ne_zero_of_one_le_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'riemannZeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'hasSum_zeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'Real.pi_gt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'Nat.exists_infinite_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'irrational_sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+45.35	'Nat.sum_four_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+# fin_s	45.52
+# codigo_salida	0

@@ -1,0 +1,9 @@
+# inicio_epoch	1796132622.639
+# comando	bash -c rm -rf /home/nse/fase-build-trabajo/fixture && mkdir -p /home/nse/fase-build-trabajo/fixture && cd /home/nse/fase-build-trabajo/fixture && cp /home/nse/riemann-qa-evidence/experiments/TC021/KernelFixture.lean . && printf 'name = "fixture"\n[[lean_lib]]\nname = "KernelFixture"\n' > lakefile.toml && cp /home/nse/alpoge_build/lean/lean-toolchain . && lake build KernelFixture && lake env /home/nse/fase-build-herramientas/lean4export/.lake/build/bin/lean4export KernelFixture -- target wrong > /home/nse/fase-build-trabajo/fixture.ndjson && python3 -I /home/nse/riemann-qa-evidence/experiments/TC021/mutate_export.py --input /home/nse/fase-build-trabajo/fixture.ndjson --baseline-output /home/nse/fase-build-trabajo/fixture.base.ndjson --output /home/nse/fase-build-trabajo/fixture.mut.ndjson
+0.04	info: fixture: no previous manifest, creating one from scratch
+0.04	info: toolchain not updated; already up-to-date
+0.44	✔ [2/3] Built KernelFixture (355ms)
+0.44	Build completed successfully (3 jobs).
+1.03	{"baseline_records": 212, "mutant_records": 212, "original_value": 143, "replacement_value": 146, "result": "MUTATED_TYPE_MISMATCH", "target_type": 140, "wrong_type": 144}
+# fin_s	1.03
+# codigo_salida	0

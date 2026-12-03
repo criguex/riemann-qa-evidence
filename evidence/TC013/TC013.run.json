@@ -1,0 +1,48 @@
+{
+ "id": "TC013",
+ "prereg": {
+  "ruta": "prereg/TC013-alpoge-integridad-y-guardianes-del-espejo.md",
+  "commit": "20c2c4e452b16bd0e2ffabcb52d3dd27bf0f861a"
+ },
+ "repo": {
+  "commit": "c53909dff741193733dade6a702b3f12a857185f",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "python3",
+  "-I",
+  "experiments/TC013/correr.py",
+  "--arbol",
+  "/private/tmp/claude-501/-Users-cristianguerragomez-Desktop-Obsidian-Cris/c7d9f5c2-ef4c-4ba4-8350-616d13dc2eb7/scratchpad/alpoge",
+  "--partes",
+  "/private/tmp/claude-501/-Users-cristianguerragomez-Desktop-Obsidian-Cris/c7d9f5c2-ef4c-4ba4-8350-616d13dc2eb7/scratchpad/alpoge/parts",
+  "--manifiesto",
+  "/private/tmp/claude-501/-Users-cristianguerragomez-Desktop-Obsidian-Cris/c7d9f5c2-ef4c-4ba4-8350-616d13dc2eb7/scratchpad/alpoge/files.tamnd.54f24d4.sha256",
+  "--trabajo",
+  "/private/tmp/claude-501/-Users-cristianguerragomez-Desktop-Obsidian-Cris/c7d9f5c2-ef4c-4ba4-8350-616d13dc2eb7/scratchpad/alpoge/tc013-trabajo",
+  "--json",
+  "evidence/TC013/TC013.json"
+ ],
+ "entradas": {
+  "experiments/TC013/correr.py": "ad9f5de87394ff9c4935ab414be657144fb8f5b31c757f0d2185248071ee8a0f",
+  "experiments/TC013/tamnd/verify-source.sh": "c84e8764bc4197333e694e528653637ca4f26e3edcb1b5a52018f4b24caa64fa",
+  "/private/tmp/claude-501/-Users-cristianguerragomez-Desktop-Obsidian-Cris/c7d9f5c2-ef4c-4ba4-8350-616d13dc2eb7/scratchpad/alpoge/files.tamnd.54f24d4.sha256": "380706b2ca07209ec036033503a2cfb11ce3d5a7dc002d172174f4b41d65d0a6"
+ },
+ "entorno": {
+  "python": "3.14.7",
+  "plataforma": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "maquina": "MacBook-Pro-de-CRISTIAN.local"
+ },
+ "inicio_utc": "2026-11-25T16:46:37+00:00",
+ "duracion_s": 2495.77,
+ "fin_utc": "2026-11-25T17:28:13+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC013.out": "97ecfc8cee146859b3b328a74c538ce2ebb1fa580a26db94dea574f8428d807c",
+  "TC013.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC013/TC013.json": "a94ab31d4fc68b54a8ee903be787cc67f82e5af721ef478daa5b4977dc450bd7"
+ },
+ "resultados_faltantes": []
+}

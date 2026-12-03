@@ -1,5 +1,7 @@
 # TC010 · Resultados
 
+> **Nota del 2026-11-25 (F1):** las cifras y fuentes de memoria de esta prueba se confirmaron después en la fuente original, salvo las que siguen anotadas como pendientes. Ver [F1](../F1/RESULTADOS.md).
+
 Registro previo: [prereg/TC010-miller-rabin-y-cota-de-bach.md](../../prereg/TC010-miller-rabin-y-cota-de-bach.md), commit `8509223`, hecho antes de escribir el programa de Rust y el script de Python.
 Ejecutada el 2026-11-25 en un contenedor Linux x86_64 (4 vCPU compartidos; Rust con 2 hilos y `nice -n 10`), rustc/cargo 1.97.0 (solo biblioteca estándar), Python 3.13.18 (`-I`), gmpy2 2.2.1, python-flint 0.9.0 (FLINT 3.6.0), numpy 2.5.5, sympy 1.14.0. Corrió un asistente de IA (Claude) a pedido de Cristian Guerra. Cuatro corridas con `tools/evidencia.py`, árbol limpio (`cambios_sin_commit` = false); evidencia en `evidence/TC010/` (`TC010-a`, `-a7`, `-b`, `-c`; `sweep_2e32_ge3.tsv`, `sweep_1e7_ge3.tsv`, `TC010-b.json`, `TC010-c.json`). El binario de Rust y su fuente quedan hasheados como entradas del recibo.
 

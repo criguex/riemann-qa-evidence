@@ -1,0 +1,16 @@
+# inicio_epoch	1795799559.110
+# comando	python3 -I /home/cris/tc022al/repo-TC022a-L/experiments/TC022a-L/cierre.py /home/cris/tc022al/w/proy/.lake/packages/mathlib --json /home/cris/tc022al/repo-TC022a-L/evidence/TC022a-L/cierre.json --distintos Mathlib/Algebra/Homology/BifunctorHomotopy,Mathlib/Algebra/MvPolynomial/Rename,Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno,Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno,Mathlib/Analysis/Normed/Module/Alternating/Basic,Mathlib/CategoryTheory/GuitartExact/VerticalComposition,Mathlib/Computability/PartrecCode,Mathlib/Data/WSeq/Basic,Mathlib/Data/WSeq/Relation,Mathlib/RingTheory/MvPolynomial/MonomialOrder Mathlib/Algebra/Homology/BifunctorHomotopy Mathlib/Algebra/MvPolynomial/Rename Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno Mathlib/Analysis/Normed/Module/Alternating/Basic Mathlib/CategoryTheory/GuitartExact/VerticalComposition Mathlib/Computability/PartrecCode Mathlib/Data/WSeq/Basic Mathlib/Data/WSeq/Relation Mathlib/RingTheory/MvPolynomial/MonomialOrder Mathlib/Tactic/NormNum/Ineq Mathlib/Algebra/Homology/Bifunctor
+0.41	Mathlib/Algebra/Homology/BifunctorHomotopy	cierre 1159	distintos importados: ninguno	con `import all`: ninguno
+0.44	Mathlib/Algebra/MvPolynomial/Rename	cierre 996	distintos importados: ninguno	con `import all`: ninguno
+0.57	Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno	cierre 1710	distintos importados: Mathlib.Analysis.Normed.Module.Alternating.Basic	con `import all`: ninguno
+0.57	Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno	cierre 1719	distintos importados: Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno, Mathlib.Analysis.Normed.Module.Alternating.Basic	con `import all`: ninguno
+0.58	Mathlib/Analysis/Normed/Module/Alternating/Basic	cierre 1599	distintos importados: ninguno	con `import all`: ninguno
+0.58	Mathlib/CategoryTheory/GuitartExact/VerticalComposition	cierre 563	distintos importados: ninguno	con `import all`: ninguno
+0.58	Mathlib/Computability/PartrecCode	cierre 546	distintos importados: ninguno	con `import all`: ninguno
+0.58	Mathlib/Data/WSeq/Basic	cierre 479	distintos importados: ninguno	con `import all`: ninguno
+0.58	Mathlib/Data/WSeq/Relation	cierre 480	distintos importados: Mathlib.Data.WSeq.Basic	con `import all`: ninguno
+0.61	Mathlib/RingTheory/MvPolynomial/MonomialOrder	cierre 1319	distintos importados: Mathlib.Algebra.MvPolynomial.Rename	con `import all`: ninguno
+0.61	Mathlib/Tactic/NormNum/Ineq	cierre 457	distintos importados: ninguno	con `import all`: ninguno
+0.61	Mathlib/Algebra/Homology/Bifunctor	cierre 1054	distintos importados: ninguno	con `import all`: ninguno
+# fin_s	0.61
+# codigo_salida	0

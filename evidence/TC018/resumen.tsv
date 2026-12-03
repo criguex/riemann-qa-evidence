@@ -1,0 +1,12 @@
+# inicio_epoch	1795640850.716
+# comando	python3 -I experiments/TC018/resumen.py evidence/TC018
+0.04	Traceback (most recent call last):
+0.04	  File "/Users/cris/Projects/riemann-qa-evidence-tc018/experiments/TC018/resumen.py", line 101, in <module>
+0.04	    sys.exit(main())
+0.04	             ~~~~^^
+0.04	  File "/Users/cris/Projects/riemann-qa-evidence-tc018/experiments/TC018/resumen.py", line 49, in main
+0.04	    for f, debe_fallar in [("C2a_nombre", True), ("C2b_otro_namespace", True), ("C2c_modulo_ajeno", True),
+0.04	        ^^^^^^^^^^^^^^
+0.04	ValueError: too many values to unpack (expected 2)
+# fin_s	0.04
+# codigo_salida	1

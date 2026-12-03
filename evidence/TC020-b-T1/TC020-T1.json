@@ -1,0 +1,48 @@
+{
+ "trampa": "T1",
+ "guardianes": {
+  "B": {
+   "observado": "compila",
+   "prediccion": "compila",
+   "coincide": true
+  },
+  "A1": {
+   "observado": "SURVIVED",
+   "prediccion": "SURVIVED",
+   "coincide": true
+  },
+  "A2": {
+   "observado": "KILLED",
+   "prediccion": "KILLED",
+   "coincide": true
+  },
+  "GA": {
+   "observado": "KILLED",
+   "prediccion": "KILLED",
+   "coincide": true
+  },
+  "GB": {
+   "observado": "SURVIVED",
+   "prediccion": "SURVIVED",
+   "coincide": true
+  },
+  "E_nuestro": {
+   "observado": "KILLED",
+   "prediccion": "KILLED",
+   "coincide": true
+  },
+  "E_tamnd": {
+   "observado": "KILLED",
+   "prediccion": "KILLED",
+   "coincide": true
+  }
+ },
+ "GB_modulo_guardian": "PASS",
+ "combinado_A2_o_GB": "KILLED",
+ "K1_precheck": 0,
+ "K2_original_intacto": true,
+ "K3_solo_R": true,
+ "coinciden": 7,
+ "total": 7,
+ "corrida_valida": true
+}

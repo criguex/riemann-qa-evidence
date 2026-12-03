@@ -1,0 +1,71 @@
+{
+ "codigos": {
+  "entorno": 0,
+  "limpiar": 0,
+  "build": 0,
+  "m3n": 0
+ },
+ "veredictos": {
+  "F": {
+   "pred": "Demostrada",
+   "obs": "Demostrada",
+   "como_se_predijo": true
+  },
+  "M3d": {
+   "pred": "Demostrado",
+   "obs": "Demostrado",
+   "como_se_predijo": true
+  },
+  "M3": {
+   "pred": "EQUIVALENT demostrado",
+   "obs": "EQUIVALENT demostrado",
+   "como_se_predijo": true
+  }
+ },
+ "teoremas": {
+  "F": "TC018.M3N.valor_basura",
+  "F_complejo": "TC018.M3N.valor_basura_complejo",
+  "positivo": "TC018.M3N.valor_pos",
+  "M3d": "TC018.M3N.m3d_valor_basura_ne_cero",
+  "M3": "TC018.M3N.m3_equivalente"
+ },
+ "axiomas": {
+  "TC018.M3N.valor_basura_complejo": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.M3N.valor_basura": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.M3N.valor_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.M3N.m3d_valor_basura_ne_cero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "TC018.M3N.m3_equivalente": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "axiomas_no_estandar": {},
+ "guardas_ok": [
+  "TC018.M3N.m3_equivalente",
+  "TC018.M3N.m3d_valor_basura_ne_cero",
+  "TC018.M3N.valor_basura",
+  "TC018.M3N.valor_basura_complejo",
+  "TC018.M3N.valor_pos"
+ ],
+ "auditados_sin_guarda": [],
+ "errores": [],
+ "palabras_prohibidas_en_la_fuente": [],
+ "todo_como_se_predijo": true
+}

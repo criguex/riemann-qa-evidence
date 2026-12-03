@@ -1,0 +1,50 @@
+{
+ "id": "TC019-a",
+ "prereg": {
+  "ruta": "prereg/TC019-alpoge-comparator.md",
+  "commit": "ef41bfd623adfd4ac79d615d8fb4468077b32bb5"
+ },
+ "repo": {
+  "commit": "9e255c2c62e746857e2bb7e51deae68e754e4e7a",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "asciinema",
+  "rec",
+  "-q",
+  "-f",
+  "asciicast-v2",
+  "--headless",
+  "--window-size",
+  "150x42",
+  "--return",
+  "-t",
+  "TC019-a en la Mac mini (corrida registrada, sin sandbox)",
+  "-c",
+  "bash experiments/TC019/correr_a.sh evidence/TC019-a /Users/cris/Projects/fase-build-herramientas",
+  "evidence/TC019-a/video/TC019-a.cast"
+ ],
+ "entradas": {
+  "experiments/TC019/correr_a.sh": "be86c98976ae30c8309fe6c3951623dbc76cfb936ae345ddbccede2638d91508",
+  "experiments/TC019/generar.py": "6d948f5088229412892957ccffadf9dd2fcb7b87617e48ff90523fd328d24d45",
+  "experiments/TC019/resumen.py": "c928eeb9f2575def252db0933b7481a7d19e81bb1c239d4f02fca645bcb303b1"
+ },
+ "entorno": {
+  "python": "3.15.0",
+  "plataforma": "Darwin-25.2.0-arm64-arm-64bit-Mach-O",
+  "maquina": "Mac-mini-de-CRIS.local"
+ },
+ "inicio_utc": "2026-11-26T04:19:33+00:00",
+ "duracion_s": 1223.8,
+ "fin_utc": "2026-11-26T04:39:57+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC019-a.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "TC019-a.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC019-a/TC019-a.json": "b18d73e741a7c9d28253489217f71e1319cd118cbb8625efff284c956688a570",
+  "evidence/TC019-a/video/TC019-a.cast": "fd385c00357a6767e25951c50d716fd8b5965bbaf4f57c7e270356f43b3139b2"
+ },
+ "resultados_faltantes": []
+}

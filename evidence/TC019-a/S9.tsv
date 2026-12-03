@@ -1,0 +1,40 @@
+# inicio_epoch	1795667899.265
+# comando	/usr/bin/time -l bash -c cd /Users/cris/Projects/tc019-trampas && lake env /Users/cris/Projects/fase-build-herramientas/comparator/.lake/build/bin/comparator /Users/cris/Projects/riemann-qa-evidence-macmini/evidence/TC019-a/configs/S9.json
+2.65	Building Supplements.QA.Desafio
+2.66	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.Desafio
+11.09	⚠ [8706/8706] Replayed Supplements.QA.Desafio
+11.09	warning: Supplements/QA/Desafio.lean:19:8: declaration uses `sorry`
+11.09	warning: Supplements/QA/Desafio.lean:21:8: declaration uses `sorry`
+11.09	warning: Supplements/QA/Desafio.lean:23:8: declaration uses `sorry`
+11.09	warning: Supplements/QA/Desafio.lean:25:8: declaration uses `sorry`
+11.09	warning: Supplements/QA/Desafio.lean:27:8: declaration uses `sorry`
+11.11	Build completed successfully (8706 jobs).
+50.35	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.Desafio -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind riemannHypothesis propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+50.35	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, riemannHypothesis, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.Desafio
+50.35	Building Supplements.QA.TrampaS9
+50.36	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Supplements.QA.TrampaS9
+76.26	✔ [8707/8707] Built Supplements.QA.TrampaS9 (17s)
+76.27	Build completed successfully (8707 jobs).
+90.08	WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Users/cris/Projects/fase-build-herramientas/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export Supplements.QA.TrampaS9 -- Nat String String.mk Char Quot Quot.mk Quot.lift Quot.ind riemannHypothesis propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+98.22	Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, riemannHypothesis, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Supplements.QA.TrampaS9
+98.22	uncaught exception: Challenge and solution theorem statement do not match: 'riemannHypothesis'
+98.29	       98.28 real        36.83 user        56.80 sys
+98.29	          5878464512  maximum resident set size
+98.29	                   0  average shared memory size
+98.29	                   0  average unshared data size
+98.29	                   0  average unshared stack size
+98.29	             1454009  page reclaims
+98.29	              108928  page faults
+98.29	                   0  swaps
+98.29	                   0  block input operations
+98.29	                   0  block output operations
+98.29	                   0  messages sent
+98.29	                   0  messages received
+98.29	                   0  signals received
+98.29	              253233  voluntary context switches
+98.29	              381592  involuntary context switches
+98.29	            14693190  instructions retired
+98.29	             8761436  cycles elapsed
+98.29	             1179912  peak memory footprint
+# fin_s	98.29
+# codigo_salida	1

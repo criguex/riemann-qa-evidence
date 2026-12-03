@@ -1,0 +1,493 @@
+{
+ "que_es": "Resultados de TC013 a TC016, TC018, TC023, B0, B1 (terminado en B1-b) y TC017 (TC017-c) sobre la prueba en Lean de Alpöge (20-nov-2026) y revisión de su nota",
+ "archivo_original": {
+  "url": "https://alpo.ge/lean.tar.gz.part01 … part14",
+  "sha256": "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc"
+ },
+ "TC013": {
+  "estado": "hecha",
+  "archivos": 175190,
+  "linea_base": "PASS",
+  "mutantes": [
+   {
+    "id": "M1",
+    "veredicto": {
+     "tamnd_verify": "SURVIVED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "SURVIVED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M2",
+    "veredicto": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M3",
+    "veredicto": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M4",
+    "veredicto": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M5",
+    "veredicto": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "KILLED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M6",
+    "veredicto": {
+     "tamnd_verify": "SURVIVED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd_verify": "SURVIVED",
+     "tamnd_ci": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M7",
+    "veredicto": {
+     "tamnd_verify": "PASS",
+     "tamnd_ci": "PASS",
+     "nuestro": "PASS"
+    },
+    "prediccion": {
+     "tamnd_verify": "PASS",
+     "tamnd_ci": "PASS",
+     "nuestro": "PASS"
+    },
+    "coincide": true
+   }
+  ],
+  "predicciones": {
+   "coinciden": 21,
+   "no_coinciden": 0
+  }
+ },
+ "TC014": {
+  "estado": "hecha",
+  "archivos": 175187,
+  "lineas": 17374215,
+  "declaraciones": 1061425,
+  "cierre_main": 175187,
+  "fuera_del_cierre": 0,
+  "prediccion_modulos_muertos": "FAIL",
+  "cutcptcopy_en_cierre": true
+ },
+ "TC015": {
+  "estado": "hecha",
+  "linea_base": {
+   "tamnd": "PASS",
+   "nuestro": "PASS"
+  },
+  "mutantes": [
+   {
+    "id": "M1",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M2",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M3",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M4",
+    "veredicto": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "prediccion": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M5",
+    "veredicto": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "prediccion": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M6",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M7",
+    "veredicto": {
+     "tamnd": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "SURVIVED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M8",
+    "veredicto": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "prediccion": {
+     "tamnd": "SURVIVED",
+     "nuestro": "SURVIVED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M9",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "M10",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   },
+   {
+    "id": "C1",
+    "veredicto": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "prediccion": {
+     "tamnd": "KILLED",
+     "nuestro": "KILLED"
+    },
+    "coincide": true
+   }
+  ],
+  "predicciones": {
+   "coinciden": 22,
+   "no_coinciden": 0,
+   "invalidas": 0
+  }
+ },
+ "TC016": {
+  "estado": "hecha",
+  "version_alpoge": "v4.33.1",
+  "versiones": [
+   ["v4.33.0","2de8c537"],
+   ["v4.33.1","636837af"],
+   ["v4.34.0","636837af"],
+   ["v4.34.1","636837af"],
+   ["v4.35.0","68ab7b95"],
+   ["v4.36.0","0f94940e"]
+  ]
+ },
+ "TC018": {
+  "estado": "hecha",
+  "filas": 14,
+  "como_se_predijo": 14,
+  "todo_como_se_predijo": true,
+  "veredictos": {
+   "C0": "PASS",
+   "C1": "PASS",
+   "C2": "PASS",
+   "C3": "PASS",
+   "K-EQ": "EQUIVALENT",
+   "M1": "KILLED condicional",
+   "M2": "KILLED",
+   "M3a": "PASS",
+   "M3b": "PASS",
+   "M3c": "PASS",
+   "M3d": "INDECIDIDO en Lean",
+   "M3": "EQUIVALENT matemáticamente; INDECIDIDO en Lean",
+   "M4": "KILLED",
+   "M5": "KILLED condicional"
+  },
+  "m3_en_lean": "EQUIVALENT demostrado",
+  "m3_demostrado": true
+ },
+ "TC023": {
+  "estado": "hecha",
+  "filas": 16,
+  "como_se_predijo": 16,
+  "todo_como_se_predijo": true,
+  "veredictos": {
+   "L1": "PASS",
+   "L2": "PASS",
+   "L3": "PASS",
+   "L4": "PASS",
+   "L5": "PASS",
+   "L6": "PASS",
+   "L7": "PASS",
+   "MZ1": "KILLED",
+   "MZ2": "KILLED",
+   "F1": "PASS",
+   "F2": "PASS",
+   "F3": "PASS",
+   "F4": "PASS",
+   "MZ3": "KILLED",
+   "MZ4": "KILLED",
+   "MZ5": "SURVIVED"
+  }
+ },
+ "B0": {
+  "estado": "hecha",
+  "veredictos": {
+   "H1": "PASS",
+   "H2": "PASS",
+   "H3": "PASS"
+  },
+  "modulos_compilados": 2014,
+  "lineas_error": 0,
+  "minutos_de_build": 28,
+  "ram_max_gb": 10.2
+ },
+ "B1": {
+  "estado": "hecha",
+  "corrida": "B1-b",
+  "compilo_entera": true,
+  "veredictos": {
+   "H1": "PASS",
+   "H2": "PASS",
+   "H3": "PASS",
+   "H4": "PASS",
+   "H5": "PASS"
+  },
+  "codigo_salida": 0,
+  "lineas_error": 0,
+  "modulos": 175187,
+  "modulos_esperados": 175187,
+  "horas_b1b": 10.8,
+  "ram_max_gb": 10.8,
+  "b1_cortada_en": 160830,
+  "axiomas": "ver TC017"
+ },
+ "TC017": {
+  "estado": "hecha",
+  "corrida": "TC017-c",
+  "corrida_valida": true,
+  "teoremas": {
+   "riemannHypothesis": ["Classical.choice","Quot.sound","propext"],
+   "riemannZeta_eq_zero_re": ["Classical.choice","Quot.sound","propext"],
+   "LFunction_ne_zero_of_half_lt_re": ["Classical.choice","Quot.sound","propext"],
+   "LFunction_eq_zero_re": ["Classical.choice","Quot.sound","propext"],
+   "LFunction_eq_zero_re_of_isPrimitive": ["Classical.choice","Quot.sound","propext"]
+  },
+  "solo_los_tres": true,
+  "veredictos": {
+   "H1": "PASS",
+   "H2": "PASS",
+   "H3a": "PASS",
+   "H3b": "PASS",
+   "H4": "PASS",
+   "H5a": "PASS",
+   "H5b": "PASS",
+   "H5c": "PASS",
+   "H7": "FAIL"
+  },
+  "constantes": 2701132,
+  "constantes_del_proyecto": 1905921,
+  "axiomas_en_el_entorno": 15,
+  "no_permitidos_con_dependientes": {
+   "lcProof": 260,
+   "Lean.trustCompiler": 4
+  },
+  "dependientes_del_proyecto_de_no_permitidos": 0,
+  "dependientes_de_sorryAx": 0,
+  "cierre_de_los_5": 1478243,
+  "guardian_con_opciones_cutmaincpt": {
+   "GA": "PASS",
+   "GB": "PASS",
+   "declaraciones": 82
+  }
+ },
+ "nota": {
+  "afirmaciones": 25,
+  "medidas_y_coinciden": 6,
+  "pendientes": 2,
+  "no_comprobables": 17,
+  "contradichas": 0,
+  "revision": "docs/alpoge/REVISION-remark.md"
+ },
+ "fuentes": [
+  {
+   "ruta": "experiments/TC013/tamnd/release.sha256",
+   "sha256": "1051dc1b0bd2e26b34edf7664873921f9a9b2959ada7651258de7ac7d7793b9d"
+  },
+  {
+   "ruta": "evidence/TC013/TC013.json",
+   "sha256": "a94ab31d4fc68b54a8ee903be787cc67f82e5af721ef478daa5b4977dc450bd7"
+  },
+  {
+   "ruta": "evidence/TC014/TC014.json",
+   "sha256": "b4afed234223c4f47fef5f8872f6d862f899bd29a0b444cfdbc8ba695b106e95"
+  },
+  {
+   "ruta": "evidence/TC015/TC015.json",
+   "sha256": "e89da8f42e33e8c4934c27d2971368ceab8846f265a350b39c2d7f29a32fc704"
+  },
+  {
+   "ruta": "evidence/TC016/TC016.out",
+   "sha256": "806cc6cec84c3de6dacd2da2ebc159ab34916cae21bb08154898e871c7b2149d"
+  },
+  {
+   "ruta": "evidence/TC018-b/TC018.json",
+   "sha256": "4a35bb3faa83babfecb1461c9176fa0711eb3f054e751f7e71ee78d629303252"
+  },
+  {
+   "ruta": "evidence/TC018-m3/TC018-m3.json",
+   "sha256": "5b05a879857c3918dee260a6b1620a1a604a7e69638ef7d1aeb95bb953c9ec8a"
+  },
+  {
+   "ruta": "evidence/TC018-m3/TC018-m3.json",
+   "sha256": "5b05a879857c3918dee260a6b1620a1a604a7e69638ef7d1aeb95bb953c9ec8a"
+  },
+  {
+   "ruta": "evidence/TC023/TC023.json",
+   "sha256": "6c3d20438a263b4d8c6ae13693e874a8aae5585b81e188c9e3704d9b1ffb7a84"
+  },
+  {
+   "ruta": "evidence/B0/resumen.json",
+   "sha256": "0a2583ce58c7b9ee979eb4e89596d8f6717dcce066f5ed542781fcd1e75c9f0f"
+  },
+  {
+   "ruta": "evidence/B0/recursos.csv",
+   "sha256": "809ebfb09ead681db98e76b15a2f92cd8c1ff3ce75aba6068dc81c45af60cfcf"
+  },
+  {
+   "ruta": "evidence/B1/B1-b/B1-b.run.json",
+   "sha256": "2c4211529c41171ccffc60719e3d274bc64dc26b1e4932649ef612560b747664"
+  },
+  {
+   "ruta": "evidence/B1/B1-b/resumen.json",
+   "sha256": "b1c7cbcbbc69fb35d3ea725cf5ac2800f54c3a2268fdb3010e51d7c0635e121f"
+  },
+  {
+   "ruta": "evidence/B1/B1/recursos.csv",
+   "sha256": "382590501fa1d6cd5777e80f4a9711464b45b83b477041e5c73c6c214e7f92d2"
+  },
+  {
+   "ruta": "evidence/TC017-c/TC017-c.run.json",
+   "sha256": "3d017f89fe4f3336ca65b86163926f6cabdedfb11a89cade255df7aff83981af"
+  },
+  {
+   "ruta": "evidence/TC017-c/TC017.json",
+   "sha256": "9aefe4399c4267ad3b7b6aeb9d635dd9e7616619b7779ba1c560e036219f6c89"
+  },
+  {
+   "ruta": "evidence/TC017-c/a2.json",
+   "sha256": "81e326a252320108217b1e689a4899620b769b7d2abdc035f76aa8cefe014bca"
+  },
+  {
+   "ruta": "evidence/TC017-c/a3b_guardian.json",
+   "sha256": "9f188a4401e9b218dbd0caf1ac3d0014a9736af148c9cd3f16c17053e9c7d3d2"
+  },
+  {
+   "ruta": "features/alpoge/09-lo-que-afirma-alpoge.feature",
+   "sha256": "2ceea2145b1e03bbf6228396db2a4421463d91b0bc6fe18d26433060655fd4f9"
+  }
+ ],
+ "generador": {
+  "script": "site/datos/generar_alpoge.py",
+  "sha256": "48375614ab0d2997321f6cf4f0d5a739ce384666eeece9bf447d7aaabc75a2e4"
+ }
+}

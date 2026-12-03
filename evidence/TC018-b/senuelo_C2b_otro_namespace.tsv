@@ -1,0 +1,5 @@
+# inicio_epoch	1795641648.337
+# comando	bash -c cd lean-alpoge && lake env lean senuelos/C2b_otro_namespace.lean
+3.80	senuelos/C2b_otro_namespace.lean:10:0: error: guard: usa_allChi depends on Otro.allChi
+# fin_s	3.86
+# codigo_salida	1

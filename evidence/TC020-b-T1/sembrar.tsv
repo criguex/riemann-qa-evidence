@@ -1,0 +1,5 @@
+# inicio_epoch	1796144666.974
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC020/sembrar.py --arbol /home/nse/alpoge_build/lean --destino /home/nse/fase-build-trabajo/T1 --trampa T1 --json /home/nse/riemann-qa-evidence/evidence/TC020-b-T1/sembrar.json
+154.22	{"trampa": "T1", "modulo": "Development.AutomorphicArithmetic.CyclotomicBounds.DeRhamLattices.CrisComparisonAinfEqDeRhamComparison", "cierre_inverso": 59, "artefactos_originales_de_R": 413, "archivos_propios_en_la_copia": 183951, "segundos": 154.1}
+# fin_s	154.26
+# codigo_salida	0

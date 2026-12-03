@@ -1,0 +1,65 @@
+{
+ "id": "TC024-b",
+ "prereg": {
+  "ruta": "prereg/TC024-b-repeticion-h3-y-h4.md",
+  "commit": "b88e698e0f7fc85a56152bb105209270eb090f79"
+ },
+ "repo": {
+  "commit": "b88e698e0f7fc85a56152bb105209270eb090f79",
+  "cambios_sin_commit": false
+ },
+ "comando": [
+  "python3",
+  "-u",
+  "experiments/B0/sellar.py",
+  "evidence/TC024-b/TC024-b.log.tsv",
+  "--",
+  "bash",
+  "experiments/TC024/correr_b.sh",
+  "evidence/TC024",
+  "evidence/TC024-b"
+ ],
+ "entradas": {
+  "experiments/TC024/tc024.py": "d712eaeb3dc337b7ed30ad3825f05092bb089d0699cd66e332fa612dbb26e2b7",
+  "experiments/TC024/h3_b.py": "762b9b43531497f178710d2dc614c4429ae1cae63ada43cef36ec6e0d476473d",
+  "experiments/TC024/pagina_b.mjs": "91739bc7023cd5c2a57caf4d2f5d73fd007d4225d328d90c81d028d775ae340d",
+  "experiments/TC024/analizar.py": "3491d18dff126b03693b4362070368af96fb8b497f379b3966ab80cb6803628f",
+  "experiments/TC024/analizar_b.py": "68b228ff433ef3a38615806c58051b5eb1af1ed8977c7656eac7bcd52cc9a109",
+  "experiments/TC024/correr_b.sh": "eeec0a57ee949e153561b32774665366ede745ecf873343db5133fdca825fb10",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f",
+  "site/candados.html": "b4bfcc8d4c19e0b616c8991422340e0d8d6727aeae0d56e329f258d890ae7b27",
+  "evidence/TC024/h1.json": "df3b4d17c1fb9a10c9b1243b64bbf99b988113302727e4798f02c3283798723a",
+  "evidence/TC024/cver.json": "3c3df9e4ca3934ee7f53c225b3821196d8738e239200e5669a287f5661d2c69a",
+  "evidence/TC024/h4_oraculo.json": "00ce0301a1f8548a1e5ef588d642216c0646172f38454edbef2ce99fed09c7e4",
+  "evidence/TC024/h2_tentativa.tsv": "b7cd5ae475d20006a233c98359a3e82a18b728200aa36ae5190aae253f820c1b",
+  "evidence/TC024/h2_tentativa.json": "f02c5b87cc89bd15cbd3f4a7fcff4400b0f5cb8d328d552485af01bdddd98e94",
+  "evidence/TC024/h2_rho.tsv": "be63938010ec50101015e626df0ec4329bc459be9014a73cf118ad87669cbe14",
+  "evidence/TC024/h2_rho.json": "a690bba5cb40557120a98f0c14f0ef1f570a8222304f4fe8d727f723d873edd4",
+  "evidence/TC024/h2_flint.tsv": "11c57e82a2dd0ff619820593b34d00fee5ab6c064d61043f3bd57e59a257834b",
+  "evidence/TC024/h2_flint.json": "8807b4225a83dab5d68605390853e16a7d656a328411f8c109703b113202bbe9"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "guerra"
+ },
+ "inicio_utc": "2026-11-26T00:08:51+00:00",
+ "duracion_s": 870.9,
+ "fin_utc": "2026-11-26T00:23:22+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC024-b.out": "f400dc52ec98bd403b6a6db835c5463966e0afa118d19fa00039b0e617a1b2af",
+  "TC024-b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC024-b/entorno.txt": "ef06950e6d4d538709af5eadd103e0005617b866de8c8eb02ca72e5d53fba4d2",
+  "evidence/TC024-b/recursos.csv": "a57abe5a43abf469723bf30b09e6bba16851cd09c3d68a0d008afb8da6942577",
+  "evidence/TC024-b/TC024-b.log.tsv": "8421f61b3d64bf90b9dd070d8e951f3ce82ce38fbf36d203bbcf4a3182bb18d0",
+  "evidence/TC024-b/h3.json": "037cffa7c91f12e2cd4306936517225383b34e4dadf0780cf4d9cbe026f0689b",
+  "evidence/TC024-b/h4.json": "8ca93b9d26d5af3a56ba77e7c56b9f025d39fba051ff0decf93aa8f042d51916",
+  "evidence/TC024-b/medianas.tsv": "a1d08816e582262f7190081ee076b489b76091dc9973f75fda5e5f6fcabbbed4",
+  "evidence/TC024-b/ajustes.json": "005043aa2ae8b232938d364582c0a99452e6c7d1f61bc089840ada562c18dc0e",
+  "evidence/TC024-b/veredictos.json": "0e8a9bb87166982dddca06119d8cf0c130881e4b8852848fe555bb3e642b7c6c"
+ },
+ "resultados_faltantes": []
+}

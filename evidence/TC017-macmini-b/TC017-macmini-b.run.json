@@ -1,0 +1,52 @@
+{
+ "id": "TC017-macmini-b",
+ "prereg": {
+  "ruta": "prereg/TC017-b-macmini-nombres-de-archivo.md",
+  "commit": "9e255c2c62e746857e2bb7e51deae68e754e4e7a"
+ },
+ "repo": {
+  "commit": "9e255c2c62e746857e2bb7e51deae68e754e4e7a",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "asciinema",
+  "rec",
+  "-q",
+  "-f",
+  "asciicast-v2",
+  "--headless",
+  "--window-size",
+  "150x42",
+  "--return",
+  "-t",
+  "TC017-macmini-b en la Mac mini (repetición registrada)",
+  "-c",
+  "bash experiments/TC017/correr_macmini_b.sh evidence/TC017-macmini-b /Users/cris/Projects/fase-build-herramientas",
+  "evidence/TC017-macmini-b/video/TC017-macmini-b.cast"
+ ],
+ "entradas": {
+  "experiments/TC017/correr_macmini_b.sh": "798a4d4bc4159ec2ac380937c8e58c5b28a1a83e8c074a4e0b30890b555b72e1",
+  "experiments/TC017/resumen.py": "55dc03974ac5cae8e2e2e486b9ed4755d07c83425235776b69618861960b8907",
+  "experiments/TC017/axiomas-entorno/AxiomasEntorno.lean": "13e847c822c480e971a698598d393496fc2ff1f192cf34b0330e2570ca780211",
+  "experiments/B0/sellar.py": "acfb239ca919575c5c9843018dac90a65e1dd77a19144d2b7d91de5552dbfd2f",
+  "prereg/TC017-alpoge-axiomas.md": "2ff80a64c5d323d1bfc6358fbbe5ea97393332f3a3a9bfb41c9aa3f24df7c491"
+ },
+ "entorno": {
+  "python": "3.15.0",
+  "plataforma": "Darwin-25.2.0-arm64-arm-64bit-Mach-O",
+  "maquina": "Mac-mini-de-CRIS.local"
+ },
+ "inicio_utc": "2026-11-26T03:46:53+00:00",
+ "duracion_s": 1960.25,
+ "fin_utc": "2026-11-26T04:19:33+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC017-macmini-b.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "TC017-macmini-b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC017-macmini-b/TC017-macmini.json": "7c4ed317199bae8550edb24a99c28df2300e52b2a2c27a7917f1ab0850a848f2",
+  "evidence/TC017-macmini-b/video/TC017-macmini-b.cast": "ced9cbcd79843321cda3a96638cbefae11a81d9567a31a2314a9dd3c9780a25f"
+ },
+ "resultados_faltantes": []
+}

@@ -1,0 +1,13 @@
+entorno 0
+entradas 0
+mutantes 0
+limpiar 0
+build 0
+puentes 0
+senuelo_C2a_nombre 1
+senuelo_C2b_otro_namespace 1
+senuelo_C2c_modulo_ajeno 1
+senuelo_C2d_guarda_original 1
+senuelo_C2e_control_pasa 0
+premisa 0
+resumen 1

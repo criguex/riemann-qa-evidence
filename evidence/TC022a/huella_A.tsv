@@ -1,0 +1,7 @@
+# inicio_epoch	1795648390.290
+# comando	bash -c cd /Users/cris/Projects/tc022a-lean/A && env -i HOME=/Users/cris PATH=/Users/cris/.elan/bin:/opt/homebrew/bin:/Users/cris/.elan/bin:/usr/bin:/bin:/usr/sbin:/sbin LANG=en_US.UTF-8 USER=cris XDG_CACHE_HOME=/Users/cris/Projects/tc022a-lean/xdg-A lake env lean --run Huella.lean /Users/cris/Projects/tc022a-lean/huella_A.tsv && LC_ALL=C sort /Users/cris/Projects/tc022a-lean/huella_A.tsv > /Users/cris/Projects/tc022a-lean/huella_A.sorted && wc -l < /Users/cris/Projects/tc022a-lean/huella_A.sorted && shasum -a 256 /Users/cris/Projects/tc022a-lean/huella_A.sorted | awk '{print "huella_sha256 " $1}'
+57.18	constantes: 771134
+57.97	  771134
+58.19	huella_sha256 9fe22bb8dcb991f24ad68de448b282a32bd09876e9c78d10a1c7b1123adabba2
+# fin_s	58.19
+# codigo_salida	0

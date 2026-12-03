@@ -1,0 +1,442 @@
+{
+ "Mathlib/Algebra/Homology/BifunctorHomotopy": {
+  "A": {
+   "olean": "fb35be3fb46494b38095391328e58656e71e7603bccfd4d71089c25784deb050",
+   "olean.server": "f2192f11e8408378a527358b9477ad81bac4eed0453a80a6900478fc4dde807e",
+   "olean.private": "a245d6b89f9da1a13b3a044abd73b0f8284720b2804e53ba3a4821e6021ca606",
+   "ilean": "f0af46e7bc257b45df2fcd511281831d30f757fe762067e8e56e2e4ab4812933",
+   "c": "a4e5384ab20226e68a7cd5f2ebc6c0342816c263d34f153b4f8cbda5787b33b1",
+   "ir": "6fef8af43772bc59351a8c0878ccbfe9daa842aa5cbd2e939339ac0e0f6af2b4"
+  },
+  "B": {
+   "olean": "fb35be3fb46494b38095391328e58656e71e7603bccfd4d71089c25784deb050",
+   "olean.server": "f2192f11e8408378a527358b9477ad81bac4eed0453a80a6900478fc4dde807e",
+   "olean.private": "93f3683a72a14c4ba033c442424827276e763097144c3f63d2b4b7ae46f79ea2",
+   "ilean": "89f1620bdfa182b6520da75f5af18d4994d3881717462b04f8bcabf0a5378f9e",
+   "c": "a4e5384ab20226e68a7cd5f2ebc6c0342816c263d34f153b4f8cbda5787b33b1",
+   "ir": "6fef8af43772bc59351a8c0878ccbfe9daa842aa5cbd2e939339ac0e0f6af2b4"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 5.2,
+    "hashes": {
+     "olean": "fb35be3fb46494b38095391328e58656e71e7603bccfd4d71089c25784deb050",
+     "olean.server": "f2192f11e8408378a527358b9477ad81bac4eed0453a80a6900478fc4dde807e",
+     "olean.private": "93f3683a72a14c4ba033c442424827276e763097144c3f63d2b4b7ae46f79ea2",
+     "ilean": "89f1620bdfa182b6520da75f5af18d4994d3881717462b04f8bcabf0a5378f9e",
+     "c": "a4e5384ab20226e68a7cd5f2ebc6c0342816c263d34f153b4f8cbda5787b33b1",
+     "ir": "6fef8af43772bc59351a8c0878ccbfe9daa842aa5cbd2e939339ac0e0f6af2b4"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 2,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Algebra/MvPolynomial/Rename": {
+  "A": {
+   "olean": "f7557bc06c10105bc65b7dda6f6adbdd42bdff9fd6f6ac7deffb70bedac6c2c7",
+   "olean.server": "3a8e95ca8db135a6853f0a0127d602dddd3508eb5f22153bbbb39e0b3ece86f0",
+   "olean.private": "8115285b1f4da3c669ccbb6b6c297cb07d10b2ac48cf1780f186bd3e0950f3fa",
+   "ilean": "c7211001623816e06dd6e3f67438776169ccb54f876146d2d89b2c0bdf78bee1",
+   "c": "657e367ee4b18f543ebe91901cc48daca3f58e8f0a75c62208676e15235dcc87",
+   "ir": "8bacbeebe48e769d15d7d4009248d1a46fb7e7025b504cb7be5756debd935187"
+  },
+  "B": {
+   "olean": "f7557bc06c10105bc65b7dda6f6adbdd42bdff9fd6f6ac7deffb70bedac6c2c7",
+   "olean.server": "3a8e95ca8db135a6853f0a0127d602dddd3508eb5f22153bbbb39e0b3ece86f0",
+   "olean.private": "dfea7ec24c5f605314081224bbb590986f6a8ee780ee72089103cee9484cf09f",
+   "ilean": "f9eb8c46c369088a162fd82d1ce5154645f76e4596286bc8f2752b15e5b22506",
+   "c": "657e367ee4b18f543ebe91901cc48daca3f58e8f0a75c62208676e15235dcc87",
+   "ir": "8bacbeebe48e769d15d7d4009248d1a46fb7e7025b504cb7be5756debd935187"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 3.9,
+    "hashes": {
+     "olean": "f7557bc06c10105bc65b7dda6f6adbdd42bdff9fd6f6ac7deffb70bedac6c2c7",
+     "olean.server": "3a8e95ca8db135a6853f0a0127d602dddd3508eb5f22153bbbb39e0b3ece86f0",
+     "olean.private": "dfea7ec24c5f605314081224bbb590986f6a8ee780ee72089103cee9484cf09f",
+     "ilean": "f9eb8c46c369088a162fd82d1ce5154645f76e4596286bc8f2752b15e5b22506",
+     "c": "657e367ee4b18f543ebe91901cc48daca3f58e8f0a75c62208676e15235dcc87",
+     "ir": "8bacbeebe48e769d15d7d4009248d1a46fb7e7025b504cb7be5756debd935187"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 2,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno": {
+  "A": {
+   "olean": "196acd104caff799e99c5e7908d009ab0a3377f6ce94a4e07aeb150194f999ea",
+   "olean.server": "6dbe990c19ab2cbc73f98d438bcf6eb738dce6fd16f9e60e8f9526a9a673eca2",
+   "olean.private": "9cc71d78c3ee89d9a1f23265857822803a204fda4a9fa8fb890f67266eeedf73",
+   "ilean": "10b70a85274c3d15c589395d31cf64c4c39f4729181b85b5abcee2f416fe87fa",
+   "c": "09db6750a03a54c03fcc7f161eb05a7bc961e175085fa3259cb1063ea75bac43",
+   "ir": "dac41d0656785795fccfe831078c984d16f1bcdfb88bbb603d8fa435cc3ec881"
+  },
+  "B": {
+   "olean": "196acd104caff799e99c5e7908d009ab0a3377f6ce94a4e07aeb150194f999ea",
+   "olean.server": "6dbe990c19ab2cbc73f98d438bcf6eb738dce6fd16f9e60e8f9526a9a673eca2",
+   "olean.private": "e46e4bd4327b3fb92bb0a46bebb5b6aff04b05faae59740c8e5437b1a9af360b",
+   "ilean": "fd62916a0098717999474a9d4fb287abc333ff8052f7de1bc8fc48e47282979b",
+   "c": "09db6750a03a54c03fcc7f161eb05a7bc961e175085fa3259cb1063ea75bac43",
+   "ir": "dac41d0656785795fccfe831078c984d16f1bcdfb88bbb603d8fa435cc3ec881"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 10.8,
+    "hashes": {
+     "olean": "196acd104caff799e99c5e7908d009ab0a3377f6ce94a4e07aeb150194f999ea",
+     "olean.server": "6dbe990c19ab2cbc73f98d438bcf6eb738dce6fd16f9e60e8f9526a9a673eca2",
+     "olean.private": "e46e4bd4327b3fb92bb0a46bebb5b6aff04b05faae59740c8e5437b1a9af360b",
+     "ilean": "fd62916a0098717999474a9d4fb287abc333ff8052f7de1bc8fc48e47282979b",
+     "c": "09db6750a03a54c03fcc7f161eb05a7bc961e175085fa3259cb1063ea75bac43",
+     "ir": "dac41d0656785795fccfe831078c984d16f1bcdfb88bbb603d8fa435cc3ec881"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 2,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno": {
+  "A": {
+   "olean": "31c13c3dcf259dae7054b7cd72ce90612d8e5a7257b3366635b095d16506a13f",
+   "olean.server": "32011a46a450c4d0bf4d03c30f6ebda4b0ec65748c00f2f6473ddc6c1d0eab26",
+   "olean.private": "23b80dea2b63e8c92e26428aaa0715c1d01383c12cfd42a3cf1b164db807da9c",
+   "ilean": "92b2ffb57c0771f77723c15302a496c7ed9aab745dde1e9ca6b7f05c38c41d15",
+   "c": "524230d73248063f90321d8d6570ad86bcc55617e1487f48c28164fc5592597a",
+   "ir": "c25f479b5ae38ccdaa486ea7a543ab662ede27cdf00489b7010c57ff1a66b5b4"
+  },
+  "B": {
+   "olean": "31c13c3dcf259dae7054b7cd72ce90612d8e5a7257b3366635b095d16506a13f",
+   "olean.server": "32011a46a450c4d0bf4d03c30f6ebda4b0ec65748c00f2f6473ddc6c1d0eab26",
+   "olean.private": "523e770d7a528bc221eee2e80c38319012eb55d817148e27e82a9cae786d2fb2",
+   "ilean": "29becad153e6e75bfb5b2c7621599d7a6ad618caf9a14b9083ecb03c824b5397",
+   "c": "524230d73248063f90321d8d6570ad86bcc55617e1487f48c28164fc5592597a",
+   "ir": "c25f479b5ae38ccdaa486ea7a543ab662ede27cdf00489b7010c57ff1a66b5b4"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 4.3,
+    "hashes": {
+     "olean": "31c13c3dcf259dae7054b7cd72ce90612d8e5a7257b3366635b095d16506a13f",
+     "olean.server": "32011a46a450c4d0bf4d03c30f6ebda4b0ec65748c00f2f6473ddc6c1d0eab26",
+     "olean.private": "523e770d7a528bc221eee2e80c38319012eb55d817148e27e82a9cae786d2fb2",
+     "ilean": "29becad153e6e75bfb5b2c7621599d7a6ad618caf9a14b9083ecb03c824b5397",
+     "c": "524230d73248063f90321d8d6570ad86bcc55617e1487f48c28164fc5592597a",
+     "ir": "c25f479b5ae38ccdaa486ea7a543ab662ede27cdf00489b7010c57ff1a66b5b4"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 2,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Analysis/Normed/Module/Alternating/Basic": {
+  "A": {
+   "olean": "ae0083444e6abecd6876f32888edc44e39d38e6cc4b61953ebb2ce021c1b3ff2",
+   "olean.server": "f8be8ee28cbf0e598d82438b7a9af6f8ac8bc8f4d9e3ea783dafb1519bd18cf6",
+   "olean.private": "19515ce39acaa6bcda111b794d3b2c4407fe9a1b0cfa5be300c6eaf65fcee7e0",
+   "ilean": "8623ff254daf487df63ad7bbbc8d93b30ee978a94106b0dc8b70ae54094811f8",
+   "c": "1cd4ea4ec77521a6b69f584b4125eb3a73a63045330553181f8ae81473b81997",
+   "ir": "a9c4e3f1834df27de37b2a8367315a1ebdf398cfd508d0680a46f16b1f75150a"
+  },
+  "B": {
+   "olean": "ae0083444e6abecd6876f32888edc44e39d38e6cc4b61953ebb2ce021c1b3ff2",
+   "olean.server": "f8be8ee28cbf0e598d82438b7a9af6f8ac8bc8f4d9e3ea783dafb1519bd18cf6",
+   "olean.private": "c5c1f18c1299f4bb2fbf24ac4de5f0ca8041cfa12092938eaf1fa2938d6477ab",
+   "ilean": "db1d2b08161a2bb1efa06111ca2dd573d8e26b93481e12e5643ff84db91503d7",
+   "c": "1cd4ea4ec77521a6b69f584b4125eb3a73a63045330553181f8ae81473b81997",
+   "ir": "a9c4e3f1834df27de37b2a8367315a1ebdf398cfd508d0680a46f16b1f75150a"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 7.5,
+    "hashes": {
+     "olean": "ae0083444e6abecd6876f32888edc44e39d38e6cc4b61953ebb2ce021c1b3ff2",
+     "olean.server": "f8be8ee28cbf0e598d82438b7a9af6f8ac8bc8f4d9e3ea783dafb1519bd18cf6",
+     "olean.private": "c5c1f18c1299f4bb2fbf24ac4de5f0ca8041cfa12092938eaf1fa2938d6477ab",
+     "ilean": "db1d2b08161a2bb1efa06111ca2dd573d8e26b93481e12e5643ff84db91503d7",
+     "c": "1cd4ea4ec77521a6b69f584b4125eb3a73a63045330553181f8ae81473b81997",
+     "ir": "a9c4e3f1834df27de37b2a8367315a1ebdf398cfd508d0680a46f16b1f75150a"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 2,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/CategoryTheory/GuitartExact/VerticalComposition": {
+  "A": {
+   "olean": "ef44bf34dd2b0628a339a28c0536f4bcf004294af6a33b3808624f2c7f0612e7",
+   "olean.server": "98ecefe23a030706f3c426d0b3486a1c48113e1b4b328d1dc007165d970e4546",
+   "olean.private": "4671264b88b0f25262e750f05ae0467fd6336f37aa2eac6d35dd1a7588788a24",
+   "ilean": "75e3b335626d739cc5e0ecb21b3cceeb7c3cea4402b0d0a9797880d179522bc1",
+   "c": "46d8b189f2de8ab7baec98aaa7487a82f71ae2a915a4bb387b3f0712b9f9f05d",
+   "ir": "39f519834e08b06ae58d7c56f0c316e08fdf05c4faf672634b337687da1e9129"
+  },
+  "B": {
+   "olean": "ef44bf34dd2b0628a339a28c0536f4bcf004294af6a33b3808624f2c7f0612e7",
+   "olean.server": "98ecefe23a030706f3c426d0b3486a1c48113e1b4b328d1dc007165d970e4546",
+   "olean.private": "62ca460f91dfd612694224cc83404ef1b294f29fe22f239965dd9cec92ef964a",
+   "ilean": "43e6567ae87b5ddd0772f50a7e8b19f9ba6d843200c7f97149ffad8835e1f424",
+   "c": "46d8b189f2de8ab7baec98aaa7487a82f71ae2a915a4bb387b3f0712b9f9f05d",
+   "ir": "39f519834e08b06ae58d7c56f0c316e08fdf05c4faf672634b337687da1e9129"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 3.7,
+    "hashes": {
+     "olean": "ef44bf34dd2b0628a339a28c0536f4bcf004294af6a33b3808624f2c7f0612e7",
+     "olean.server": "98ecefe23a030706f3c426d0b3486a1c48113e1b4b328d1dc007165d970e4546",
+     "olean.private": "62ca460f91dfd612694224cc83404ef1b294f29fe22f239965dd9cec92ef964a",
+     "ilean": "43e6567ae87b5ddd0772f50a7e8b19f9ba6d843200c7f97149ffad8835e1f424",
+     "c": "46d8b189f2de8ab7baec98aaa7487a82f71ae2a915a4bb387b3f0712b9f9f05d",
+     "ir": "39f519834e08b06ae58d7c56f0c316e08fdf05c4faf672634b337687da1e9129"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 2,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Computability/PartrecCode": {
+  "A": {
+   "olean": "fabe67d95971c99fe10f01d3b3c945e1fd90703dafdc4da7ca0193e37023fb67",
+   "olean.server": "50a74a1a9d55594b51a90929ce26fe40c8cad45bb84eed7be93d6e4cd380569d",
+   "olean.private": "46cf5d26562e0d98d00ca4709161faadb56b74289c9f249db41e778f4c7cad2f",
+   "ilean": "691f0d8f8d87bf2c0381a7c5bc5ea113e3dffe8e36d1d8f2e4c70420cd935866",
+   "c": "f99d4c461ea841af940b13c02f96838c7f7ceebf4f7e17236e8419c436d80925",
+   "ir": "9b8fccdff9a0cd12f54334b6100be4d438e8e8e41db34debef92e77968147d0f"
+  },
+  "B": {
+   "olean": "fabe67d95971c99fe10f01d3b3c945e1fd90703dafdc4da7ca0193e37023fb67",
+   "olean.server": "50a74a1a9d55594b51a90929ce26fe40c8cad45bb84eed7be93d6e4cd380569d",
+   "olean.private": "1a1f4740233b6f3e2779fa49ebd5562dd193fcf88a511298ddf0a53b1d55b011",
+   "ilean": "1ada98e8f2ef83ad72c9aeb3c4d4ade15574b8d4bd530250dcd67e6d7e9a437c",
+   "c": "f99d4c461ea841af940b13c02f96838c7f7ceebf4f7e17236e8419c436d80925",
+   "ir": "9b8fccdff9a0cd12f54334b6100be4d438e8e8e41db34debef92e77968147d0f"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 5.9,
+    "hashes": {
+     "olean": "fabe67d95971c99fe10f01d3b3c945e1fd90703dafdc4da7ca0193e37023fb67",
+     "olean.server": "50a74a1a9d55594b51a90929ce26fe40c8cad45bb84eed7be93d6e4cd380569d",
+     "olean.private": "1a1f4740233b6f3e2779fa49ebd5562dd193fcf88a511298ddf0a53b1d55b011",
+     "ilean": "1ada98e8f2ef83ad72c9aeb3c4d4ade15574b8d4bd530250dcd67e6d7e9a437c",
+     "c": "f99d4c461ea841af940b13c02f96838c7f7ceebf4f7e17236e8419c436d80925",
+     "ir": "9b8fccdff9a0cd12f54334b6100be4d438e8e8e41db34debef92e77968147d0f"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 2,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Data/WSeq/Basic": {
+  "A": {
+   "olean": "340806b2804a37d43593d010873a23b37546c115731a06c33c10e89e753888ea",
+   "olean.server": "260f527444a3439c32aba50f551c1254352a47f962ebebf656dd87d158b0f9dc",
+   "olean.private": "525d80b25dc4981b66423198764d4d86a6eac3806565904d8aa434123ea55da4",
+   "ilean": "b542168a5db9c5a268f40377c1cbaf09fdbc8c76cca064dbebf08ac7be3ecf8c",
+   "c": "ed91eafd0096b397683019ddb9d00cc189083d2214e6b70e8388d9711c6599f9",
+   "ir": "b7f93047d78785a3b3c2055a1d8bacf6ff4b66998db1e56cb2386b9c94adaba9"
+  },
+  "B": {
+   "olean": "340806b2804a37d43593d010873a23b37546c115731a06c33c10e89e753888ea",
+   "olean.server": "260f527444a3439c32aba50f551c1254352a47f962ebebf656dd87d158b0f9dc",
+   "olean.private": "c9e41e9bd7fb5b6b64ec8b26db4dab8ff6ef7e0059a81289ab716284f8235cde",
+   "ilean": "c24f06ad3b5d9231326eeeb05db90b33686d33974459ff5252b523ecc644dd94",
+   "c": "ed91eafd0096b397683019ddb9d00cc189083d2214e6b70e8388d9711c6599f9",
+   "ir": "b7f93047d78785a3b3c2055a1d8bacf6ff4b66998db1e56cb2386b9c94adaba9"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 3.8,
+    "hashes": {
+     "olean": "340806b2804a37d43593d010873a23b37546c115731a06c33c10e89e753888ea",
+     "olean.server": "260f527444a3439c32aba50f551c1254352a47f962ebebf656dd87d158b0f9dc",
+     "olean.private": "c9e41e9bd7fb5b6b64ec8b26db4dab8ff6ef7e0059a81289ab716284f8235cde",
+     "ilean": "c24f06ad3b5d9231326eeeb05db90b33686d33974459ff5252b523ecc644dd94",
+     "c": "ed91eafd0096b397683019ddb9d00cc189083d2214e6b70e8388d9711c6599f9",
+     "ir": "b7f93047d78785a3b3c2055a1d8bacf6ff4b66998db1e56cb2386b9c94adaba9"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 2,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Data/WSeq/Relation": {
+  "A": {
+   "olean": "95923c18b6ae8a76bdae1ec052aef3d9fc8d6abd3b3364b1b6024c49248f51ef",
+   "olean.server": "3840ddc0d0fcc2cf25d1ac0cbbdabc1ba554912ca2aba547ed46963cc719db66",
+   "olean.private": "9fee08ed99e6bea5da906202f7ce59293624d0078d75beaec5e019df029dd8cb",
+   "ilean": "856835c7d8eaa37de86bae58a145965c2ddadd0daa9a8945860a52e1911e4a64",
+   "c": "4cad22b8e5f4b5b3d1c7835673c77ed810b7b714b2515246781d1089da155c9a",
+   "ir": "e679990cdfe34f3803eaca8f72cd7cab223c8a0a57defc7663bdd2cf07a062f0"
+  },
+  "B": {
+   "olean": "95923c18b6ae8a76bdae1ec052aef3d9fc8d6abd3b3364b1b6024c49248f51ef",
+   "olean.server": "3840ddc0d0fcc2cf25d1ac0cbbdabc1ba554912ca2aba547ed46963cc719db66",
+   "olean.private": "5d930dcb89757a18aeefce36ce57a6ac405000a5b783fe4a64f5e6537319adfd",
+   "ilean": "3b27e33271fcd9c54dc8a1ecd318fd0620b1110b14baff68a19e7fe7328f1733",
+   "c": "4cad22b8e5f4b5b3d1c7835673c77ed810b7b714b2515246781d1089da155c9a",
+   "ir": "e679990cdfe34f3803eaca8f72cd7cab223c8a0a57defc7663bdd2cf07a062f0"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 3.7,
+    "hashes": {
+     "olean": "95923c18b6ae8a76bdae1ec052aef3d9fc8d6abd3b3364b1b6024c49248f51ef",
+     "olean.server": "3840ddc0d0fcc2cf25d1ac0cbbdabc1ba554912ca2aba547ed46963cc719db66",
+     "olean.private": "5d930dcb89757a18aeefce36ce57a6ac405000a5b783fe4a64f5e6537319adfd",
+     "ilean": "3b27e33271fcd9c54dc8a1ecd318fd0620b1110b14baff68a19e7fe7328f1733",
+     "c": "4cad22b8e5f4b5b3d1c7835673c77ed810b7b714b2515246781d1089da155c9a",
+     "ir": "e679990cdfe34f3803eaca8f72cd7cab223c8a0a57defc7663bdd2cf07a062f0"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 2,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/RingTheory/MvPolynomial/MonomialOrder": {
+  "A": {
+   "olean": "2d06dde36465e47554520a9679f5a740e9b5b16080510bb0cfb5b24f83e5e098",
+   "olean.server": "7edf8b38d98e9ef8d3cca634ad86a157c2e4f8d10eb87f8d77f7986e964e4121",
+   "olean.private": "1970ebfca3a7b60a0ed4c68f8f5e65f75cf0b8b37158df0ff566ea070770d5c7",
+   "ilean": "a31b60674fa61a7cf78937db98fc02cb778b5e95d9f82b6a4fa430cfe80f0a86",
+   "c": "b6efe9d4054fe138a80ba4bb85e5c4664c129ed6657668313b3a5f986585b61a",
+   "ir": "2c1fc518f29c4133a339de3494a31851bcd8b8b9f27465ccd700b168462cc7a3"
+  },
+  "B": {
+   "olean": "2d06dde36465e47554520a9679f5a740e9b5b16080510bb0cfb5b24f83e5e098",
+   "olean.server": "7edf8b38d98e9ef8d3cca634ad86a157c2e4f8d10eb87f8d77f7986e964e4121",
+   "olean.private": "cc1aa82b60252b4fe09b2328c01f5a4df3880193ba0a24eca748eddfa92d772d",
+   "ilean": "0733ef090559500c84bf52607c3afb88383d5b9f442914239c397f4939ba042a",
+   "c": "b6efe9d4054fe138a80ba4bb85e5c4664c129ed6657668313b3a5f986585b61a",
+   "ir": "2c1fc518f29c4133a339de3494a31851bcd8b8b9f27465ccd700b168462cc7a3"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 6.7,
+    "hashes": {
+     "olean": "2d06dde36465e47554520a9679f5a740e9b5b16080510bb0cfb5b24f83e5e098",
+     "olean.server": "7edf8b38d98e9ef8d3cca634ad86a157c2e4f8d10eb87f8d77f7986e964e4121",
+     "olean.private": "cc1aa82b60252b4fe09b2328c01f5a4df3880193ba0a24eca748eddfa92d772d",
+     "ilean": "0733ef090559500c84bf52607c3afb88383d5b9f442914239c397f4939ba042a",
+     "c": "b6efe9d4054fe138a80ba4bb85e5c4664c129ed6657668313b3a5f986585b61a",
+     "ir": "2c1fc518f29c4133a339de3494a31851bcd8b8b9f27465ccd700b168462cc7a3"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 2,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ },
+ "Mathlib/Tactic/NormNum/Ineq": {
+  "A": {
+   "olean": "c5b97ba6217d18345a23427365a1ddbb37d7eb0cdce405fb5797e5e0ce3fb2bd",
+   "olean.server": "29dab184dfcb4353b8908c264824cdb9c303c135383094970a569c1d72aa291a",
+   "olean.private": "5e55187b05382554ac28f49e308a77d8d0ebc178ac1c5c2dd3c40340d5bfa9fc",
+   "ilean": "37053633dd82e2025577027b24fb5ed955e9812e62189070896e196ea4a65120",
+   "c": "620af1d553045002f0e0db23016bb5b693a5ec4dcac3979a6db092408174d6d2",
+   "ir": "e82c280c325ba74cae5d5352db1379affb22d29de4ec01d3a9514821252eb5b8"
+  },
+  "B": {
+   "olean": "c5b97ba6217d18345a23427365a1ddbb37d7eb0cdce405fb5797e5e0ce3fb2bd",
+   "olean.server": "29dab184dfcb4353b8908c264824cdb9c303c135383094970a569c1d72aa291a",
+   "olean.private": "5e55187b05382554ac28f49e308a77d8d0ebc178ac1c5c2dd3c40340d5bfa9fc",
+   "ilean": "040f88d61796d500f90bd7562148854d18b9e787413c2b59d66e613db576fcd7",
+   "c": "620af1d553045002f0e0db23016bb5b693a5ec4dcac3979a6db092408174d6d2",
+   "ir": "e82c280c325ba74cae5d5352db1379affb22d29de4ec01d3a9514821252eb5b8"
+  },
+  "reps": [
+   {
+    "codigo": 0,
+    "segundos": 4.3,
+    "hashes": {
+     "olean": "c5b97ba6217d18345a23427365a1ddbb37d7eb0cdce405fb5797e5e0ce3fb2bd",
+     "olean.server": "29dab184dfcb4353b8908c264824cdb9c303c135383094970a569c1d72aa291a",
+     "olean.private": "5e55187b05382554ac28f49e308a77d8d0ebc178ac1c5c2dd3c40340d5bfa9fc",
+     "ilean": "040f88d61796d500f90bd7562148854d18b9e787413c2b59d66e613db576fcd7",
+     "c": "620af1d553045002f0e0db23016bb5b693a5ec4dcac3979a6db092408174d6d2",
+     "ir": "e82c280c325ba74cae5d5352db1379affb22d29de4ec01d3a9514821252eb5b8"
+    }
+   }
+  ],
+  "valores_distintos_por_ext": {
+   "olean": 1,
+   "olean.server": 1,
+   "olean.private": 1,
+   "ilean": 2,
+   "c": 1,
+   "ir": 1
+  }
+ }
+}

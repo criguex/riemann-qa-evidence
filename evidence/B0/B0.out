@@ -1,0 +1,10 @@
+=== cache: lake exe cache get (19:43:43 UTC)
+=== cache: código de salida 0
+=== statements: lake build Statements (19:48:33 UTC)
+=== statements: código de salida 0
+=== build: timeout -s INT 1800 lake build (19:48:42 UTC)
+=== build: código de salida 124
+{"recursos": {"muestras": 141, "ram_usada_max_gb": 10.23919677734375, "swap_max_gb": 1.9073486328125e-05, "disco_crecio_gb": 20.842113494873047, "rss_lean_max_gb": 83.34196853637695}, "oom_kill_delta": 0, "veredictos": {"H1": "PASS", "H2": "PASS", "H3": "PASS"}}
+cache {'codigo_salida': 0, 'duracion_s': 290.54, 'lineas': 334, 'lineas_error': 0}
+statements {'codigo_salida': 0, 'duracion_s': 9.09, 'lineas': 2, 'lineas_error': 0}
+build {'codigo_salida': 124, 'duracion_s': 1662.35, 'lineas': 35263, 'lineas_error': 0, 'total_modulos_N': 10798, 'hechos': 10724, 'ritmo_modulos_por_min_ult20': 68.3541136733247, 'estimacion_restante_h': 0.0180432934764926}

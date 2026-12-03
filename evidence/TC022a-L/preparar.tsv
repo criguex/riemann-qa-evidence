@@ -1,0 +1,16 @@
+# inicio_epoch	1795799296.498
+# comando	bash -c test ! -e /home/cris/tc022al/w || { echo '/home/cris/tc022al/w ya existe: no es una corrida limpia'; exit 1; }; mkdir -p /home/cris/tc022al/w/xdg && python3 -I /home/cris/tc022al/repo-TC022a-L/experiments/TC022a-L/preparar.py /home/cris/tc022al/repo-TC022a-L/lean-tc022a /home/cris/tc022al/w/proy
+12.36	mathlib	https://github.com/leanprover-community/mathlib4	0df444a360eaa60ab8c11dca51a86af692955474	en su commit, limpio
+13.04	plausible	https://github.com/leanprover-community/plausible	b7eb3304aeae834b12dda98993a37f6a41f6f0bb	en su commit, limpio
+13.72	LeanSearchClient	https://github.com/leanprover-community/LeanSearchClient	5f4d51b81cbd3f6b32b156bfad9056621a040404	en su commit, limpio
+14.58	importGraph	https://github.com/leanprover-community/import-graph	16f02aa7642864af59f1ff0e384a015994db9118	en su commit, limpio
+15.72	proofwidgets	https://github.com/leanprover-community/ProofWidgets4	4be2e3d5087eeb272cf5a8853b8f9dd025ef5957	en su commit, limpio
+16.61	aesop	https://github.com/leanprover-community/aesop	3448c0bcc5ce01b2d1546e483ec3620e32df3d0e	en su commit, limpio
+17.31	Qq	https://github.com/leanprover-community/quote4	92c15be17b7caf78c2ad767ec40f89052d908d81	en su commit, limpio
+18.32	batteries	https://github.com/leanprover-community/batteries	4488d40d070b9700d4d5a6aa342f0d40c31b2a2d	en su commit, limpio
+18.89	Cli	https://github.com/leanprover/lean4-cli	6130a47896ce867c6a4a55373441e59e565bad0f	en su commit, limpio
+18.89	1ad4cede8cb89df5d910a381d8978c75b6e07dfd11ba839a111f7e552c32818e  /home/cris/tc022al/w/proy/lakefile.toml
+18.89	322c68845867328ad85236fa97ccfd7cc58d5175194dddf6b8f35e4508992827  /home/cris/tc022al/w/proy/lake-manifest.json
+18.89	3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  /home/cris/tc022al/w/proy/lean-toolchain
+# fin_s	18.90
+# codigo_salida	0
