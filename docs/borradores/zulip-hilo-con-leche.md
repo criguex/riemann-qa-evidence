@@ -48,3 +48,37 @@ have misunderstood something, so corrections are very welcome. Happy to try a br
 Logs, commands and receipts (findings 15 to 17):
 https://github.com/criguex/riemann-qa-evidence/blob/main/docs/HALLAZGOS.en.md
 ```
+
+## Versión 2: el método, no un veredicto (3-dic, tarde)
+
+**Por qué cambió:** antes de publicar se buscó en Zulip y la comunidad ya había verificado la prueba entre el 20 y el 24-nov, con muchos más revisores (con-leche y `--compare` en 3,5 min con 64 núcleos, Szymon Teżewski; declaración conjunta del 21-nov; resumen en math.mit.edu/~drew/grh). La versión 1 de arriba repetía eso sin saberlo y **no se publica**. Lo que aporta Cristian es el método de pruebas de software, legible para quien no es del área.
+
+**Dónde:** un tema nuevo en el canal «Riemann Hypothesis» (https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis), no dentro del hilo de con-leche (es del checker) ni del hilo de discusión de la prueba (ya muy largo). Título propuesto: «A software-testing audit of Alpöge's proof: pre-registered tests and planted traps». Lo publica Cristian desde su cuenta.
+
+```
+Hi everyone. I'm Cristian, a software tester (QA), not a mathematician. I know the community
+verified Alpöge's proof on Nov 20-24 (thanks to everyone involved; the joint statement and
+Drew's page are great), and I'm not bringing a new verdict.
+
+What I'd like to share is a different angle: how methods from software testing can make an
+audit like this readable and repeatable for people outside the field. With an AI assistant
+(Claude Code), I treated the proof as a system under test:
+
+- Every test was written down and committed before it ran, with a prediction and a probability.
+- Planted traps (mutants) test the guards themselves. For example: text scanners missed 3 of 10
+  traps; an `axiom : False` planted deep in the import closure is invisible to `#print axioms`
+  of the final theorem (it does not use it) but caught by a walk over the whole environment;
+  a declaration added while skipping the kernel was caught only by re-checking (`leanchecker`,
+  and later con-leche). No single guard caught all three.
+- Sealed receipts (SHA-256 and a Merkle root) and one command that prints a fingerprint, so anyone
+  can check they got exactly the same thing.
+- Our own mistakes are logged (31 so far), and the results are also explained for a 10-year-old.
+
+On one home machine (12 threads, 40 GB) we got the same answers as the community: the full build
+passes, only the 3 standard axioms, con-leche accepts and `--compare` justifies the 5 statements.
+
+https://github.com/criguex/riemann-qa-evidence
+(the same method on the Navier-Stokes formalization: https://github.com/criguex/scientific-qa-evidence)
+
+If anyone finds this approach useful, or sees something wrong in it, I'd be grateful for a look.
+```
