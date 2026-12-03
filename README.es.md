@@ -1,45 +1,23 @@
-# Riemann QA Evidence
+<h1 align="center">Riemann QA Evidence</h1>
 
-**Una auditoría de QA de software de la evidencia sobre la hipótesis de Riemann y, sobre todo, de la prueba en Lean de Levent Alpöge (noviembre de 2026).** La matemática no es nuestra. Este repositorio revisa los enunciados, las compilaciones y los revisores, y registra cada paso para que cualquiera lo pueda repetir.
+<p align="center"><b>Una auditoría de QA de software de la evidencia sobre la hipótesis de Riemann y, sobre todo, de la prueba en Lean de Levent Alpöge (noviembre de 2026).</b><br>La matemática no es nuestra. Este repositorio revisa los enunciados, las compilaciones y los revisores, y registra cada paso para que cualquiera lo pueda repetir.</p>
 
-[Read in English](README.md) · [Hallazgos en lenguaje claro](docs/HALLAZGOS.md) · [Cada afirmación con su límite](CLAIMS.md) · [Glosario](docs/GLOSSARY.es.md) · [Cómo reproducirlo](docs/REPRODUCE.es.md) · [Mapa de la documentación](docs/README.es.md)
+<p align="center"><img src="docs/assets/escenas/cocinero.gif" width="600" alt="Dibujo animado: un cocinero pone sal a propósito en 10 galletas y dos catadores las prueban; 3 de las 10 se les escapan a los dos"></p>
 
-**Español e inglés.** Este proyecto se escribió en español. Cada documento en español que le importa a un lector tiene al lado su versión en inglés como `*.en.md`; los que se escribieron primero en inglés tienen su versión en español como `*.es.md`. Si una traducción difiere de su original, vale el original. Los resultados de las pruebas (`experiments/*/RESULTADOS.md`), los registros previos (`prereg/`) y los escenarios Gherkin (`features/`) están solo en español.
+<p align="center"><sub><b>Revisamos a los revisores.</b> El cocinero pone sal a propósito en 10 galletas, y dos catadores las prueban. En la prueba <a href="experiments/TC015/RESULTADOS.md">TC015</a>, los dos escáneres de texto dejaron pasar las mismas 3 de 10 trampas sembradas. Por eso se usan varios revisores distintos. Escena 5 de 6 para niños, dibujada por una IA (Claude) a pedido de Cristian Guerra. No dice si la prueba de Alpöge está bien o mal.</sub></p>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="site/prueba-gigante/index.html"><img src="docs/assets/portada/prueba-gigante.png" width="360" alt="Captura de la página ¿Cómo revisamos la prueba gigante?"></a><br><b><a href="site/prueba-gigante/index.html">¿Cómo revisamos la prueba gigante?</a></b><br>Una página para curiosos desde los 10 años: cada paso, lo que sabemos y lo que todavía falta. <sub><a href="site/giant-proof/index.html">In English</a></sub></td>
+<td width="50%" valign="top"><a href="docs/3d/auditoria-alpoge/auditoria-alpoge.html"><img src="docs/assets/portada/audit-3d-es.png" width="360" alt="Captura de la figura 3D: siete estaciones en una línea, una por pregunta"></a><br><b><a href="docs/3d/auditoria-alpoge/auditoria-alpoge.html">La auditoría en 3D</a></b><br>Siete estaciones, una por pregunta, cada una con su máquina. Las dos revisiones que no cupieron en la memoria salen con ⏸, no con ✓. <sub><a href="docs/3d/auditoria-alpoge/alpoge-audit.html">In English</a> · <a href="docs/3d/auditoria-alpoge/LEEME.md">cómo se hizo</a></sub></td>
+</tr>
+</table>
+
+<sub>Capturas de las páginas. En GitHub, el enlace a un <code>.html</code> abre su código: baja el repositorio y abre el archivo en un navegador. La figura 3D es un solo archivo que abre desde el disco; las páginas para niños se abren como se explica en <a href="#para-niños-las-estaciones">las estaciones</a>.</sub>
+
+<p align="center"><a href="README.md">Read in English</a> · <a href="docs/HALLAZGOS.md">Hallazgos en lenguaje claro</a> · <a href="CLAIMS.md">Cada afirmación con su límite</a> · <a href="docs/GLOSSARY.es.md">Glosario</a> · <a href="docs/REPRODUCE.es.md">Cómo reproducirlo</a> · <a href="docs/README.es.md">Mapa de la documentación</a></p>
 
 Por **Cristian Guerra Gómez**, QA Automation, Medellín, Colombia · [ORCID 0009-0001-7189-5214](https://orcid.org/0009-0001-7189-5214) · [@criguex](https://github.com/criguex)
-
-## Explicado para alguien de 10 años
-
-**Quién hace esto.** Cristian Guerra Gómez, con un asistente de IA. Cristian es probador de software: su trabajo es buscar errores en los programas antes de que los use la gente. No es matemático.
-
-La IA es Claude, la misma que ayudó a Levent Alpöge, el matemático que hizo la prueba (abajo te contamos). Por eso esta no es una revisión independiente: hace falta que otras personas lo repitan.
-
-**La regla.** Un número es primo si no puedes ordenarlo en 2 o más filas iguales, con 2 o más cosas en cada fila. Con 6 galletas sí puedes: 2 filas de 3. Con 7 no. El 1 no cuenta como primo. Los primeros primos son 2, 3, 5, 7, 11… En 1859, el matemático Bernhard Riemann escribió una regla que dice cómo están repartidos los primos. Las computadoras ya revisaron billones de casos y en todos se cumple. Pero revisar muchos casos no es demostrar: una regla puede acertar 40 veces seguidas y fallar en la siguiente. Por eso la regla todavía se llama *hipótesis*: una idea que parece verdad, pero que nadie ha demostrado.
-
-**Los ceros.** La regla de Riemann habla de la función zeta. La función zeta es como una máquina: le das un número y te devuelve otro. Los «ceros» son los números a los que la máquina les responde 0. No son el número 0. Los números que se le dan a esta máquina son especiales: cada uno está hecho de dos números, como la calle y la carrera de una dirección en Medellín. Por eso se pueden dibujar como puntos en un mapa. La regla de Riemann dice dónde están los ceros: todos los importantes, en una misma línea, la línea del ½ (hay otros ceros fáciles, en −2, −4, −6…, que no cuentan). La línea del ½ son todos los puntos de la «calle ½». Y saber dónde están los ceros dice cómo se reparten los primos. Lo puedes ver en las estaciones [La música de los primos](site/musica.html) y [El paisaje zeta](site/paisaje.html), donde la línea del ½ es una cuerda roja.
-
-**Qué hizo Alpöge.** En noviembre de 2026, el matemático Levent Alpöge, con ayuda de una IA, escribió una prueba gigante de la regla en Lean. Aquí «prueba» no es un examen: es una explicación, paso a paso, de por qué algo es verdad. También se le dice demostración. Lean es un lenguaje que una computadora puede revisar paso por paso. La prueba tiene 175 187 archivos y más de 17 millones de líneas. Nadie puede leer tanto, así que hay que confiar en la computadora que la revisa. El archivo final, `Main.lean`, tiene 12 líneas y 5 teoremas. En Lean, `theorem` (teorema) es la palabra con la que se escribe una frase junto con su prueba. El primero de los 5 es la hipótesis de Riemann. Que Alpöge la escriba como teorema quiere decir que él dice que la demostró. Eso es justo lo que se está revisando.
-
-**Qué hicimos nosotros.** Revisamos a los revisores. Escondemos errores a propósito y miramos si los notan, como un cocinero que le pone sal de más a la sopa para ver si el que la prueba se da cuenta. Los errores son nuestros y van en copias o en tareas nuestras: no es que sospechemos de Alpöge. También preguntamos: ¿la regla que revisó la computadora es de verdad la misma que escribió Riemann?
-
-**Cuatro ideas que ayudan:**
-
-- **Compilar** es como revisar que la tarea esté completa y se pueda leer. No quiere decir que las respuestas estén bien.
-- **El kernel** es el profesor que revisa cada paso, uno por uno. Si el profesor dice que sí, cada paso sale del anterior.
-- **Un axioma** es un «créeme»: algo que la prueba usa sin demostrarlo. Unos pocos están permitidos. Uno extra escondido sería hacer trampa.
-- **`sorry`** es un espacio en blanco en la tarea. En inglés, «sorry» quiere decir «perdón», como quien dice «perdón, esta parte no la hice». Una prueba con un `sorry` no está terminada.
-
-**Hasta ahora:** el enunciado (la frase exacta que la prueba promete demostrar) es la regla de verdad. La prueba compila entera y usa solo los tres «créeme» permitidos.
-
-**Lo que falta.** Faltan dos revisiones. Una es Comparator, un programa que mira que la respuesta sea a la pregunta exacta. Comparator llama a dos profes: el de Lean y nanoda. La otra revisión les da la prueba directamente a 3 profes: nanoda, lean4lean y el de Lean. Las dos necesitan más memoria de la que tiene nuestra computadora.
-
-¿Para qué, si el profe de Lean ya dijo que sí al compilar? Porque el profe de Lean también es un programa, y podría tener un error. O alguien podría colar una hoja sin que la mire (un truco que en Lean se llama `skipKernelTC`). Si otros profes, que aprendieron distinto, dicen lo mismo, es más difícil que todos se equivoquen en lo mismo. Ninguna de las dos revisiones que faltan cupo en la memoria.
-
-**La memoria.** La memoria no es el espacio para fotos del celular: es la mesa donde la computadora trabaja en este momento. Nuestra computadora grande, war, tiene 64 GB de memoria (un GB es una medida de cuánto cabe). A la parte donde corre Lean le dejamos 40 GB: esa es la mesa. ¿Por qué no los 64? Porque Windows, que maneja la computadora, también necesita su parte. Si se queda sin ella, se corta la conexión con la que le damos órdenes a war desde otra computadora. Si la mesa se llena, guarda cosas en el piso (el disco, donde se guardan cosas como las fotos), y todo va muy lento. En war, el piso presta otros 64 GB.
-
-**En resumen.** Todo lo que pudimos medir coincide con lo que dice Alpöge. Pero faltan revisiones importantes. Por eso todavía no sabemos si la prueba está bien, ni si está mal.
-
-Más preguntas, con respuestas cortas: [Las preguntas que haría un niño de 10 años](site/prueba-gigante/index.html#preguntas). Las hizo una IA haciendo de niño, no un niño de verdad.
 
 ## En un minuto
 
@@ -55,28 +33,142 @@ Soy probador de software, no matemático. Revisé esa prueba como revisaría una
 
 Antes de la prueba de Alpöge, el proyecto ya había comparado el enunciado formal con el texto del Instituto Clay y había recalculado el primer millón de ceros de la función zeta ([todas las pruebas](#todas-las-pruebas-hasta-ahora)).
 
-**Qué no es.**
+**De un vistazo, al 2026-12-02** (detalle en [Qué se revisó](#qué-se-revisó)):
 
-- **No demuestra ni refuta la hipótesis de Riemann**, ni reclama ningún resultado del Premio del Milenio. No juzga las matemáticas de la nota de Alpöge: solo separa lo que medimos, lo que falta y lo que no podemos comprobar ([revisión de la nota](docs/alpoge/REVISION-remark.md)).
-- **No es una revisión independiente.** Las pruebas las diseñaron, escribieron y corrieron asistentes de IA (Claude Code, de Anthropic) a pedido de Cristian Guerra. Ningún matemático ha revisado este trabajo.
-- **Compilar no es demostrar.** En este mismo repositorio, `sorry` y teoremas de tipo `False` compilaron con exit 0.
+| Medido, y coincide | Todavía falta |
+| --- | --- |
+| El enunciado es la hipótesis de Riemann de verdad (TC018, TC023) | Comparator sobre `Main`: sin veredicto, no cupo en la memoria (TC019-b2) |
+| La prueba compila entera: 175 187 módulos, exit 0 (B1-b) | Kernels independientes sobre `Main`: sin veredicto, el export no cabe (TC021) |
+| Solo los tres axiomas estándar (TC017-c) | Una revisión de personas que no seamos nosotros |
+| Comparator mata 8 de 8 trampas sembradas (TC019-a) | |
+| Una trampa honda se ve con dos guardianes juntos (TC020) | |
+
+> [!IMPORTANT]
+> **Qué no es.**
+>
+> - **No demuestra ni refuta la hipótesis de Riemann**, ni reclama ningún resultado del Premio del Milenio. No juzga las matemáticas de la nota de Alpöge: solo separa lo que medimos, lo que falta y lo que no podemos comprobar ([revisión de la nota](docs/alpoge/REVISION-remark.md)).
+> - **No es una revisión independiente.** Las pruebas las diseñaron, escribieron y corrieron asistentes de IA (Claude Code, de Anthropic) a pedido de Cristian Guerra. Ningún matemático ha revisado este trabajo.
+> - **Compilar no es demostrar.** En este mismo repositorio, `sorry` y teoremas de tipo `False` compilaron con exit 0.
+
+## Explicado para alguien de 10 años
+
+### Quién hace esto
+
+Cristian Guerra Gómez, con un asistente de IA. Cristian es probador de software: su trabajo es buscar errores en los programas antes de que los use la gente. No es matemático.
+
+La IA es Claude, la misma que ayudó a Levent Alpöge, el matemático que hizo la prueba (abajo te contamos). Por eso esta no es una revisión independiente: hace falta que otras personas lo repitan.
+
+### La regla
+
+Un número es primo si no puedes ordenarlo en 2 o más filas iguales, con 2 o más cosas en cada fila. Con 6 galletas sí puedes: 2 filas de 3. Con 7 no. El 1 no cuenta como primo. Los primeros primos son 2, 3, 5, 7, 11… En 1859, el matemático Bernhard Riemann escribió una regla que dice cómo están repartidos los primos. Las computadoras ya revisaron billones de casos y en todos se cumple.
+
+Pero revisar muchos casos no es demostrar: una regla puede acertar 40 veces seguidas y fallar en la siguiente. Por eso la regla todavía se llama *hipótesis*: una idea que parece verdad, pero que nadie ha demostrado.
+
+### Los ceros
+
+La regla de Riemann habla de la función zeta. La función zeta es como una máquina: le das un número y te devuelve otro. Los «ceros» son los números a los que la máquina les responde 0. No son el número 0. Los números que se le dan a esta máquina son especiales: cada uno está hecho de dos números, como la calle y la carrera de una dirección en Medellín. Por eso se pueden dibujar como puntos en un mapa.
+
+La regla de Riemann dice dónde están los ceros: todos los importantes, en una misma línea, la línea del ½ (hay otros ceros fáciles, en −2, −4, −6…, que no cuentan). La línea del ½ son todos los puntos de la «calle ½». Y saber dónde están los ceros dice cómo se reparten los primos. Lo puedes ver en las estaciones [La música de los primos](site/musica.html) y [El paisaje zeta](site/paisaje.html), donde la línea del ½ es una cuerda roja.
+
+### Qué hizo Alpöge
+
+En noviembre de 2026, el matemático Levent Alpöge, con ayuda de una IA, escribió una prueba gigante de la regla en Lean. Aquí «prueba» no es un examen: es una explicación, paso a paso, de por qué algo es verdad. También se le dice demostración. Lean es un lenguaje que una computadora puede revisar paso por paso. La prueba tiene 175 187 archivos y más de 17 millones de líneas.
+
+Nadie puede leer tanto, así que hay que confiar en la computadora que la revisa. El archivo final, `Main.lean`, tiene 12 líneas y 5 teoremas. En Lean, `theorem` (teorema) es la palabra con la que se escribe una frase junto con su prueba. El primero de los 5 es la hipótesis de Riemann. Que Alpöge la escriba como teorema quiere decir que él dice que la demostró. Eso es justo lo que se está revisando.
+
+### Qué hicimos nosotros
+
+Revisamos a los revisores. Escondemos errores a propósito y miramos si los notan, como un cocinero que le pone sal de más a la sopa para ver si el que la prueba se da cuenta. Los errores son nuestros y van en copias o en tareas nuestras: no es que sospechemos de Alpöge. También preguntamos: ¿la regla que revisó la computadora es de verdad la misma que escribió Riemann?
+
+### Cuatro ideas que ayudan
+
+| Palabra | A qué se parece |
+| --- | --- |
+| **Compilar** | es como revisar que la tarea esté completa y se pueda leer. No quiere decir que las respuestas estén bien. |
+| **El kernel** | es el profesor que revisa cada paso, uno por uno. Si el profesor dice que sí, cada paso sale del anterior. |
+| **Un axioma** | es un «créeme»: algo que la prueba usa sin demostrarlo. Unos pocos están permitidos. Uno extra escondido sería hacer trampa. |
+| **`sorry`** | es un espacio en blanco en la tarea. En inglés, «sorry» quiere decir «perdón», como quien dice «perdón, esta parte no la hice». Una prueba con un `sorry` no está terminada. |
+
+**Hasta ahora:** el enunciado (la frase exacta que la prueba promete demostrar) es la regla de verdad. La prueba compila entera y usa solo los tres «créeme» permitidos.
+
+### Lo que falta
+
+Faltan dos revisiones. Una es Comparator, un programa que mira que la respuesta sea a la pregunta exacta. Comparator llama a dos profes: el de Lean y nanoda. La otra revisión les da la prueba directamente a 3 profes: nanoda, lean4lean y el de Lean. Las dos necesitan más memoria de la que tiene nuestra computadora.
+
+¿Para qué, si el profe de Lean ya dijo que sí al compilar? Porque el profe de Lean también es un programa, y podría tener un error. O alguien podría colar una hoja sin que la mire (un truco que en Lean se llama `skipKernelTC`). Si otros profes, que aprendieron distinto, dicen lo mismo, es más difícil que todos se equivoquen en lo mismo. Ninguna de las dos revisiones que faltan cupo en la memoria.
+
+### La memoria
+
+La memoria no es el espacio para fotos del celular: es la mesa donde la computadora trabaja en este momento. Nuestra computadora grande, war, tiene 64 GB de memoria (un GB es una medida de cuánto cabe). A la parte donde corre Lean le dejamos 40 GB: esa es la mesa. ¿Por qué no los 64? Porque Windows, que maneja la computadora, también necesita su parte. Si se queda sin ella, se corta la conexión con la que le damos órdenes a war desde otra computadora. Si la mesa se llena, guarda cosas en el piso (el disco, donde se guardan cosas como las fotos), y todo va muy lento. En war, el piso presta otros 64 GB.
+
+### En resumen
+
+Todo lo que pudimos medir coincide con lo que dice Alpöge. Pero faltan revisiones importantes. Por eso todavía no sabemos si la prueba está bien, ni si está mal.
+
+Más preguntas, con respuestas cortas: [Las preguntas que haría un niño de 10 años](site/prueba-gigante/index.html#preguntas). Las hizo una IA haciendo de niño, no un niño de verdad.
+
+## Escenas para niños
+
+Seis dibujos animados de 12 segundos, en bucle, para niños de primaria. Cada uno responde una pregunta de niño y dice el concepto en una frase al final. Las páginas están en [`site/escenas/`](site/escenas/index.html) (español) y [`site/escenas/en/`](site/escenas/en/index.html) (inglés), funcionan sin internet y respetan el modo oscuro y «menos movimiento». Las cifras salen de archivos del repo, con la ruta en un comentario de cada página. No dicen si la prueba de Alpöge está bien o mal: todavía se está revisando. Dibujos hechos por una IA (Claude) a pedido de Cristian Guerra; no reemplazan a matemáticos de verdad.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/escenas/galletas.gif" width="360" alt="Las galletas que no se dejan repartir"><br><b>1. «¿Qué es un número primo?»</b> Las galletas que no se dejan repartir.<br><sub><a href="site/escenas/galletas.html">Página</a> · <a href="site/escenas/en/galletas.html">en inglés</a> · <a href="docs/assets/escenas/galletas.mp4">MP4</a></sub></td>
+<td width="50%" valign="top"><img src="docs/assets/escenas/monedas.gif" width="360" alt="La moneda bien balanceada (simulación, no son datos de primos)"><br><b>2. «¿Qué dice la regla de Riemann?»</b> La moneda bien balanceada (simulación, no son datos de primos).<br><sub><a href="site/escenas/monedas.html">Página</a> · <a href="site/escenas/en/monedas.html">en inglés</a> · <a href="docs/assets/escenas/monedas.mp4">MP4</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/escenas/equilibristas.gif" width="360" alt="Los equilibristas de la cuerda ½"><br><b>3. «¿Qué son los ceros, y por qué en ½?»</b> Los equilibristas de la cuerda ½.<br><sub><a href="site/escenas/equilibristas.html">Página</a> · <a href="site/escenas/en/equilibristas.html">en inglés</a> · <a href="docs/assets/escenas/equilibristas.mp4">MP4</a></sub></td>
+<td width="50%" valign="top"><img src="docs/assets/escenas/dominos.gif" width="360" alt="La fila de dominós de Lean"><br><b>4. «¿Cómo revisa la computadora una demostración?»</b> La fila de dominós de Lean. <i>Desactualizada:</i> dice que TC017 todavía no tiene resultados; TC017-c terminó el 30-nov.<br><sub><a href="site/escenas/dominos.html">Página</a> · <a href="site/escenas/en/dominos.html">en inglés</a> · <a href="docs/assets/escenas/dominos.mp4">MP4</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/escenas/cocinero.gif" width="360" alt="El cocinero que pone sal a propósito (TC015: 3 de 10 trampas se escaparon)"><br><b>5. «¿Cómo sabemos que los revisores no se duermen?»</b> El cocinero que pone sal a propósito (TC015: 3 de 10 trampas se escaparon). <i>Desactualizada:</i> una línea de la página todavía dice que TC017 está pendiente; TC017-c terminó el 30-nov.<br><sub><a href="site/escenas/cocinero.html">Página</a> · <a href="site/escenas/en/cocinero.html">en inglés</a> · <a href="docs/assets/escenas/cocinero.mp4">MP4</a></sub></td>
+<td width="50%" valign="top"><img src="docs/assets/escenas/demostrado.gif" width="360" alt="El semáforo de la prueba gigante (2 014 de 175 187 piezas en el piloto B0)"><br><b>6. «¿Entonces ya está demostrado?»</b> El semáforo de la prueba gigante (2 014 de 175 187 piezas en el piloto B0). <i>Desactualizada:</i> dice que B1 está en curso; B1-b compiló los 175 187 módulos el 29-nov, y TC017-c terminó el 30-nov.<br><sub><a href="site/escenas/demostrado.html">Página</a> · <a href="site/escenas/en/demostrado.html">en inglés</a> · <a href="docs/assets/escenas/demostrado.mp4">MP4</a></sub></td>
+</tr>
+</table>
+
+## Para niños: las estaciones
+
+Nueve páginas para niños de primaria, en español y en inglés, en [`site/`](site/). Cada GIF muestra la página funcionando. En GitHub, el enlace al `.html` abre el código, no la página: para jugar con ella hay que bajar el repo y abrir `site/` con un servidor (`cd site && python3 -m http.server`), porque las páginas leen sus datos de `site/datos/`.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/ninos/index.gif" width="300" alt="Portada: la página en movimiento"><br><b><a href="site/index.html">Portada</a></b><br>Los ceros, como puntos amarillos en fila sobre una cuerda roja, y el mapa de las 8 estaciones.</td>
+<td width="50%" valign="top"><img src="docs/assets/ninos/primos.gif" width="300" alt="Los primos: la página en movimiento"><br><b><a href="site/primos.html">1 · Los primos</a></b><br>Tachas los números que se pueden ordenar en 2 o más filas iguales, y quedan los primos.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/ninos/musica.gif" width="300" alt="La música de los primos: la página en movimiento"><br><b><a href="site/musica.html">2 · La música de los primos</a></b><br>Sumas ondas, una por cada cero, y una rampa se vuelve escalera.</td>
+<td width="50%" valign="top"><img src="docs/assets/ninos/paisaje.gif" width="300" alt="El paisaje zeta: la página en movimiento"><br><b><a href="site/paisaje.html">3 · El paisaje zeta en 3D</a></b><br>Giras un paisaje de montañas y pozos. Los pozos están sobre la cuerda roja.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/ninos/guardianes.gif" width="300" alt="Los guardianes: la página en movimiento"><br><b><a href="site/guardianes.html">4 · Los guardianes</a></b><br>Rompemos el contador a propósito, y miras si el guardián grita o se queda dormido.</td>
+<td width="50%" valign="top"><img src="docs/assets/ninos/huella.gif" width="300" alt="La huella: la página en movimiento"><br><b><a href="site/huella.html">5 · La huella digital</a></b><br>Escribes una frase, cambias una letra y la huella cambia casi toda.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/ninos/candados.gif" width="300" alt="Los candados: la página en movimiento"><br><b><a href="site/candados.html">6 · Candados de primos</a></b><br>Cierras un mensaje con dos primos, y un espía abre el candado si los primos se parecen.</td>
+<td width="50%" valign="top"><img src="docs/assets/ninos/demostrado.gif" width="300" alt="¿Está demostrado?: la página en movimiento"><br><b><a href="site/demostrado.html">7 · ¿Está demostrado?</a></b><br>Una regla acierta 40 veces seguidas y falla en la siguiente. Revisar muchas veces no es demostrar.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/ninos/revisores.gif" width="300" alt="La prueba gigante: la página en movimiento"><br><b><a href="site/revisores.html">8 · La prueba gigante</a></b><br>Cambias ½ por ⅓ en la demostración de Alpöge: un guardián se queda callado y el otro grita.</td>
+<td width="50%" valign="top"><b>La prueba gigante, explicada para niños:</b> <a href="site/prueba-gigante/index.html"><code>site/prueba-gigante/</code></a> (español) y <a href="site/giant-proof/index.html"><code>site/giant-proof/</code></a> (inglés), con <a href="site/prueba-gigante/index.html#preguntas">las preguntas que haría un niño de 10 años</a> (las hizo una IA haciendo de niño).</td>
+</tr>
+</table>
 
 ## Qué se revisó
 
 Estado al 2026-12-02. El detalle está en [docs/HALLAZGOS.md](docs/HALLAZGOS.md).
 
-| Pregunta | En palabras simples | Respuesta técnica | Registro |
-|---|---|---|---|
-| ¿El enunciado de Alpöge es la hipótesis de Riemann de verdad? | Sí. La regla que revisó la computadora es la regla de verdad. | **Sí.** TC018: 14 de 14 como se predijo; cada símbolo del enunciado hace trabajo, menos una cláusula que sobra (demostrado en Lean, TC018-m3). TC023: 16 de 16 como se predijo; el `riemannZeta` de Mathlib es la única continuación derivable de la serie (demostrado en Lean). | [TC018](experiments/TC018/RESULTADOS.md), [TC018-m3](experiments/TC018-m3/RESULTADOS.md), [TC023](experiments/TC023/RESULTADOS.md) |
-| ¿La prueba compila entera? | Sí: la tarea está completa y se puede leer, pero eso no quiere decir que esté bien. La primera vez se cortó; la segunda, con una mesa más grande (48 GB de memoria), terminó, pero con 48 a Windows le quedaba muy poco y la conexión con war se cortaba a ratos; por eso volvimos a 40. | **Sí, en B1-b.** Los 175 187 módulos, exit 0 y 0 líneas `error:`, con Lean 4.33.1 y la caché oficial de Mathlib. B1 se cortó el 28-nov, muy probablemente porque WSL llegó a su tope de memoria, y B1-b lo terminó en 10,75 h. En total, unas 81 h y 109 GB. | [B1](experiments/B1/RESULTADOS.md) |
-| ¿Usa solo los axiomas estándar? | Sí. Usa solo los tres «créeme» permitidos, y ningún espacio en blanco. | **Sí (TC017-c).** Los 5 teoremas de `Main` usan solo `propext`, `Classical.choice` y `Quot.sound`, por `#print axioms` y recalculado desde las pruebas. Ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro; nada depende de `sorryAx`. | [TC017](experiments/TC017/RESULTADOS.md) |
-| ¿Comparator atrapa las trampas que sembramos? | Sí. Atrapó los 8 errores escondidos y dejó pasar la respuesta honesta. | **Sí (TC019-a).** 9 de 9 como se predijo, en la Mac mini y sin sandbox: mató las 8 trampas, también el enunciado debilitado con el mismo nombre y `notation "RiemannHypothesis" => True`, y aceptó el control. | [TC019](experiments/TC019/RESULTADOS.md) |
-| ¿Comparator acepta `Main`? | No sabemos. A la computadora se le acabó la memoria antes de responder. | **Sin veredicto (TC019-b2).** Comparator guarda el export como texto en memoria; con 23,04 GB exportados y sin terminar llenó 64 GB de swap, y la corrida se paró a las 3,1 h. Es un límite de memoria, no un rechazo. | [TC019](experiments/TC019/RESULTADOS.md), [hallazgo 12](docs/HALLAZGOS.md#12-comparator-no-puede-revisar-main-en-war-el-export-no-cabe-en-memoria-tc019-b-y-tc019-b2-30-nov) |
-| ¿Kernels independientes la aceptan? | Todavía no sabemos. Los otros profes pasaron un examen chiquito, pero la copia de la prueba gigante no cupo en la memoria. | **Sin veredicto (TC021).** K0 vale: nanoda, lean4lean y el kernel de Lean aceptan un teorema bien tipado y rechazan uno mutado. El export de `Main` se atasca en 23 040 806 912 bytes, cuando la tabla de lean4export tiene que duplicarse en 402 653 184 expresiones. | [TC021](experiments/TC021/RESULTADOS.md), [hallazgo 13](docs/HALLAZGOS.md#13-el-export-de-main-no-cabe-en-war-lean4export-se-atasca-a-los-23-gb-tc021-1-dic) |
-| ¿Una trampa escondida en el fondo de la prueba se vería? | Escondimos trampas nuestras en una copia, en una pieza honda. El teorema final necesita esa pieza, pero no usa la trampa ([la maleta](site/prueba-gigante/index.html#paso-5)). Mirar solo los «créeme» del teorema final no ve ninguna. Hacen falta dos revisiones: buscar «créeme» en todas las piezas, y que el profe vuelva a revisar todo desde cero. | **TC020: 21 de 21 como se predijo.** `#print axioms` de los 5 teoremas no ve ninguna de las 3 trampas; `axiomas-entorno-c` (todo el entorno) ve los dos axiomas sembrados (T1, T2); `leanchecker` ve la declaración que se saltó el kernel (T3). Ningún guardián solo ve las 3; esos dos juntos, sí. T3 se repitió como TC020-c (la primera versión quitaba una línea de `BuildAid/D1.lean` que el build necesita). | [TC020](experiments/TC020/RESULTADOS.md) |
-| ¿Qué afirma la nota de Alpöge que podamos comprobar? | Separamos sus frases en «medido», «falta» y «no lo podemos comprobar». | 25 afirmaciones: 6 medidas y coinciden, 0 contradichas, 2 pendientes y 17 que no podemos comprobar. | [Revisión de la nota](docs/alpoge/REVISION-remark.md) |
-| ¿`RiemannHypothesis` de Mathlib es el enunciado del Instituto Clay? | Sí. Dos formas de escribir la regla dicen lo mismo. | **Sí (TC001).** La fórmula del plan y la frase 5 del texto de Clay equivalen a `RiemannHypothesis` de Mathlib v4.36.0, con solo los axiomas estándar. Nadie independiente revisó la transcripción. | [TC001](experiments/TC001/RESULTADOS.md) |
-| ¿El primer millón de ceros coincide con la tabla de Odlyzko? | Sí. Dos calculadoras, una de ellas hecha por nosotros, encontraron los mismos ceros que la tabla publicada. | **Sí.** Los ceros 1 a 10⁶ con FLINT: 0 fallos, diferencia máxima 3,03·10⁻⁹ (TC003, TC003C). Un motor propio sin FLINT: 999 351 ceros de t = 1000 al cero 10⁶, a ≤ 5·10⁻⁹ (TC003B, TC003D). | [TC003C](experiments/TC003C/RESULTADOS.md), [TC003D](experiments/TC003D/RESULTADOS.md) |
+| Pregunta | Respuesta |
+| --- | --- |
+| ¿El enunciado de Alpöge es la hipótesis de Riemann de verdad? | Sí. La regla que revisó la computadora es la regla de verdad.<br><br>**Respuesta técnica:** **Sí.** TC018: 14 de 14 como se predijo; cada símbolo del enunciado hace trabajo, menos una cláusula que sobra (demostrado en Lean, TC018-m3). TC023: 16 de 16 como se predijo; el `riemannZeta` de Mathlib es la única continuación derivable de la serie (demostrado en Lean).<br>→ [TC018](experiments/TC018/RESULTADOS.md), [TC018-m3](experiments/TC018-m3/RESULTADOS.md), [TC023](experiments/TC023/RESULTADOS.md) |
+| ¿La prueba compila entera? | Sí: la tarea está completa y se puede leer, pero eso no quiere decir que esté bien. La primera vez se cortó; la segunda, con una mesa más grande (48 GB de memoria), terminó, pero con 48 a Windows le quedaba muy poco y la conexión con war se cortaba a ratos; por eso volvimos a 40.<br><br>**Respuesta técnica:** **Sí, en B1-b.** Los 175 187 módulos, exit 0 y 0 líneas `error:`, con Lean 4.33.1 y la caché oficial de Mathlib. B1 se cortó el 28-nov, muy probablemente porque WSL llegó a su tope de memoria, y B1-b lo terminó en 10,75 h. En total, unas 81 h y 109 GB.<br>→ [B1](experiments/B1/RESULTADOS.md) |
+| ¿Usa solo los axiomas estándar? | Sí. Usa solo los tres «créeme» permitidos, y ningún espacio en blanco.<br><br>**Respuesta técnica:** **Sí (TC017-c).** Los 5 teoremas de `Main` usan solo `propext`, `Classical.choice` y `Quot.sound`, por `#print axioms` y recalculado desde las pruebas. Ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro; nada depende de `sorryAx`.<br>→ [TC017](experiments/TC017/RESULTADOS.md) |
+| ¿Comparator atrapa las trampas que sembramos? | Sí. Atrapó los 8 errores escondidos y dejó pasar la respuesta honesta.<br><br>**Respuesta técnica:** **Sí (TC019-a).** 9 de 9 como se predijo, en la Mac mini y sin sandbox: mató las 8 trampas, también el enunciado debilitado con el mismo nombre y `notation "RiemannHypothesis" => True`, y aceptó el control.<br>→ [TC019](experiments/TC019/RESULTADOS.md) |
+| ¿Comparator acepta `Main`? | No sabemos. A la computadora se le acabó la memoria antes de responder.<br><br>**Respuesta técnica:** **Sin veredicto (TC019-b2).** Comparator guarda el export como texto en memoria; con 23,04 GB exportados y sin terminar llenó 64 GB de swap, y la corrida se paró a las 3,1 h. Es un límite de memoria, no un rechazo.<br>→ [TC019](experiments/TC019/RESULTADOS.md), [hallazgo 12](docs/HALLAZGOS.md#12-comparator-no-puede-revisar-main-en-war-el-export-no-cabe-en-memoria-tc019-b-y-tc019-b2-30-nov) |
+| ¿Kernels independientes la aceptan? | Todavía no sabemos. Los otros profes pasaron un examen chiquito, pero la copia de la prueba gigante no cupo en la memoria.<br><br>**Respuesta técnica:** **Sin veredicto (TC021).** K0 vale: nanoda, lean4lean y el kernel de Lean aceptan un teorema bien tipado y rechazan uno mutado. El export de `Main` se atasca en 23 040 806 912 bytes, cuando la tabla de lean4export tiene que duplicarse en 402 653 184 expresiones.<br>→ [TC021](experiments/TC021/RESULTADOS.md), [hallazgo 13](docs/HALLAZGOS.md#13-el-export-de-main-no-cabe-en-war-lean4export-se-atasca-a-los-23-gb-tc021-1-dic) |
+| ¿Una trampa escondida en el fondo de la prueba se vería? | Escondimos trampas nuestras en una copia, en una pieza honda. El teorema final necesita esa pieza, pero no usa la trampa ([la maleta](site/prueba-gigante/index.html#paso-5)). Mirar solo los «créeme» del teorema final no ve ninguna. Hacen falta dos revisiones: buscar «créeme» en todas las piezas, y que el profe vuelva a revisar todo desde cero.<br><br>**Respuesta técnica:** **TC020: 21 de 21 como se predijo.** `#print axioms` de los 5 teoremas no ve ninguna de las 3 trampas; `axiomas-entorno-c` (todo el entorno) ve los dos axiomas sembrados (T1, T2); `leanchecker` ve la declaración que se saltó el kernel (T3). Ningún guardián solo ve las 3; esos dos juntos, sí. T3 se repitió como TC020-c (la primera versión quitaba una línea de `BuildAid/D1.lean` que el build necesita).<br>→ [TC020](experiments/TC020/RESULTADOS.md) |
+| ¿Qué afirma la nota de Alpöge que podamos comprobar? | Separamos sus frases en «medido», «falta» y «no lo podemos comprobar».<br><br>**Respuesta técnica:** 25 afirmaciones: 6 medidas y coinciden, 0 contradichas, 2 pendientes y 17 que no podemos comprobar.<br>→ [Revisión de la nota](docs/alpoge/REVISION-remark.md) |
+| ¿`RiemannHypothesis` de Mathlib es el enunciado del Instituto Clay? | Sí. Dos formas de escribir la regla dicen lo mismo.<br><br>**Respuesta técnica:** **Sí (TC001).** La fórmula del plan y la frase 5 del texto de Clay equivalen a `RiemannHypothesis` de Mathlib v4.36.0, con solo los axiomas estándar. Nadie independiente revisó la transcripción.<br>→ [TC001](experiments/TC001/RESULTADOS.md) |
+| ¿El primer millón de ceros coincide con la tabla de Odlyzko? | Sí. Dos calculadoras, una de ellas hecha por nosotros, encontraron los mismos ceros que la tabla publicada.<br><br>**Respuesta técnica:** **Sí.** Los ceros 1 a 10⁶ con FLINT: 0 fallos, diferencia máxima 3,03·10⁻⁹ (TC003, TC003C). Un motor propio sin FLINT: 999 351 ceros de t = 1000 al cero 10⁶, a ≤ 5·10⁻⁹ (TC003B, TC003D).<br>→ [TC003C](experiments/TC003C/RESULTADOS.md), [TC003D](experiments/TC003D/RESULTADOS.md) |
 
 Hasta ahora **nada contradice** la nota de Alpöge. Para terminar las revisiones de `Main` hace falta más memoria (más para WSL o una máquina más grande), o un lean4export que cree su tabla del tamaño final desde el principio.
 
@@ -93,75 +185,6 @@ Hasta ahora **nada contradice** la nota de Alpöge. Para terminar las revisiones
    Hace seis chequeos (listas SHA-256, recibos, la raíz de Merkle, σ(5040), los 27 fallos de Robin hasta 5040 y el par de Lehmer), imprime OK o FALLA en cada uno y da una **huella** corta. Si tu huella coincide con la de otra persona para la misma versión de los datos, a las dos les dio exactamente lo mismo.
 
 Qué hace cada chequeo, qué resultados solo se verifican por hash, cómo se corrió lo pesado en war y el estado actual de los chequeos en esta rama están en [docs/REPRODUCE.es.md](docs/REPRODUCE.es.md).
-
-## Para saber más
-
-| Si quieres… | Lee |
-|---|---|
-| Entender un término (kernel, axioma, Comparator, recibo, mutante…) | [Glosario](docs/GLOSSARY.es.md) |
-| Leer lo que encontramos, en lenguaje claro | [docs/HALLAZGOS.md](docs/HALLAZGOS.md) |
-| Revisar una afirmación contra su evidencia | [CLAIMS.md](CLAIMS.md) |
-| Ver nuestros errores y las predicciones que fallaron | [FINDINGS.md](FINDINGS.md) |
-| Seguir cada requisito hasta su prueba y su recibo | [TRAZABILIDAD.md](TRAZABILIDAD.md) |
-| Saber qué publicó Alpöge y dónde podría fallar | [docs/CONTEXTO-ALPOGE.md](docs/CONTEXTO-ALPOGE.md) |
-| Leer las pruebas como historias de usuario | [features/README.md](features/README.md) |
-| Repetir los chequeos | [docs/REPRODUCE.es.md](docs/REPRODUCE.es.md) |
-| Cambiar este repositorio | [CONTRIBUTING.es.md](CONTRIBUTING.es.md) |
-| Encontrar cualquier archivo | [Mapa de la documentación](docs/README.es.md) |
-
-## Para niños: las estaciones
-
-Nueve páginas para niños de primaria, en español y en inglés, en [`site/`](site/). Cada GIF muestra la página funcionando. En GitHub, el enlace al `.html` abre el código, no la página: para jugar con ella hay que bajar el repo y abrir `site/` con un servidor (`cd site && python3 -m http.server`), porque las páginas leen sus datos de `site/datos/`.
-
-| | Estación | Qué vas a ver |
-|---|---|---|
-| <img src="docs/assets/ninos/index.gif" width="320" alt="Portada: la página en movimiento"> | [Portada](site/index.html) | Los ceros, como puntos amarillos en fila sobre una cuerda roja, y el mapa de las 8 estaciones. |
-| <img src="docs/assets/ninos/primos.gif" width="320" alt="Los primos: la página en movimiento"> | [1 · Los primos](site/primos.html) | Tachas los números que se pueden ordenar en 2 o más filas iguales, y quedan los primos. |
-| <img src="docs/assets/ninos/musica.gif" width="320" alt="La música de los primos: la página en movimiento"> | [2 · La música de los primos](site/musica.html) | Sumas ondas, una por cada cero, y una rampa se vuelve escalera. |
-| <img src="docs/assets/ninos/paisaje.gif" width="320" alt="El paisaje zeta: la página en movimiento"> | [3 · El paisaje zeta en 3D](site/paisaje.html) | Giras un paisaje de montañas y pozos. Los pozos están sobre la cuerda roja. |
-| <img src="docs/assets/ninos/guardianes.gif" width="320" alt="Los guardianes: la página en movimiento"> | [4 · Los guardianes](site/guardianes.html) | Rompemos el contador a propósito, y miras si el guardián grita o se queda dormido. |
-| <img src="docs/assets/ninos/huella.gif" width="320" alt="La huella: la página en movimiento"> | [5 · La huella digital](site/huella.html) | Escribes una frase, cambias una letra y la huella cambia casi toda. |
-| <img src="docs/assets/ninos/candados.gif" width="320" alt="Los candados: la página en movimiento"> | [6 · Candados de primos](site/candados.html) | Cierras un mensaje con dos primos, y un espía abre el candado si los primos se parecen. |
-| <img src="docs/assets/ninos/demostrado.gif" width="320" alt="¿Está demostrado?: la página en movimiento"> | [7 · ¿Está demostrado?](site/demostrado.html) | Una regla acierta 40 veces seguidas y falla en la siguiente. Revisar muchas veces no es demostrar. |
-| <img src="docs/assets/ninos/revisores.gif" width="320" alt="La prueba gigante: la página en movimiento"> | [8 · La prueba gigante](site/revisores.html) | Cambias ½ por ⅓ en la demostración de Alpöge: un guardián se queda callado y el otro grita. |
-
-**La prueba gigante, explicada para niños:** [`site/prueba-gigante/`](site/prueba-gigante/index.html) (español) y [`site/giant-proof/`](site/giant-proof/index.html) (inglés), con [las preguntas que haría un niño de 10 años](site/prueba-gigante/index.html#preguntas) (las hizo una IA haciendo de niño).
-
-## Escenas para niños
-
-Seis dibujos animados de 12 segundos, en bucle, para niños de primaria. Cada uno responde una pregunta de niño y dice el concepto en una frase al final. Las páginas están en [`site/escenas/`](site/escenas/index.html) (español) y [`site/escenas/en/`](site/escenas/en/index.html) (inglés), funcionan sin internet y respetan el modo oscuro y «menos movimiento». Las cifras salen de archivos del repo, con la ruta en un comentario de cada página. No dicen si la prueba de Alpöge está bien o mal: todavía se está revisando. Dibujos hechos por una IA (Claude) a pedido de Cristian Guerra; no reemplazan a matemáticos de verdad.
-
-**1. «¿Qué es un número primo?»** Las galletas que no se dejan repartir. [Página](site/escenas/galletas.html) · [en inglés](site/escenas/en/galletas.html) · [MP4](docs/assets/escenas/galletas.mp4)
-
-![Las galletas que no se dejan repartir](docs/assets/escenas/galletas.gif)
-
-**2. «¿Qué dice la regla de Riemann?»** La moneda bien balanceada (simulación, no son datos de primos). [Página](site/escenas/monedas.html) · [en inglés](site/escenas/en/monedas.html) · [MP4](docs/assets/escenas/monedas.mp4)
-
-![La moneda bien balanceada (simulación, no son datos de primos)](docs/assets/escenas/monedas.gif)
-
-**3. «¿Qué son los ceros, y por qué en ½?»** Los equilibristas de la cuerda ½. [Página](site/escenas/equilibristas.html) · [en inglés](site/escenas/en/equilibristas.html) · [MP4](docs/assets/escenas/equilibristas.mp4)
-
-![Los equilibristas de la cuerda ½](docs/assets/escenas/equilibristas.gif)
-
-**4. «¿Cómo revisa la computadora una demostración?»** La fila de dominós de Lean. [Página](site/escenas/dominos.html) · [en inglés](site/escenas/en/dominos.html) · [MP4](docs/assets/escenas/dominos.mp4)
-
-![La fila de dominós de Lean](docs/assets/escenas/dominos.gif)
-
-**5. «¿Cómo sabemos que los revisores no se duermen?»** El cocinero que pone sal a propósito (TC015: 3 de 10 trampas se escaparon). [Página](site/escenas/cocinero.html) · [en inglés](site/escenas/en/cocinero.html) · [MP4](docs/assets/escenas/cocinero.mp4)
-
-![El cocinero que pone sal a propósito (TC015: 3 de 10 trampas se escaparon)](docs/assets/escenas/cocinero.gif)
-
-**6. «¿Entonces ya está demostrado?»** El semáforo de la prueba gigante (2 014 de 175 187 piezas en el piloto B0). [Página](site/escenas/demostrado.html) · [en inglés](site/escenas/en/demostrado.html) · [MP4](docs/assets/escenas/demostrado.mp4)
-
-![El semáforo de la prueba gigante (2 014 de 175 187 piezas en el piloto B0)](docs/assets/escenas/demostrado.gif)
-
-## Qué se audita
-
-1. **El enunciado.** Que la definición formal en Lean (Mathlib) diga lo mismo que el texto oficial del Instituto Clay, con una prueba en Lean de que ambos enunciados son equivalentes. No se prueba la hipótesis; se prueba que los dos enunciados son el mismo problema.
-2. **Los ceros verificados.** Recalcular con herramientas independientes y aritmética de intervalos una parte de los ceros ya verificados, y comparar con las tablas publicadas.
-3. **Los verificadores.** Sembrar fallos en el código que cuenta ceros y en las pruebas, y comprobar si la verificación los detecta (WAR Paradigm: probar al que prueba).
-
-El plan original está en [PLAN.md](PLAN.md). El método es el mismo del repositorio hermano [scientific-qa-evidence](https://github.com/criguex/scientific-qa-evidence): hipótesis registradas antes de correr, controles, intentos de refutación, reproducibilidad completa y errores propios publicados.
 
 ## Todas las pruebas hasta ahora
 
@@ -215,6 +238,31 @@ El 25-nov se ejecutó el [plan externo v1.0](plan-externo/v1.0/riemann_hypothesi
 **Guardián de recibos, cambio G1 (25-nov):** lo que por diseño no se versiona (binarios de Rust, tablas y salidas grandes) queda como aviso con su SHA-256. Los 4 recibos de TC009 cuyo script cambió después de correr se comprueban contra la versión que guarda git; sin git, como en un ZIP bajado de GitHub, esos 4 dan FALLA. Lo decidió Cristian, y el cambio se hizo con registro previo y trampas: [G1](experiments/G1/RESULTADOS.md). Ver también [FINDINGS.md](FINDINGS.md).
 
 Corrección: hasta el 25-nov este README decía «Nada se ha corrido todavía», aunque A, B, B2 y C tenían resultados desde el 28-oct.
+
+## Qué se audita
+
+1. **El enunciado.** Que la definición formal en Lean (Mathlib) diga lo mismo que el texto oficial del Instituto Clay, con una prueba en Lean de que ambos enunciados son equivalentes. No se prueba la hipótesis; se prueba que los dos enunciados son el mismo problema.
+2. **Los ceros verificados.** Recalcular con herramientas independientes y aritmética de intervalos una parte de los ceros ya verificados, y comparar con las tablas publicadas.
+3. **Los verificadores.** Sembrar fallos en el código que cuenta ceros y en las pruebas, y comprobar si la verificación los detecta (WAR Paradigm: probar al que prueba).
+
+El plan original está en [PLAN.md](PLAN.md). El método es el mismo del repositorio hermano [scientific-qa-evidence](https://github.com/criguex/scientific-qa-evidence): hipótesis registradas antes de correr, controles, intentos de refutación, reproducibilidad completa y errores propios publicados.
+
+## Para saber más
+
+| Si quieres… | Lee |
+|---|---|
+| Entender un término (kernel, axioma, Comparator, recibo, mutante…) | [Glosario](docs/GLOSSARY.es.md) |
+| Leer lo que encontramos, en lenguaje claro | [docs/HALLAZGOS.md](docs/HALLAZGOS.md) |
+| Revisar una afirmación contra su evidencia | [CLAIMS.md](CLAIMS.md) |
+| Ver nuestros errores y las predicciones que fallaron | [FINDINGS.md](FINDINGS.md) |
+| Seguir cada requisito hasta su prueba y su recibo | [TRAZABILIDAD.md](TRAZABILIDAD.md) |
+| Saber qué publicó Alpöge y dónde podría fallar | [docs/CONTEXTO-ALPOGE.md](docs/CONTEXTO-ALPOGE.md) |
+| Leer las pruebas como historias de usuario | [features/README.md](features/README.md) |
+| Repetir los chequeos | [docs/REPRODUCE.es.md](docs/REPRODUCE.es.md) |
+| Cambiar este repositorio | [CONTRIBUTING.es.md](CONTRIBUTING.es.md) |
+| Encontrar cualquier archivo | [Mapa de la documentación](docs/README.es.md) |
+
+**Español e inglés.** Este proyecto se escribió en español. Cada documento en español que le importa a un lector tiene al lado su versión en inglés como `*.en.md`; los que se escribieron primero en inglés tienen su versión en español como `*.es.md`. Si una traducción difiere de su original, vale el original. Los resultados de las pruebas (`experiments/*/RESULTADOS.md`), los registros previos (`prereg/`) y los escenarios Gherkin (`features/`) están solo en español.
 
 ## Autor, uso de IA y cita
 
