@@ -22,3 +22,28 @@ supervision.
 Possibly useful for others: on a machine like this, `--constant` in one process is the practical
 mode for a closure this size, and `--compare` needs about 28 GB. Happy to run a branch or share logs.
 ```
+
+## Versión final, en tono familiar y humilde (3-dic, aprobada para mandar al final, después de terminar lo pendiente)
+
+Hilo: https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/con-leche.2C.20a.20lean.20checker.20with.20a.20proof.20of.20consistency/near/645199579 · Lo publica Cristian desde su cuenta (Reply al final del hilo).
+
+```
+Hi everyone, and thank you for con-leche! I'm Cristian, a software tester (not a mathematician),
+so please take this as a small field report from someone outside the field.
+
+With the help of an AI assistant (Claude Code), I tried con-leche on the RH formalization
+(Lean v4.33.1, 175,187 modules) on a fairly modest home machine: WSL2, 12 threads, 40 GB RAM.
+
+What happened, in case it's useful:
+- It read the v4.33.1 .olean files without trouble.
+- `--schedule` on all of Main estimated about 8 days on this machine, so I switched to one process
+  with `--constant` for the 5 theorems: it accepted 1,468,414 declarations in about 36 minutes
+  (peak ~24 GB).
+- `--compare` (the 5 statements with sorry vs. Main) accepted in about 55 minutes (peak ~28 GB).
+  When I changed a single symbol in the challenge (1/2 -> 1/3), it refused it, as hoped.
+- It also refused a small declaration I had added while skipping the kernel.
+
+This is not an independent review, just me checking things carefully on my own machine. I may well
+have misunderstood something, so corrections are very welcome. Happy to share logs or try a branch
+if that helps.
+```
