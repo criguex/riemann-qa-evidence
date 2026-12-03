@@ -1,0 +1,10 @@
+entorno 0
+al_dia 0
+k1_build 0
+k1_bueno 0
+k1_trampa 1
+generar 0
+cmp_desafio 0
+cm1_mutante 1
+limpiar 0
+resumen 0

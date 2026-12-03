@@ -18,7 +18,7 @@ A single list of what is left, so nothing gets published just to publish it. Upd
 
 | # | What | Status | Where |
 |---|---|---|---|
-| B1 | **Does `Main` prove exactly the statement? No verdict.** Comparator does not fit in 40 GB (TC019-b2) and con-leche's CMP was braked at 72% for disk (TC021-c2). The other question, "does another kernel accept it?", now has an answer: con-leche accepts the 5 theorems (finding 16) | Repeat CMP and CM1 with more room on C: (B6), under another id and pre-registration, before Friday Dec 4 at 23:00 | Findings 12, 15 and 16 |
+| B1 | ~~**Does `Main` prove exactly the statement? Does another kernel accept it?**~~ Answered with con-leche: it accepts the 5 theorems (TC021-c2) and `--compare` confirms the 5 statements and refuses the mutant (TC021-c3). Comparator, nanoda and lean4lean still have no verdict on war because of memory | Optional: repeat them on a machine with more memory | Findings 12, 13, 16 and 17 |
 | B2 | **`ADN-Generation-Server` disabled** until Friday (Cristian's request, Dec 2) | The `ADN-Rehabilitar-Viernes` task re-enables and starts it by itself on **2026-12-04 at 23:05** (Colombia time), for the weekend's video generator. Delete that task afterwards | war |
 | B3 | **Windows Update paused** until 2026-12-04 | It resumes on its own; check it does not reboot during a run | `docs/PLAN-fase-build.md` |
 | B4 | ~~**Partial 23 GB export** of TC021 in `~/fase-build-trabajo/main5.ndjson`~~ | Deleted on Dec 2 with Cristian's agreement (together with the dumps of the TC021-c crash, 2.6 GB) | war |

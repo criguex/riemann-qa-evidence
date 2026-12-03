@@ -18,7 +18,7 @@ Lista única de lo que falta, para no publicar por publicar. Actualizada el 2026
 
 | # | Qué | Estado | Dónde |
 |---|---|---|---|
-| B1 | **¿`Main` demuestra exactamente el enunciado? Sin veredicto.** Comparator no cabe con 40 GB (TC019-b2) y CMP de con-leche se frenó al 72 % por disco (TC021-c2). La otra pregunta, «¿otro kernel la acepta?», ya tiene respuesta: con-leche acepta los 5 teoremas (hallazgo 16) | Repetir CMP y CM1 con más espacio en C: (B6), con otro id y registro previo, antes del viernes 4-dic a las 23:00 | Hallazgos 12, 15 y 16 |
+| B1 | ~~**¿`Main` demuestra exactamente el enunciado? ¿Otro kernel la acepta?**~~ Respondidas con con-leche: acepta los 5 teoremas (TC021-c2) y `--compare` confirma los 5 enunciados y rechaza el mutante (TC021-c3). Comparator, nanoda y lean4lean siguen sin veredicto en war por memoria | Opcional: repetirlos en una máquina con más memoria | Hallazgos 12, 13, 16 y 17 |
 | B2 | **`ADN-Generation-Server` deshabilitada** hasta el viernes (pedido de Cristian, 2-dic) | La tarea `ADN-Rehabilitar-Viernes` la vuelve a habilitar y arrancar sola el **2026-12-04 a las 23:05** (hora de Colombia), para el generador de video del fin de semana. Borrar esa tarea después | war |
 | B3 | **Windows Update en pausa** hasta el 2026-12-04 | Se reactiva solo; revisar que no reinicie en medio de una corrida | `docs/PLAN-fase-build.md` |
 | B4 | ~~**Export parcial de 23 GB** de TC021 en `~/fase-build-trabajo/main5.ndjson`~~ | Borrado el 2-dic con acuerdo de Cristian (con los volcados de la caída de TC021-c, 2,6 GB) | war |

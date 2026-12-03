@@ -1,0 +1,44 @@
+{
+ "id": "TC021-c3",
+ "prereg": {
+  "ruta": "prereg/TC021-c3-con-leche-comparar.md",
+  "commit": "4a33557ff292fb564d1b672cad205d7938fea310"
+ },
+ "repo": {
+  "commit": "4a33557ff292fb564d1b672cad205d7938fea310",
+  "cambios_sin_commit": true
+ },
+ "comando": [
+  "bash",
+  "experiments/TC021-c/correr_c.sh",
+  "/home/nse/alpoge_build/lean",
+  "evidence/TC021-c3",
+  "/home/nse/fase-build-herramientas",
+  "/home/nse/fase-build-trabajo"
+ ],
+ "entradas": {
+  "experiments/TC021-c/correr_c.sh": "77302db270e458277bd5a96ae1bdad44196396a02ac209b9f8bf43f99999ef43",
+  "experiments/TC021-c/freno_c.py": "d90272c916e158d1d0c7a53417969787782e49df49d525f328e59356e927a5da",
+  "experiments/TC021-c/resumen_c.py": "48ac32aa9ce0cd62154feed31dd68ddb1adaa50df3860b465522b8950090177b",
+  "experiments/TC021-c/k1/K1Bueno.lean": "bc4c18e947fc79d1d37b053cb101cda9db3d6b3e2b4e7c41d35f3db17b58d54a",
+  "experiments/TC021-c/k1/K1Trampa.lean": "de8b4a2b60c1e975d1109a2c2d5200297fcd06c4eadbd7aef72b263d07169ab8",
+  "experiments/TC019/generar.py": "6d948f5088229412892957ccffadf9dd2fcb7b87617e48ff90523fd328d24d45"
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "plataforma": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "maquina": "War"
+ },
+ "inicio_utc": "2026-12-03T04:10:43+00:00",
+ "duracion_s": 6594.98,
+ "fin_utc": "2026-12-03T06:00:38+00:00",
+ "codigo_salida": 0,
+ "salidas": {
+  "TC021-c3.out": "ab48f77a8487c0640962efde57ea75a73f49999874995a3004bac616094e8110",
+  "TC021-c3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "resultados": {
+  "evidence/TC021-c3/TC021-c3.json": "30262ec612c32eca8a7845fca3fefb321ced2e9434be83ddf5cd6bcc503d9330"
+ },
+ "resultados_faltantes": []
+}

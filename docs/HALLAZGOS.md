@@ -15,10 +15,10 @@ Las cifras salen de los `RESULTADOS.md` y de `FINDINGS.md`. Lo escribe una IA (C
 | ¿Compila entera? | **Sí, B1-b**: los 175 187 módulos, exit 0 y 0 líneas `error:` (B1 se cortó por memoria y B1-b lo terminó) | `experiments/B1/RESULTADOS.md` y `evidence/B1/B1-b/` |
 | ¿Usa «créeme» escondidos? | **No, en los axiomas (TC017-c)**: los 5 teoremas de `Main` usan solo `propext`, `Classical.choice` y `Quot.sound`, por `#print axioms` y recalculado desde las pruebas; ninguna de las 1 905 921 constantes del proyecto declara un axioma ni depende de otro; nada depende de `sorryAx` ni de `native_decide`. Falta ver si una trampa en el fondo se vería (TC020) | `experiments/TC017/RESULTADOS.md` y `evidence/TC017-c/` |
 | ¿Otro kernel la acepta? | **Sí, con-leche (TC021-c2):** acepta los 5 teoremas de `Main`, 1 468 414 declaraciones, leyendo los `.olean` sin pasar por el export (hallazgos 15 y 16). Con nanoda, lean4lean y `leanchecker`, sin veredicto: el export de `Main` no cabe en war, `lean4export` se atasca a los 23 GB (TC021, hallazgo 13) | `experiments/TC021-c/RESULTADOS-c2.md`, `evidence/TC021-c2/`, `experiments/TC021/RESULTADOS.md` |
-| ¿Demuestra exactamente el enunciado? | **Sin veredicto**: Comparator (8 de 8 trampas y el control en TC019-a) no puede con `Main` en war. Guarda el export como texto en memoria y, con 23 GB exportados y sin terminar, llenó los 64 GB de swap (TC019-b2, hallazgo 12). con-leche (`--compare`) llegó al 72 % y lo frenó la falta de disco en war (TC021-c2, hallazgo 16) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
+| ¿Demuestra exactamente el enunciado? | **Sí, con-leche (TC021-c3):** `--compare` comprueba que los 5 teoremas de `Main` tienen el mismo tipo que los del desafío («5 axioms justified by the solution Main») y rechaza el mutante M1 (hallazgo 17). Comparator, sin veredicto: no cupo en la memoria de war (TC019-b2, hallazgo 12) | `experiments/TC021-c/RESULTADOS-c3.md`, `evidence/TC021-c3/`, `experiments/TC019/RESULTADOS.md` |
 | ¿Una trampa en el fondo se vería? | **Depende del guardián** (TC020, 21 de 21 como se predijo): `#print axioms` del teorema final no ve ninguna de las 3 trampas; el recorrido de todo el entorno ve los axiomas sembrados; `leanchecker` ve la que se saltó el kernel. Juntos, las 3 (hallazgo 14) | `experiments/TC020/RESULTADOS.md` |
 
-Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien. TC019 y TC021 no pudieron decidirlo en war por memoria (hallazgos 12 y 13); con-leche, que no necesita el export, aceptó los 5 teoremas (hallazgo 16). TC020 mostró qué guardianes ven una trampa en el fondo (hallazgo 14).
+Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y los axiomas no dicen si el kernel revisó bien. TC019 y TC021 no pudieron decidirlo en war por memoria (hallazgos 12 y 13); con-leche, que no necesita el export, aceptó los 5 teoremas (hallazgo 16) y confirmó que demuestran exactamente los enunciados del desafío (hallazgo 17). TC020 mostró qué guardianes ven una trampa en el fondo (hallazgo 14).
 
 ---
 
@@ -187,6 +187,19 @@ Hasta ahora **nada contradice** la nota del autor. Compilar no es demostrar, y l
   - Que con-leche no tenga errores: su prueba de consistencia es relativa a ZFC con inaccesibles.
   - Que sea una reproducción independiente: lo corrió una IA en la máquina del autor de este repositorio.
 - **Evidencia:** `experiments/TC021-c/RESULTADOS-c2.md` y `evidence/TC021-c2/`.
+
+## 17. `Main` demuestra exactamente los 5 enunciados: con-leche compara el desafío con la solución (TC021-c3, 3-dic)
+
+- **Qué encontramos:**
+  - Con `--compare`, con-leche revisó por separado el desafío de TC019 (los 5 enunciados de `Statements.lean` con `sorry`) y la solución (`Main`), y comprobó que cada uno de los 5 teoremas del desafío tiene en `Main` un teorema con el mismo nombre y **el mismo tipo**, revisado de punta a punta: «5 axioms justified by the solution Main (2660201 declarations accepted)». Código 0, 54 min 40 s, 27,7 GiB de pico.
+  - El control respondió: con el mutante M1 (`1 / 2` → `1 / 3` en `RiemannZetaZerosOnLine`), con-leche dice que `riemannZeta_eq_zero_re` «is not justified by the solution» y sale con 1.
+  - **4 de 4 como se predijo** (K1, CMP y CM1). Esta vez el disco alcanzó: C: empezó con 52 GB libres y nunca bajó de 18.
+- **Qué implica:** con los hallazgos 16 y 17, las dos preguntas que war no podía contestar con Comparator ni con los kernels del export tienen respuesta: **otro revisor acepta la prueba, y la prueba demuestra exactamente los enunciados del desafío**, sin cambiar ningún símbolo. Hasta ahora **nada contradice** la nota de Alpöge.
+- **Qué NO implica:**
+  - Que la matemática de Alpöge esté bien: dice que la prueba escrita en Lean pasa las reglas de con-leche y demuestra esos enunciados, no que la idea sea correcta.
+  - Que con-leche no tenga errores.
+  - Que sea una revisión independiente: lo corrió una IA en la máquina del autor de este repositorio. Falta que personas que no seamos nosotros lo repitan.
+- **Evidencia:** `experiments/TC021-c/RESULTADOS-c3.md` y `evidence/TC021-c3/`.
 
 ---
 

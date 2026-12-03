@@ -1,0 +1,33 @@
+{
+ "pasos": {
+  "k1_bueno": {
+   "codigo": 0,
+   "veredicto": "ACEPTA",
+   "prediccion": "ACEPTA",
+   "coincide": true
+  },
+  "k1_trampa": {
+   "codigo": 1,
+   "veredicto": "RECHAZA",
+   "prediccion": "RECHAZA",
+   "coincide": true
+  },
+  "cmp_desafio": {
+   "codigo": 0,
+   "veredicto": "ACEPTA",
+   "prediccion": "ACEPTA",
+   "coincide": true
+  },
+  "cm1_mutante": {
+   "codigo": 1,
+   "veredicto": "RECHAZA",
+   "prediccion": "RECHAZA",
+   "coincide": true
+  }
+ },
+ "coinciden": 4,
+ "total": 4,
+ "K1_responde": true,
+ "limpieza": 0,
+ "corrida_valida": true
+}

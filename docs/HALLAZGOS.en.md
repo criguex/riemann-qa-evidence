@@ -15,10 +15,10 @@ Last update: 2026-12-03.
 | Does it build completely? | **Yes, B1-b**: all 175,187 modules, exit 0 and 0 `error:` lines (B1 was cut short by memory and B1-b finished it) | `experiments/B1/RESULTADOS.md` and `evidence/B1/B1-b/` |
 | Does it use hidden "trust me" steps? | **No, as far as axioms go (TC017-c)**: the 5 theorems of `Main` use only `propext`, `Classical.choice` and `Quot.sound`, by `#print axioms` and recomputed from the proofs; none of the project's 1,905,921 constants declares an axiom or depends on another one; nothing depends on `sorryAx` or `native_decide`. Still to see: whether a trap deep in the proof would show (TC020) | `experiments/TC017/RESULTADOS.md` and `evidence/TC017-c/` |
 | Does another kernel accept it? | **Yes, con-leche (TC021-c2):** it accepts the 5 theorems of `Main`, 1,468,414 declarations, reading the `.olean` files without going through the export (findings 15 and 16). With nanoda, lean4lean and `leanchecker`, no verdict: the export of `Main` does not fit on war, `lean4export` stalls at 23 GB (TC021, finding 13) | `experiments/TC021-c/RESULTADOS-c2.en.md`, `evidence/TC021-c2/`, `experiments/TC021/RESULTADOS.md` |
-| Does it prove exactly the statement? | **No verdict**: Comparator (8 of 8 traps and the control in TC019-a) cannot handle `Main` on war. It keeps the export as text in memory and, with 23 GB exported and not finished, it filled the 64 GB of swap (TC019-b2, finding 12). con-leche (`--compare`) reached 72% and was braked by lack of disk on war (TC021-c2, finding 16) | `experiments/TC019/RESULTADOS.md`, `evidence/TC019-b2/` |
+| Does it prove exactly the statement? | **Yes, con-leche (TC021-c3):** `--compare` checks that the 5 theorems of `Main` have the same type as the challenge's ("5 axioms justified by the solution Main") and refuses the M1 mutant (finding 17). Comparator, no verdict: it did not fit in war's memory (TC019-b2, finding 12) | `experiments/TC021-c/RESULTADOS-c3.en.md`, `evidence/TC021-c3/`, `experiments/TC019/RESULTADOS.md` |
 | Would a trap deep in the proof show? | **It depends on the guard** (TC020, 21 of 21 as predicted): `#print axioms` of the final theorem sees none of the 3 traps; the walk over the whole environment sees the planted axioms; `leanchecker` sees the one that skipped the kernel. Together, all 3 (finding 14) | `experiments/TC020/RESULTADOS.en.md` |
 
-So far **nothing contradicts** the author's note. Building is not proving, and the axioms do not say whether the kernel checked correctly. TC019 and TC021 could not decide it on war because of memory (findings 12 and 13); con-leche, which does not need the export, accepted the 5 theorems (finding 16). TC020 showed which guards see a trap deep in the proof (finding 14).
+So far **nothing contradicts** the author's note. Building is not proving, and the axioms do not say whether the kernel checked correctly. TC019 and TC021 could not decide it on war because of memory (findings 12 and 13); con-leche, which does not need the export, accepted the 5 theorems (finding 16) and confirmed that they prove exactly the challenge statements (finding 17). TC020 showed which guards see a trap deep in the proof (finding 14).
 
 ---
 
@@ -187,6 +187,19 @@ So far **nothing contradicts** the author's note. Building is not proving, and t
   - That con-leche has no bugs: its consistency proof is relative to ZFC with inaccessibles.
   - That this is an independent reproduction: an AI ran it on the machine of this repository's author.
 - **Evidence:** `experiments/TC021-c/RESULTADOS-c2.en.md` and `evidence/TC021-c2/`.
+
+## 17. `Main` proves exactly the 5 statements: con-leche compares the challenge with the solution (TC021-c3, Dec 3)
+
+- **What we found:**
+  - With `--compare`, con-leche checked separately TC019's challenge (the 5 statements of `Statements.lean` with `sorry`) and the solution (`Main`), and checked that each of the 5 challenge theorems has in `Main` a theorem with the same name and **the same type**, checked end to end: "5 axioms justified by the solution Main (2660201 declarations accepted)". Exit 0, 54 min 40 s, 27.7 GiB peak.
+  - The control answered: with the M1 mutant (`1 / 2` → `1 / 3` in `RiemannZetaZerosOnLine`), con-leche says `riemannZeta_eq_zero_re` "is not justified by the solution" and exits with 1.
+  - **4 of 4 as predicted** (K1, CMP and CM1). This time the disk was enough: C: started with 52 GB free and never went below 18.
+- **What it implies:** with findings 16 and 17, the two questions war could not answer with Comparator or with the export-based kernels have an answer: **another checker accepts the proof, and the proof proves exactly the challenge statements**, without changing any symbol. So far **nothing contradicts** Alpöge's note.
+- **What it does NOT imply:**
+  - That Alpöge's mathematics is right: it says the proof written in Lean passes con-leche's rules and proves those statements, not that the idea is correct.
+  - That con-leche has no bugs.
+  - That this is an independent review: an AI ran it on the machine of this repository's author. People who are not us still need to repeat it.
+- **Evidence:** `experiments/TC021-c/RESULTADOS-c3.en.md` and `evidence/TC021-c3/`.
 
 ---
 

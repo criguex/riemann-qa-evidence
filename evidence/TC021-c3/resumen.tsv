@@ -1,0 +1,37 @@
+# inicio_epoch	1796277638.242
+# comando	python3 -I /home/nse/riemann-qa-evidence/experiments/TC021-c/resumen_c.py /home/nse/riemann-qa-evidence/evidence/TC021-c3
+0.04	{
+0.04	 "pasos": {
+0.04	  "k1_bueno": {
+0.04	   "codigo": 0,
+0.04	   "veredicto": "ACEPTA",
+0.04	   "prediccion": "ACEPTA",
+0.04	   "coincide": true
+0.04	  },
+0.04	  "k1_trampa": {
+0.04	   "codigo": 1,
+0.04	   "veredicto": "RECHAZA",
+0.04	   "prediccion": "RECHAZA",
+0.04	   "coincide": true
+0.04	  },
+0.04	  "cmp_desafio": {
+0.04	   "codigo": 0,
+0.04	   "veredicto": "ACEPTA",
+0.04	   "prediccion": "ACEPTA",
+0.04	   "coincide": true
+0.04	  },
+0.04	  "cm1_mutante": {
+0.04	   "codigo": 1,
+0.04	   "veredicto": "RECHAZA",
+0.04	   "prediccion": "RECHAZA",
+0.04	   "coincide": true
+0.04	  }
+0.04	 },
+0.04	 "coinciden": 4,
+0.04	 "total": 4,
+0.04	 "K1_responde": true,
+0.04	 "limpieza": 0,
+0.04	 "corrida_valida": true
+0.04	}
+# fin_s	0.04
+# codigo_salida	0
