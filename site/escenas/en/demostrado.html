@@ -3,14 +3,16 @@
 <meta charset="utf-8">
 <title>Is it proved yet?</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Scene 6 for kids: what has already been checked in Alpöge&#x27;s proof, what is still missing (a jigsaw puzzle of 175,187 pieces) and what only people check.">
+<meta name="description" content="Scene 6 for kids: what has already been checked in Alpöge&#x27;s proof (the question, the 175,187 pieces, the «trust me»s and another checker) and what only people check.">
 <link rel="alternate" hreflang="es" href="../demostrado.html">
 <!-- Escena para niños de primaria (unos 10 años). Página sola, sin dependencias externas: no carga fuentes, imágenes ni scripts de fuera; funciona sin internet.
      Grabación: con «?grabar» en la dirección se muestra solo el dibujo de 800 × 500 y la animación queda quieta; window.escena.ir(t) pinta el segundo t.
-     Cifras: 175 187 piezas = módulos .lean de la prueba (experiments/TC014/RESULTADOS.md, H1; prereg/B1-build-completo-alpoge-war.md, H2).
-     2 014 armadas sin errores en media hora: experiments/B0/RESULTADOS.md (M1 y H3).
-     42 a 47 horas: experiments/B0/RESULTADOS.md (M2, estimación). B1 está en curso y no tiene resultados en evidence/.
-     Luz verde: experiments/TC018/RESULTADOS.md (el enunciado) y experiments/TC023/RESULTADOS.md (la zeta de verdad).
+     Al día el 2026-12-03.
+     Cifras: 175 187 piezas = módulos .lean de la prueba (experiments/TC014/RESULTADOS.md, H1).
+     Las 175 187 compiladas, exit 0 y 0 líneas «error:»: B1-b (experiments/B1/RESULTADOS.md).
+     Los 3 «créeme» de siempre: TC017-c (experiments/TC017/RESULTADOS.md).
+     Otro revisor: con-leche, TC021-c2 y TC021-c3 (experiments/TC021-c/RESULTADOS-c2.md y RESULTADOS-c3.md).
+     Luz verde de arriba: experiments/TC018/RESULTADOS.md (el enunciado) y experiments/TC023/RESULTADOS.md (la zeta de verdad).
      Alpöge con Claude, 20-nov-2026: docs/CONTEXTO-ALPOGE.md. -->
 <style>
 /* ===== Base: los mismos colores y la misma idea de las estaciones de site/ (cuaderno cuadriculado en claro, tablero de tiza en oscuro) ===== */
@@ -117,7 +119,7 @@ html.grabar .escenario svg { width: 800px; height: 500px; border: 0; border-radi
   <p class="pregunta">The question: <strong>«So is it proved now?»</strong></p>
   <h1>The traffic light of the giant proof</h1>
   <figure class="escenario">
-    <svg id="lienzo" viewBox="0 0 800 500" role="img" aria-label="Animation of a traffic light with three lights. Green: it has already been checked that the question is written correctly and that the zeta is the real one. Yellow: a jigsaw puzzle of 175,187 pieces still has to be put together; in the pilot test 2,014 were put together without errors and the rest is in progress. Gray: the deep mathematics is checked by people. It is still being checked." aria-describedby="texto-escena"></svg>
+    <svg id="lienzo" viewBox="0 0 800 500" role="img" aria-label="Animation of a traffic light with three lights. Green: it has already been checked that the question is written correctly and that the zeta is the real one. Green again: the jigsaw puzzle of 175,187 pieces is put together and checked, without errors; it only uses the 3 usual «trust me»s and another checker accepted it. Gray: whether the deep idea is right, mathematicians say. The computer found no problems; other people still need to check it." aria-describedby="texto-escena"></svg>
     <p class="subtitulo" id="subtitulo" aria-hidden="true"></p>
     <div class="botones">
       <button class="boton" id="pausa" type="button" aria-pressed="false">Pause</button>
@@ -131,24 +133,23 @@ html.grabar .escenario svg { width: 800px; height: 500px; border: 0; border-radi
       <li>In November 2026, the mathematician Levent Alpöge published a proof written for Lean.</li>
       <li>He made it with help from Claude, an AI.</li>
       <li><strong>Green light, already checked:</strong> the question is the real Riemann rule, with the real zeta.</li>
-      <li><strong>Yellow light, still missing:</strong> the proof is a jigsaw puzzle of 175,187 pieces.</li>
-      <li>In a half-hour pilot test, Lean checked 2,014 of them, without errors.</li>
-      <li>Now it is checking all of them. We estimate 42 to 47 hours.</li>
-      <li>Then we have to ask it which «trust me»s it used.</li>
-      <li><strong>Gray light, only people:</strong> understanding the deep mathematics. Mathematicians do that.</li>
+      <li><strong>Another green light:</strong> the proof is a jigsaw puzzle of 175,187 pieces, and Lean checked all of them, without errors.</li>
+      <li>We asked it which «trust me»s it used: only the usual 3, the ones almost every proof uses.</li>
+      <li>Another checker, different from Lean, checked all of it and said it does answer the question.</li>
+      <li><strong>Gray light, only people:</strong> knowing whether the deep idea is right. Mathematicians say that.</li>
       <li>Careful: Claude helped Alpöge, and Claude also made this drawing. This is not an independent check.</li>
-      <li>Answer: it is still being checked. We do not say whether it is right or wrong.</li>
+      <li>Answer: the computer found no problems. Other people still need to check it. We do not say whether it is right or wrong.</li>
     </ul>
   </section>
   <section class="ojo" aria-label="To do at home or in class">
     <strong>To do at home or in class</strong>
-    <p>Do a jigsaw puzzle in pairs: one puts it together and the other checks each piece. Count how many you have every 5 minutes and work out how much is left.</p>
+    <p>Do a jigsaw puzzle in pairs: one puts it together and the other checks each piece. At the end, ask a third person to check it. Did they find something you missed?</p>
   </section>
   <details>
     <summary>For grown-ups: where each thing comes from</summary>
     <ul>
-      <li>Green: TC018 changed the statement on purpose (for example, ½ → ⅓) and checked that each change gives a different question: 14 of 14 rows came out as predicted; TC023 checked in Lean that Mathlib's <code>riemannZeta</code> is the only function that matches the series Σ n<sup>−s</sup>. That measures the statement, not the proof.</li>
-      <li>Yellow: 175,187 modules (<code>experiments/TC014/RESULTADOS.md</code>); 2,014 compiled without a single <code>error:</code> line in the 30 minutes of the B0 pilot (<code>experiments/B0/RESULTADOS.md</code>). B1 (the full build) is in progress. After it come TC017 (axioms), TC019, TC021 and TC022.</li>
+      <li>Top green: TC018 changed the statement on purpose (for example, ½ → ⅓) and checked that each change gives a different question: 14 of 14 rows came out as predicted; TC023 checked in Lean that Mathlib's <code>riemannZeta</code> is the only function that matches the series Σ n<sup>−s</sup>. That measures the statement, not the proof.</li>
+      <li>Middle green: the 175,187 modules build with exit 0 and 0 <code>error:</code> lines (B1-b, <code>experiments/B1/RESULTADOS.md</code>); the 5 theorems use only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> (TC017-c); and con-leche, a checker different from Lean's kernel, accepts the 5 theorems and confirms that they prove exactly the statements (TC021-c2 and TC021-c3).</li>
       <li>Gray: <code>docs/alpoge/REVISION-remark.md</code> separates what we can measure from what we cannot. This is not peer review.</li>
     </ul>
   </details>
@@ -202,13 +203,14 @@ function pintar(t) {
 /* ===== Esta escena ===== */
 /* ¿Ya está demostrado? Semáforo de tres luces.
    Verde: TC018 (el enunciado es el correcto: experiments/TC018/RESULTADOS.md) y TC023 (la zeta es la de verdad: experiments/TC023/RESULTADOS.md).
-   Amarillo: 175 187 piezas = módulos .lean de la prueba (experiments/TC014/RESULTADOS.md, H1; prereg/B1-build-completo-alpoge-war.md, H2).
-             2 014 compiladas sin errores en el piloto B0 (experiments/B0/RESULTADOS.md, M1 y H3: 0 líneas «error:»).
-             42 a 47 horas: estimación de B0 (experiments/B0/RESULTADOS.md, M2). B1 sigue corriendo y no tiene resultados en evidence/.
-             «Qué créeme usa» = TC017 (prereg/B1-build-completo-alpoge-war.md, «Qué NO dice»).
+   Verde, segunda caja (al día el 2026-12-03): 175 187 piezas = módulos .lean de la prueba (experiments/TC014/RESULTADOS.md, H1);
+             las 175 187 compiladas, exit 0 y 0 líneas «error:» en B1-b (experiments/B1/RESULTADOS.md).
+             Los 3 «créeme» de siempre (propext, Classical.choice, Quot.sound): TC017-c (experiments/TC017/RESULTADOS.md).
+             Otro revisor la aceptó entera: con-leche, TC021-c2 (1 468 414 declaraciones) y TC021-c3 (--compare, 5 de 5 enunciados)
+             (experiments/TC021-c/RESULTADOS-c2.md y RESULTADOS-c3.md).
    Gris: las matemáticas de fondo las revisan personas (docs/alpoge/REVISION-remark.md). */
 const DUR = 12, T_QUIETO = 11.4;
-const PIEZAS = 175187, ARMADAS = 2014;
+const PIEZAS = 175187, ARMADAS = 175187;
 const fmtN = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const BX = 140, BW = 616, BY = 240, BH = 28;
 function luz(y, color, on) {
@@ -221,15 +223,15 @@ function dibujar(t) {
   let s = titulo("Is it proved yet?");
   const o1 = suave(fase(t, 0.4, 0.9)), o2 = suave(fase(t, 2.8, 3.3)), o3 = suave(fase(t, 7.8, 8.3));
   s += '<rect x="30" y="66" width="70" height="356" rx="20" fill="var(--gris-suave)" stroke="var(--tinta)" stroke-width="2.5"/>';
-  s += luz(110, "var(--verde)", o1) + luz(246, "var(--amarillo)", o2) + luz(380, "var(--gris)", o3);
+  s += luz(110, "var(--verde)", o1) + luz(246, "var(--verde)", o2) + luz(380, "var(--gris)", o3);
   // Verde
   s += caja(68, 86, "var(--verde-suave)", "var(--verde)", o1);
   s += texto(142, 102, "Already checked ✓", { a: "start", f: 26, w: 800, op: o1 });
   s += texto(142, 136, "The question is written right, and the zeta is the real one.", { a: "start", f: 21, op: o1, max: 620 });
   // Amarillo
-  s += caja(164, 160, "var(--amarillo-suave)", "var(--naranja)", o2);
-  s += texto(142, 198, "Still missing: putting the puzzle together", { a: "start", f: 26, w: 800, op: o2 });
-  s += texto(142, 226, "It has " + fmtN(PIEZAS) + " pieces. Lean checks each one.", { a: "start", f: 21, op: o2, max: 620 });
+  s += caja(164, 160, "var(--verde-suave)", "var(--verde)", o2);
+  s += texto(142, 198, "Put together and checked ✓", { a: "start", f: 26, w: 800, op: o2 });
+  s += texto(142, 226, "It has " + fmtN(PIEZAS) + " pieces. Lean checked all of them.", { a: "start", f: 21, op: o2, max: 620 });
   if (o2 > 0) {
     let b = '<g opacity="' + o2.toFixed(3) + '">';
     b += '<rect x="' + BX + '" y="' + BY + '" width="' + BW + '" height="' + BH + '" rx="6" fill="var(--ficha)" stroke="var(--tinta)" stroke-width="2"/>';
@@ -238,25 +240,17 @@ function dibujar(t) {
     const hechas = Math.round(ARMADAS * f);
     const ancho = Math.max(f > 0 ? 3 : 0, BW * hechas / PIEZAS);
     b += '<rect x="' + BX + '" y="' + BY + '" width="' + ancho.toFixed(2) + '" height="' + BH + '" fill="var(--verde)"/>';
-    if (t > 5.4) {
-      const corre = (t * 40) % 24;
-      b += '<clipPath id="resto"><rect x="' + (BX + ancho + 2) + '" y="' + (BY + 2) + '" width="' + (BW - ancho - 4) + '" height="' + (BH - 4) + '" rx="4"/></clipPath>';
-      b += '<g clip-path="url(#resto)" opacity="0.55">';
-      for (let x = BX - 40 + corre; x < BX + BW + 40; x += 24) b += '<path d="M' + x.toFixed(1) + " " + (BY + BH) + " l14 -" + BH + " l8 0 l-14 " + BH + ' z" fill="var(--amarillo)"/>';
-      b += "</g>";
-      b += texto(BX + BW / 2 + 30, BY + 20, "putting the rest together… (in progress)", { f: 18, w: 700, op: suave(fase(t, 5.4, 5.8)) });
-    }
     b += '<path d="M' + (BX + 4) + " " + (BY + BH + 4) + " l-7 10 l14 0 z" + '" fill="var(--tinta)" opacity="' + f.toFixed(3) + '"/>';
-    b += texto(BX + 16, BY + BH + 20, fmtN(hechas) + " put together in the pilot test, without errors.", { a: "start", f: 18, op: f, max: 600 });
+    b += texto(BX + 16, BY + BH + 20, fmtN(hechas) + " of " + fmtN(PIEZAS) + " pieces, without errors.", { a: "start", f: 18, op: f, max: 600 });
     b += "</g>";
     s += b;
   }
-  s += texto(BX, 314, "Estimate: 42 to 47 hours. Then: see which «trust me»s it uses.", { a: "start", f: 18, op: suave(fase(t, 5.8, 6.3)) * o2, c: "suave", max: 620 });
+  s += texto(BX, 314, "It only uses the usual 3 «trust me»s. Another checker accepted it.", { a: "start", f: 18, op: suave(fase(t, 5.8, 6.3)) * o2, c: "suave", max: 620 });
   // Gris
   s += caja(334, 90, "var(--gris-suave)", "var(--gris)", o3);
   s += texto(142, 368, "Only people", { a: "start", f: 26, w: 800, op: o3 });
-  s += texto(142, 402, "Mathematicians check the deep mathematics.", { a: "start", f: 21, op: o3, max: 620 });
-  s += cartel(["It is still being checked."], suave(fase(t, 9.8, 10.2)));
+  s += texto(142, 402, "Whether the deep idea is right, mathematicians say.", { a: "start", f: 21, op: o3, max: 620 });
+  s += cartel(["The computer found no problems.", "Other people still need to check it."], suave(fase(t, 9.8, 10.2)));
   return s;
 }
 
