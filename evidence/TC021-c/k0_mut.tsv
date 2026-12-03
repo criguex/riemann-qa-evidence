@@ -1,0 +1,8 @@
+# inicio_epoch	1796262418.516
+# comando	/home/nse/fase-build-herramientas/con-leche/.lake/build/bin/con-leche /home/nse/fase-build-trabajo/fixture.mut.ndjson
+0.01	con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.0s
+0.01	con-leche: stats: check pool: 0.001s wall, 12 workers, 18 records, busy 0.001s (6.1%); tail 0.000s after the last start, 3 busy then, 0.000s worker-time in it (1.7%)
+0.01	con-leche: stats: peak RSS 0.02 GiB
+0.01	con-leche: invalid: type mismatch in theorem target [at theorem target, fold position 17] (--verified) t=0.0s
+# fin_s	0.01
+# codigo_salida	1

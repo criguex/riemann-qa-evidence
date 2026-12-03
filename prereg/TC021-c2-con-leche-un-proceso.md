@@ -30,3 +30,11 @@ Las de TC021-c para C0, K0, K1, CMP, CM1 y R, **sin cambios**. Para X2:
 ## Ya visto antes de registrar
 
 Todo lo de TC021-c (arriba). No he corrido con-leche con `--constant` ni en modo de un solo proceso sobre nada de Alpöge.
+
+## Adenda 1 · 2026-12-03, antes de correr
+
+Después de registrar lo de arriba encontré la causa inmediata de la caída de TC021-c: **C: de war se llenó** (evento Volsnap 24 a las 02:13:04 UTC), el swap de WSL (un disco virtual en C:) dio errores de lectura y el kernel de WSL entró en pánico a las 02:13:45 UTC (`evidence/TC021-c/infra-kernel-panic.txt`; F31). No sé qué llenó el disco. Cambios, ninguno en las predicciones:
+
+- Los pasos corren con `experiments/TC021-c/freno_c.py` (copia de `freno_b.py`) en vez de `freno_b.py`. Agrega una sola condición: si `/mnt/c` tiene menos de 8 GB libres, manda SIGTERM al grupo del paso, SIGKILL a los 5 s si queda algo, y sale con 75 (INFRA). Revisa cada 5 s en vez de cada 60 (las otras dos condiciones siguen midiendo en minutos). Probado en la MacBook: con un umbral imposible frena al instante (75); con uno bajo devuelve el código del comando (3 y 0).
+- El vigía de `lanzar_war_b.sh` agrega una columna, `c_libre_gb` (GB libres de `/mnt/c`).
+- Con unos 33 GB libres en C: y el freno en 8 GB, el swap de WSL puede crecer unos 25 GB. Si X2 necesita más, el freno la para y es INFRA, no un rechazo.

@@ -18,11 +18,12 @@ Lista única de lo que falta, para no publicar por publicar. Actualizada el 2026
 
 | # | Qué | Estado | Dónde |
 |---|---|---|---|
-| B1 | **TC019-b y TC021 sin veredicto por memoria**: Comparator y los kernels independientes no caben con 40 GB | Opciones: subir WSL a ~56 GB (war tiene 64 físicos), una máquina más grande, un lean4export con la tabla de expresiones del tamaño final, o con-leche leyendo los `.olean` (TC021-c, por registrar) | Hallazgos 12 y 13 |
+| B1 | **TC019-b y TC021 sin veredicto por memoria**: Comparator y los kernels independientes no caben con 40 GB | Opciones: subir WSL a ~56 GB (war tiene 64 físicos), una máquina más grande, un lean4export con la tabla de expresiones del tamaño final, o con-leche leyendo los `.olean`: TC021-c leyó la build pero murió con WSL (hallazgo 15); TC021-c2, en curso | Hallazgos 12 y 13 |
 | B2 | **`ADN-Generation-Server` deshabilitada** hasta el viernes (pedido de Cristian, 2-dic) | La tarea `ADN-Rehabilitar-Viernes` la vuelve a habilitar y arrancar sola el **2026-12-04 a las 23:05** (hora de Colombia), para el generador de video del fin de semana. Borrar esa tarea después | war |
 | B3 | **Windows Update en pausa** hasta el 2026-12-04 | Se reactiva solo; revisar que no reinicie en medio de una corrida | `docs/PLAN-fase-build.md` |
 | B4 | **Export parcial de 23 GB** de TC021 en `~/fase-build-trabajo/main5.ndjson` | Borrarlo cuando Cristian decida | war |
 | B5 | **Evidencia de B1-c** y tarea `AlpogeB1c` | Decidir si se trae al repo y borrar la tarea | `docs/TRASPASO.md` |
+| B6 | **C: de war casi lleno**: unos 33 GB libres, con `swap=64GB` de WSL en C: (un swap lleno nunca cupo). En TC021-c, C: se llenó y el kernel de WSL entró en pánico (F31) | Liberar espacio en C: o bajar el swap en `.wslconfig` (por ejemplo a 24 GB). Borrar el export de 23 GB (B4) libera espacio dentro de WSL, pero no en C: hasta compactar su disco virtual. Mientras tanto, cada corrida lleva un freno de disco (`freno_c.py`, 8 GB). Además: la **MacBook** tiene 4,8 GB libres (99 %) | F31, `experiments/TC021-c/RESULTADOS.md` |
 
 ## C. Navier-Stokes sin fuerza (en `scientific-qa-evidence`)
 

@@ -7,14 +7,14 @@ set -u
 L=$(cd "$1" && pwd); mkdir -p "$2" "$4"; OUT=$(cd "$2" && pwd); H=$(cd "$3" && pwd); W=$(cd "$4" && pwd); REPO=$(pwd); E=$REPO/experiments/TC021-c
 export PATH="$HOME/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-4}
 CL=$H/con-leche/.lake/build/bin/con-leche
-FR="python3 -I $E/freno_b.py --sin-avance-min 60"
+FR="python3 -I $E/freno_c.py --sin-avance-min 60 --cada 5 --disco /mnt/c --disco-libre-gb 8"
 : > "$OUT/codigos.txt"
 paso() { local n=$1; shift; echo; echo "=== $n: $* ($(date -u +%T) UTC, RAM libre $(awk '/MemAvailable/{printf "%.1f GB", $2/1048576}' /proc/meminfo))"
   while [ "$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)" -lt 3 ]; do echo "RAM < 3 GB: espero"; sleep 60; done
   /usr/bin/time -v -o "$OUT/$n.time" python3 -u "$REPO/experiments/B0/sellar.py" "$OUT/$n.tsv" -- "$@"; local c=$?
   echo "=== $n: código $c"; echo "$n $c" >> "$OUT/codigos.txt"; }
 LP=$(cd $L && lake env printenv LEAN_PATH)
-paso entorno bash -c "date -u; uname -a; nproc; head -3 /proc/meminfo; df -h $L $W; for d in /sys/block/sd*; do echo read_ahead_kb \$d \$(cat \$d/queue/read_ahead_kb); done; cd $L && lean --version && sha256sum src/Main.lean src/Statements.lean; cd $H/con-leche && git rev-parse HEAD && cat lean-toolchain && sha256sum $CL && $CL --help | head -4; sha256sum $E/correr_b.sh $E/freno_b.py $E/resumen_b.py $REPO/experiments/TC019/generar.py; echo LEAN_PATH=$LP"
+paso entorno bash -c "date -u; uname -a; nproc; head -3 /proc/meminfo; df -h $L $W; for d in /sys/block/sd*; do echo read_ahead_kb \$d \$(cat \$d/queue/read_ahead_kb); done; cd $L && lean --version && sha256sum src/Main.lean src/Statements.lean; cd $H/con-leche && git rev-parse HEAD && cat lean-toolchain && sha256sum $CL && $CL --help | head -4; sha256sum $E/correr_b.sh $E/freno_c.py $E/resumen_b.py $REPO/experiments/TC019/generar.py; echo LEAN_PATH=$LP"
 paso al_dia bash -c "cd $L && lake build --no-build Main"
 # C0: ¿lee .olean de v4.33.1? (Statements: Mathlib y las 4 definiciones)
 paso c0_statements bash -c "cd $L && $FR --vigilar $OUT/c0_statements.tsv -- $CL --olean --progress --search-path=$LP -- Statements"

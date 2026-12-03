@@ -1,0 +1,8 @@
+entorno 0
+al_dia 0
+c0_statements 0
+k0_base 0
+k0_mut 1
+k1_build 0
+k1_bueno 0
+k1_trampa 1
