@@ -9,7 +9,7 @@
 <table>
 <tr>
 <td width="50%" valign="top"><a href="site/giant-proof/index.html"><img src="docs/assets/portada/giant-proof.png" width="360" alt="Screenshot of the page How did we check the giant proof?"></a><br><b><a href="site/giant-proof/index.html">How did we check the giant proof?</a></b><br>One page for curious people aged 10 and up: each step, what we know and what is still missing. <sub><a href="site/prueba-gigante/index.html">En español</a></sub></td>
-<td width="50%" valign="top"><a href="docs/3d/auditoria-alpoge/alpoge-audit.html"><img src="docs/assets/portada/audit-3d-en.png" width="360" alt="Screenshot of the 3D figure: seven stations on a line, one per question"></a><br><b><a href="docs/3d/auditoria-alpoge/alpoge-audit.html">The audit in 3D</a></b><br>Seven stations, one per question, each with its own machine. The two checks that did not fit in memory are marked ⏸, not ✓. <sub><a href="docs/3d/auditoria-alpoge/auditoria-alpoge.html">En español</a> · <a href="docs/3d/auditoria-alpoge/LEEME.md">how it was made</a></sub></td>
+<td width="50%" valign="top"><a href="docs/3d/auditoria-alpoge/alpoge-audit.html"><img src="docs/assets/portada/audit-3d-en.png" width="360" alt="Screenshot of the 3D figure: seven stations on a line, one per question"></a><br><b><a href="docs/3d/auditoria-alpoge/alpoge-audit.html">The audit in 3D</a></b><br>Seven stations, one per question, each with its own machine. The two checks that did not fit in memory were answered by con-leche, another teacher that reads the proof without making the giant copy; what is left is marked ⏸, not ✓. <sub><a href="docs/3d/auditoria-alpoge/auditoria-alpoge.html">En español</a> · <a href="docs/3d/auditoria-alpoge/LEEME.md">how it was made</a></sub></td>
 </tr>
 </table>
 
