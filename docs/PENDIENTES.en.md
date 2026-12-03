@@ -10,8 +10,8 @@ A single list of what is left, so nothing gets published just to publish it. Upd
 |---|---|---|---|
 | ~~A1~~ | ~~**License** of the repository~~ | **Done (Dec 3):** Apache-2.0 for code and CC BY 4.0 for text and data (`113102e`); the READMEs say so and room 7 of the 3D figure shows it green | `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `LICENSE_STATUS*.md` |
 | ~~A2~~ | ~~**Remove home-network details**~~ | **Done (Dec 3):** the Mac mini's Tailscale IP was removed from the files (`3f54f5c`); it is still in old commits and Cristian decided to leave the history as it is | `docs/PLAN-fase-build.md`, its translation and `docs/TRASPASO.md` |
-| A3 | **Bring the latest of `alpoge-negativos` into `main`**: PR #2 was merged on Dec 3 at 01:23 UTC, but the branch has 33 more commits (con-leche, license, scenes, 3D figure). A new PR is needed | The pages link to `main` | GitHub |
-| A4 | **Make the repository public** and turn on GitHub Pages (`.github/workflows/pages.yml` is ready) | So others can see and repeat it | Repository settings |
+| ~~A3~~ | ~~**Bring the latest of `alpoge-negativos` into `main`**~~ | **Done (Dec 3):** PR #3 merged at 15:19 UTC (`ea0091d`), 8 of 8 checks green | GitHub, PR #3 |
+| ~~A4~~ | ~~**Make the repository public** and turn on GitHub Pages~~ | **Done (Dec 3):** public, Pages with `build_type: workflow` (Cristian's commands); deployment 47141046506 green, https://criguex.github.io/riemann-qa-evidence/ and the scenes return 200, and the site's 23 links to `main` exist | Repository settings |
 | A5 | **Publish or not** the drafts: two tool issues (lean4export and Comparator) and two messages for the Lean Zulip (the Riemann hypothesis thread and the con-leche thread), up to date with TC021-c2 and TC021-c3 | A useful, concrete contribution to the community: the con-leche result on a modest machine | `docs/borradores/` |
 
 ## B. Technical, on war

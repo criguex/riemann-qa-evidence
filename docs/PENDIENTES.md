@@ -10,8 +10,8 @@ Lista única de lo que falta, para no publicar por publicar. Actualizada el 2026
 |---|---|---|---|
 | ~~A1~~ | ~~**Licencia** del repo~~ | **Hecho (3-dic):** Apache-2.0 para el código y CC BY 4.0 para textos y datos (`113102e`); los README lo dicen y la sala 7 de la figura 3D la pone en verde | `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `LICENSE_STATUS*.md` |
 | ~~A2~~ | ~~**Quitar datos de la red de casa**~~ | **Hecho (3-dic):** la IP de Tailscale de la Mac mini salió de los archivos (`3f54f5c`); sigue en commits viejos y Cristian decidió dejar el historial como está | `docs/PLAN-fase-build.md`, su traducción y `docs/TRASPASO.md` |
-| A3 | **Unir en `main` lo último de `alpoge-negativos`**: el PR #2 se fusionó el 3-dic a la 01:23 UTC, pero la rama lleva 33 commits más (con-leche, licencia, escenas, figura 3D). Hace falta un PR nuevo | Las páginas enlazan a `main` | GitHub |
-| A4 | **Hacer público el repo** y activar GitHub Pages (`.github/workflows/pages.yml` ya está) | Para que otros lo vean y lo repitan | Configuración del repo |
+| ~~A3~~ | ~~**Unir en `main` lo último de `alpoge-negativos`**~~ | **Hecho (3-dic):** PR #3 fusionado a las 15:19 UTC (`ea0091d`), 8 de 8 checks en verde | GitHub, PR #3 |
+| ~~A4~~ | ~~**Hacer público el repo** y activar GitHub Pages~~ | **Hecho (3-dic):** público y Pages con `build_type: workflow` (comandos de Cristian); el despliegue 47141046506 salió en verde, https://criguex.github.io/riemann-qa-evidence/ y las escenas dan 200, y los 23 enlaces del sitio a `main` existen | Configuración del repo |
 | A5 | **Publicar o no** los borradores: dos issues de herramientas (lean4export y Comparator) y dos mensajes para el Zulip de Lean (hilo de la hipótesis de Riemann e hilo de con-leche), al día con TC021-c2 y TC021-c3 | Aporte útil y concreto a la comunidad: el resultado de con-leche en una máquina modesta | `docs/borradores/` |
 
 ## B. Técnico, en war
