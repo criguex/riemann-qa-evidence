@@ -2,6 +2,12 @@
 
 Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el contexto casi lleno. Rama de trabajo: `alpoge-negativos` (PR #2 hacia `main`). El PR #1 ya se fusionó en `main` (`f233940`).
 
+> **Al día el 2026-12-03 (01:15 hora de Colombia).** Lo de abajo es el estado del 30-nov; lo nuevo:
+> - **con-leche respondió las dos preguntas que war no podía contestar:** acepta los 5 teoremas de `Main` (TC021-c2, hallazgo 16) y `--compare` confirma que demuestran exactamente los enunciados del desafío, y rechaza el mutante M1 (TC021-c3, hallazgo 17). TC019 y TC021 siguen sin veredicto con Comparator, nanoda y lean4lean (memoria).
+> - **Disco de war:** en TC021-c, C: se llenó y el kernel de WSL entró en pánico (F31). Toda corrida pesada lleva `experiments/TC021-c/freno_c.py` (para si C: baja de 8 GB). El 2-dic se borraron `main5.ndjson` y los volcados, y se compactó el disco virtual de Ubuntu (C: con 52 GB libres al empezar TC021-c3; ~33 GB después).
+> - **war:** el clon toma el repo de `/home/nse/alpoge_piloto/rqa.bundle` (mandar un bundle incremental desde la Mac); entrar con `ssh criguex@war`. ADN deshabilitada hasta el viernes 4-dic a las 23:05 (tarea `ADN-Rehabilitar-Viernes`; borrarla después). Tareas `AlpogeTC021c`, `AlpogeTC021c2` y `AlpogeTC021c3` terminadas.
+> - Pendientes y decisiones de Cristian: `docs/PENDIENTES.md` (B6: disco de war y de la MacBook; scientific-qa-evidence: portada sin subir, CI y animaciones).
+
 ## Dónde va cada cosa
 
 | Qué | Estado | Dónde |
