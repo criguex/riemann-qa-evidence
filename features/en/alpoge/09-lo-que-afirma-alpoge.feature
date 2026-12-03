@@ -15,7 +15,7 @@ Feature: What Alpöge claims in his note is split into measured, pending and not
   Background:
     Given the alpo.ge note "remark.pdf", 4 pages, with SHA-256 "3fc97784…eb8d", the same as in docs/CONTEXTO-ALPOGE.md
     And its unofficial translation in "docs/alpoge/remark.es.md"
-    And the evidence of TC013, TC014, TC015, TC016, TC018, TC023 and B0, with B1 in progress
+    And the evidence of TC013, TC014, TC015, TC016, TC018, TC023, B0, B1-b, TC017-c, TC020, TC021-c2 and TC021-c3
 
   @A1 @no-comprobable
   Scenario: A1 · The Riemann hypothesis asks for optimal control over the primes and has guided mathematicians for 150 years
@@ -43,21 +43,25 @@ Feature: What Alpöge claims in his note is split into measured, pending and not
     And the evidence is in "evidence/TC018-b/TC018.json", "evidence/TC023/lean.tsv" and "evidence/TC023/numeros.json"
     But this measures the statement, not the proof
 
-  @A4 @B1 @TC017 @TC019 @TC021 @TC022 @pendiente
+  @A4 @B1 @TC017 @TC020 @TC021 @cumple
   Scenario: A4 · It is a proof: Lean accepts it in full
-    Given that B0 compiled 2,014 modules with 0 "error:" lines and that the tree has 175,187 modules
-    When the full build B1 finishes
-    Then TC017 (axioms), TC021 (independent kernel), TC022 (cache) and TC019 (Comparator) can be run
-    And today's evidence is in "experiments/B0/RESULTADOS.md" and "evidence/TC014/TC014.json"
-    But even if Lean accepts it, people have to check that the mathematics is correct
+    Given that B1-b compiled all 175,187 modules with exit 0 and 0 "error:" lines
+    And that TC017-c recomputed the axioms from the proofs: only "propext", "Classical.choice" and "Quot.sound"
+    When con-leche, a checker written separately from Lean's kernel, checks the 5 theorems of "Main" and everything they use (TC021-c2, Dec 3)
+    Then it accepts the 1,468,414 declarations, with exit code 0
+    And with "--compare" it confirms that "Main" proves the 5 challenge statements with the same type, and rejects mutant M1 (TC021-c3)
+    And the evidence is in "experiments/TC021-c/RESULTADOS-c2.md", "experiments/TC021-c/RESULTADOS-c3.md" and "evidence/TC021-c2/"
+    But Comparator, nanoda and lean4lean still have no verdict because of memory (TC019-b2, TC021), and TC022's poisoned cache was not run
+    But even if two checkers accept it, people have to check that the mathematics is correct
 
-  @A5 @B1 @TC017 @TC019 @TC018 @pendiente
+  @A5 @B1 @TC017 @TC018 @TC021 @cumple
   Scenario: A5 · The method resolves the generalized Riemann hypothesis
     Given that in Lean GRH is three of the author's definitions about Dirichlet L-functions, with no equivalent in Mathlib
     And that TC018 killed mutants M4 and M5 and found that the clause "(χ ≠ 1 ∨ s ≠ 1)" is mathematically redundant
-    When B1 finishes
-    Then it can be measured like A4 and A7 for the three Dirichlet theorems
-    And today's evidence is in "evidence/TC018-b/TC018.json"
+    When I measure the three Dirichlet theorems of "Main.lean" like A4 and A7
+    Then they compile, use only the three standard axioms and con-leche accepts them (TC021-c2)
+    And they prove exactly their statements in "Statements.lean" (TC021-c3)
+    And the evidence is in "evidence/TC018-b/TC018.json" and "experiments/TC021-c/RESULTADOS-c3.md"
     But the note says «GRH» without qualification, and what is in Lean is only for Dirichlet L-functions
 
   @A6 @no-comprobable
@@ -218,7 +222,7 @@ Feature: What Alpöge claims in his note is split into measured, pending and not
 
   @A24 @no-comprobable
   Scenario: A24 · «The Lean should be enough to make everything clear»
-    Given that establishing the result is A4, and it is pending
+    Given that establishing the result is A4, measured on Dec 3
     When I ask whether 17,374,215 lines make the argument clear to whoever reads it
     Then there is no way to measure it
     But not checkable does not mean false

@@ -37,9 +37,9 @@ Al final imprime una **versión de los datos** (calculada con los archivos de `e
 - **TC012:** la misma huella, `F6D7-A505-EE09`, con Python 3.13, 3.12 y 3.9 y en 9 entornos en el commit `e83723a`; en GitHub Actions, la misma con las tres versiones en `e6a5acd` ([TC012](../experiments/TC012/RESULTADOS.md)).
 - **G2-c (25-nov):** 6 de 6 chequeos OK ([G2](../experiments/G2/RESULTADOS.md)).
 
-### Estado en esta rama (medido el 2026-12-01)
+### Estado en esta rama (medido el 2026-12-02)
 
-Una corrida en la rama `bilingue` (macOS arm64, Python 3.9.6) dio la versión de los datos `f77b2bdd6ca8`, la huella `79C6-748B-0D3E` (al cerrar TC020, el 2026-12-02) y **6 de 6 OK**. Después de las corridas que se pararon en war hicieron falta dos cosas:
+Una corrida en la rama `alpoge-negativos` (macOS arm64, Python 3.9.6, el 2026-12-03, después de traer la evidencia de TC021-c3) dio la versión de los datos `54a45d3c08a7`, la huella `51D7-B980-598B` y **6 de 6 OK**. Antes, después de TC021-c y TC021-c2, era `f46c371c8686` (huella `E1E6-713D-2F28`); antes, la versión de los datos era `bf83df67822f` (huella `DBBB-6C85-5FD1`, después de la limpieza D2 a D6), y antes `f77b2bdd6ca8` (huella `79C6-748B-0D3E`, al cerrar TC020). Después de las corridas que se pararon en war hicieron falta dos cosas:
 
 - Los `.out` de TC019-b, TC019-b2 y TC021 pasan el límite de 100 MB de GitHub. Van comprimidos (`*.out.gz`, el mismo contenido, cuyo SHA-256 descomprimido es el del recibo), y un `.gitignore` en cada carpeta marca el archivo sin comprimir como no versionado por diseño, como ya se hizo con TC017-b.
 - TC019-b2 y TC021 se pararon a mano, por decisión de Cristian, así que sus recibos nombran archivos de resultado que no existen. Están declaradas en [`experiments/G2/corridas-paradas.tsv`](../experiments/G2/corridas-paradas.tsv), con quién decidió y por qué, y cada carpeta tiene un `LEEME.md` que lo explica. `verificar.py` cambia un resultado faltante por un aviso solo cuando están las dos cosas.

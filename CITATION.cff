@@ -10,6 +10,9 @@ authors:
     city: Medellín
     country: CO
 repository-code: "https://github.com/criguex/riemann-qa-evidence"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
 url: "https://github.com/criguex/riemann-qa-evidence"
 abstract: >-
   A software-QA audit package, run by AI assistants (Claude Code) at the
@@ -22,8 +25,10 @@ abstract: >-
   recomputes the axioms of the whole environment (only propext,
   Classical.choice and Quot.sound), mutates the statement, and tests
   Comparator against nine planted traps (9 of 9 caught). Comparator and
-  independent kernels could not check the main theorems because the export
-  of their closure did not fit in memory. Every run has a pre-registration,
+  the export-based kernels did not fit in memory; con-leche, a checker
+  independent of Lean's kernel that reads the compiled files, accepted the
+  five main theorems (1,468,414 declarations) and confirmed with --compare
+  that they prove exactly the challenge statements, refusing a mutated one. Every run has a pre-registration,
   a receipt with SHA-256 hashes and a published result, including failures.
   It does not prove or refute the Riemann hypothesis.
 keywords:
@@ -87,6 +92,12 @@ references:
       - name: ammkrn
     repository-code: "https://github.com/ammkrn/nanoda_lib"
     commit: 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
+  - type: software
+    title: "con-leche"
+    authors:
+      - name: Lean FRO
+    repository-code: "https://github.com/leanprover/con-leche"
+    commit: f619b39396be03e2a51ee96aa9ff20f9df6f3b78
   - type: software
     title: "landrun"
     authors:

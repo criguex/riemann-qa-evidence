@@ -4,6 +4,7 @@
 <title>Dominós de Lean</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Escena 4 para niños: una demostración es una fila de pasos, como dominós. Lean revisa cada paso y avisa si falta una ficha («sorry»).">
+<link rel="alternate" hreflang="en" href="en/dominos.html">
 <!-- Escena para niños de primaria (unos 10 años). Página sola, sin dependencias externas: no carga fuentes, imágenes ni scripts de fuera; funciona sin internet.
      Grabación: con «?grabar» en la dirección se muestra solo el dibujo de 800 × 500 y la animación queda quieta; window.escena.ir(t) pinta el segundo t.
      Cifras: los 11 dominós son un dibujo, no datos.
@@ -57,6 +58,7 @@ p { margin: 0; overflow-wrap: break-word; }
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
 .barra a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .barra a:hover { text-decoration: underline; }
+.derecha { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .etiqueta { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
 main { display: grid; gap: 1.6rem; padding-bottom: 2rem; }
 .pregunta { font-size: clamp(1.2rem, 3.6vw, 1.45rem); color: var(--tinta-suave); }
@@ -107,7 +109,7 @@ html.grabar .escenario svg { width: 800px; height: 500px; border: 0; border-radi
 <body>
 <header class="barra envoltura">
   <a href="index.html">← Todas las escenas</a>
-  <span class="etiqueta">Escena 4 de 6</span>
+  <span class="derecha"><span class="etiqueta">Escena 4 de 6</span><a class="idioma" href="en/dominos.html" lang="en" hreflang="en">English</a></span>
 </header>
 <main class="envoltura" id="contenido">
   <p class="pregunta">La pregunta: <strong>«¿Cómo revisa la computadora una demostración?»</strong></p>
@@ -142,7 +144,7 @@ html.grabar .escenario svg { width: 800px; height: 500px; border: 0; border-radi
     <summary>Para grandes: de dónde sale cada cosa</summary>
     <ul>
       <li>En este repositorio, programas con <code>sorry</code> y teoremas de tipo <code>False</code> ya terminaron con exit 0: por eso «exit 0 no es demostrado» (<code>prereg/B1-build-completo-alpoge-war.md</code>).</li>
-      <li>Qué «créeme» usa la prueba de Alpöge se mide en TC017 con <code>#print axioms</code>, sobre el build completo B1. Todavía no tiene resultados.</li>
+      <li>Qué «créeme» usa la prueba de Alpöge se midió en TC017-c, con <code>#print axioms</code> y recalculado desde las pruebas, sobre el build completo B1-b: solo los 3 de siempre (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
       <li>Los 11 dominós son un dibujo; no representan una cifra del repositorio.</li>
     </ul>
   </details>

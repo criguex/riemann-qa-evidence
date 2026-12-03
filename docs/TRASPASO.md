@@ -2,6 +2,22 @@
 
 Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el contexto casi lleno. Rama de trabajo: `alpoge-negativos` (PR #2 hacia `main`). El PR #1 ya se fusionó en `main` (`f233940`).
 
+> **Al día el 2026-12-03 (mañana, después de reiniciar).** Del bloque de las 10:05:
+> 1. **scientific-qa-evidence:** Pages publicó `main` (`63f3ff0`), `https://criguex.github.io/scientific-qa-evidence/animations/` da 200 y carga `rc.html` y `docs/assets/flow-scene.gif`, y los 14 GIF de la portada están en `main`. CI de `verify`: 7 de 8 jobs en verde; `verify (macos-latest, 3.9)` seguía en cola, esperando un runner (no falló; su gemelo `verificar (macos-latest, 3.9)` pasó).
+> 2. **Riemann:** (a) hecho: la línea de licencia de `README.md` y `README.es.md` dice Apache-2.0 + CC BY 4.0 y remite a `LICENSE_STATUS*.md`. (b) hecho: la sala 7 de la figura 3D tiene la licencia en verde (`datos.js`, `datos-en.js`), reconstruida con el motor en `707a184`; **falta verla en el navegador** (la MacBook estaba con presión de memoria; ver `docs/3d/auditoria-alpoge/LEEME.md`). (c) hecho: `docs/alpoge/REVISION-remark.md` pasa A4 y A5 a «medida, y coincide» con B1-b, TC017-c, TC020, TC021-c2 y TC021-c3 (8 medidas, 0 pendientes, 17 no comprobables), con lo que no dice; el Gherkin `features/alpoge/09-…` y su versión en inglés, igual (232 + 232 escenarios se leen con gherkin-official 39.0.0). `verificar.py`: 6 de 6, huella `51D7-B980-598B`. (d) **el PR #2 ya se fusionó** (3-dic, 01:23 UTC): lo que falta es un PR nuevo con los commits de `alpoge-negativos` que `main` no tiene, y después hacerlo público (lo corre Cristian con `!`).
+
+> **Al día el 2026-12-03 a las 10:05 hora de Colombia (Cristian reinicia la MacBook).** Qué sigue, en orden:
+> 1. **scientific-qa-evidence:** el PR #7 (portada con los 14 GIF y las escenas interactivas publicadas en Pages) se fusionó en `main` el 3-dic a las 14:59 UTC (commit `63f3ff0`). Falta comprobar que el CI de `main` salga en verde y que `https://criguex.github.io/scientific-qa-evidence/animations/` abra. La rama `ns-unforced` sigue sin subir (decisión aparte).
+> 2. **Riemann, antes de hacerlo público:** (a) la línea «Licencia: todavía no se ha elegido» de `README.md` y `README.es.md` (línea 277) debe decir Apache-2.0 + CC BY 4.0 (ya están `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `LICENSE_STATUS*.md` y `CITATION.cff`, commit `113102e`); (b) la sala 7 de la figura 3D (`docs/3d/auditoria-alpoge/datos.js` y `datos-en.js`) pone la licencia en rojo: pasarla a verde y reconstruir con el motor explain-in-3d; (c) `docs/alpoge/REVISION-remark.md` sigue con A4 y A5 «pendientes de TC019 y TC021»: ponerlos al día con con-leche (TC021-c2 y TC021-c3); (d) unir `alpoge-negativos` en `main` (PR) y que Cristian corra los comandos para hacerlo público y activar Pages (el sistema de permisos bloquea a Claude para subir a repos públicos; Cristian los corre con `!`). Decisión de Cristian: el historial con la IP de Tailscale se deja como está.
+> 3. **Zulip:** mandar el reply del hilo de con-leche (versión final en `docs/borradores/zulip-hilo-con-leche.md`), al final, cuando todo lo anterior esté hecho.
+> 4. ADN vuelve sola el viernes 4-dic a las 23:05 (tarea `ADN-Rehabilitar-Viernes`; borrarla después). La MacBook tiene ~4,8 GB libres.
+
+> **Al día el 2026-12-03 (01:15 hora de Colombia).** Lo de abajo es el estado del 30-nov; lo nuevo:
+> - **con-leche respondió las dos preguntas que war no podía contestar:** acepta los 5 teoremas de `Main` (TC021-c2, hallazgo 16) y `--compare` confirma que demuestran exactamente los enunciados del desafío, y rechaza el mutante M1 (TC021-c3, hallazgo 17). TC019 y TC021 siguen sin veredicto con Comparator, nanoda y lean4lean (memoria).
+> - **Disco de war:** en TC021-c, C: se llenó y el kernel de WSL entró en pánico (F31). Toda corrida pesada lleva `experiments/TC021-c/freno_c.py` (para si C: baja de 8 GB). El 2-dic se borraron `main5.ndjson` y los volcados, y se compactó el disco virtual de Ubuntu (C: con 52 GB libres al empezar TC021-c3 y 43,7 GB al terminar).
+> - **war:** el clon toma el repo de `/home/nse/alpoge_piloto/rqa.bundle` (mandar un bundle incremental desde la Mac); entrar con `ssh criguex@war`. ADN deshabilitada hasta el viernes 4-dic a las 23:05 (tarea `ADN-Rehabilitar-Viernes`; borrarla después). Tareas `AlpogeTC021c`, `AlpogeTC021c2` y `AlpogeTC021c3` terminadas.
+> - Pendientes y decisiones de Cristian: `docs/PENDIENTES.md` (B6: disco de war y de la MacBook; scientific-qa-evidence: portada sin subir, CI y animaciones).
+
 ## Dónde va cada cosa
 
 | Qué | Estado | Dónde |
@@ -42,7 +58,7 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
 - **war:** `ssh criguex@war` (Windows), y `wsl -u nse -e bash -s < script` (los comandos con `|` o `$` van por stdin, porque `cmd` los rompe). PowerShell: `powershell -NoProfile -Command -` por stdin, **una instrucción por línea**.
   - Si Windows queda con menos de unos 5 GB libres, sshd corta las conexiones (pasó con 48 GB). Windows Update está en pausa hasta el 2026-12-04.
 - **guerra:** `ssh criguex@guerra`, WSL con el usuario `cris`. C: tiene unos 10 GB libres y su disco de WSL no se encoge.
-- **Mac mini:** `ssh cris@100.100.36.82`.
+- **Mac mini:** `ssh cris@<mac-mini>`.
   - Por ssh, `claude` no tiene la sesión iniciada (llavero). Para abrir una sesión allá: copiar un `.command` y hacer `open ~/x.command`, que la abre en la sesión gráfica.
   - Herramientas de la fase final en `~/Projects/fase-build-herramientas`, Mathlib propio en `~/Projects/tc022a-lean/B`.
   - Sesiones con Remote Control abiertas el 29-nov: «EVA · comentarios de Santiago» y «Mac mini · gestión».
@@ -77,3 +93,5 @@ Escrito por la sesión de Claude Code en la MacBook (obsidian-cris), con el cont
 - Hecho: U1 compila (2 270 módulos, 0 errores), U2, U3 (solo 3 axiomas), U4 y U5 (Comparator 6 de 6, también con nanoda), U6 (4 mutantes rechazados, control aceptado), U8. U7: los tipos muestran que todo teorema de explosión es condicional; la búsqueda en todo el entorno se repite como `u7b` (error de tipos en mi script, corregido). U10: `leanchecker` y lean4lean aceptan `Solution` (813 127 declaraciones). U9: los 8 puentes con el texto de Clay demostrados (commits `e07a7c6`, `1993c8a`). **La auditoría está completa**; falta solo la decisión de publicar (ver `docs/PENDIENTES.md`).
 - Al terminar: traer `run/` otra vez, completar RESULTS, y borrar la tarea `QAUnforcedNS`.
 - `ADN-Generation-Server` sigue **deshabilitada** (decisión de Cristian del 1-dic): habilitarla al terminar la fase.
+
+- **2-dic, 21:12 (Colombia):** ADN estaba corriendo otra vez; Cristian pidió apagarla hasta el viernes. Quedó deshabilitada, y la tarea `ADN-Rehabilitar-Viernes` la rehabilita y arranca el 2026-12-04 a las 23:05. TC021-c (con-leche) corre en war desde el 3-dic 01:42 UTC, con límite el viernes 23:00.

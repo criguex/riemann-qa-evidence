@@ -1,0 +1,80 @@
+=== kernel-panic-1796264025-{92529016-dff1-4561-bf0e-a52568228964}.txt 12/02/2026 21:13:45 4123
+[14569.147569] Read-error on swap-device (8:32:17384)
+[14569.147810] I/O error, dev sdc, sector 17144 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[14569.148113] Read-error on swap-device (8:32:17144)
+[14569.151325] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000087
+[14569.151601] CPU: 2 UID: 0 PID: 147 Comm: mini_init Not tainted 6.18.33.2-microsoft-standard-WSL2 #1 PREEMPT(none) 
+[14569.151953] Call Trace:
+[14569.152016]  <TASK>
+[14569.152105]  dump_stack_lvl+0x2b/0x90
+[14569.152267]  dump_stack+0x14/0x20
+[14569.152397]  vpanic+0x2e7/0x340
+[14569.152552]  panic+0x5b/0x60
+[14569.152698]  do_exit+0x952/0xad0
+[14569.152844]  do_group_exit+0x38/0x90
+[14569.152972]  get_signal+0x89a/0x8a0
+[14569.153109]  ? srso_return_thunk+0x5/0x5f
+[14569.153215]  ? do_nanosleep+0x145/0x160
+[14569.153382]  arch_do_signal_or_restart+0x32/0x240
+[14569.153476]  ? __pfx_hrtimer_wakeup+0x10/0x10
+[14569.153566]  exit_to_user_mode_loop+0x86/0x100
+[14569.153750]  do_syscall_64+0x266/0x990
+[14569.153844]  ? srso_return_thunk+0x5/0x5f
+[14569.153967]  ? srso_return_thunk+0x5/0x5f
+[14569.154109]  ? ksys_read+0xcf/0xe0
+[14569.154232]  ? srso_return_thunk+0x5/0x5f
+[14569.154334]  ? __x64_sys_read+0x1d/0x30
+[14569.154424]  ? single_release+0x37/0x50
+[14569.154567]  ? srso_return_thunk+0x5/0x5f
+[14569.154700]  ? kfree+0x344/0x3d0
+[14569.154848]  ? __fput+0x1a2/0x2c0
+[14569.155032]  ? srso_return_thunk+0x5/0x5f
+[14569.155221]  ? kmem_cache_free+0x47b/0x4c0
+[14569.155378]  ? srso_return_thunk+0x5/0x5f
+[14569.155497]  ? __fput+0x1a2/0x2c0
+[14569.155647]  ? srso_return_thunk+0x5/0x5f
+[14569.155781]  ? fput_close_sync+0x41/0xa0
+[14569.155862]  ? srso_return_thunk+0x5/0x5f
+[14569.155967]  ? __x64_sys_close+0x42/0x90
+[14569.156048]  ? srso_return_thunk+0x5/0x5f
+[14569.156147]  ? x64_sys_call+0x18aa/0x20f0
+[14569.156244]  ? srso_return_thunk+0x5/0x5f
+[14569.156337]  ? do_syscall_64+0x73/0x990
+[14569.156442]  ? srso_return_thunk+0x5/0x5f
+[14569.156534]  ? __x64_sys_open+0x5a/0xa0
+[14569.156681]  ? srso_return_thunk+0x5/0x5f
+[14569.156779]  ? x64_sys_call+0x17ef/0x20f0
+[14569.156880]  ? srso_return_thunk+0x5/0x5f
+[14569.157051]  ? do_syscall_64+0x73/0x990
+[14569.157181]  ? srso_return_thunk+0x5/0x5f
+[14569.157302]  ? __x64_sys_open+0x5a/0xa0
+[14569.157440]  ? srso_return_thunk+0x5/0x5f
+[14569.157591]  ? x64_sys_call+0x17ef/0x20f0
+[14569.157703]  ? srso_return_thunk+0x5/0x5f
+[14569.157858]  ? do_syscall_64+0x73/0x990
+[14569.157969]  ? srso_return_thunk+0x5/0x5f
+[14569.158119]  ? __fput+0x1a2/0x2c0
+[14569.158236]  ? srso_return_thunk+0x5/0x5f
+[14569.158348]  ? fput_close_sync+0x41/0xa0
+[14569.158455]  ? srso_return_thunk+0x5/0x5f
+[14569.158573]  ? __x64_sys_close+0x42/0x90
+[14569.158714]  ? srso_return_thunk+0x5/0x5f
+[14569.158870]  ? x64_sys_call+0x18aa/0x20f0
+[14569.159048]  ? srso_return_thunk+0x5/0x5f
+[14569.159215]  ? do_syscall_64+0x73/0x990
+[14569.159371]  ? srso_return_thunk+0x5/0x5f
+[14569.159498]  ? x64_sys_call+0x17ef/0x20f0
+[14569.159643]  ? srso_return_thunk+0x5/0x5f
+[14569.159781]  ? do_syscall_64+0x73/0x990
+[14569.159928]  ? srso_return_thunk+0x5/0x5f
+[14569.160075]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[14569.160261] RIP: 0033:0x49c6a9
+[14569.160384] Code: c0 0f 85 24 00 00 00 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> e9 21 fd ff ff cc 55 41 56 53 48 81 ec 80 00 00 00 89 f5 49 89
+[14569.160968] RSP: 002b:00007559d1801768 EFLAGS: 00000246 ORIG_RAX: 0000000000000023
+[14569.161216] RAX: fffffffffffffdfc RBX: 0000000000000023 RCX: 000000000049c6a9
+[14569.161479] RDX: 0000000000000000 RSI: 00007559d18017d0 RDI: 00007559d18017d0
+[14569.161646] RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
+[14569.161931] R10: 0000000000000000 R11: 0000000000000246 R12: 00007559d1801b38
+[14569.162125] R13: 00000006c082dbae R14: 0000000000000000 R15: 00007559d1801b74
+[14569.162324]  </TASK>
+[14569.162607] Kernel Offset: 0x18000000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)

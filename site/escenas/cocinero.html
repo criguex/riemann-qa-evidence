@@ -4,6 +4,7 @@
 <title>El cocinero y la sal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Escena 5 para niños: un cocinero esconde sal en 10 galletas para probar a sus catadores. 3 de 10 se escaparon de los dos, como en la prueba TC015.">
+<link rel="alternate" hreflang="en" href="en/cocinero.html">
 <!-- Escena para niños de primaria (unos 10 años). Página sola, sin dependencias externas: no carga fuentes, imágenes ni scripts de fuera; funciona sin internet.
      Grabación: con «?grabar» en la dirección se muestra solo el dibujo de 800 × 500 y la animación queda quieta; window.escena.ir(t) pinta el segundo t.
      Cifras: 10 trampas, 6 atrapadas por el catador 1, 7 entre los dos y 3 que se escapan: experiments/TC015/RESULTADOS.md (tabla «Veredictos» y «Qué se aprende»). -->
@@ -55,6 +56,7 @@ p { margin: 0; overflow-wrap: break-word; }
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; font-weight: 700; }
 .barra a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .barra a:hover { text-decoration: underline; }
+.derecha { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .etiqueta { font-family: var(--f-num); font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); letter-spacing: 0.04em; text-transform: uppercase; }
 main { display: grid; gap: 1.6rem; padding-bottom: 2rem; }
 .pregunta { font-size: clamp(1.2rem, 3.6vw, 1.45rem); color: var(--tinta-suave); }
@@ -105,7 +107,7 @@ html.grabar .escenario svg { width: 800px; height: 500px; border: 0; border-radi
 <body>
 <header class="barra envoltura">
   <a href="index.html">← Todas las escenas</a>
-  <span class="etiqueta">Escena 5 de 6</span>
+  <span class="derecha"><span class="etiqueta">Escena 5 de 6</span><a class="idioma" href="en/cocinero.html" lang="en" hreflang="en">English</a></span>
 </header>
 <main class="envoltura" id="contenido">
   <p class="pregunta">La pregunta: <strong>«¿Cómo sabemos que los revisores no se duermen?»</strong></p>
@@ -142,7 +144,7 @@ html.grabar .escenario svg { width: 800px; height: 500px; border: 0; border-radi
       <li>Catador 1 = el escáner <code>scan.sh</code> de tamnd (S-tamnd). Catador 2 = nuestro escáner (S-nuestro). Las 10 galletas son los mutantes M1 a M10 de <code>experiments/TC015/RESULTADOS.md</code>.</li>
       <li>Se escapan de los dos M4, M5 y M8. M7 solo la atrapa nuestro escáner. Las 22 predicciones se cumplieron.</li>
       <li>Nada de esto dice si la prueba de Alpöge está bien o mal: en la prueba sin trampas, los dos escáneres no encontraron nada.</li>
-      <li>Un escáner de palabras no reemplaza preguntarle a Lean qué axiomas usa (TC017, pendiente).</li>
+      <li>Un escáner de palabras no reemplaza preguntarle a Lean qué axiomas usa: eso lo hizo TC017-c, y salieron solo los 3 de siempre.</li>
     </ul>
   </details>
 </main>

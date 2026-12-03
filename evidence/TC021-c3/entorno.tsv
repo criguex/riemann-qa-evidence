@@ -1,0 +1,32 @@
+# inicio_epoch	1796271047.617
+# comando	bash -c date -u; uname -a; nproc; head -3 /proc/meminfo; df -h /home/nse/alpoge_build/lean /home/nse/fase-build-trabajo; for d in /sys/block/sd*; do echo read_ahead_kb $d $(cat $d/queue/read_ahead_kb); done; cd /home/nse/alpoge_build/lean && lean --version && sha256sum src/Main.lean src/Statements.lean; cd /home/nse/fase-build-herramientas/con-leche && git rev-parse HEAD && cat lean-toolchain && sha256sum /home/nse/fase-build-herramientas/con-leche/.lake/build/bin/con-leche && /home/nse/fase-build-herramientas/con-leche/.lake/build/bin/con-leche --help | head -4; sha256sum /home/nse/riemann-qa-evidence/experiments/TC021-c/correr_c.sh /home/nse/riemann-qa-evidence/experiments/TC021-c/freno_c.py /home/nse/riemann-qa-evidence/experiments/TC021-c/resumen_c.py /home/nse/riemann-qa-evidence/experiments/TC019/generar.py; echo LEAN_PATH=/home/nse/alpoge_build/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/build/lib/lean:/home/nse/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean
+0.00	Thu Dec  3 04:10:47 UTC 2026
+0.00	Linux War 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+0.01	12
+0.01	MemTotal:       41073260 kB
+0.01	MemFree:        32379116 kB
+0.01	MemAvailable:   37676812 kB
+0.01	Filesystem      Size  Used Avail Use% Mounted on
+0.01	/dev/sdd       1007G  326G  630G  35% /
+0.01	/dev/sdd       1007G  326G  630G  35% /
+0.01	read_ahead_kb /sys/block/sda 8192
+0.01	read_ahead_kb /sys/block/sdb 8192
+0.01	read_ahead_kb /sys/block/sdc 8192
+0.01	read_ahead_kb /sys/block/sdd 128
+0.04	Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0.05	017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939  src/Main.lean
+0.05	79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf  src/Statements.lean
+0.05	f619b39396be03e2a51ee96aa9ff20f9df6f3b78
+0.05	leanprover/lean4:v4.36.0
+0.07	b7cb892cfaa4a3ddf9702a0152c823e8c9cd087856fc2ea324b1c94448ec478c  /home/nse/fase-build-herramientas/con-leche/.lake/build/bin/con-leche
+0.08	Check Lean declarations from a lean4export file or from .olean modules.
+0.08	
+0.08	Usage:
+0.08	  con-leche [OPTIONS] FILE.ndjson
+0.08	77302db270e458277bd5a96ae1bdad44196396a02ac209b9f8bf43f99999ef43  /home/nse/riemann-qa-evidence/experiments/TC021-c/correr_c.sh
+0.08	d90272c916e158d1d0c7a53417969787782e49df49d525f328e59356e927a5da  /home/nse/riemann-qa-evidence/experiments/TC021-c/freno_c.py
+0.08	48ac32aa9ce0cd62154feed31dd68ddb1adaa50df3860b465522b8950090177b  /home/nse/riemann-qa-evidence/experiments/TC021-c/resumen_c.py
+0.08	6d948f5088229412892957ccffadf9dd2fcb7b87617e48ff90523fd328d24d45  /home/nse/riemann-qa-evidence/experiments/TC019/generar.py
+0.08	LEAN_PATH=/home/nse/alpoge_build/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/nse/alpoge_build/lean/.lake/build/lib/lean:/home/nse/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean
+# fin_s	0.08
+# codigo_salida	0

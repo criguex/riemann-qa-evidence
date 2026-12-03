@@ -1,0 +1,11 @@
+# inicio_epoch	1796265338.863
+# comando	bash -c cd /home/nse/fase-build-trabajo/k1 && lake build K1Bueno K1Trampa && sha256sum *.lean
+0.03	info: k1: no previous manifest, creating one from scratch
+0.03	info: toolchain not updated; already up-to-date
+0.23	✔ [2/5] Built K1Bueno (165ms)
+0.43	✔ [4/5] Built K1Trampa (314ms)
+0.44	Build completed successfully (5 jobs).
+0.44	bc4c18e947fc79d1d37b053cb101cda9db3d6b3e2b4e7c41d35f3db17b58d54a  K1Bueno.lean
+0.44	de8b4a2b60c1e975d1109a2c2d5200297fcd06c4eadbd7aef72b263d07169ab8  K1Trampa.lean
+# fin_s	0.44
+# codigo_salida	0

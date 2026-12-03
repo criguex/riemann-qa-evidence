@@ -48,7 +48,7 @@ All from the repository root, with the pre-registration already committed (`tool
 ### 1 · Mac mini (now)
 
 ```bash
-ssh cris@100.100.36.82
+ssh cris@<mac-mini>
 cd ~/Projects/riemann-qa-evidence && git fetch && git checkout <branch with this commit>   # or a clone of its own, as in TC022a
 H=~/Projects/fase-build-herramientas
 # TC017-macmini: H6 (cache against source) and controls K1-K2. Reads the copies from TC018 and TC022a without touching them.
@@ -76,7 +76,7 @@ cd <clone of the repo on war>
 # 1. Tools (lean4export, comparator, lean4lean, nanoda, axiomas-entorno; landrun if Go is available)
 LEAN_NUM_THREADS=4 bash experiments/TC021/herramientas.sh $H .
 #    landrun without Go on war: copy the static binary built on the Mac mini (SHA-256 9cfde39a…0f1e)
-scp cris@100.100.36.82:Projects/fase-build-herramientas/landrun-linux-amd64 $H/ && sha256sum $H/landrun-linux-amd64
+scp cris@<mac-mini>:Projects/fase-build-herramientas/landrun-linux-amd64 $H/ && sha256sum $H/landrun-linux-amd64
 # 2. TC017
 python3 tools/evidencia.py --id TC017 --salida evidence/TC017 --prereg prereg/TC017-alpoge-axiomas.md \
   --entrada experiments/TC017/correr.sh --entrada experiments/TC017/resumen.py --entrada experiments/TC017/Axiomas5.lean \

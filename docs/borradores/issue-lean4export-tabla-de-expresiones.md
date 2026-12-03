@@ -21,6 +21,7 @@ Likely cause: `visitedExprs : HashMap Expr Nat := HashMap.emptyWithCapacity 1000
 line 38). 402,653,184 = 0.75 × 2^29, which is where the map would grow from 2^29 to 2^30 buckets. With
 ~32 GB of the process already partly in swap, the rehash becomes page-fault bound.
 
-Not a correctness issue, only a resource one. Possible mitigations: a CLI option for the initial
+Not a correctness issue, only a resource one. (We worked around it for kernel checking with con-leche, which reads
+the .olean files directly; other tools still need the export.) Possible mitigations: a CLI option for the initial
 capacity, or documenting the RAM needed for large closures. I can share more numbers.
 ```

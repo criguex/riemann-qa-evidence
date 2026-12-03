@@ -1,0 +1,5 @@
+inicio 2026-12-03T01:42:38Z id=TC021-c commit=95e679a
+read_ahead_kb /sys/block/sda 8192
+read_ahead_kb /sys/block/sdb 8192
+read_ahead_kb /sys/block/sdc 8192
+read_ahead_kb /sys/block/sdd 128

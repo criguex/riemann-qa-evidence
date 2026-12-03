@@ -1,0 +1,8 @@
+# inicio_epoch	1796265346.484
+# comando	bash -c cd /home/nse/fase-build-trabajo/k1 && /home/nse/fase-build-herramientas/con-leche/.lake/build/bin/con-leche --olean --search-path=$(lake env printenv LEAN_PATH) -- K1Trampa
+8.27	con-leche: stats: phases: parse 1.1s (index 0.1s), check 7.0s
+8.28	con-leche: stats: check pool: 7.025s wall, 12 workers, 101908 records, busy 84.011s (99.6%); tail 0.011s after the last start, 12 busy then, 0.015s worker-time in it (11.2%)
+8.28	con-leche: stats: peak RSS 0.65 GiB
+8.28	con-leche: invalid: type mismatch in theorem trampaTC [at theorem trampaTC, fold position 101907] (--verified) t=8.2s
+# fin_s	8.29
+# codigo_salida	1

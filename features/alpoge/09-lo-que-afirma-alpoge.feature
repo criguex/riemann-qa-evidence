@@ -14,7 +14,7 @@ Característica: Lo que afirma Alpöge en su nota se separa en medido, pendiente
   Antecedentes:
     Dado la nota "remark.pdf" de alpo.ge, de 4 páginas, con SHA-256 "3fc97784…eb8d", igual al de docs/CONTEXTO-ALPOGE.md
     Y su traducción no oficial en "docs/alpoge/remark.es.md"
-    Y la evidencia de TC013, TC014, TC015, TC016, TC018, TC023 y B0, con B1 en curso
+    Y la evidencia de TC013, TC014, TC015, TC016, TC018, TC023, B0, B1-b, TC017-c, TC020, TC021-c2 y TC021-c3
 
   @A1 @no-comprobable
   Escenario: A1 · La hipótesis de Riemann pide control óptimo sobre los primos y guía a los matemáticos desde hace 150 años
@@ -42,21 +42,25 @@ Característica: Lo que afirma Alpöge en su nota se separa en medido, pendiente
     Y la evidencia queda en "evidence/TC018-b/TC018.json", "evidence/TC023/lean.tsv" y "evidence/TC023/numeros.json"
     Pero esto mide el enunciado, no la prueba
 
-  @A4 @B1 @TC017 @TC019 @TC021 @TC022 @pendiente
+  @A4 @B1 @TC017 @TC020 @TC021 @cumple
   Escenario: A4 · Es una prueba: Lean la acepta entera
-    Dado que B0 compiló 2 014 módulos con 0 líneas "error:" y que el árbol tiene 175 187 módulos
-    Cuando termine el build completo B1
-    Entonces se podrá correr TC017 (axiomas), TC021 (kernel independiente), TC022 (caché) y TC019 (Comparator)
-    Y la evidencia de hoy queda en "experiments/B0/RESULTADOS.md" y "evidence/TC014/TC014.json"
-    Pero aunque Lean la acepte, que las matemáticas sean correctas lo tienen que revisar personas
+    Dado que B1-b compiló los 175 187 módulos con exit 0 y 0 líneas "error:"
+    Y que TC017-c recalculó los axiomas desde las pruebas: solo "propext", "Classical.choice" y "Quot.sound"
+    Cuando con-leche, un revisor escrito aparte del kernel de Lean, revisa los 5 teoremas de "Main" y todo lo que usan (TC021-c2, 3-dic)
+    Entonces acepta las 1 468 414 declaraciones, con código 0
+    Y con "--compare" confirma que "Main" demuestra los 5 enunciados del desafío con el mismo tipo, y rechaza el mutante M1 (TC021-c3)
+    Y la evidencia queda en "experiments/TC021-c/RESULTADOS-c2.md", "experiments/TC021-c/RESULTADOS-c3.md" y "evidence/TC021-c2/"
+    Pero Comparator, nanoda y lean4lean siguen sin veredicto por memoria (TC019-b2, TC021), y la caché envenenada de TC022 no se corrió
+    Pero aunque dos revisores la acepten, que las matemáticas sean correctas lo tienen que revisar personas
 
-  @A5 @B1 @TC017 @TC019 @TC018 @pendiente
+  @A5 @B1 @TC017 @TC018 @TC021 @cumple
   Escenario: A5 · El método resuelve la hipótesis de Riemann generalizada
     Dado que en Lean la GRH son tres definiciones del autor sobre funciones L de Dirichlet, sin equivalente en Mathlib
     Y que TC018 mató los mutantes M4 y M5 y halló que la cláusula "(χ ≠ 1 ∨ s ≠ 1)" sobra en matemáticas
-    Cuando termine B1
-    Entonces se podrá medir como A4 y A7 para los tres teoremas de Dirichlet
-    Y la evidencia de hoy queda en "evidence/TC018-b/TC018.json"
+    Cuando mido los tres teoremas de Dirichlet de "Main.lean" como A4 y A7
+    Entonces compilan, usan solo los tres axiomas estándar y con-leche los acepta (TC021-c2)
+    Y demuestran exactamente sus enunciados de "Statements.lean" (TC021-c3)
+    Y la evidencia queda en "evidence/TC018-b/TC018.json" y "experiments/TC021-c/RESULTADOS-c3.md"
     Pero la nota dice «GRH» sin más, y lo que está en Lean es solo para funciones L de Dirichlet
 
   @A6 @no-comprobable
@@ -217,7 +221,7 @@ Característica: Lo que afirma Alpöge en su nota se separa en medido, pendiente
 
   @A24 @no-comprobable
   Escenario: A24 · «El Lean debería bastar para aclararlo todo»
-    Dado que establecer el resultado es A4, y está pendiente
+    Dado que establecer el resultado es A4, medida el 3-dic
     Cuando pregunto si 17 374 215 líneas aclaran el argumento a quien lo lee
     Entonces no hay forma de medirlo
     Pero no comprobable no quiere decir falso

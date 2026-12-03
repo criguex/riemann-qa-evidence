@@ -84,8 +84,7 @@ Feature: Alpöge's proof uses only the three standard axioms, and nothing in the
     # does NOT compile (line 862, "Application type mismatch" in norm_nonneg) and because of that error 4 …Cpt declarations come out with
     # sorryAx; GB does not run. B1-b compiled that file without errors: guardian.py elaborates with "lake env lean", which does not apply
     # the leanOptions of Alpöge's lakefile (maxSynthPendingDepth = 3, among others). See CA-ALP11.7b.
-    But the sorryAx belongs to the guard that elaborates without the project's options, not to the compiled proof: in B1-b's .olean
-    the 82 constants of CutMainCpt use only the three axioms (CA-ALP11.5)
+    But the sorryAx belongs to the guard that elaborates without the project's options, not to the compiled proof: in B1-b's .olean the 82 constants of CutMainCpt use only the three axioms (CA-ALP11.5)
 
   @CA-ALP11.7b @TC017-c @cumple
   Scenario: The same guard, with the options of Alpöge's lakefile

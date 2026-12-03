@@ -1,10 +1,25 @@
 #!/usr/bin/env python3
-"""Arma site/escenas/*.html a partir de base.html y js/<slug>.js. Uso: python3 armar.py <carpeta destino>"""
-import html, pathlib, sys
+"""Arma site/escenas/*.html a partir de base.plantilla y js/<slug>.js.
+Uso: python3 armar.py <carpeta destino> [es|en]
+  español (por omisión): python3 armar.py site/escenas
+  inglés:                python3 armar.py site/escenas/en en   (textos en en.py; el dibujo es el mismo js/<slug>.js)"""
+import html, importlib.util, pathlib, sys
 
 AQUI = pathlib.Path(__file__).parent
 DEST = pathlib.Path(sys.argv[1])
+IDIOMA = sys.argv[2] if len(sys.argv) > 2 else "es"
+assert IDIOMA in ("es", "en"), IDIOMA
 BASE = (AQUI / "base.plantilla").read_text()
+_spec = importlib.util.spec_from_file_location("escenas_en", AQUI / "en.py")
+EN = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(EN)
+
+
+def cambiar(texto, pares, donde):
+    """Cambia cada texto en español por su versión en inglés; falla si alguno ya no está (para que el inglés no quede atrás)."""
+    for es, en in pares:
+        assert es in texto, f"{donde}: no está {es!r}"
+        texto = texto.replace(es, en)
+    return texto
 
 ESCENAS = [
     dict(
@@ -94,7 +109,7 @@ ESCENAS = [
         actividad="Arma una fila de dominós o de libros parados. Empuja el primero. Después quita uno del medio y vuelve a probar: ¿hasta dónde llega?",
         grandes=[
             "En este repositorio, programas con <code>sorry</code> y teoremas de tipo <code>False</code> ya terminaron con exit 0: por eso «exit 0 no es demostrado» (<code>prereg/B1-build-completo-alpoge-war.md</code>).",
-            "Qué «créeme» usa la prueba de Alpöge se mide en TC017 con <code>#print axioms</code>, sobre el build completo B1. Todavía no tiene resultados.",
+            "Qué «créeme» usa la prueba de Alpöge se midió en TC017-c, con <code>#print axioms</code> y recalculado desde las pruebas, sobre el build completo B1-b: solo los 3 de siempre (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).",
             "Los 11 dominós son un dibujo; no representan una cifra del repositorio.",
         ],
     ),
@@ -120,48 +135,66 @@ ESCENAS = [
             "Catador 1 = el escáner <code>scan.sh</code> de tamnd (S-tamnd). Catador 2 = nuestro escáner (S-nuestro). Las 10 galletas son los mutantes M1 a M10 de <code>experiments/TC015/RESULTADOS.md</code>.",
             "Se escapan de los dos M4, M5 y M8. M7 solo la atrapa nuestro escáner. Las 22 predicciones se cumplieron.",
             "Nada de esto dice si la prueba de Alpöge está bien o mal: en la prueba sin trampas, los dos escáneres no encontraron nada.",
-            "Un escáner de palabras no reemplaza preguntarle a Lean qué axiomas usa (TC017, pendiente).",
+            "Un escáner de palabras no reemplaza preguntarle a Lean qué axiomas usa: eso lo hizo TC017-c, y salieron solo los 3 de siempre.",
         ],
     ),
     dict(
         slug="demostrado", titulo="¿Ya está demostrado?",
         pregunta="¿Entonces ya está demostrado?",
         h1="El semáforo de la prueba gigante",
-        descripcion="Escena 6 para niños: lo que ya se comprobó de la prueba de Alpöge, lo que falta (un rompecabezas de 175 187 piezas) y lo que solo revisan personas.",
-        aria="Animación de un semáforo de tres luces. Verde: ya se comprobó que la pregunta está bien escrita y que la zeta es la de verdad. Amarillo: falta armar un rompecabezas de 175 187 piezas; en la prueba piloto se armaron 2 014 sin errores y el resto está en curso. Gris: las matemáticas de fondo las revisan personas. Todavía se está revisando.",
-        fuentes="     Cifras: 175 187 piezas = módulos .lean de la prueba (experiments/TC014/RESULTADOS.md, H1; prereg/B1-build-completo-alpoge-war.md, H2).\n     2 014 armadas sin errores en media hora: experiments/B0/RESULTADOS.md (M1 y H3).\n     42 a 47 horas: experiments/B0/RESULTADOS.md (M2, estimación). B1 está en curso y no tiene resultados en evidence/.\n     Luz verde: experiments/TC018/RESULTADOS.md (el enunciado) y experiments/TC023/RESULTADOS.md (la zeta de verdad).\n     Alpöge con Claude, 20-nov-2026: docs/CONTEXTO-ALPOGE.md.",
+        descripcion="Escena 6 para niños: lo que ya se comprobó de la prueba de Alpöge (la pregunta, las 175 187 piezas, los «créeme» y otro revisor) y lo que solo revisan personas.",
+        aria="Animación de un semáforo de tres luces. Verde: ya se comprobó que la pregunta está bien escrita y que la zeta es la de verdad. Verde otra vez: el rompecabezas de 175 187 piezas está armado y revisado, sin errores; solo usa los 3 «créeme» de siempre y otro revisor lo aceptó. Gris: si la idea de fondo es correcta, lo dicen matemáticos. La computadora no encontró problemas; falta que lo revisen otras personas.",
+        fuentes="     Al día el 2026-12-03.\n     Cifras: 175 187 piezas = módulos .lean de la prueba (experiments/TC014/RESULTADOS.md, H1).\n     Las 175 187 compiladas, exit 0 y 0 líneas «error:»: B1-b (experiments/B1/RESULTADOS.md).\n     Los 3 «créeme» de siempre: TC017-c (experiments/TC017/RESULTADOS.md).\n     Otro revisor: con-leche, TC021-c2 y TC021-c3 (experiments/TC021-c/RESULTADOS-c2.md y RESULTADOS-c3.md).\n     Luz verde de arriba: experiments/TC018/RESULTADOS.md (el enunciado) y experiments/TC023/RESULTADOS.md (la zeta de verdad).\n     Alpöge con Claude, 20-nov-2026: docs/CONTEXTO-ALPOGE.md.",
         texto=[
             "En noviembre de 2026, el matemático Levent Alpöge publicó una demostración escrita para Lean.",
             "La hizo con ayuda de Claude, una IA.",
             "<strong>Luz verde, ya comprobado:</strong> la pregunta es la regla de Riemann de verdad, con la zeta de verdad.",
-            "<strong>Luz amarilla, falta:</strong> la prueba es un rompecabezas de 175 187 piezas.",
-            "En una prueba piloto de media hora, Lean revisó 2 014, sin errores.",
-            "Ahora revisa todas. Calculamos de 42 a 47 horas.",
-            "Después hay que preguntarle qué «créeme» usó.",
-            "<strong>Luz gris, solo personas:</strong> entender las matemáticas de fondo. Eso lo hacen matemáticos.",
+            "<strong>Otra luz verde:</strong> la prueba es un rompecabezas de 175 187 piezas, y Lean las revisó todas, sin errores.",
+            "Le preguntamos qué «créeme» usó: solo los 3 de siempre, los que usan casi todas las pruebas.",
+            "Otro revisor, distinto de Lean, la revisó entera y dijo que sí responde la pregunta.",
+            "<strong>Luz gris, solo personas:</strong> saber si la idea de fondo es correcta. Eso lo dicen matemáticos.",
             "Ojo: Claude ayudó a Alpöge, y Claude también hizo este dibujo. Esto no es una revisión independiente.",
-            "Respuesta: todavía se está revisando. No decimos si está bien o mal.",
+            "Respuesta: la computadora no encontró problemas. Falta que lo revisen otras personas. No decimos si está bien o mal.",
         ],
-        actividad="Armen un rompecabezas entre dos: uno arma y el otro revisa cada pieza. Cuenten cuántas llevan cada 5 minutos y calculen cuánto falta.",
+        actividad="Armen un rompecabezas entre dos: uno arma y el otro revisa cada pieza. Al final, pídanle a una tercera persona que lo revise. ¿Encontró algo que ustedes no vieron?",
         grandes=[
-            "Verde: TC018 cambió el enunciado a propósito (por ejemplo, ½ → ⅓) y comprobó que cada cambio da otra pregunta: 14 de 14 filas salieron como se predijo; TC023 comprobó en Lean que el <code>riemannZeta</code> de Mathlib es la única función que coincide con la serie Σ n<sup>−s</sup>. Eso mide el enunciado, no la prueba.",
-            "Amarillo: 175 187 módulos (<code>experiments/TC014/RESULTADOS.md</code>); 2 014 compilados sin una sola línea <code>error:</code> en los 30 minutos del piloto B0 (<code>experiments/B0/RESULTADOS.md</code>). B1 (el build completo) está en curso. Después vienen TC017 (axiomas), TC019, TC021 y TC022.",
+            "Verde de arriba: TC018 cambió el enunciado a propósito (por ejemplo, ½ → ⅓) y comprobó que cada cambio da otra pregunta: 14 de 14 filas salieron como se predijo; TC023 comprobó en Lean que el <code>riemannZeta</code> de Mathlib es la única función que coincide con la serie Σ n<sup>−s</sup>. Eso mide el enunciado, no la prueba.",
+            "Verde del medio: los 175 187 módulos compilan con exit 0 y 0 líneas <code>error:</code> (B1-b, <code>experiments/B1/RESULTADOS.md</code>); los 5 teoremas usan solo <code>propext</code>, <code>Classical.choice</code> y <code>Quot.sound</code> (TC017-c); y con-leche, un revisor distinto del kernel de Lean, acepta los 5 teoremas y confirma que demuestran exactamente los enunciados (TC021-c2 y TC021-c3).",
             "Gris: <code>docs/alpoge/REVISION-remark.md</code> separa lo que podemos medir de lo que no. Esto no es una revisión por pares.",
         ],
     ),
 ]
 
-NAV_INDICE = '<a href="index.html">← Todas las escenas</a>'
+if IDIOMA == "en":
+    for e in ESCENAS:
+        e.update(EN.ESCENAS[e["slug"]])   # «fuentes» (el comentario con las rutas) queda en español
+    BASE = cambiar(BASE, EN.BASE, "base.plantilla")
+    TODAS_ATRAS, TODAS_ADELANTE = EN.TODAS_ATRAS, EN.TODAS_ADELANTE
+else:
+    TODAS_ATRAS, TODAS_ADELANTE = "← Todas las escenas", "Todas las escenas →"
+NAV_INDICE = f'<a href="index.html">{TODAS_ATRAS}</a>'
+
+
+def idioma(slug):
+    """Enlace a la misma página en el otro idioma (como prueba-gigante y giant-proof)."""
+    if IDIOMA == "en":
+        return (f'<link rel="alternate" hreflang="es" href="../{slug}">',
+                f'<a class="idioma" href="../{slug}" lang="es" hreflang="es">Español</a>')
+    return (f'<link rel="alternate" hreflang="en" href="en/{slug}">',
+            f'<a class="idioma" href="en/{slug}" lang="en" hreflang="en">English</a>')
 
 
 def armar(i, e):
     prev = ESCENAS[i - 1] if i > 0 else None
     sig = ESCENAS[i + 1] if i + 1 < len(ESCENAS) else None
     nav = (f'<a href="{prev["slug"]}.html">← {html.escape(prev["titulo"])}</a>' if prev else NAV_INDICE) + \
-          (f'<a href="{sig["slug"]}.html">{html.escape(sig["titulo"])} →</a>' if sig else '<a href="index.html">Todas las escenas →</a>')
+          (f'<a href="{sig["slug"]}.html">{html.escape(sig["titulo"])} →</a>' if sig else f'<a href="index.html">{TODAS_ADELANTE}</a>')
     texto = "    <ul>\n" + "".join(f"      <li>{l}</li>\n" for l in e["texto"]) + "    </ul>"
     grandes = "    <ul>\n" + "".join(f"      <li>{l}</li>\n" for l in e["grandes"]) + "    </ul>"
     js = (AQUI / "js" / f'{e["slug"]}.js').read_text().rstrip()
+    if IDIOMA == "en":
+        js = cambiar(js, EN.JS[e["slug"]], f'js/{e["slug"]}.js')
+    alterno, enlace = idioma(f'{e["slug"]}.html')
     out = BASE
     for k, v in {
         "__TITULO__": html.escape(e["titulo"]), "__DESCRIPCION__": html.escape(e["descripcion"], quote=True),
@@ -169,13 +202,15 @@ def armar(i, e):
         "__PREGUNTA__": html.escape(e["pregunta"]), "__H1__": html.escape(e["h1"]),
         "__ARIA__": html.escape(e["aria"], quote=True), "__TEXTO__": texto, "__ACTIVIDAD__": html.escape(e["actividad"]),
         "__GRANDES__": grandes, "__NAV__": nav, "__ESCENA__": js,
+        "__ALTERNO__": alterno, "__IDIOMA__": enlace,
     }.items():
         out = out.replace(k, v)
     assert "__" not in out.replace("__listo", ""), [l for l in out.splitlines() if "__" in l][:3]
     (DEST / f'{e["slug"]}.html').write_text(out)
 
 
-DEST.mkdir(parents=True, exist_ok=True)
-for i, e in enumerate(ESCENAS):
-    armar(i, e)
-print("listo:", ", ".join(e["slug"] for e in ESCENAS))
+if __name__ == "__main__":
+    DEST.mkdir(parents=True, exist_ok=True)
+    for i, e in enumerate(ESCENAS):
+        armar(i, e)
+    print("listo:", ", ".join(e["slug"] for e in ESCENAS))
